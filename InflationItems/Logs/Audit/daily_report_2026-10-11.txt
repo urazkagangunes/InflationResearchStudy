@@ -1,0 +1,163 @@
+================================================================================
+  TÜİK INFLATION DATA AUDIT REPORT — DATE: 2026-10-11
+  Audit Executed At: 2026-10-17 23:17:45
+================================================================================
+
+[01_Food]  —  0/2 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/01_Food_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ CarrefourSA                              : MISSING
+  ✗ Hakmar                                   : MISSING
+
+[02_Alcohol_Tobacco]  —  0/13 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/02_Alcohol_Tobacco_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ AlkolFiyatlari                           : MISSING
+  ✗ AntalyaHurses                            : MISSING
+  ✗ AydinHavadisleri                         : MISSING
+  ✗ BirGun                                   : MISSING
+  ✗ EnUcuzFiyatlari                          : MISSING
+  ✗ Karekod                                  : MISSING
+  ✗ KarekodMigros                            : MISSING
+  ✗ KarekodSigara                            : MISSING
+  ✗ MilliGazete                              : MISSING
+  ✗ PiyasaDetay                              : MISSING
+  ✗ RizeTakip                                : MISSING
+  ✗ TekelList                                : MISSING
+  ✗ WOWTURKEY                                : MISSING
+
+[05_Furnishings]  —  15/30 Succeeded (50.0%)  [83,980 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/05_Furnishings_daily_status.csv
+--------------------------------------------------------------------------------
+  ✓ HomeGoods/Armut                          : SUCCESS (15 rows, 0.9 KB)
+  ✓ HomeGoods/Bellona                        : SUCCESS (1,393 rows, 47.7 KB)
+  ✓ HomeGoods/Chakra                         : SUCCESS (1,705 rows, 78.0 KB)
+  ✓ HomeGoods/EnglishHome                    : SUCCESS (4,201 rows, 242.4 KB)
+  ✓ HomeGoods/Ikea                           : SUCCESS (19,760 rows, 898.0 KB)
+  ✓ HomeGoods/Istikbal                       : SUCCESS (1,266 rows, 47.0 KB)
+  ✓ HomeGoods/Karaca                         : SUCCESS (21,053 rows, 1332.8 KB)
+  ✓ HomeGoods/LCW Home                       : SUCCESS (1,991 rows, 105.7 KB)
+  ✓ HomeGoods/MadameCoco                     : SUCCESS (3,954 rows, 220.4 KB)
+  ✓ HomeGoods/MediaMarkt                     : SUCCESS (553 rows, 41.8 KB)
+  ✓ HomeGoods/OnlineKombi                    : SUCCESS (85 rows, 6.5 KB)
+  ✓ HomeGoods/Tchibo                         : SUCCESS (462 rows, 15.3 KB)
+  ✓ HomeGoods/Vestel                         : SUCCESS (254 rows, 15.5 KB)
+  ✓ HomeGoods/Vivense                        : SUCCESS (23,737 rows, 1306.9 KB)
+  ✓ HomeGoods/jysk                           : SUCCESS (3,551 rows, 206.7 KB)
+  ✗ ConstructionSuppliesMarkets/AfeksYapiMarket : MISSING
+  ✗ ConstructionSuppliesMarkets/Bauhaus      : MISSING
+  ✗ ConstructionSuppliesMarkets/Ereyon       : MISSING
+  ✗ ConstructionSuppliesMarkets/FiltasYapi   : MISSING
+  ✗ ConstructionSuppliesMarkets/HanCivata    : MISSING
+  ✗ ConstructionSuppliesMarkets/Hausmart     : MISSING
+  ✗ ConstructionSuppliesMarkets/Koctas       : MISSING
+  ✗ ConstructionSuppliesMarkets/LoyaMakina   : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburadam   : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburcuk    : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburtek    : MISSING
+  ✗ ConstructionSuppliesMarkets/SanatYapiOnline : MISSING
+  ✗ ConstructionSuppliesMarkets/TasciYapiMarket : MISSING
+  ✗ ConstructionSuppliesMarkets/Yapıyoz      : MISSING
+  ✗ ConstructionSuppliesMarkets/yapimaks     : MISSING
+
+[07_Transport]  —  5/14 Succeeded (35.7%)  [5,794 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/07_Transport_daily_status.csv
+--------------------------------------------------------------------------------
+  ✓ PublicTransportation/Boat                : SUCCESS (131 rows, 8.1 KB)
+  ✓ PublicTransportation/Ferry               : SUCCESS (46 rows, 6.0 KB)
+  ✓ PublicTransportation/Minibus             : SUCCESS (5,534 rows, 452.6 KB)
+  ✓ PublicTransportation/Taxi                : SUCCESS (19 rows, 3.4 KB)
+  ✓ motor_bicyle_car/akakce_scraper          : SUCCESS (64 rows, 3.6 KB)
+  ✗ motor_bicyle_car/Decathlon               : MISSING
+  ✗ motor_bicyle_car/Euromaster              : MISSING
+  ✗ motor_bicyle_car/Honda                   : MISSING
+  ✗ motor_bicyle_car/Hyundai                 : MISSING
+  ✗ motor_bicyle_car/Lastikcim               : MISSING
+  ✗ motor_bicyle_car/Mondial                 : MISSING
+  ✗ motor_bicyle_car/Renault                 : MISSING
+  ✗ motor_bicyle_car/Salcano                 : MISSING
+  ✗ motor_bicyle_car/Toyota                  : MISSING
+
+[08_Communication]  —  0/28 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/08_Communication_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ AmazonPrime                              : MISSING
+  ✗ Apple                                    : MISSING
+  ✗ AppleTVPlus                              : MISSING
+  ✗ DR                                       : MISSING
+  ✗ DisneyPlus                               : MISSING
+  ✗ Egemek                                   : MISSING
+  ✗ GAIN                                     : MISSING
+  ✗ GSMIletisim                              : MISSING
+  ✗ HBOMax                                   : MISSING
+  ✗ Huawei                                   : MISSING
+  ✗ Kablonet                                 : MISSING
+  ✗ MUBI                                     : MISSING
+  ✗ Milleni                                  : MISSING
+  ✗ NetGSM                                   : MISSING
+  ✗ Netflix                                  : MISSING
+  ✗ PozitifTeknoloji                         : MISSING
+  ✗ Samsung                                  : MISSING
+  ✗ Spotify                                  : MISSING
+  ✗ Superonline                              : MISSING
+  ✗ TVPlus                                   : MISSING
+  ✗ Tabii                                    : MISSING
+  ✗ Tivibu                                   : MISSING
+  ✗ TurkNet                                  : MISSING
+  ✗ TurkTelekom                              : MISSING
+  ✗ Turkcell                                 : MISSING
+  ✗ VatanComputer                            : MISSING
+  ✗ Vodafone                                 : MISSING
+  ✗ YouTubePremium                           : MISSING
+
+[09_Recreation]  —  0/1 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/09_Recreation_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ Kitapyurdu/Kitapyurdu                    : MISSING
+
+[13_Personal_Care]  —  32/32 Succeeded (100.0%)  [94,227 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/13_Personal_Care_daily_status.csv
+--------------------------------------------------------------------------------
+  ✓ Cosmetics/Avon                           : SUCCESS (457 rows, 24.2 KB)
+  ✓ Cosmetics/BeymenBeauty                   : SUCCESS (18,723 rows, 1224.5 KB)
+  ✓ Cosmetics/Dermoeczanem                   : SUCCESS (10,991 rows, 756.3 KB)
+  ✓ Cosmetics/Dermomarket                    : SUCCESS (12,487 rows, 734.2 KB)
+  ✓ Cosmetics/Eveshop                        : SUCCESS (7,975 rows, 919.1 KB)
+  ✓ Cosmetics/Flormar                        : SUCCESS (369 rows, 59.9 KB)
+  ✓ Cosmetics/GoldenRose                     : SUCCESS (1,905 rows, 893.8 KB)
+  ✓ Cosmetics/Gratis                         : SUCCESS (12,795 rows, 766.5 KB)
+  ✓ Cosmetics/Kozmela                        : SUCCESS (8,048 rows, 675.7 KB)
+  ✓ Cosmetics/LOccitane                      : SUCCESS (422 rows, 26.6 KB)
+  ✓ Cosmetics/M&S                            : SUCCESS (95 rows, 4.3 KB)
+  ✓ Cosmetics/Pazarium                       : SUCCESS (456 rows, 30.3 KB)
+  ✓ Cosmetics/Rossmann                       : SUCCESS (9,365 rows, 516.6 KB)
+  ✓ Cosmetics/Watsons                        : SUCCESS (9,553 rows, 1342.3 KB)
+  ✓ Daycare/ChildcareServices                : SUCCESS (8 rows, 0.5 KB)
+  ✓ Daycare/Daycare                          : SUCCESS (12 rows, 0.8 KB)
+  ✓ Daycare/KreslerCom                       : SUCCESS (10 rows, 0.7 KB)
+  ✓ Hairdresser/BerberlerOdasi               : SUCCESS (18 rows, 1.1 KB)
+  ✓ Hairdresser/KolayRandevu                 : SUCCESS (66 rows, 3.2 KB)
+  ✓ Hairdresser/KuaforlerOdasi               : SUCCESS (21 rows, 1.2 KB)
+  ✓ Jewelry/Altinbas                         : SUCCESS (32 rows, 2.0 KB)
+  ✓ Jewelry/Gold                             : SUCCESS (24 rows, 0.6 KB)
+  ✓ Jewelry/SaatVeSaat                       : SUCCESS (300 rows, 11.3 KB)
+  ✓ Services/AutoExpertise                   : SUCCESS (11 rows, 0.6 KB)
+  ✓ Services/Dynobil                         : SUCCESS (10 rows, 0.5 KB)
+  ✓ Services/IstanbulBarosu                  : SUCCESS (15 rows, 1.0 KB)
+  ✓ Services/Legal                           : SUCCESS (15 rows, 1.0 KB)
+  ✓ Services/Mediation                       : SUCCESS (8 rows, 0.6 KB)
+  ✓ Services/Notary                          : SUCCESS (12 rows, 0.7 KB)
+  ✓ Services/NotaryRealEstate                : SUCCESS (8 rows, 0.5 KB)
+  ✓ Services/NotaryVehicle                   : SUCCESS (9 rows, 0.5 KB)
+  ✓ Services/Tuvturk                         : SUCCESS (7 rows, 0.5 KB)
+
+================================================================================
+OVERALL AUDIT SUMMARY:
+  Total Scrapers Checked : 120
+  Successfully Collected : 52 (43.3%)
+  Missing Datasets       : 68
+  Empty Datasets         : 0
+  Total Product Rows     : 184,001
+  Per-Category Matrices  : /Users/onurkaandemirtas/Desktop/Projects/InflationResearchStudy/InflationItems/Logs/Audit/categories/<category>_daily_status.csv
+  Master Matrix CSV      : /Users/onurkaandemirtas/Desktop/Projects/InflationResearchStudy/InflationItems/Logs/Audit/all_categories_daily_status.csv
+================================================================================
