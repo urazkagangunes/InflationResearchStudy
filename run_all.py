@@ -20,6 +20,8 @@ REPO_ROOT = Path(__file__).resolve().parent
 # ── Scraper'lar (sırayla çalışır) ────────────────────────────────────────────
 SCRAPERS = [
     REPO_ROOT / "InflationItems/Codes/HousesRent/Malatya_Elazig_Tunceli/sahibinden_scraper.py",  # ilk sırada — Chrome + Cloudflare manual geçiş gerekir
+    REPO_ROOT / "InflationItems/Codes/02_Alcohol_Tobacco/Butikicki/butikicki_scraper.py",
+    REPO_ROOT / "InflationItems/Codes/02_Alcohol_Tobacco/HaberGazetesi/habergazetesi_scraper.py",
     REPO_ROOT / "InflationItems/Codes/Markets/Marketzade/marketzade_scraper.py",
     REPO_ROOT / "InflationItems/Codes/Cosmetics/Dermomarket/dermomarket_scraper.py",
     REPO_ROOT / "InflationItems/Codes/HomeGoods/EnglishHome/englishhome_scraper.py",
@@ -115,6 +117,10 @@ TODAY_DOT = datetime.now().strftime("%Y.%m.%d")    # 2026.05.24
 TODAY_DASH = datetime.now().strftime("%Y-%m-%d")   # 2026-05-24
 
 STORE_MAP = [
+    ("HaberGazetesi", REPO_ROOT / f"InflationItems/Datas/02_Alcohol_Tobacco/HaberGazetesi/habergazetesi_{TODAY_DASH}.csv",
+     None, None),
+    ("Butikicki", REPO_ROOT / f"InflationItems/Datas/02_Alcohol_Tobacco/Butikicki/butikicki_{TODAY_DASH}.csv",
+     None, None),
     ("Sahibinden (Malatya)",  REPO_ROOT / f"InflationItems/Datas/HousesRent/Malatya_Elazig_Tunceli/Malatya/malatya_rentals_{TODAY_DOT}.csv",
      REPO_ROOT / "Inflations/Datas/HousesRent/Malatya_Elazig_Tunceli/sahibinden_inflation_summary.csv", "malatya"),
     ("Sahibinden (Elazig)",   REPO_ROOT / f"InflationItems/Datas/HousesRent/Malatya_Elazig_Tunceli/Elazig/elazig_rentals_{TODAY_DOT}.csv",
@@ -149,12 +155,12 @@ def _count_csv_rows(path: Path) -> int | None:
         return None
 
 
-def _get_inflation_today(summary_path: Path, city_prefix: str | None) -> dict | None:
+def _get_inflation_today(summary_path: Path | None, city_prefix: str | None) -> dict | None:
     """
     Inflation summary CSV'den bugünün satırını okur.
     city_prefix varsa (sahibinden) o şehrin sütunlarını, yoksa genel sütunları döner.
     """
-    if not summary_path.exists():
+    if summary_path is None or not summary_path.exists():
         return None
     try:
         with open(summary_path, "r", encoding="utf-8-sig") as f:
