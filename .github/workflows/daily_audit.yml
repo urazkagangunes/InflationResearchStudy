@@ -34,8 +34,8 @@ jobs:
 
       - name: Display Summary in GitHub Actions
         run: |
-          if [ -f "InflationItems/Logs/Audit/latest_summary.md" ]; then
-            cat InflationItems/Logs/Audit/latest_summary.md >> $GITHUB_STEP_SUMMARY
+          if [ -f "InflationItems/Logs/Audit/README.md" ]; then
+            cat InflationItems/Logs/Audit/README.md >> $GITHUB_STEP_SUMMARY
           fi
 
       - name: Commit and Push Updated Audit Matrices
