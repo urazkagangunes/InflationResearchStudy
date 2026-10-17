@@ -1,0 +1,309 @@
+================================================================================
+  TÜİK INFLATION DATA AUDIT REPORT — DATE: 2026-10-18
+  Audit Executed At: 2026-10-18 00:15:34
+================================================================================
+
+[01_Food]  —  0/25 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/01_Food_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ 01_Food                                  : MISSING
+  ✗ A101                                     : MISSING
+  ✗ Arden                                    : MISSING
+  ✗ Basdas                                   : MISSING
+  ✗ Baskent                                  : MISSING
+  ✗ BizimMarket                              : MISSING
+  ✗ Cagri                                    : MISSING
+  ✗ CarrefourSA                              : MISSING
+  ✗ Gurmar                                   : MISSING
+  ✗ Hakmar                                   : MISSING
+  ✗ Hapeloglu                                : MISSING
+  ✗ HappyCenter                              : MISSING
+  ✗ Ideal                                    : MISSING
+  ✗ Kale                                     : MISSING
+  ✗ Kim                                      : MISSING
+  ✗ Macrocenter                              : MISSING
+  ✗ Marketzade                               : MISSING
+  ✗ Migros                                   : MISSING
+  ✗ Mopas                                    : MISSING
+  ✗ Onur                                     : MISSING
+  ✗ Sariyer                                  : MISSING
+  ✗ SozSanal                                 : MISSING
+  ✗ Tarım Kredi Kooperatif                   : MISSING
+  ✗ sehzade                                  : MISSING
+  ✗ sok_market                               : MISSING
+
+[02_Alcohol_Tobacco]  —  0/13 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/02_Alcohol_Tobacco_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ AlkolFiyatlari                           : MISSING
+  ✗ AntalyaHurses                            : MISSING
+  ✗ AydinHavadisleri                         : MISSING
+  ✗ BirGun                                   : MISSING
+  ✗ EnUcuzFiyatlari                          : MISSING
+  ✗ Karekod                                  : MISSING
+  ✗ KarekodMigros                            : MISSING
+  ✗ KarekodSigara                            : MISSING
+  ✗ MilliGazete                              : MISSING
+  ✗ PiyasaDetay                              : MISSING
+  ✗ RizeTakip                                : MISSING
+  ✗ TekelList                                : MISSING
+  ✗ WOWTURKEY                                : MISSING
+
+[03_Clothing]  —  0/19 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/03_Clothing_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ Altınyıldız                              : MISSING
+  ✗ Avva                                     : MISSING
+  ✗ Bershka/InflationData                    : MISSING
+  ✗ Bershka/ProductData                      : MISSING
+  ✗ Civil                                    : MISSING
+  ✗ Colins                                   : MISSING
+  ✗ Defacto                                  : MISSING
+  ✗ Koton                                    : MISSING
+  ✗ LCWaikiki                                : MISSING
+  ✗ Loft                                     : MISSING
+  ✗ Lufian                                   : MISSING
+  ✗ Mudo                                     : MISSING
+  ✗ PullandBear                              : MISSING
+  ✗ Stradivarius                             : MISSING
+  ✗ Vakko                                    : MISSING
+  ✗ Zara                                     : MISSING
+  ✗ adL                                      : MISSING
+  ✗ addax                                    : MISSING
+  ✗ beymenclub                               : MISSING
+
+[04_Housing]  —  0/58 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/04_Housing_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ 04_Housing                               : MISSING
+  ✗ Adana                                    : MISSING
+  ✗ Ankara                                   : MISSING
+  ✗ Antalya                                  : MISSING
+  ✗ Antep                                    : MISSING
+  ✗ Ardahan                                  : MISSING
+  ✗ Ağrı                                     : MISSING
+  ✗ BalıkesirManisaUşakAfyonkarahisar        : MISSING
+  ✗ Batman                                   : MISSING
+  ✗ Bilecik                                  : MISSING
+  ✗ Burdur                                   : MISSING
+  ✗ Bursa                                    : MISSING
+  ✗ Duzce_Kocaeli_Sakarya/Duzce              : MISSING
+  ✗ Duzce_Kocaeli_Sakarya/Kocaeli            : MISSING
+  ✗ Duzce_Kocaeli_Sakarya/Sakarya            : MISSING
+  ✗ Emlakjet                                 : MISSING
+  ✗ ErzurumErzincanBayburt/Bayburt           : MISSING
+  ✗ ErzurumErzincanBayburt/Erzincan          : MISSING
+  ✗ ErzurumErzincanBayburt/Erzurum           : MISSING
+  ✗ Eskisehir_Bolu_Bartın_Zonguldak/Bartın   : MISSING
+  ✗ Eskisehir_Bolu_Bartın_Zonguldak/Bolu     : MISSING
+  ✗ Eskisehir_Bolu_Bartın_Zonguldak/Eskişehir : MISSING
+  ✗ Eskisehir_Bolu_Bartın_Zonguldak/Zonguldak : MISSING
+  ✗ Giresun                                  : MISSING
+  ✗ Hatay_Osmaniye_Adiyaman                  : MISSING
+  ✗ Isparta                                  : MISSING
+  ✗ IstanbulAvrupa                           : MISSING
+  ✗ Izmir                                    : MISSING
+  ✗ Iğdır                                    : MISSING
+  ✗ Kastamonu                                : MISSING
+  ✗ Kayseri                                  : MISSING
+  ✗ Kilis                                    : MISSING
+  ✗ Kütahya                                  : MISSING
+  ✗ Kırıkkale                                : MISSING
+  ✗ Kırşehir                                 : MISSING
+  ✗ Malatya_Elazig_Tunceli/Elazig            : MISSING
+  ✗ Malatya_Elazig_Tunceli/Malatya           : MISSING
+  ✗ Malatya_Elazig_Tunceli/Tunceli           : MISSING
+  ✗ Maras                                    : MISSING
+  ✗ Mersin                                   : MISSING
+  ✗ MuglaDenizliAydin/Aydin                  : MISSING
+  ✗ MuglaDenizliAydin/Denizli                : MISSING
+  ✗ MuglaDenizliAydin/Mugla                  : MISSING
+  ✗ Ordu                                     : MISSING
+  ✗ Samsun                                   : MISSING
+  ✗ Siirt                                    : MISSING
+  ✗ Sinop                                    : MISSING
+  ✗ Sivas                                    : MISSING
+  ✗ Tokat                                    : MISSING
+  ✗ VanBitlisMusHakkari                      : MISSING
+  ✗ Yalova                                   : MISSING
+  ✗ trabzon_rize_artvin_gumushane/artvin     : MISSING
+  ✗ trabzon_rize_artvin_gumushane/gumushane  : MISSING
+  ✗ trabzon_rize_artvin_gumushane/rize       : MISSING
+  ✗ trabzon_rize_artvin_gumushane/trabzon    : MISSING
+  ✗ Çankırı                                  : MISSING
+  ✗ Çorum                                    : MISSING
+  ✗ Şırnak                                   : MISSING
+
+[05_Furnishings]  —  0/32 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/05_Furnishings_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ ConstructionSuppliesMarkets/AfeksYapiMarket : MISSING
+  ✗ ConstructionSuppliesMarkets/Bauhaus      : MISSING
+  ✗ ConstructionSuppliesMarkets/Ereyon       : MISSING
+  ✗ ConstructionSuppliesMarkets/FiltasYapi   : MISSING
+  ✗ ConstructionSuppliesMarkets/HanCivata    : MISSING
+  ✗ ConstructionSuppliesMarkets/Hausmart     : MISSING
+  ✗ ConstructionSuppliesMarkets/Koctas       : MISSING
+  ✗ ConstructionSuppliesMarkets/Koçtaş       : MISSING
+  ✗ ConstructionSuppliesMarkets/LoyaMakina   : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburadam   : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburcuk    : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburdayim  : MISSING
+  ✗ ConstructionSuppliesMarkets/Nalburtek    : MISSING
+  ✗ ConstructionSuppliesMarkets/SanatYapiOnline : MISSING
+  ✗ ConstructionSuppliesMarkets/TasciYapiMarket : MISSING
+  ✗ ConstructionSuppliesMarkets/Yapıyoz      : MISSING
+  ✗ ConstructionSuppliesMarkets/yapimaks     : MISSING
+  ✗ HomeGoods/Armut                          : MISSING
+  ✗ HomeGoods/Bellona                        : MISSING
+  ✗ HomeGoods/Chakra                         : MISSING
+  ✗ HomeGoods/EnglishHome                    : MISSING
+  ✗ HomeGoods/Ikea                           : MISSING
+  ✗ HomeGoods/Istikbal                       : MISSING
+  ✗ HomeGoods/Karaca                         : MISSING
+  ✗ HomeGoods/LCW Home                       : MISSING
+  ✗ HomeGoods/MadameCoco                     : MISSING
+  ✗ HomeGoods/MediaMarkt                     : MISSING
+  ✗ HomeGoods/OnlineKombi                    : MISSING
+  ✗ HomeGoods/Tchibo                         : MISSING
+  ✗ HomeGoods/Vestel                         : MISSING
+  ✗ HomeGoods/Vivense                        : MISSING
+  ✗ HomeGoods/jysk                           : MISSING
+
+[06_Health]  —  0/6 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/06_Health_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ Dentist                                  : MISSING
+  ✗ Diagnostic&Surgical Services             : MISSING
+  ✗ Doctor                                   : MISSING
+  ✗ Medicine&Glasses&Lenses                  : MISSING
+  ✗ Medicine_Glasses_Lenses                  : MISSING
+  ✗ Physical_Therapy                         : MISSING
+
+[07_Transport]  —  0/18 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/07_Transport_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ PublicTransportation/Boat                : MISSING
+  ✗ PublicTransportation/Ferry               : MISSING
+  ✗ PublicTransportation/Ferry/Datas         : MISSING
+  ✗ PublicTransportation/Minibus             : MISSING
+  ✗ PublicTransportation/Minibus/Datas       : MISSING
+  ✗ PublicTransportation/Taxi                : MISSING
+  ✗ PublicTransportation/Taxi/Datas          : MISSING
+  ✗ PublicTransportation/Train/Datas         : MISSING
+  ✗ motor_bicyle_car/Decathlon               : MISSING
+  ✗ motor_bicyle_car/Euromaster              : MISSING
+  ✗ motor_bicyle_car/Honda                   : MISSING
+  ✗ motor_bicyle_car/Hyundai                 : MISSING
+  ✗ motor_bicyle_car/Lastikcim               : MISSING
+  ✗ motor_bicyle_car/Mondial                 : MISSING
+  ✗ motor_bicyle_car/Renault                 : MISSING
+  ✗ motor_bicyle_car/Salcano                 : MISSING
+  ✗ motor_bicyle_car/Toyota                  : MISSING
+  ✗ motor_bicyle_car/akakce_scraper          : MISSING
+
+[08_Communication]  —  0/32 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/08_Communication_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ AmazonPrime                              : MISSING
+  ✗ Apple                                    : MISSING
+  ✗ AppleTVPlus                              : MISSING
+  ✗ Beymen                                   : MISSING
+  ✗ DR                                       : MISSING
+  ✗ DisneyPlus                               : MISSING
+  ✗ Egemek                                   : MISSING
+  ✗ GAIN                                     : MISSING
+  ✗ GSMIletisim                              : MISSING
+  ✗ HBOMax                                   : MISSING
+  ✗ Huawei                                   : MISSING
+  ✗ Kablonet                                 : MISSING
+  ✗ MUBI                                     : MISSING
+  ✗ Milleni                                  : MISSING
+  ✗ NetGSM                                   : MISSING
+  ✗ Netflix                                  : MISSING
+  ✗ PozitifTeknoloji                         : MISSING
+  ✗ Samsung                                  : MISSING
+  ✗ Spotify                                  : MISSING
+  ✗ Superonline                              : MISSING
+  ✗ TVPlus                                   : MISSING
+  ✗ Tabii                                    : MISSING
+  ✗ Teknoraks                                : MISSING
+  ✗ Tivibu                                   : MISSING
+  ✗ TurkNet                                  : MISSING
+  ✗ TurkTelekom                              : MISSING
+  ✗ Turkcell                                 : MISSING
+  ✗ Vatan Computer                           : MISSING
+  ✗ VatanComputer                            : MISSING
+  ✗ Vodafone                                 : MISSING
+  ✗ Xiaomi                                   : MISSING
+  ✗ YouTubePremium                           : MISSING
+
+[09_Recreation]  —  0/2 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/09_Recreation_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ Kitapyurdu/Kitapyurdu                    : MISSING
+  ✗ Nezih                                    : MISSING
+
+[10_Education]  —  0/0 (Henüz Tanımlanmamış)  [0 rows]
+--------------------------------------------------------------------------------
+  ⚪ Bu kategori için projede henüz veri klasörü veya scraper eklenmemiş.
+
+[11_Restaurants]  —  0/4 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/11_Restaurants_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ RestaurantMealPricesVenueHallRentalFees  : MISSING
+  ✗ TravelTourism/HajjUmrah                  : MISSING
+  ✗ TravelTourism/HolidayPackages            : MISSING
+  ✗ TravelTourism/Hotels                     : MISSING
+
+[12_Insurance]  —  0/0 (Henüz Tanımlanmamış)  [0 rows]
+--------------------------------------------------------------------------------
+  ⚪ Bu kategori için projede henüz veri klasörü veya scraper eklenmemiş.
+
+[13_Personal_Care]  —  0/33 Succeeded (0.0%)  [0 rows]
+  Category Matrix CSV: InflationItems/Logs/Audit/categories/13_Personal_Care_daily_status.csv
+--------------------------------------------------------------------------------
+  ✗ Cosmetics/Avon                           : MISSING
+  ✗ Cosmetics/BeymenBeauty                   : MISSING
+  ✗ Cosmetics/Boyner                         : MISSING
+  ✗ Cosmetics/Dermoeczanem                   : MISSING
+  ✗ Cosmetics/Dermomarket                    : MISSING
+  ✗ Cosmetics/Eveshop                        : MISSING
+  ✗ Cosmetics/Flormar                        : MISSING
+  ✗ Cosmetics/GoldenRose                     : MISSING
+  ✗ Cosmetics/Gratis                         : MISSING
+  ✗ Cosmetics/Kozmela                        : MISSING
+  ✗ Cosmetics/LOccitane                      : MISSING
+  ✗ Cosmetics/M&S                            : MISSING
+  ✗ Cosmetics/Pazarium                       : MISSING
+  ✗ Cosmetics/Rossmann                       : MISSING
+  ✗ Cosmetics/Watsons                        : MISSING
+  ✗ Daycare/ChildcareServices                : MISSING
+  ✗ Daycare/Daycare                          : MISSING
+  ✗ Daycare/KreslerCom                       : MISSING
+  ✗ Hairdresser/BerberlerOdasi               : MISSING
+  ✗ Hairdresser/KolayRandevu                 : MISSING
+  ✗ Hairdresser/KuaforlerOdasi               : MISSING
+  ✗ Jewelry/Altinbas                         : MISSING
+  ✗ Jewelry/Gold                             : MISSING
+  ✗ Jewelry/SaatVeSaat                       : MISSING
+  ✗ Services/AutoExpertise                   : MISSING
+  ✗ Services/Dynobil                         : MISSING
+  ✗ Services/IstanbulBarosu                  : MISSING
+  ✗ Services/Legal                           : MISSING
+  ✗ Services/Mediation                       : MISSING
+  ✗ Services/Notary                          : MISSING
+  ✗ Services/NotaryRealEstate                : MISSING
+  ✗ Services/NotaryVehicle                   : MISSING
+  ✗ Services/Tuvturk                         : MISSING
+
+================================================================================
+OVERALL AUDIT SUMMARY:
+  Total Scrapers Checked : 242
+  Successfully Collected : 0 (0.0%)
+  Missing Datasets       : 242
+  Empty Datasets         : 0
+  Total Product Rows     : 0
+  Per-Category Matrices  : /Users/onurkaandemirtas/Desktop/Projects/InflationResearchStudy/InflationItems/Logs/Audit/categories/<category>_daily_status.csv
+  Master Matrix CSV      : /Users/onurkaandemirtas/Desktop/Projects/InflationResearchStudy/InflationItems/Logs/Audit/all_categories_daily_status.csv
+================================================================================

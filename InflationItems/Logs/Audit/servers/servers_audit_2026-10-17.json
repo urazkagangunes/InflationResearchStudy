@@ -1,0 +1,832 @@
+{
+  "scan_time": "2026-10-17 23:30:51",
+  "elapsed_seconds": 7.944821119308472,
+  "servers": [
+    {
+      "ip": "87.248.157.107",
+      "provider": "Keyubu",
+      "note": "Enroll Server",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-107",
+      "uptime": "20:30:51 up 3 days,  8:55,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "enroll",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testing",
+        "testinguser",
+        "testuser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         850  0.0  2.7 118376 27272 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       55180  0.1  4.5 443400 45248 ?        Ssl  Oct16   1:54 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       60547 66.6  2.0  34172 19692 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.112",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-112",
+      "uptime": "20:30:52 up 3 days,  8:56,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         843  0.0  0.0 118376   524 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       68280  0.1  2.6 520300 25884 ?        Ssl  Oct16   1:53 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       72646 40.0  1.2  20824 11968 ?        D    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.114",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-114",
+      "uptime": "20:30:53 up 3 days,  8:56,  2 users,  load average: 0.10, 0.11, 0.07",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         836  0.0  2.1 118376 21344 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       71083  0.1  4.6 463288 45572 ?        Ssl  Oct16   3:02 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       77165 56.6  1.9  34172 19588 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.115",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-115",
+      "uptime": "20:30:52 up 3 days,  8:56,  2 users,  load average: 0.00, 0.03, 0.04",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         838  0.0  2.7 118376 27140 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       75419  0.2  4.5 463288 44460 ?        Ssl  Oct16   4:08 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       80777 57.6  1.8  33892 18596 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.119",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-119",
+      "uptime": "20:30:52 up 3 days,  8:58,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         838  0.0  0.3 118376  3900 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       75792  0.1  4.7 475620 46544 ?        Ssl  Oct16   1:48 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       82571 50.0  1.9  34040 19096 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.123",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-123",
+      "uptime": "20:30:52 up 3 days,  8:58,  2 users,  load average: 0.07, 0.09, 0.03",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         835  0.0  2.2 118376 22120 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       73846  0.2  4.3 492280 42508 ?        Ssl  Oct16   3:40 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       80360 51.6  1.8  33892 18516 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.129",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-129",
+      "uptime": "20:30:52 up 3 days,  8:58,  2 users,  load average: 0.25, 0.11, 0.03",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         837  0.0  2.7 118376 26892 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       74792  0.1  4.4 478556 43980 ?        Ssl  Oct16   2:43 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       79427 56.0  1.9  34040 18912 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.137",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-137",
+      "uptime": "20:30:53 up 3 days,  9:00,  2 users,  load average: 0.00, 0.01, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         836  0.0  1.2 118376 12592 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       80612  0.1  4.4 493392 44148 ?        Ssl  Oct16   3:05 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       86306 51.5  1.8  32724 18044 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.138",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-138",
+      "uptime": "20:30:55 up 3 days,  9:00,  2 users,  load average: 0.15, 0.10, 0.09",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         829  0.0  2.7 118376 26908 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       72610  0.2  4.5 524884 44744 ?        Ssl  Oct16   3:40 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       77247 47.2  1.9  34040 18968 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.146",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-146",
+      "uptime": "20:30:53 up 2 days,  6:06,  2 users,  load average: 0.08, 0.07, 0.08",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         865  0.0  2.9 118372 29284 ?        Ssl  Oct15   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       16592  0.1  4.5 476688 44996 ?        Ssl  Oct16   3:20 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       21047 61.9  2.1  35616 20664 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.147",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-147",
+      "uptime": "20:30:53 up 3 days,  9:03,  2 users,  load average: 0.07, 0.08, 0.02",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         838  0.0  2.3 118376 23484 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       74120  0.1  4.2 471148 42212 ?        Ssl  Oct16   2:40 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       79509 51.8  1.8  32868 18496 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.152",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-152",
+      "uptime": "20:30:54 up 3 days,  9:04,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         836  0.0  2.9 118376 28988 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       67036  0.1  4.6 520636 45844 ?        Ssl  Oct16   2:12 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       71695 57.1  1.9  34040 19316 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.157",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-157",
+      "uptime": "20:30:52 up 3 days,  9:04,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         850  0.0  2.9 118376 29088 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       68325  0.1  4.1 471152 40828 ?        Ssl  Oct16   2:14 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       73464 60.0  2.0  34376 20172 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.168",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-168",
+      "uptime": "20:30:56 up 3 days,  9:05,  2 users,  load average: 0.51, 0.13, 0.04",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         838  0.0  2.9 118376 29008 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       70557  0.2  4.3 463288 42436 ?        Ssl  Oct16   3:46 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       74531 60.7  1.8  32724 18076 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.172",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-172",
+      "uptime": "20:30:56 up 3 days,  9:05,  2 users,  load average: 0.01, 0.05, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         839  0.0  2.7 118376 27188 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       75262  0.1  4.4 479676 43656 ?        Ssl  Oct16   2:44 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       79374 60.0  1.9  34172 19592 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.200",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-200",
+      "uptime": "20:30:54 up 3 days,  9:06,  2 users,  load average: 0.19, 0.06, 0.02",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         836  0.0  2.9 118376 28836 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       72985  0.1  4.7 479440 47080 ?        Ssl  Oct16   2:47 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       79007 60.8  1.9  34172 19616 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.202",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": false,
+      "hostname": "",
+      "uptime": "",
+      "users_home": [],
+      "logged_in": [],
+      "scraper_processes": [],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": "timed out"
+    },
+    {
+      "ip": "87.248.157.80",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-80",
+      "uptime": "20:30:56 up 3 days,  8:52,  2 users,  load average: 0.08, 0.02, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         846  0.0  2.6 118376 26296 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       73604  0.1  4.6 512444 45324 ?        Ssl  Oct16   1:55 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       78063 57.1  1.9  34040 19400 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.88",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-88",
+      "uptime": "20:30:54 up 3 days,  8:53,  2 users,  load average: 0.02, 0.05, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         843  0.0  2.9 118376 28788 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       71675  0.1  4.5 479340 44320 ?        Ssl  Oct16   2:38 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       76143 63.6  1.9  34040 19360 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.93",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-93",
+      "uptime": "20:30:56 up 3 days,  8:53,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         851  0.0  2.7 118376 27072 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       75915  0.1  4.5 485124 44532 ?        Ssl  Oct16   2:03 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       80738 53.8  2.1  35616 20736 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.97",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-97",
+      "uptime": "20:30:54 up 3 days,  8:54,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         834  0.0  2.9 118376 29208 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       74319  0.1  4.6 502280 45724 ?        Ssl  Oct16   2:01 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       78847 53.3  1.9  34172 19520 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.98",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-98",
+      "uptime": "20:30:55 up 3 days,  8:55,  2 users,  load average: 0.17, 0.04, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         846  0.0  0.9 118376  9048 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       61093  0.1  3.7 514672 37220 ?        Ssl  Oct16   1:48 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       65411 50.0  2.0  34580 20232 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.206",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-206",
+      "uptime": "20:30:54 up 3 days,  9:09,  2 users,  load average: 0.01, 0.01, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         836  0.0  1.2 118376 12452 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       80108  0.1  3.8 520636 37596 ?        Ssl  Oct16   1:48 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       84668 52.9  1.9  34040 18796 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.207",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-207",
+      "uptime": "20:30:55 up 3 days,  9:09,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         857  0.0  0.3 118376  3864 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       77613  0.1  3.5 520636 34776 ?        Ssl  Oct16   1:53 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       82845 46.6  1.3  25072 12896 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "87.248.157.68",
+      "provider": "Keyubu",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "87-248-157-68",
+      "uptime": "20:30:55 up 3 days,  8:52,  2 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         835  0.0  2.5 118376 24896 ?        Ssl  Oct14   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       84346  0.1  4.4 533116 43300 ?        Ssl  Oct16   1:49 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root       88902 50.0  1.9  34040 19148 ?        D    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "85.235.74.205",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "85-235-74-205",
+      "uptime": "23:30:56 up 25 days, 22:34,  0 users,  load average: 0.01, 0.02, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         847  0.0  0.3  32736  7104 ?        Ss   Sep22   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         918  0.0  0.2 109788  5036 ?        Ssl  Sep22   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      829920  0.1  3.0 925780 61344 ?        Ssl  Oct16   3:03 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      838331  0.0  1.2  39256 25736 ?        R    23:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.163",
+      "provider": "Kayizer",
+      "note": "Group 13 Host",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-163",
+      "uptime": "23:30:55 up 19 days, 10:17,  0 users,  load average: 0.08, 0.02, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         846  0.0  0.2  32740  5652 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         919  0.0  0.2 109792  5040 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      582030  0.1  1.5 941772 30480 ?        Ssl  Oct16   3:26 /usr/bin/python3 /usr/bin/fail2ban-server -xf start"
+      ],
+      "crontab_entries": [
+        "0 3 * * * /home/onurkaandemirtas/InflationResearchStudy/run_group13.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group13/cron.log 2>&1",
+        "0 23 * * * python3 /home/onurkaandemirtas/InflationResearchStudy/check_daily_data.py >> /home/onurkaandemirtas/InflationResearchStudy/logs/audit_cron.log 2>&1"
+      ],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.166",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": false,
+      "hostname": "",
+      "uptime": "",
+      "users_home": [],
+      "logged_in": [],
+      "scraper_processes": [],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": "Authentication timeout."
+    },
+    {
+      "ip": "185.254.28.119",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-119",
+      "uptime": "23:30:57 up 19 days, 10:17,  0 users,  load average: 0.00, 0.00, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         851  0.0  0.4  32700  8880 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         923  0.0  0.4 109752  9356 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      353802  0.1  2.9 930092 58476 ?        Ssl  Oct16   2:57 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      362181  0.0  1.2  39256 25940 ?        R    23:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.190",
+      "provider": "Kayizer",
+      "note": "Windows Server",
+      "ssh_open": false,
+      "auth_ok": false,
+      "hostname": "",
+      "uptime": "",
+      "users_home": [],
+      "logged_in": [],
+      "scraper_processes": [],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": "Windows Host (skipped SSH)"
+    },
+    {
+      "ip": "185.254.28.193",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-193",
+      "uptime": "20:30:57 up 19 days, 10:18,  0 users,  load average: 0.08, 0.02, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         847  0.0  0.2  32740  4848 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         917  0.0  0.1 109792  3152 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      430588  0.1  2.9 931640 59640 ?        Ssl  Oct16   2:55 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      438936  0.0  1.2  39252 25772 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.195",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-195",
+      "uptime": "20:30:57 up 1 day,  4:36,  0 users,  load average: 0.08, 0.02, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         773  0.0  0.5  32640 11656 ?        Ss   Oct16   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         874  0.0  0.6 109740 13564 ?        Ssl  Oct16   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root       12970  0.1  1.3 436024 26820 ?        Ssl  Oct16   2:28 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      184262  0.0  1.1  36624 22724 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.201",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-201",
+      "uptime": "20:30:57 up 19 days, 10:18,  0 users,  load average: 0.02, 0.03, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         848  0.0  0.6  32740 14028 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         924  0.0  0.7 109792 15360 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      314824  0.1  2.7 931068 55584 ?        Ssl  Oct16   2:56 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      322176  0.0  3.8 108328 76420 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.210",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-210",
+      "uptime": "23:30:57 up 19 days, 10:18,  0 users,  load average: 0.01, 0.02, 0.00",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         840  0.0  0.3  32740  7468 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         914  0.0  0.2 109792  5944 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      442710  0.1  3.1 934404 63472 ?        Ssl  Oct16   2:57 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      451032  0.0  1.2  39256 25996 ?        R    23:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    },
+    {
+      "ip": "185.254.28.211",
+      "provider": "Kayizer",
+      "note": "Linux",
+      "ssh_open": true,
+      "auth_ok": true,
+      "hostname": "185-254-28-211",
+      "uptime": "20:30:58 up 19 days, 10:18,  0 users,  load average: 0.18, 0.04, 0.01",
+      "users_home": [
+        "classsync",
+        "onurkaandemirtas",
+        "opsadmin",
+        "testinguser"
+      ],
+      "logged_in": [],
+      "scraper_processes": [
+        "root         846  0.0  0.5  32740 11072 ?        Ss   Sep28   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers",
+        "root         920  0.0  0.6 109792 12628 ?        Ssl  Sep28   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+        "root      354950  0.1  2.8 932092 58096 ?        Ssl  Oct16   2:55 /usr/bin/python3 /usr/bin/fail2ban-server -xf start",
+        "root      362004  0.0  1.2  39252 25804 ?        R    20:30   0:00 /usr/bin/python3 /usr/lib/ubuntu-release-upgrader/check-new-release -q"
+      ],
+      "crontab_entries": [],
+      "recent_csvs": [],
+      "error": null
+    }
+  ]
+}
