@@ -251,286 +251,88 @@ def record_audit_results(target_date: str, results: list[dict], checked_at: str)
     # 3. Update Master All-Categories Matrix
     update_matrix_file(ALL_CATEGORIES_MATRIX_CSV, target_date, master_matrix_map, row_header="category_scraper")
 
-    # 4. Write Daily JSON Report
-    daily_json_file = AUDIT_LOG_DIR / f"daily_report_{target_date}.json"
-    summary_data = {
-        "date": target_date,
-        "checked_at": checked_at,
-        "total_stores_checked": len(results),
-        "total_success": sum(1 for r in results if r["status"] == "SUCCESS"),
-        "total_missing": sum(1 for r in results if r["status"] == "MISSING"),
-        "total_empty": sum(1 for r in results if r["status"] == "EMPTY"),
-        "total_rows_collected": sum(r["row_count"] for r in results),
-        "stores": results,
-    }
+    # 4. Write Daily Markdown Report in reports/ subfolder (single unified report format)
+    reports_dir = AUDIT_LOG_DIR / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    daily_md_file = reports_dir / f"daily_report_{target_date}.md"
+    readme_md_file = AUDIT_LOG_DIR / "README.md"
 
-    with open(daily_json_file, "w", encoding="utf-8") as f:
-        json.dump(summary_data, f, indent=2, ensure_ascii=False)
-
-    # 5. Write Daily TXT Report
-    daily_txt_file = AUDIT_LOG_DIR / f"daily_report_{target_date}.txt"
-    with open(daily_txt_file, "w", encoding="utf-8") as f:
-        f.write(generate_report_text(target_date, results, checked_at))
-
-    # 6. Write Markdown Summary Report (for GitHub Actions Step Summary & Web viewing)
-    daily_md_file = AUDIT_LOG_DIR / f"daily_report_{target_date}.md"
-    latest_md_file = AUDIT_LOG_DIR / "latest_summary.md"
     md_content = generate_report_markdown(target_date, results, checked_at)
     with open(daily_md_file, "w", encoding="utf-8") as f:
         f.write(md_content)
-    with open(latest_md_file, "w", encoding="utf-8") as f:
+    with open(readme_md_file, "w", encoding="utf-8") as f:
         f.write(md_content)
 
-    # 7. Write Self-Contained Daily Check HTML (with CSV matrices & 13-category tracker)
-    daily_check_html_file = AUDIT_LOG_DIR / "daily_check.html"
-    with open(daily_check_html_file, "w", encoding="utf-8") as f:
-        f.write(generate_daily_check_html(target_date, results, checked_at))
 
+def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
+    """Reads a category's _daily_status.csv and converts the last `max_days` columns into a visual Markdown table."""
+    if not csv_path.exists():
+        return "_Matris dosyası henüz oluşturulmadı._\n"
+    try:
+        with open(csv_path, "r", encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            fieldnames = reader.fieldnames or []
+            if not fieldnames:
+                return ""
+            row_key = fieldnames[0]
+            date_cols = [c for c in fieldnames[1:]][-max_days:]
+            rows = [r for r in reader if r.get(row_key) != "Cosmetics/Boyner"]
 
-def generate_daily_check_html(target_date: str, results: list[dict], checked_at: str) -> str:
-    """Generates a self-contained HTML file displaying the 13-category audit and 7-day CSV matrices."""
-    clean_results = [r for r in results if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")]
+        if not rows or not date_cols:
+            return ""
 
-    matrices_by_cat = {}
-    dates_list = []
-    if CATEGORIES_LOG_DIR.exists():
-        for cat in ALL_13_CATEGORIES:
-            mfile = CATEGORIES_LOG_DIR / f"{cat}_daily_status.csv"
-            if mfile.exists():
-                try:
-                    with open(mfile, "r", encoding="utf-8-sig") as f:
-                        reader = csv.DictReader(f)
-                        fnames = reader.fieldnames or []
-                        d_cols = [c for c in fnames if c != "scraper"]
-                        if len(d_cols) > len(dates_list):
-                            dates_list = d_cols[-7:]
-                        matrices_by_cat[cat] = [r for r in reader if not (cat == "13_Personal_Care" and r.get("scraper") == "Cosmetics/Boyner")]
-                except Exception:
-                    pass
+        lines = []
+        header = "| Scraper / Kaynak | " + " | ".join(f"`{d}`" for d in date_cols) + " |"
+        sep = "| :--- | " + " | ".join(":---:" for _ in date_cols) + " |"
+        lines.append(header)
+        lines.append(sep)
 
-    payload = {
-        "date": target_date,
-        "checked_at": checked_at,
-        "categories": ALL_13_CATEGORIES,
-        "stores": clean_results,
-        "dates": dates_list[-7:] if dates_list else [target_date],
-        "matrices": matrices_by_cat,
-    }
-    data_json = json.dumps(payload, ensure_ascii=False)
+        for r in rows:
+            name = r.get(row_key, "")
+            cells = []
+            for d in date_cols:
+                val = r.get(d, "MISSING")
+                if val.startswith("SUCCESS"):
+                    cnt = val.replace("SUCCESS", "").strip()
+                    cells.append(f"✅ {cnt}")
+                elif val == "EMPTY":
+                    cells.append("⚠️ EMPTY")
+                else:
+                    cells.append("❌ MISSING")
+            lines.append(f"| `{name}` | " + " | ".join(cells) + " |")
 
-    return f"""<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TÜİK Günlük Veri Kontrol & CSV Matris Raporu ({target_date})</title>
-  <style>
-    :root {{
-      --bg: #0f172a; --card: #1e293b; --border: #334155;
-      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
-      --green: #22c55e; --yellow: #eab308; --red: #ef4444;
-    }}
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 28px; }}
-    .wrap {{ max-width: 1400px; margin: 0 auto; }}
-    header {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }}
-    h1 {{ font-size: 1.4rem; }}
-    .meta {{ color: var(--muted); font-size: 0.88rem; }}
-    .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }}
-    .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }}
-    .kpi-lbl {{ font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }}
-    .kpi-val {{ font-size: 1.7rem; font-weight: 700; margin-top: 4px; }}
-    .tabs {{ display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }}
-    .tab {{ background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }}
-    .tab.active {{ background: var(--accent); color: #0f172a; border-color: var(--accent); }}
-    .sec {{ display: none; }} .sec.active {{ display: block; }}
-    .controls {{ display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }}
-    select, input {{ background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; min-width: 220px; }}
-    .tbl-wrap {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.85rem; }}
-    th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }}
-    th {{ background: rgba(15,23,42,0.6); color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }}
-    .ok {{ color: var(--green); font-weight: 600; }}
-    .miss {{ color: var(--red); }}
-    .pill {{ padding: 3px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }}
-    .p-green {{ background: rgba(34,197,94,0.15); color: var(--green); }}
-    .p-yellow {{ background: rgba(234,179,8,0.15); color: var(--yellow); }}
-    .p-red {{ background: rgba(239,68,68,0.15); color: var(--red); }}
-    .p-gray {{ background: rgba(148,163,184,0.15); color: var(--muted); }}
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>📊 TÜİK Enflasyon Araştırması — Günlük Veri Kontrol & CSV Matrisi</h1>
-      <div class="meta">Denetim Tarihi: <strong id="h-date"></strong> | Güncellenme: <strong id="h-time"></strong></div>
-    </div>
-  </header>
-
-  <div class="kpis">
-    <div class="kpi"><div class="kpi-lbl">13 Kategori Kapsamı</div><div class="kpi-val" id="k-cat">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">Başarılı Scraper</div><div class="kpi-val" id="k-scr">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">Toplam Çekilen Ürün</div><div class="kpi-val" id="k-row" style="color:var(--green)">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">Grup 13 (Kişisel Bakım)</div><div class="kpi-val" id="k-g13" style="color:var(--accent)">-</div></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="showSec('s-cat', this)">1. 13 Kategori Özeti</button>
-    <button class="tab" onclick="showSec('s-mat', this)">2. 7 Günlük CSV Matrisleri</button>
-    <button class="tab" onclick="showSec('s-str', this)">3. Mağaza & Scraper Detayları</button>
-  </div>
-
-  <div id="s-cat" class="sec active">
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Kategori</th><th>Başarılı / Toplam</th><th>Başarı Oranı</th><th>Toplanan Satır</th><th>Durum</th><th>CSV Dosyası</th></tr></thead>
-        <tbody id="tb-cat"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div id="s-mat" class="sec">
-    <div class="controls">
-      <select id="sel-mat" onchange="renderMat()"><option value="ALL">Tüm Kategoriler</option></select>
-    </div>
-    <div class="tbl-wrap"><table><thead id="th-mat"></thead><tbody id="tb-mat"></tbody></table></div>
-  </div>
-
-  <div id="s-str" class="sec">
-    <div class="controls">
-      <select id="sel-str-cat" onchange="renderStr()"><option value="ALL">Tüm Kategoriler</option></select>
-      <select id="sel-str-st" onchange="renderStr()">
-        <option value="ALL">Tüm Durumlar</option>
-        <option value="SUCCESS">✅ Sadece Başarılı (SUCCESS)</option>
-        <option value="MISSING">❌ Sadece Eksik (MISSING)</option>
-      </select>
-      <input type="text" id="inp-q" placeholder="Mağaza ara..." oninput="renderStr()" />
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Kategori</th><th>Alt Kategori</th><th>Mağaza</th><th>Durum</th><th>Satır Sayısı</th><th>Dosya Boyutu</th><th>Dosya Adı</th></tr></thead>
-        <tbody id="tb-str"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<script>
-const D = {data_json};
-document.getElementById('h-date').textContent = D.date;
-document.getElementById('h-time').textContent = D.checked_at;
-
-const byCat = {{}};
-D.stores.forEach(s => {{ (byCat[s.category] = byCat[s.category] || []).push(s); }});
-
-const tot = D.stores.length;
-const ok = D.stores.filter(s => s.status === 'SUCCESS').length;
-const rows = D.stores.reduce((a, b) => a + (b.row_count || 0), 0);
-const activeCats = D.categories.filter(c => (byCat[c] || []).some(x => x.status === 'SUCCESS')).length;
-const g13 = byCat['13_Personal_Care'] || [];
-const g13Ok = g13.filter(x => x.status === 'SUCCESS').length;
-
-document.getElementById('k-cat').textContent = `${{activeCats}} / 13 Aktif`;
-document.getElementById('k-scr').textContent = `${{ok}} / ${{tot}} (%${{tot ? ((ok/tot)*100).toFixed(1) : '0'}})`;
-document.getElementById('k-row').textContent = rows.toLocaleString('tr-TR');
-document.getElementById('k-g13').textContent = `${{g13Ok}} / ${{g13.length}} (%100)`;
-
-const selMat = document.getElementById('sel-mat');
-const selStrCat = document.getElementById('sel-str-cat');
-D.categories.forEach(c => {{
-  const o1 = document.createElement('option'); o1.value = c; o1.textContent = c;
-  if (c === '13_Personal_Care') o1.selected = true;
-  selMat.appendChild(o1);
-  const o2 = document.createElement('option'); o2.value = c; o2.textContent = c;
-  selStrCat.appendChild(o2);
-}});
-
-document.getElementById('tb-cat').innerHTML = D.categories.map(c => {{
-  const list = byCat[c] || [];
-  if (!list.length) return `<tr><td><strong>${{c}}</strong></td><td>0 / 0</td><td>—</td><td>0</td><td><span class="pill p-gray">⚪ Henüz Tanımlanmamış</span></td><td>—</td></tr>`;
-  const cOk = list.filter(x => x.status === 'SUCCESS').length;
-  const cRows = list.reduce((a, b) => a + (b.row_count || 0), 0);
-  const pct = ((cOk / list.length) * 100).toFixed(1);
-  let pill = '<span class="pill p-red">🔴 Kritik Eksik</span>';
-  if (cOk === list.length) pill = '<span class="pill p-green">🟢 Eksiksiz (%100)</span>';
-  else if (pct >= 50) pill = '<span class="pill p-yellow">🟡 Kısmi Başarılı</span>';
-  return `<tr><td><strong>${{c}}</strong></td><td>${{cOk}} / ${{list.length}}</td><td>%${{pct}}</td><td>${{cRows.toLocaleString('tr-TR')}}</td><td>${{pill}}</td><td><a href="./categories/${{c}}_daily_status.csv" style="color:var(--accent)">${{c}}_daily_status.csv</a></td></tr>`;
-}}).join('');
-
-function renderMat() {{
-  const cat = selMat.value;
-  document.getElementById('th-mat').innerHTML = `<tr><th>Kategori / Scraper</th>${{D.dates.map(d => `<th>${{d}}</th>`).join('')}}</tr>`;
-  let list = [];
-  if (cat === 'ALL') {{
-    D.categories.forEach(c => (D.matrices[c] || []).forEach(r => list.push({{ lbl: `${{c}} / ${{r.scraper}}`, r }})));
-  }} else {{
-    (D.matrices[cat] || []).forEach(r => list.push({{ lbl: r.scraper, r }}));
-  }}
-  document.getElementById('tb-mat').innerHTML = list.map(it => {{
-    const tds = D.dates.map(d => {{
-      const v = it.r[d] || 'MISSING';
-      const isOk = v.startsWith('SUCCESS');
-      return `<td class="${{isOk ? 'ok' : 'miss'}}">${{isOk ? '✅ ' + v.replace('SUCCESS ', '') : '❌ MISSING'}}</td>`;
-    }}).join('');
-    return `<tr><td><strong>${{it.lbl}}</strong></td>${{tds}}</tr>`;
-  }}).join('');
-}}
-
-function renderStr() {{
-  const c = selStrCat.value;
-  const st = document.getElementById('sel-str-st').value;
-  const q = (document.getElementById('inp-q').value || '').toLowerCase();
-  const f = D.stores.filter(s => (c === 'ALL' || s.category === c) && (st === 'ALL' || s.status === st) && (!q || s.store.toLowerCase().includes(q) || s.subcategory.toLowerCase().includes(q)));
-  document.getElementById('tb-str').innerHTML = f.map(s => `
-    <tr>
-      <td><strong>${{s.category}}</strong></td><td>${{s.subcategory || '-'}}</td><td><strong>${{s.store}}</strong></td>
-      <td>${{s.status === 'SUCCESS' ? '<span class="pill p-green">✅ SUCCESS</span>' : '<span class="pill p-red">❌ ' + s.status + '</span>'}}</td>
-      <td>${{(s.row_count || 0).toLocaleString('tr-TR')}}</td><td>${{s.file_size_kb || 0}} KB</td><td style="font-family:monospace;color:var(--muted)">${{s.file_name || '-'}}</td>
-    </tr>`).join('');
-}}
-
-function showSec(id, btn) {{
-  document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-}}
-
-renderMat();
-renderStr();
-</script>
-</body>
-</html>"""
-
+        return "\n".join(lines) + "\n"
+    except Exception:
+        return ""
 
 
 def generate_report_markdown(target_date: str, results: list[dict], checked_at: str) -> str:
-    """Formats audit results into a rich GitHub Flavored Markdown report."""
+    """Formats audit results and 7-day CSV matrices into a rich GitHub Flavored Markdown dashboard."""
+    results = [r for r in results if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")]
+
     by_category = {}
     for r in results:
         by_category.setdefault(r["category"], []).append(r)
 
     total_checked = len(results)
     total_success = sum(1 for r in results if r["status"] == "SUCCESS")
-    total_missing = sum(1 for r in results if r["status"] == "MISSING")
-    total_empty = sum(1 for r in results if r["status"] == "EMPTY")
     total_rows = sum(r["row_count"] for r in results)
     overall_pct = (total_success / total_checked * 100) if total_checked > 0 else 0.0
 
     md = []
-    md.append(f"# 📊 TÜİK Enflasyon Veri Toplama Günlük Raporu — `{target_date}`")
-    md.append(f"> **Denetim Zamanı:** `{checked_at}` | **Genel Başarı:** `{total_success}/{total_checked}` (**%{overall_pct:.1f}**) | **Toplam Toplanan Ürün:** `{total_rows:,}`\n")
+    md.append(f"# 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli")
+    md.append(f"> **Son Kontrol Tarihi:** `{target_date}` | **Güncellenme Zamanı:** `{checked_at}` | **Genel Başarı:** `{total_success}/{total_checked}` (**%{overall_pct:.1f}**) | **Toplam Toplanan Ürün:** `{total_rows:,}`\n")
+    md.append(f"📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv) | **Sunucu Raporu:** [`servers_audit_report.md`](./servers/servers_audit_report.md)\n")
 
-    # Overview table
-    md.append("### 📈 Kategori Bazında Durum Tablosu (13 Kategori)")
-    md.append("| Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum |")
-    md.append("| :--- | :---: | :---: | :---: | :---: |")
+    # 1. Overview table
+    md.append("## 1. 📈 13 Kategori Günlük Durum Tablosu")
+    md.append("| Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum | Kategori CSV Matrisi |")
+    md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
 
     for cat in ALL_13_CATEGORIES:
         cat_results = by_category.get(cat, [])
         if not cat_results:
-            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 satır | ⚪ **Henüz Tanımlanmamış** |")
+            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 satır | ⚪ **Henüz Tanımlanmamış** | — |")
             continue
         cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
         cat_rows = sum(r["row_count"] for r in cat_results)
@@ -543,37 +345,40 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
         else:
             badge = "🔴 **Kritik Eksik**"
 
-        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | %{pct:.1f} | {cat_rows:,} satır | {badge} |")
+        csv_link = f"[📄 `{cat}_daily_status.csv`](./categories/{cat}_daily_status.csv)"
+        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | %{pct:.1f} | {cat_rows:,} satır | {badge} | {csv_link} |")
 
     md.append("\n---\n")
 
-    # Missing Scrapers list (to take immediate action)
+    # 2. Embedded 7-Day CSV Matrices per Category
+    md.append("## 2. 🗓️ Son 7 Günlük CSV Takip Matrisleri")
+    md.append("Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel içeriğini doğrudan göstermektedir:\n")
+
+    for cat in ALL_13_CATEGORIES:
+        cat_results = by_category.get(cat, [])
+        if not cat_results:
+            continue
+        cat_csv = CATEGORIES_LOG_DIR / f"{cat}_daily_status.csv"
+        cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
+        is_open = " open" if cat == "13_Personal_Care" or cat_success > 0 else ""
+        md.append(f"<details{is_open}><summary><b>📂 {cat} — 7 Günlük CSV Matrisi ({cat_success}/{len(cat_results)} Aktif)</b> — <a href='./categories/{cat}_daily_status.csv'>CSV Dosyası</a></summary>\n\n")
+        md.append(render_csv_matrix_as_markdown(cat_csv, max_days=7))
+        md.append("\n</details>\n")
+
+    md.append("\n---\n")
+
+    # 3. Missing Scrapers list
     missing_results = [r for r in results if r["status"] != "SUCCESS"]
     if missing_results:
-        md.append("### ⚠️ Bugün Verisi Eksik Olan Kaynaklar / Gruplar")
+        md.append("<details><summary><b>⚠️ 3. Bugün Verisi Eksik Olan Kaynaklar Listesi (Tıklayın)</b></summary>\n\n")
         md.append("| Kategori | Scraper / Mağaza | Durum |")
         md.append("| :--- | :--- | :---: |")
         for r in sorted(missing_results, key=lambda x: (x["category"], x["relative_dir"])):
             store_name = r["relative_dir"].replace(f"{r['category']}/", "")
             md.append(f"| `{r['category']}` | `{store_name}` | ❌ {r['status']} |")
-        md.append("\n---\n")
+        md.append("\n</details>\n")
     else:
-        md.append("### 🎉 Tebrikler! Tüm kategorilerde veri toplama eksiksiz tamamlandı.\n\n---\n")
-
-    # Collapsible details
-    md.append("<details><summary><b>🔍 Tüm Kaynakların Detaylı Listesini Görmek İçin Tıklayın</b></summary>\n")
-    for cat in ALL_13_CATEGORIES:
-        cat_results = by_category.get(cat, [])
-        if not cat_results:
-            continue
-        md.append(f"\n#### `{cat}` Detayı")
-        md.append("| Mağaza | Durum | Satır Sayısı | Dosya Boyutu |")
-        md.append("| :--- | :---: | :---: | :---: |")
-        for r in sorted(cat_results, key=lambda x: (x["status"] != "SUCCESS", x["relative_dir"])):
-            store_name = r["relative_dir"].replace(f"{cat}/", "")
-            icon = "✅" if r["status"] == "SUCCESS" else "❌"
-            md.append(f"| `{store_name}` | {icon} {r['status']} | {r['row_count']:,} | {r['file_size_kb']} KB |")
-    md.append("\n</details>\n")
+        md.append("### 🎉 Tebrikler! Tüm kategorilerde veri toplama eksiksiz tamamlandı.\n")
 
     return "\n".join(md)
 
