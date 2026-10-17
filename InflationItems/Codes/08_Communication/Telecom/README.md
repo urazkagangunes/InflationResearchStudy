@@ -15,7 +15,7 @@ Bu klasörde dört ayrı scraper var. Hepsi `scraper.py` içindeki ortak `Fetche
 | Bilgi ve iletişim aksesuarları | — | | |
 | Cep telefonu hizmet ücreti | ✅ | `scraper.py` | Turkcell, Vodafone, Türk Telekom, NetGSM: faturalı / faturasız tarifeler ve ek paketler |
 | İnternet hizmet ücreti | ✅ | `internet.py` | Superonline, Vodafone Net, Kablonet, Milleni, TurkNet, Türk Telekom: ev interneti tarifeleri |
-| Bilgi ve iletişim ekipmanı bakım / onarım ücreti | ✅ | `repair.py` | Apple (garanti dışı tahmini ücret), Samsung (ekran değişimi), Huawei (yedek parça), Egemek (Apple yetkili servis), GSM İletişim (bağımsız servis) |
+| Bilgi ve iletişim ekipmanı bakım / onarım ücreti | ✅ | `repair.py` | Apple (garanti dışı tahmini ücret), Samsung (ekran değişimi), Huawei (yedek parça), GSM İletişim (bağımsız servis) |
 | Dijital içerik / streaming platform aboneliği | ✅ | `streaming.py` | Netflix, Disney+, HBO Max, Prime, Apple TV+, YouTube Premium, Spotify, MUBI, TV+, Tivibu, TOD, GAIN, Tabii |
 
 Toplanmayanlar: Exxen ve Hepsiburada Premium (fiyat sadece üyelik/giriş sonrası görünüyor),

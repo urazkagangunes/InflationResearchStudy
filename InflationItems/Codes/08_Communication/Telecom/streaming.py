@@ -6,7 +6,7 @@ One public page per service, plain HTTP (recon 2026-10-09, docs/site-analysis/te
   disney      disneyplus.com/tr-tr plan cards (monthly + yearly)
   hbomax      hbomax.com/tr/tr plan cards
   prime       amazon.com.tr/prime ("Prime sadece 69,90₺/ay", includes Prime Video)
-  appletv     apple.com/tr/apple-tv-plus footnote ("aylık 89,99 TL üyelik ücreti")
+  appletv     tv.apple.com/tr?l=tr FAQ ("Aylık abonelik sadece ₺49,99/ay"); apple.com/tr/apple-tv-plus/ is gone
   youtube     youtube.com/premium ytInitialData optionItemRenderer entries
   spotify     spotify.com/tr-tr/premium plan texts
   mubi        mubi.com/tr/tr __NEXT_DATA__ subscriptionPlans
@@ -106,9 +106,10 @@ def prime(limit):
 
 
 def appletv(limit):
-    url = "https://www.apple.com/tr/apple-tv-plus/"
-    t = text_of(page("https://www.apple.com/tr/", url))
-    m = re.search(r"aylık ([\d.,]+) TL üyelik ücreti", t)
+    # apple.com/tr/apple-tv-plus/ redirects to /tr/home/ since 2026-10; the price is in the tv.apple.com FAQ
+    url = "https://tv.apple.com/tr?l=tr"  # without l=tr the storefront answers in English
+    t = text_of(page("https://tv.apple.com/tr", url))
+    m = re.search(r"Aylık abonelik sadece ₺([\d.,]+)/ay", t)
     return need([srow("appletv", "Apple TV+ aylık", m.group(1), "1_ay", url)] if m else [], "appletv")
 
 

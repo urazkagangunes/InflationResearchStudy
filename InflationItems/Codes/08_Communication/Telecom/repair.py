@@ -7,11 +7,10 @@ Recon 2026-10-09, docs/site-analysis/telecom/NOTES.md:
                one parent tag per device family (iPhone, iPad, Apple Watch, AirPods; no Mac estimate in TR)
   samsung      samsung.com/tr/support/ekran-degisimi-fiyat-bilgisi/ tables (recommended repair fees)
   huawei       ccpce-de.consumer.huawei.com product tree (lv2..lv6) + cspm/queryMaterialPrice per SKU
-  egemek       egemek.com.tr/iphone-servis-ucretleri table (Apple authorised service provider)
   gsmiletisim  gsmiletisim.com urun-kategori pages (independent repair shop, all brands)
 
 Output: InflationItems/Datas/08_Communication/<Source>/<source>_repair_YYYY-MM-DD.csv
-Usage:  python repair.py [--operator apple|samsung|huawei|egemek|gsmiletisim|all] [--limit N]
+Usage:  python repair.py [--operator apple|samsung|huawei|gsmiletisim|all] [--limit N]
 """
 
 import json
@@ -159,27 +158,6 @@ def huawei(limit):
     return rows
 
 
-# ---------------------------------------------------------------- egemek
-
-EGEMEK = "https://egemek.com.tr/iphone-servis-ucretleri"
-
-
-def egemek(limit):
-    soup = BeautifulSoup(Fetcher("https://egemek.com.tr/").get(EGEMEK), "html.parser")
-    rows = []
-    for table in soup.select("table"):
-        trs = table.select("tr")
-        head = [c.get_text(" ", strip=True) for c in trs[0].find_all(["th", "td"])] if trs else []
-        if not head or "Modeli" not in head[0]:
-            continue
-        for tr in trs[1:]:
-            cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
-            for service, value in zip(head[1:], cells[1:]):
-                if tl(value):
-                    rows.append(rrow("egemek", cells[0], service, tl(value), EGEMEK, group="iphone"))
-    return rows[:limit] if limit else rows
-
-
 # ---------------------------------------------------------------- gsm iletişim
 
 GSM = "https://www.gsmiletisim.com"
@@ -225,9 +203,8 @@ def gsmiletisim(limit):
     return rows
 
 
-SOURCES = {"apple": apple, "samsung": samsung, "huawei": huawei, "egemek": egemek, "gsmiletisim": gsmiletisim}
-DIR_NAMES = {"apple": "Apple", "samsung": "Samsung", "huawei": "Huawei", "egemek": "Egemek",
-             "gsmiletisim": "GSMIletisim"}
+SOURCES = {"apple": apple, "samsung": samsung, "huawei": huawei, "gsmiletisim": gsmiletisim}
+DIR_NAMES = {"apple": "Apple", "samsung": "Samsung", "huawei": "Huawei", "gsmiletisim": "GSMIletisim"}
 
 if __name__ == "__main__":
     run(SOURCES, DIR_NAMES, OUT_ROOT, FIELDS, "telecom_repair", __doc__, kind="_repair")
