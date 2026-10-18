@@ -1,0 +1,3 @@
+requests>=2.32             # HTTP (Menüm.co, Menulux, Enuygun, university pages)
+beautifulsoup4>=4.12       # HTML parsing, with Python's built-in html.parser
+tzdata                     # Europe/Istanbul run dates via zoneinfo on Windows
