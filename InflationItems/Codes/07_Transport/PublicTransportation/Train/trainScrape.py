@@ -1,117 +1,329 @@
-import requests
-import json
 import csv
+import os
 import time
-from datetime import datetime, date
+from datetime import datetime
+from pathlib import Path
+
+import requests
 
 BASE_URL = "https://ebilet.tcddtasimacilik.gov.tr"
-STATIONS_URL = "https://cdn-api-prod-ytp.tcddtasimacilik.gov.tr/datas/station-pairs-INTERNET.json?environment=dev&userId=1"   
-SEARCH_URL = f"https://web-api-prod-ytp.tcddtasimacilik.gov.tr/tms/train/train-availability?environment=dev&userId=1"               
+STATIONS_URL = (
+    "https://cdn-api-prod-ytp.tcddtasimacilik.gov.tr/"
+    "datas/station-pairs-INTERNET.json?environment=dev&userId=1"
+)
+SEARCH_URL = (
+    "https://web-api-prod-ytp.tcddtasimacilik.gov.tr/"
+    "tms/train/train-availability?environment=dev&userId=1"
+)
 
-TODAY = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+CATEGORY_NUMBER = 7
+SUB_CATEGORY_NUMBER = 1
+MAX_ROUTES = 40  # Keep at 1 while testing.
+REQUEST_TIMEOUT = 15
+REQUEST_DELAY = 0.1
 
-headers = {
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Language': 'tr',
-    'Authorization': 'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJlVFFicDhDMmpiakp1cnUzQVk2a0ZnV196U29MQXZIMmJ5bTJ2OUg5THhRIn0.eyJleHAiOjE3MjEzODQ0NzAsImlhdCI6MTcyMTM4NDQxMCwianRpIjoiYWFlNjVkNzgtNmRkZS00ZGY4LWEwZWYtYjRkNzZiYjZlODNjIiwiaXNzIjoiaHR0cDovL3l0cC1wcm9kLW1hc3RlcjEudGNkZHRhc2ltYWNpbGlrLmdvdi50cjo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiMDAzNDI3MmMtNTc2Yi00OTBlLWJhOTgtNTFkMzc1NWNhYjA3IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoidG1zIiwic2Vzc2lvbl9zdGF0ZSI6IjAwYzM4NTJiLTg1YjEtNDMxNS04OGIwLWQ0MWMxMTcyYzA0MSIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1tYXN0ZXIiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJvcGVuaWQgZW1haWwgcHJvZmlsZSIsInNpZCI6IjAwYzM4NTJiLTg1YjEtNDMxNS04OGIwLWQ0MWMxMTcyYzA0MSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicHJlZmVycmVkX3VzZXJuYW1lIjoid2ViIiwiZ2l2ZW5fbmFtZSI6IiIsImZhbWlseV9uYW1lIjoiIn0.AIW_4Qws2wfwxyVg8dgHRT9jB3qNavob2C4mEQIQGl3urzW2jALPx-e51ZwHUb-TXB-X2RPHakonxKnWG6tDIP5aKhiidzXDcr6pDDoYU5DnQhMg1kywyOaMXsjLFjuYN5PAyGUMh6YSOVsg1PzNh-5GrJF44pS47JnB9zk03Pr08napjsZPoRB-5N4GQ49cnx7ePC82Y7YIc-gTew2baqKQPz9_v381Gbm2V38PZDH9KldlcWut7kqQYJFMJ7dkM_entPJn9lFk7R5h5j_06OlQEpWRMQTn9SQ1AYxxmZxBu5XYMKDkn4rzIIVCkdTPJNCt5PvjENjClKFeUA1DOg',
-    'Connection': 'keep-alive',
-    'Content-Type': 'application/json',
-    'Origin': 'https://ebilet.tcddtasimacilik.gov.tr',
-    'Sec-Fetch-Dest': 'empty',
-    'Sec-Fetch-Mode': 'cors',
-    'Sec-Fetch-Site': 'same-site',
-    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1',
-    'sec-ch-ua': '"Opera GX";v="131", "Not.A/Brand";v="8", "Chromium";v="147"',
-    'sec-ch-ua-mobile': '?1',
-    'sec-ch-ua-platform': '"iOS"',
-    'unit-id': '3895',
-}
+AUTH_TOKEN = os.getenv("TCDD_AUTHORIZATION_TOKEN", "").strip()
+COOKIE = os.getenv("TCDD_COOKIE", "").strip()
+XSRF_TOKEN = os.getenv("TCDD_XSRF_TOKEN", "").strip()
+CAPTCHA_SESSION = os.getenv("TCDD_CAPTCHA_SESSION", "").strip()
 
+INFLATION_ITEMS_DIR = Path(__file__).resolve().parents[4]
+OUTPUT_DIR = (
+    INFLATION_ITEMS_DIR / "Data" / "07_Transport"
+    / "PublicTransportation" / "Train" / "Datas"
+)
+OUTPUT_COLUMNS = [
+    "product_name", "price", "category_number", "sub_category_number"
+]
 
 session = requests.Session()
+headers = {
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "tr",
+    "Content-Type": "application/json",
+    "Origin": BASE_URL,
+    "Referer": BASE_URL + "/",
+    "Connection": "keep-alive",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
+    "sec-ch-ua": '"Chromium";v="154", "Google Chrome";v="154", "Not:A-Brand";v="99"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/154.0.0.0 Safari/537.36"
+    ),
+    "unit-id": "3895",
+}
+if AUTH_TOKEN:
+    headers["Authorization"] = AUTH_TOKEN
+if COOKIE:
+    headers["Cookie"] = COOKIE
+if XSRF_TOKEN:
+    headers["X-TMS-XSRF-TOKEN"] = XSRF_TOKEN
+if CAPTCHA_SESSION:
+    headers["captcha-session"] = CAPTCHA_SESSION
 session.headers.update(headers)
 
-print("Fetching station list...")
-resp = session.get(STATIONS_URL)
-resp.raise_for_status()
-stations = resp.json()
 
-station_by_id = {st["id"]: st["name"] for st in stations}
-station_data_by_id = {st["id"]: st for st in stations}
+def fetch_stations():
+    print("Fetching TCDD station list...")
+    try:
+        response = session.get(STATIONS_URL, timeout=REQUEST_TIMEOUT)
+        if response.status_code != 200:
+            print(f"Station request failed: HTTP {response.status_code}")
+            print("Response body:", response.text[:500])
+            return []
+        data = response.json()
+        if isinstance(data, dict):
+            data = (
+                data.get("data")
+                or data.get("stations")
+                or data.get("stationList")
+                or []
+            )
+        if not isinstance(data, list):
+            print("Unexpected station-list response format.")
+            return []
+        print(f"Loaded {len(data)} stations.")
+        return data
+    except requests.Timeout:
+        print("The station request timed out.")
+    except requests.RequestException as error:
+        print(f"Could not retrieve stations: {error}")
+    except ValueError:
+        print("The station endpoint did not return valid JSON.")
+    return []
 
-print(f"Loaded {len(stations)} stations.")
+
+def build_routes(stations):
+    station_by_id = {}
+    station_data_by_id = {}
+    for station in stations:
+        if not isinstance(station, dict):
+            continue
+        station_id = station.get("id")
+        station_name = station.get("name")
+        if station_id is None or not station_name:
+            continue
+        station_by_id[station_id] = station_name
+        station_data_by_id[station_id] = station
+
+    routes = []
+    seen_routes = set()
+    for departure_id, departure_data in station_data_by_id.items():
+        departure_name = departure_data.get("name")
+        for arrival_id in departure_data.get("pairs") or []:
+            if arrival_id not in station_by_id:
+                continue
+            route_key = (departure_id, arrival_id)
+            if route_key in seen_routes:
+                continue
+            seen_routes.add(route_key)
+            routes.append({
+                "departure_id": departure_id,
+                "departure_name": departure_name,
+                "arrival_id": arrival_id,
+                "arrival_name": station_by_id[arrival_id],
+            })
+    print(f"Found {len(routes)} valid route connections.")
+    return routes
 
 
-valid_pairs = []
+def extract_prices(train):
+    fares = (
+        train.get("trainAvailabilities")
+        or train.get("fareList")
+        or train.get("fares")
+        or []
+    )
+    prices = []
+    if isinstance(fares, list):
+        for fare in fares:
+            if not isinstance(fare, dict):
+                continue
+            for key in ("minPrice", "amount", "price"):
+                value = fare.get(key)
+                if value is None:
+                    continue
+                try:
+                    price = float(value)
+                    if price > 0:
+                        prices.append(price)
+                    break
+                except (ValueError, TypeError):
+                    continue
+    if not prices:
+        for key in ("minPrice", "amount", "price"):
+            value = train.get(key)
+            if value is None:
+                continue
+            try:
+                price = float(value)
+                if price > 0:
+                    prices.append(price)
+                break
+            except (ValueError, TypeError):
+                continue
+    return prices
 
-for dep_id, dep_data in station_data_by_id.items():
-    dep_name = dep_data["name"]
-    if "pairs" not in dep_data or not dep_data["pairs"]:
-        continue
-    for arr_id in dep_data["pairs"]:
-        if arr_id in station_by_id:
-            arr_name = station_by_id[arr_id]
-            valid_pairs.append((dep_id, arr_id, dep_name, arr_name))
 
-print(f"Total unique pair connections: {len(valid_pairs)}")
-
-results = []
-
-for dep_id, arr_id, dep_name, arr_name in valid_pairs:
-    print(f"Searching: {dep_name} -> {arr_name}")
+def search_route(route, departure_date):
+    departure_name = route["departure_name"]
+    arrival_name = route["arrival_name"]
+    print(f"Searching: {departure_name} -> {arrival_name}")
 
     payload = {
-        "searchRoutes": [
-            {
-                "departureStationId": dep_id,
-                "departureStationName": dep_name,
-                "arrivalStationId": arr_id,
-                "departureDate": TODAY
-            }
-        ],
+        "searchRoutes": [{
+            "departureStationId": route["departure_id"],
+            "departureStationName": departure_name,
+            "arrivalStationId": route["arrival_id"],
+            "arrivalStationName": arrival_name,
+            "departureDate": departure_date,
+        }],
         "passengerTypeCounts": [{"id": 0, "count": 1}],
         "searchReservation": False,
-        "searchType": "DOMESTIC"
+        "blTrainTypes": ["TURISTIK_TREN"],
     }
 
     try:
-        resp = session.post(SEARCH_URL, json=payload, timeout=15)
-        if resp.status_code == 200:
-            data = resp.json()
-            train_list = data.get("trainLegs") or data.get("trains") or data.get("seferListesi")
-            if not train_list:
-                train_list = data.get("data", {}).get("trainLegs", [])
+        response = session.post(
+            SEARCH_URL, json=payload, timeout=REQUEST_TIMEOUT
+        )
+        if response.status_code in (401, 403):
+            print(f"API rejected the request: HTTP {response.status_code}.")
+            print("Response body:", response.text[:500])
+            print("Response content type:", response.headers.get("Content-Type"))
+            print("Stopping to avoid unnecessary requests.")
+            return None
+        if response.status_code == 429:
+            print("HTTP 429: rate limited. Stopping the scraper.")
+            print("Response body:", response.text[:500])
+            return None
+        if response.status_code != 200:
+            print(f"Train-search request failed: HTTP {response.status_code}.")
+            print("Response body:", response.text[:500])
+            return []
 
-            if train_list:
-                for train in train_list:
-                    fares = train.get("trainAvailabilities") or train.get("fareList") or []
-                    min_price = None
-                    for fare in fares:
-                        price = fare.get("minPrice") or fare.get("amount")
-                        if price and (min_price is None or price < min_price):
-                            min_price = price
+        try:
+            data = response.json()
+        except ValueError:
+            print("Train-search endpoint returned invalid JSON.")
+            print("Response body:", response.text[:500])
+            return []
 
-                    results.append({
-                        "Departure // Arrival": dep_name+" // "+arr_name,
-                        "MinimumPrice (TL)": min_price if min_price is not None else "N/A"
-                    })
-            else:
-                print(f"  No trains found.")
-        elif resp.status_code == 404:
-            print(f"  Route not found (404).")
-        else:
-            print(f"  HTTP {resp.status_code}: {resp.text}")
-    except Exception as e:
-        print(f"  Error: {e}")
+        if not isinstance(data, dict):
+            print("Unexpected train-search response format.")
+            return []
 
-    time.sleep(0.3)
+        train_list = (
+            data.get("trainLegs")
+            or data.get("trains")
+            or data.get("seferListesi")
+        )
+        if train_list is None and isinstance(data.get("data"), dict):
+            nested = data["data"]
+            train_list = (
+                nested.get("trainLegs")
+                or nested.get("trains")
+                or nested.get("seferListesi")
+            )
+        if not isinstance(train_list, list) or not train_list:
+            print("No trains or fares returned for this route.")
+            print("Response keys:", list(data.keys())[:30])
+            return []
 
-if results:
-    filename = f"Datas\\tcdd_trains_{date.today().month}-{date.today().day}.csv"
-    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["Departure // Arrival","MinimumPrice (TL)"])
+        all_prices = []
+        for train in train_list:
+            if isinstance(train, dict):
+                all_prices.extend(extract_prices(train))
+        if not all_prices:
+            print("Train data returned, but no recognized prices found.")
+            if isinstance(train_list[0], dict):
+                print("First train keys:", list(train_list[0].keys())[:30])
+            return []
+
+        minimum_price = min(all_prices)
+        result = {
+            "product_name": f"Train ticket: {departure_name} -> {arrival_name}",
+            "price": round(minimum_price, 2),
+            "category_number": CATEGORY_NUMBER,
+            "sub_category_number": SUB_CATEGORY_NUMBER,
+        }
+        print(f"Minimum price: {minimum_price:.2f} TL")
+        return [result]
+    except requests.Timeout:
+        print("Train-search request timed out.")
+        return []
+    except requests.RequestException as error:
+        print(f"Train-search request failed: {error}")
+        return []
+
+
+def save_results(results):
+    if not results:
+        print("No prices collected; no CSV was written.")
+        return
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = OUTPUT_DIR / f"tcdd_trains_{timestamp}.csv"
+    with filename.open("w", newline="", encoding="utf-8-sig") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=OUTPUT_COLUMNS)
         writer.writeheader()
         writer.writerows(results)
-    print(f"Saved {len(results)} train options to {filename}")
-else:
-    print("No results collected.")
+    print(f"Saved {len(results)} records.")
+    print(f"Output file: {filename}")
+
+
+def main():
+    print("=" * 55)
+    print("TCDD TRAIN TICKET PRICE SCRAPER")
+    print("=" * 55)
+
+    missing = []
+    if not AUTH_TOKEN:
+        missing.append("Authorization")
+    if not XSRF_TOKEN:
+        missing.append("XSRF")
+    if not COOKIE:
+        missing.append("Cookie")
+    if not CAPTCHA_SESSION:
+        missing.append("captcha-session")
+    if missing:
+        print("Missing environment variables:", ", ".join(missing))
+        print("Set them in this PowerShell session, then rerun.")
+        return
+
+    stations = fetch_stations()
+    if not stations:
+        print("No stations loaded. Cannot continue.")
+        return
+
+    routes = build_routes(stations)
+    if not routes:
+        print("No valid station pairs were found.")
+        return
+    if MAX_ROUTES is not None and MAX_ROUTES > 0:
+        routes = routes[:MAX_ROUTES]
+    print(f"Routes selected for testing: {len(routes)}")
+
+    departure_date = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+    results = []
+    for index, route in enumerate(routes, start=1):
+        print(f"\nRoute {index}/{len(routes)}")
+        route_results = search_route(route, departure_date)
+        if route_results is None:
+            print("Scraping stopped because access was rejected.")
+            break
+        results.extend(route_results)
+        if index < len(routes):
+            time.sleep(REQUEST_DELAY)
+
+    save_results(results)
+    print("Scraping process finished.")
+
+
+if __name__ == "__main__":
+    main()
