@@ -139,13 +139,7 @@ def convert_price(price_text):
 
 
 def extract_current_price(text):
-    """
-    Avansas pages can contain:
-        412,00 TL 370,80 TL KDV Dahil
-
-    The current price is the value immediately before "KDV Dahil".
-    This also prevents us from accidentally taking a later "Birim Fiyat".
-    """
+  
     matches = re.findall(
         r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*TL\s*KDV\s*Dahil",
         text,
@@ -239,12 +233,7 @@ def get_name_candidates(link):
 
 
 def find_product_container(link):
-    """
-    Starting from a product link, move upward until the smallest parent
-    containing this product's price is found.
-
-    Avansas product URLs contain "-p-".
-    """
+    
     current = link
 
     for _ in range(8):
@@ -284,15 +273,7 @@ def find_product_container(link):
 
 
 def extract_total_results(html):
-    """
-    Read the category's own result count from text such as:
-        Toplam 14 sonuç
-        Toplam 461 sonuç
-
-    Avansas can return recommendation/other-product blocks when a page
-    number is outside the real category range. We use this count as the
-    hard stop so those products are not written into the category.
-    """
+    
     soup = BeautifulSoup(html, "html.parser")
     page_text = soup.get_text(" ", strip=True)
 
