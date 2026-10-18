@@ -42,9 +42,7 @@ DATA_DIR = (
 BASE_URL = "https://www.avansas.com"
 CATEGORY_NUMBER = "09"
 
-# More specific categories are intentionally placed before the broad "pens"
-# category so that products appearing in multiple Avansas categories are
-# assigned to the more specific TUFE subcategory first.
+
 CATEGORIES = {
     "school_notebooks": {
         "url": "https://www.avansas.com/okul-defterleri-c-500144",
@@ -157,7 +155,7 @@ def extract_current_price(text):
     if matches:
         return convert_price(matches[-1])
 
-    # Fallback if the markup/text changes slightly.
+  
     matches = re.findall(
         r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*TL",
         text,
@@ -177,7 +175,7 @@ def normalize_product_url(href):
     absolute_url = urljoin(BASE_URL, href)
     parts = urlsplit(absolute_url)
 
-    # Query parameters are not needed for identifying the same product.
+  
     return urlunsplit(
         (
             parts.scheme,
@@ -277,9 +275,7 @@ def find_product_container(link):
 
         unique_urls.discard(None)
 
-        # A real product card can have multiple links to the same product
-        # (image, title, price), but should not contain several different
-        # product URLs.
+       
         if len(unique_urls) <= 1:
             return current
 
@@ -317,17 +313,7 @@ def parse_products(html, sub_category_number):
         "html.parser"
     )
 
-    # IMPORTANT:
-    # Avansas has product links in the header / "Firsat Urunleri" area too.
-    # Those links use the same -p- product URL pattern as the real category
-    # products.  Therefore selecting every a[href*="-p-"] from the whole page
-    # mixes unrelated products into the category.
-    #
-    # The actual category listing starts AFTER text such as
-    #     "Toplam 14 sonuc"
-    # and ends before
-    #     "Aradiginiz urunu bulamadiniz mi?"
-    # So we only collect product links inside that document-order interval.
+    
 
     start_text = soup.find(
         string=re.compile(
@@ -346,7 +332,7 @@ def parse_products(html, sub_category_number):
 
     for element in start_text.next_elements:
 
-        # BeautifulSoup NavigableString behaves like str.
+      
         if isinstance(element, str):
             clean_text = " ".join(
                 element.split()
@@ -560,8 +546,7 @@ def scrape_category(
             )
             break
 
-        # Some sites repeat the final valid page for out-of-range page
-        # numbers. This avoids an endless loop in that case.
+     
         if new_count == 0:
             logger.info(
                 "%s: repeated page detected, stopping.",
@@ -684,8 +669,7 @@ def main():
                 "_product_url"
             ]
 
-            # If the same Avansas product appears in multiple source
-            # categories, keep the first (more specific) TUFE mapping.
+           
             if product_url in global_seen_urls:
                 continue
 
