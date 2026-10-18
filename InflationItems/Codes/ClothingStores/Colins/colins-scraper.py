@@ -261,6 +261,7 @@ def kategori_isle(adi: str, path: str):
 
     son = toplam_sayfa()
     print(f"  📊 Toplam sayfa: {son}")
+    ardisik_sifir = 0
 
     # Tüm sayfaları "Daha Fazla Ürün Göster" ile yükle
     while True:
@@ -272,6 +273,15 @@ def kategori_isle(adi: str, path: str):
         yeni = urunleri_topla(adi)
         tum_urunler.extend(yeni)
         print(f"  📄 Sayfa {mevcut}/{son} → {len(yeni)} yeni | Toplam: {len(tum_urunler)}")
+
+        if len(yeni) == 0:
+            ardisik_sifir += 1
+        else:
+            ardisik_sifir = 0
+
+        if ardisik_sifir >= 3:
+            print("   Art arda yeni urun gelmedi, kategori sonlandiriliyor.")
+            break
 
         if mevcut >= son:
             break  # son sayfadayız
