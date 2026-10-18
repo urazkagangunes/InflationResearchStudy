@@ -322,7 +322,7 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
     md = []
     md.append(f"# 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli")
     md.append(f"> **Son Kontrol Tarihi:** `{target_date}` | **Güncellenme Zamanı:** `{checked_at}` | **Genel Başarı:** `{total_success}/{total_checked}` (**%{overall_pct:.1f}**) | **Toplam Toplanan Ürün:** `{total_rows:,}`\n")
-    md.append(f"📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv) | **Sunucu Raporu:** [`servers_audit_report.md`](./servers/servers_audit_report.md)\n")
+    md.append(f"📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv)\n")
 
     # 1. Overview table
     md.append("## 1. 📈 13 Kategori Günlük Durum Tablosu")
