@@ -1,5 +1,5 @@
 # 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli
-> **Son Kontrol Tarihi:** `2026-10-18` | **Güncellenme Zamanı:** `2026-10-18 21:02:13` | **Genel Başarı:** `125/250` (**%50.0**) | **Toplam Toplanan Ürün:** `311,382`
+> **Son Kontrol Tarihi:** `2026-10-18` | **Güncellenme Zamanı:** `2026-10-18 22:34:28` | **Genel Başarı:** `125/250` (**%50.0**) | **Toplam Toplanan Ürün:** `311,382`
 
 📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
