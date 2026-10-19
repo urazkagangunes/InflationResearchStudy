@@ -1,8 +1,8 @@
 #!/bin/bash
 # run_group13.sh — Runs all TÜİK Group 13 (Personal Care, Cosmetics & Services) scrapers sequentially
-# Cron: 0 3 * * * /home/onurkaandemirtas/InflationResearchStudy/run_group13.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group13/cron.log 2>&1
+# Cron: 0 3 * * * /home/onurkaandemirtas/InflationResearchStudy/runs/run_group13.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group13/cron.log 2>&1
 
-BASE="$(cd "$(dirname "$0")" && pwd)"
+BASE="$(cd "$(dirname "$0")/.." && pwd)"
 COSMETICS_DIR="$BASE/InflationItems/Codes/13_Personal_Care/Cosmetics"
 DATE=$(date +%Y-%m-%d)
 LOG_DIR="$BASE/logs/group13"
