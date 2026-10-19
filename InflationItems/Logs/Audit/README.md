@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-10-19` | **Updated At:** `2026-10-19 10:00:27` | **Overall Success:** `14/250` (**5.6%**) | **Total Items Collected:** `49,294`
+> **Audit Date:** `2026-10-19` | **Updated At:** `2026-10-19 10:48:00` | **Overall Success:** `48/250` (**19.2%**) | **Total Items Collected:** `144,791`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -15,10 +15,10 @@
 | **`07_Transport`** | 0 / 18 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
 | **`09_Recreation`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
-| **`10_Education`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
+| **`10_Education`** | 2 / 3 | 66.7% | 2,422 rows | 🟡 **Partial Success** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 4 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
 | **`12_Insurance`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |
-| **`13_Personal_Care`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
+| **`13_Personal_Care`** | 32 / 32 | 100.0% | 93,075 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
 
@@ -319,14 +319,14 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 10_Education — 7-Day CSV Matrix (0/3 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 10_Education — 7-Day CSV Matrix (2/3 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Kolejo` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (785) | ❌ MISSING |
-| `Open_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (116) | ✅ (116) | ❌ MISSING |
-| `Private_University` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,306) | ✅ (2,306) | ❌ MISSING |
+| `Open_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (116) | ✅ (116) | ✅ (116) |
+| `Private_University` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) |
 
 
 </details>
@@ -344,43 +344,43 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 13_Personal_Care — 7-Day CSV Matrix (0/32 Active)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 13_Personal_Care — 7-Day CSV Matrix (32/32 Active)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Cosmetics/Avon` | ✅ (488) | ✅ (487) | ✅ (488) | ✅ (481) | ✅ (478) | ✅ (483) | ❌ MISSING |
-| `Cosmetics/BeymenBeauty` | ✅ (18,579) | ✅ (18,667) | ✅ (18,790) | ✅ (18,850) | ✅ (37,810) | ✅ (18,833) | ❌ MISSING |
-| `Cosmetics/Dermoeczanem` | ✅ (10,985) | ✅ (10,989) | ✅ (10,995) | ✅ (10,997) | ✅ (10,996) | ✅ (10,998) | ❌ MISSING |
-| `Cosmetics/Dermomarket` | ✅ (8,352) | ✅ (12,415) | ✅ (12,412) | ✅ (12,404) | ✅ (12,372) | ✅ (12,308) | ❌ MISSING |
-| `Cosmetics/Eveshop` | ✅ (7,998) | ✅ (7,998) | ✅ (7,998) | ✅ (7,998) | ✅ (8,084) | ✅ (8,085) | ❌ MISSING |
-| `Cosmetics/Flormar` | ✅ (369) | ✅ (344) | ✅ (344) | ✅ (344) | ✅ (350) | ✅ (350) | ❌ MISSING |
-| `Cosmetics/GoldenRose` | ✅ (1,881) | ✅ (1,889) | ✅ (1,890) | ✅ (1,889) | ✅ (1,889) | ✅ (1,889) | ❌ MISSING |
-| `Cosmetics/Gratis` | ✅ (12,825) | ✅ (12,825) | ✅ (11,891) | ✅ (12,087) | ✅ (12,130) | ✅ (12,129) | ❌ MISSING |
-| `Cosmetics/Kozmela` | ✅ (8,047) | ✅ (8,042) | ✅ (8,044) | ✅ (8,045) | ✅ (8,042) | ✅ (8,042) | ❌ MISSING |
-| `Cosmetics/LOccitane` | ✅ (419) | ✅ (419) | ✅ (422) | ✅ (419) | ✅ (418) | ✅ (418) | ❌ MISSING |
-| `Cosmetics/M&S` | ✅ (94) | ✅ (94) | ✅ (95) | ✅ (95) | ✅ (94) | ✅ (94) | ❌ MISSING |
-| `Cosmetics/Pazarium` | ✅ (454) | ✅ (449) | ✅ (445) | ✅ (439) | ✅ (436) | ✅ (430) | ❌ MISSING |
-| `Cosmetics/Rossmann` | ✅ (9,343) | ✅ (9,323) | ✅ (9,307) | ✅ (9,309) | ✅ (9,249) | ✅ (9,192) | ❌ MISSING |
-| `Cosmetics/Watsons` | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ❌ MISSING |
-| `Daycare/ChildcareServices` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Daycare/Daycare` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
-| `Daycare/KreslerCom` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ❌ MISSING |
-| `Hairdresser/BerberlerOdasi` | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ❌ MISSING |
-| `Hairdresser/KolayRandevu` | ✅ (68) | ✅ (71) | ✅ (70) | ✅ (64) | ✅ (65) | ✅ (65) | ❌ MISSING |
-| `Hairdresser/KuaforlerOdasi` | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ❌ MISSING |
-| `Jewelry/Altinbas` | ✅ (32) | ✅ (33) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ❌ MISSING |
-| `Jewelry/Gold` | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ❌ MISSING |
-| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (145) | ✅ (148) | ❌ MISSING |
-| `Services/AutoExpertise` | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ❌ MISSING |
-| `Services/Dynobil` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ❌ MISSING |
-| `Services/IstanbulBarosu` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `Services/Legal` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `Services/Mediation` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Services/Notary` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
-| `Services/NotaryRealEstate` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Services/NotaryVehicle` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ❌ MISSING |
-| `Services/Tuvturk` | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ❌ MISSING |
+| `Cosmetics/Avon` | ✅ (488) | ✅ (487) | ✅ (488) | ✅ (481) | ✅ (478) | ✅ (483) | ✅ (477) |
+| `Cosmetics/BeymenBeauty` | ✅ (18,579) | ✅ (18,667) | ✅ (18,790) | ✅ (18,850) | ✅ (37,810) | ✅ (18,833) | ✅ (18,766) |
+| `Cosmetics/Dermoeczanem` | ✅ (10,985) | ✅ (10,989) | ✅ (10,995) | ✅ (10,997) | ✅ (10,996) | ✅ (10,998) | ✅ (10,998) |
+| `Cosmetics/Dermomarket` | ✅ (8,352) | ✅ (12,415) | ✅ (12,412) | ✅ (12,404) | ✅ (12,372) | ✅ (12,308) | ✅ (12,290) |
+| `Cosmetics/Eveshop` | ✅ (7,998) | ✅ (7,998) | ✅ (7,998) | ✅ (7,998) | ✅ (8,084) | ✅ (8,085) | ✅ (8,085) |
+| `Cosmetics/Flormar` | ✅ (369) | ✅ (344) | ✅ (344) | ✅ (344) | ✅ (350) | ✅ (350) | ✅ (350) |
+| `Cosmetics/GoldenRose` | ✅ (1,881) | ✅ (1,889) | ✅ (1,890) | ✅ (1,889) | ✅ (1,889) | ✅ (1,889) | ✅ (1,889) |
+| `Cosmetics/Gratis` | ✅ (12,825) | ✅ (12,825) | ✅ (11,891) | ✅ (12,087) | ✅ (12,130) | ✅ (12,129) | ✅ (12,127) |
+| `Cosmetics/Kozmela` | ✅ (8,047) | ✅ (8,042) | ✅ (8,044) | ✅ (8,045) | ✅ (8,042) | ✅ (8,042) | ✅ (8,042) |
+| `Cosmetics/LOccitane` | ✅ (419) | ✅ (419) | ✅ (422) | ✅ (419) | ✅ (418) | ✅ (418) | ✅ (418) |
+| `Cosmetics/M&S` | ✅ (94) | ✅ (94) | ✅ (95) | ✅ (95) | ✅ (94) | ✅ (94) | ✅ (94) |
+| `Cosmetics/Pazarium` | ✅ (454) | ✅ (449) | ✅ (445) | ✅ (439) | ✅ (436) | ✅ (430) | ✅ (422) |
+| `Cosmetics/Rossmann` | ✅ (9,343) | ✅ (9,323) | ✅ (9,307) | ✅ (9,309) | ✅ (9,249) | ✅ (9,192) | ✅ (9,144) |
+| `Cosmetics/Watsons` | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) |
+| `Daycare/ChildcareServices` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Daycare/Daycare` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
+| `Daycare/KreslerCom` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) |
+| `Hairdresser/BerberlerOdasi` | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) |
+| `Hairdresser/KolayRandevu` | ✅ (68) | ✅ (71) | ✅ (70) | ✅ (64) | ✅ (65) | ✅ (65) | ✅ (67) |
+| `Hairdresser/KuaforlerOdasi` | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) |
+| `Jewelry/Altinbas` | ✅ (32) | ✅ (33) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) |
+| `Jewelry/Gold` | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) |
+| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (145) | ✅ (148) | ✅ (133) |
+| `Services/AutoExpertise` | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) |
+| `Services/Dynobil` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) |
+| `Services/IstanbulBarosu` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `Services/Legal` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `Services/Mediation` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Services/Notary` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
+| `Services/NotaryRealEstate` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Services/NotaryVehicle` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) |
+| `Services/Tuvturk` | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) |
 
 
 </details>
@@ -591,43 +591,9 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `09_Recreation` | `Kitapyurdu/Kitapyurdu` | ❌ MISSING |
 | `09_Recreation` | `Nezih` | ❌ MISSING |
 | `10_Education` | `Kolejo` | ❌ MISSING |
-| `10_Education` | `Open_Education` | ❌ MISSING |
-| `10_Education` | `Private_University` | ❌ MISSING |
 | `11_Restaurants` | `RestaurantMealPricesVenueHallRentalFees` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/HajjUmrah` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/HolidayPackages` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/Hotels` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Avon` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/BeymenBeauty` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Dermoeczanem` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Dermomarket` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Eveshop` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Flormar` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/GoldenRose` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Gratis` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Kozmela` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/LOccitane` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/M&S` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Pazarium` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Rossmann` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Watsons` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/ChildcareServices` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/Daycare` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/KreslerCom` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/BerberlerOdasi` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/KolayRandevu` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/KuaforlerOdasi` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/Altinbas` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/Gold` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/SaatVeSaat` | ❌ MISSING |
-| `13_Personal_Care` | `Services/AutoExpertise` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Dynobil` | ❌ MISSING |
-| `13_Personal_Care` | `Services/IstanbulBarosu` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Legal` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Mediation` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Notary` | ❌ MISSING |
-| `13_Personal_Care` | `Services/NotaryRealEstate` | ❌ MISSING |
-| `13_Personal_Care` | `Services/NotaryVehicle` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Tuvturk` | ❌ MISSING |
 
 </details>
