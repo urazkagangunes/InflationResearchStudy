@@ -1,12 +1,12 @@
 # 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli
-> **Son Kontrol Tarihi:** `2026-10-19` | **Güncellenme Zamanı:** `2026-10-19 02:20:23` | **Genel Başarı:** `7/250` (**%2.8**) | **Toplam Toplanan Ürün:** `12,038`
+> **Son Kontrol Tarihi:** `2026-10-19` | **Güncellenme Zamanı:** `2026-10-19 02:23:02` | **Genel Başarı:** `14/250` (**%5.6**) | **Toplam Toplanan Ürün:** `49,294`
 
 📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
 ## 1. 📈 13 Kategori Günlük Durum Tablosu
 | Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum | Kategori CSV Matrisi |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 2 / 25 | %8.0 | 11,406 satır | 🔴 **Kritik Eksik** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`01_Food`** | 9 / 25 | %36.0 | 48,662 satır | 🔴 **Kritik Eksik** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 5 / 15 | %33.3 | 632 satır | 🔴 **Kritik Eksik** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 0 / 19 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 58 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
@@ -25,7 +25,7 @@
 ## 2. 🗓️ Son 7 Günlük CSV Takip Matrisleri
 Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel içeriğini doğrudan göstermektedir:
 
-<details open><summary><b>📂 01_Food — 7 Günlük CSV Matrisi (2/25 Aktif)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV Dosyası</a></summary>
+<details open><summary><b>📂 01_Food — 7 Günlük CSV Matrisi (9/25 Aktif)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV Dosyası</a></summary>
 
 
 | Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
@@ -40,20 +40,20 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 | `CarrefourSA` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,791) | ✅ (5,794) | ✅ (5,866) | ❌ MISSING |
 | `Gurmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Hakmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (1,190) | ✅ (1,190) | ❌ MISSING |
-| `Hapeloglu` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Hapeloglu` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (6,018) |
 | `HappyCenter` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Ideal` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Kale` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Kale` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (4,091) |
 | `Kim` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Macrocenter` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Marketzade` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Migros` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Mopas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Macrocenter` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (9,062) |
+| `Marketzade` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,832) |
+| `Migros` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (3,168) |
+| `Mopas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,539) |
 | `Onur` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Sariyer` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `SozSanal` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Tarım Kredi Kooperatif` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,860) |
-| `sehzade` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `sehzade` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (6,546) |
 | `sok_market` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
@@ -402,19 +402,12 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 | `01_Food` | `CarrefourSA` | ❌ MISSING |
 | `01_Food` | `Gurmar` | ❌ MISSING |
 | `01_Food` | `Hakmar` | ❌ MISSING |
-| `01_Food` | `Hapeloglu` | ❌ MISSING |
 | `01_Food` | `HappyCenter` | ❌ MISSING |
 | `01_Food` | `Ideal` | ❌ MISSING |
-| `01_Food` | `Kale` | ❌ MISSING |
 | `01_Food` | `Kim` | ❌ MISSING |
-| `01_Food` | `Macrocenter` | ❌ MISSING |
-| `01_Food` | `Marketzade` | ❌ MISSING |
-| `01_Food` | `Migros` | ❌ MISSING |
-| `01_Food` | `Mopas` | ❌ MISSING |
 | `01_Food` | `Onur` | ❌ MISSING |
 | `01_Food` | `Sariyer` | ❌ MISSING |
 | `01_Food` | `SozSanal` | ❌ MISSING |
-| `01_Food` | `sehzade` | ❌ MISSING |
 | `01_Food` | `sok_market` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AlkolFiyatlari` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `BirGun` | ❌ MISSING |
