@@ -5,11 +5,6 @@ on:
     # Run every night at 20:30 UTC (23:30 Istanbul time TSI)
     - cron: '30 20 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI anytime
-  push:
-    branches:
-      - master
-    paths:
-      - 'InflationItems/Datas/**'
 
 jobs:
   audit:
