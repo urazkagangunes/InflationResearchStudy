@@ -267,7 +267,7 @@ def record_audit_results(target_date: str, results: list[dict], checked_at: str)
 def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
     """Reads a category's _daily_status.csv and converts the last `max_days` columns into a visual Markdown table."""
     if not csv_path.exists():
-        return "_Matris dosyası henüz oluşturulmadı._\n"
+        return "_Matrix file not generated yet._\n"
     try:
         with open(csv_path, "r", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f)
@@ -282,7 +282,7 @@ def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
             return ""
 
         lines = []
-        header = "| Scraper / Kaynak | " + " | ".join(f"`{d}`" for d in date_cols) + " |"
+        header = "| Scraper / Source | " + " | ".join(f"`{d}`" for d in date_cols) + " |"
         sep = "| :--- | " + " | ".join(":---:" for _ in date_cols) + " |"
         lines.append(header)
         lines.append(sep)
@@ -320,39 +320,39 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
     overall_pct = (total_success / total_checked * 100) if total_checked > 0 else 0.0
 
     md = []
-    md.append(f"# 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli")
-    md.append(f"> **Son Kontrol Tarihi:** `{target_date}` | **Güncellenme Zamanı:** `{checked_at}` | **Genel Başarı:** `{total_success}/{total_checked}` (**%{overall_pct:.1f}**) | **Toplam Toplanan Ürün:** `{total_rows:,}`\n")
-    md.append(f"📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv) | **Sunucu Raporu:** [`servers_audit_report.md`](./servers/servers_audit_report.md)\n")
+    md.append(f"# 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard")
+    md.append(f"> **Audit Date:** `{target_date}` | **Updated At:** `{checked_at}` | **Overall Success:** `{total_success}/{total_checked}` (**{overall_pct:.1f}%**) | **Total Items Collected:** `{total_rows:,}`\n")
+    md.append(f"📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)\n")
 
     # 1. Overview table
-    md.append("## 1. 📈 13 Kategori Günlük Durum Tablosu")
-    md.append("| Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum | Kategori CSV Matrisi |")
+    md.append("## 1. 📈 13 Categories Daily Status Table")
+    md.append("| Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |")
     md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
 
     for cat in ALL_13_CATEGORIES:
         cat_results = by_category.get(cat, [])
         if not cat_results:
-            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 satır | ⚪ **Henüz Tanımlanmamış** | — |")
+            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |")
             continue
         cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
         cat_rows = sum(r["row_count"] for r in cat_results)
         pct = (cat_success / len(cat_results)) * 100 if cat_results else 0.0
 
         if pct == 100.0:
-            badge = "🟢 **Eksiksiz (%100)**"
+            badge = "🟢 **Complete (100%)**"
         elif pct >= 60.0:
-            badge = "🟡 **Kısmi Başarılı**"
+            badge = "🟡 **Partial Success**"
         else:
-            badge = "🔴 **Kritik Eksik**"
+            badge = "🔴 **Critical Missing**"
 
         csv_link = f"[📄 `{cat}_daily_status.csv`](./categories/{cat}_daily_status.csv)"
-        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | %{pct:.1f} | {cat_rows:,} satır | {badge} | {csv_link} |")
+        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | {pct:.1f}% | {cat_rows:,} rows | {badge} | {csv_link} |")
 
     md.append("\n---\n")
 
     # 2. Embedded 7-Day CSV Matrices per Category
-    md.append("## 2. 🗓️ Son 7 Günlük CSV Takip Matrisleri")
-    md.append("Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel içeriğini doğrudan göstermektedir:\n")
+    md.append("## 2. 🗓️ 7-Day CSV Tracking Matrices")
+    md.append("The tables below directly display the current contents of `categories/*_daily_status.csv` files:\n")
 
     for cat in ALL_13_CATEGORIES:
         cat_results = by_category.get(cat, [])
@@ -361,7 +361,7 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
         cat_csv = CATEGORIES_LOG_DIR / f"{cat}_daily_status.csv"
         cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
         is_open = " open" if cat == "13_Personal_Care" or cat_success > 0 else ""
-        md.append(f"<details{is_open}><summary><b>📂 {cat} — 7 Günlük CSV Matrisi ({cat_success}/{len(cat_results)} Aktif)</b> — <a href='./categories/{cat}_daily_status.csv'>CSV Dosyası</a></summary>\n\n")
+        md.append(f"<details{is_open}><summary><b>📂 {cat} — 7-Day CSV Matrix ({cat_success}/{len(cat_results)} Active)</b> — <a href='./categories/{cat}_daily_status.csv'>CSV File</a></summary>\n\n")
         md.append(render_csv_matrix_as_markdown(cat_csv, max_days=7))
         md.append("\n</details>\n")
 
@@ -370,15 +370,15 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
     # 3. Missing Scrapers list
     missing_results = [r for r in results if r["status"] != "SUCCESS"]
     if missing_results:
-        md.append("<details><summary><b>⚠️ 3. Bugün Verisi Eksik Olan Kaynaklar Listesi (Tıklayın)</b></summary>\n\n")
-        md.append("| Kategori | Scraper / Mağaza | Durum |")
+        md.append("<details><summary><b>⚠️ 3. Sources Missing Data Today (Click to expand)</b></summary>\n\n")
+        md.append("| Category | Scraper / Store | Status |")
         md.append("| :--- | :--- | :---: |")
         for r in sorted(missing_results, key=lambda x: (x["category"], x["relative_dir"])):
             store_name = r["relative_dir"].replace(f"{r['category']}/", "")
             md.append(f"| `{r['category']}` | `{store_name}` | ❌ {r['status']} |")
         md.append("\n</details>\n")
     else:
-        md.append("### 🎉 Tebrikler! Tüm kategorilerde veri toplama eksiksiz tamamlandı.\n")
+        md.append("### 🎉 Congratulations! Data collection is fully complete across all categories.\n")
 
     return "\n".join(md)
 
@@ -404,9 +404,9 @@ def generate_report_text(target_date: str, results: list[dict], checked_at: str)
     for cat in ALL_13_CATEGORIES:
         cat_results = by_category.get(cat, [])
         if not cat_results:
-            lines.append(f"\n[{cat}]  —  0/0 (Henüz Tanımlanmamış)  [0 rows]")
+            lines.append(f"\n[{cat}]  —  0/0 (Not Yet Defined)  [0 rows]")
             lines.append("-" * 80)
-            lines.append("  ⚪ Bu kategori için projede henüz veri klasörü veya scraper eklenmemiş.")
+            lines.append("  ⚪ No data folder or scraper added yet for this category.")
             continue
 
         cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")

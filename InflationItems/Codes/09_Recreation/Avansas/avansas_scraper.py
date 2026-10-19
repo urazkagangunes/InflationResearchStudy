@@ -139,7 +139,7 @@ def convert_price(price_text):
 
 
 def extract_current_price(text):
-  
+
     matches = re.findall(
         r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*TL\s*KDV\s*Dahil",
         text,
@@ -149,7 +149,7 @@ def extract_current_price(text):
     if matches:
         return convert_price(matches[-1])
 
-  
+
     matches = re.findall(
         r"(\d{1,3}(?:\.\d{3})*,\d{2})\s*TL",
         text,
@@ -169,7 +169,7 @@ def normalize_product_url(href):
     absolute_url = urljoin(BASE_URL, href)
     parts = urlsplit(absolute_url)
 
-  
+
     return urlunsplit(
         (
             parts.scheme,
@@ -233,7 +233,7 @@ def get_name_candidates(link):
 
 
 def find_product_container(link):
-    
+
     current = link
 
     for _ in range(8):
@@ -264,7 +264,7 @@ def find_product_container(link):
 
         unique_urls.discard(None)
 
-       
+
         if len(unique_urls) <= 1:
             return current
 
@@ -273,7 +273,7 @@ def find_product_container(link):
 
 
 def extract_total_results(html):
-    
+
     soup = BeautifulSoup(html, "html.parser")
     page_text = soup.get_text(" ", strip=True)
 
@@ -294,7 +294,7 @@ def parse_products(html, sub_category_number):
         "html.parser"
     )
 
-    
+
 
     start_text = soup.find(
         string=re.compile(
@@ -313,7 +313,7 @@ def parse_products(html, sub_category_number):
 
     for element in start_text.next_elements:
 
-      
+
         if isinstance(element, str):
             clean_text = " ".join(
                 element.split()
@@ -527,7 +527,7 @@ def scrape_category(
             )
             break
 
-     
+
         if new_count == 0:
             logger.info(
                 "%s: repeated page detected, stopping.",
@@ -650,7 +650,6 @@ def main():
                 "_product_url"
             ]
 
-           
             if product_url in global_seen_urls:
                 continue
 
