@@ -332,7 +332,7 @@ def save_csv(level, records):
     out_dir = find_education_dir() / settings["folder"]
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = settings["filename"].removesuffix(".csv")
-    path = out_dir / f"{stem}_{date.today():%d-%m-%Y}.csv"     # e.g. preschool_prices_19-10-2026.csv
+    path = out_dir / f"{stem}_{date.today():%Y-%m-%d}.csv"     # e.g. preschool_prices_2026-10-19.csv
     df.to_csv(path, index=False, encoding="utf-8-sig")
     print(f"Saved {len(df)} rows to {path}")
 
