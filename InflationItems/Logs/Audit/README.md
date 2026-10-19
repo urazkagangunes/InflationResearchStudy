@@ -1,34 +1,34 @@
-# 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli
-> **Son Kontrol Tarihi:** `2026-10-19` | **Güncellenme Zamanı:** `2026-10-19 02:23:02` | **Genel Başarı:** `14/250` (**%5.6**) | **Toplam Toplanan Ürün:** `49,294`
+# 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
+> **Audit Date:** `2026-10-19` | **Updated At:** `2026-10-19 10:00:27` | **Overall Success:** `14/250` (**5.6%**) | **Total Items Collected:** `49,294`
 
-📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv)
+📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
-## 1. 📈 13 Kategori Günlük Durum Tablosu
-| Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum | Kategori CSV Matrisi |
+## 1. 📈 13 Categories Daily Status Table
+| Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 9 / 25 | %36.0 | 48,662 satır | 🔴 **Kritik Eksik** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
-| **`02_Alcohol_Tobacco`** | 5 / 15 | %33.3 | 632 satır | 🔴 **Kritik Eksik** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
-| **`03_Clothing`** | 0 / 19 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
-| **`04_Housing`** | 0 / 58 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 0 / 31 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
-| **`06_Health`** | 0 / 10 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
-| **`07_Transport`** | 0 / 18 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
-| **`08_Communication`** | 0 / 32 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
-| **`09_Recreation`** | 0 / 3 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
-| **`10_Education`** | 0 / 3 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
-| **`11_Restaurants`** | 0 / 4 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
-| **`12_Insurance`** | 0 / 0 | — | 0 satır | ⚪ **Henüz Tanımlanmamış** | — |
-| **`13_Personal_Care`** | 0 / 32 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
+| **`01_Food`** | 9 / 25 | 36.0% | 48,662 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`02_Alcohol_Tobacco`** | 5 / 15 | 33.3% | 632 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
+| **`03_Clothing`** | 0 / 19 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
+| **`04_Housing`** | 0 / 58 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
+| **`05_Furnishings`** | 0 / 31 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`06_Health`** | 0 / 10 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
+| **`07_Transport`** | 0 / 18 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
+| **`08_Communication`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
+| **`09_Recreation`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
+| **`10_Education`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
+| **`11_Restaurants`** | 0 / 4 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
+| **`12_Insurance`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |
+| **`13_Personal_Care`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
 
-## 2. 🗓️ Son 7 Günlük CSV Takip Matrisleri
-Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel içeriğini doğrudan göstermektedir:
+## 2. 🗓️ 7-Day CSV Tracking Matrices
+The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
-<details open><summary><b>📂 01_Food — 7 Günlük CSV Matrisi (9/25 Aktif)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV Dosyası</a></summary>
+<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (9/25 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `01_Food` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `A101` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (8,546) |
@@ -59,10 +59,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details open><summary><b>📂 02_Alcohol_Tobacco — 7 Günlük CSV Matrisi (5/15 Aktif)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV Dosyası</a></summary>
+<details open><summary><b>📂 02_Alcohol_Tobacco — 7-Day CSV Matrix (5/15 Active)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `AlkolFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (333) | ✅ (333) | ✅ (333) | ❌ MISSING |
 | `AntalyaHurses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (55) | ✅ (55) | ✅ (55) | ✅ (55) |
@@ -83,10 +83,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 03_Clothing — 7 Günlük CSV Matrisi (0/19 Aktif)</b> — <a href='./categories/03_Clothing_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 03_Clothing — 7-Day CSV Matrix (0/19 Active)</b> — <a href='./categories/03_Clothing_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Altınyıldız` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Avva` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -111,10 +111,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 04_Housing — 7 Günlük CSV Matrisi (0/58 Aktif)</b> — <a href='./categories/04_Housing_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 04_Housing — 7-Day CSV Matrix (0/58 Active)</b> — <a href='./categories/04_Housing_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `04_Housing` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Adana` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -178,10 +178,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 05_Furnishings — 7 Günlük CSV Matrisi (0/31 Aktif)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (0/31 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,536) | ✅ (12,536) | ❌ MISSING | ✅ (12,536) | ✅ (12,536) | ✅ (12,536) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/Bauhaus` | ✅ (29,714) | ✅ (30,127) | ❌ MISSING | ✅ (29,862) | ✅ (30,108) | ✅ (29,791) | ❌ MISSING |
@@ -219,10 +219,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 06_Health — 7 Günlük CSV Matrisi (0/10 Aktif)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 06_Health — 7-Day CSV Matrix (0/10 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `0613102_Contact_Lenses/LensMarket` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (24) | ✅ (24) | ✅ (24) | ❌ MISSING |
 | `0613102_Contact_Lenses/LensOptik` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (11) | ✅ (11) | ✅ (11) | ❌ MISSING |
@@ -238,10 +238,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 07_Transport — 7 Günlük CSV Matrisi (0/18 Aktif)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 07_Transport — 7-Day CSV Matrix (0/18 Active)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `PublicTransportation/Boat` | ✅ (131) | ✅ (131) | ✅ (131) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `PublicTransportation/Ferry` | ✅ (46) | ✅ (46) | ✅ (46) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -265,10 +265,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 08_Communication — 7 Günlük CSV Matrisi (0/32 Aktif)</b> — <a href='./categories/08_Communication_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 08_Communication — 7-Day CSV Matrix (0/32 Active)</b> — <a href='./categories/08_Communication_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `AmazonPrime` | ✅ (1) | ✅ (1) | ✅ (1) | ✅ (1) | ✅ (1) | ✅ (1) | ❌ MISSING |
 | `Apple` | ✅ (533) | ✅ (533) | ✅ (541) | ✅ (541) | ✅ (541) | ✅ (541) | ❌ MISSING |
@@ -307,10 +307,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 09_Recreation — 7 Günlük CSV Matrisi (0/3 Aktif)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 09_Recreation — 7-Day CSV Matrix (0/3 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Avansas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (510) | ❌ MISSING |
 | `Kitapyurdu/Kitapyurdu` | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) | ❌ MISSING | ❌ MISSING |
@@ -319,10 +319,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 10_Education — 7 Günlük CSV Matrisi (0/3 Aktif)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 10_Education — 7-Day CSV Matrix (0/3 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Kolejo` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (785) | ❌ MISSING |
 | `Open_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (116) | ✅ (116) | ❌ MISSING |
@@ -331,10 +331,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 11_Restaurants — 7 Günlük CSV Matrisi (0/4 Aktif)</b> — <a href='./categories/11_Restaurants_daily_status.csv'>CSV Dosyası</a></summary>
+<details><summary><b>📂 11_Restaurants — 7-Day CSV Matrix (0/4 Active)</b> — <a href='./categories/11_Restaurants_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `RestaurantMealPricesVenueHallRentalFees` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `TravelTourism/HajjUmrah` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -344,10 +344,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details open><summary><b>📂 13_Personal_Care — 7 Günlük CSV Matrisi (0/32 Aktif)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV Dosyası</a></summary>
+<details open><summary><b>📂 13_Personal_Care — 7-Day CSV Matrix (0/32 Active)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV File</a></summary>
 
 
-| Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
+| Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Cosmetics/Avon` | ✅ (488) | ✅ (487) | ✅ (488) | ✅ (481) | ✅ (478) | ✅ (483) | ❌ MISSING |
 | `Cosmetics/BeymenBeauty` | ✅ (18,579) | ✅ (18,667) | ✅ (18,790) | ✅ (18,850) | ✅ (37,810) | ✅ (18,833) | ❌ MISSING |
@@ -388,10 +388,10 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 ---
 
-<details><summary><b>⚠️ 3. Bugün Verisi Eksik Olan Kaynaklar Listesi (Tıklayın)</b></summary>
+<details><summary><b>⚠️ 3. Sources Missing Data Today (Click to expand)</b></summary>
 
 
-| Kategori | Scraper / Mağaza | Durum |
+| Category | Scraper / Store | Status |
 | :--- | :--- | :---: |
 | `01_Food` | `01_Food` | ❌ MISSING |
 | `01_Food` | `Arden` | ❌ MISSING |
