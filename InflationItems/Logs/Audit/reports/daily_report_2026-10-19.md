@@ -1,5 +1,5 @@
 # 📊 TÜİK Enflasyon Veri Toplama — Günlük Kontrol & CSV Matris Paneli
-> **Son Kontrol Tarihi:** `2026-10-19` | **Güncellenme Zamanı:** `2026-10-19 00:01:31` | **Genel Başarı:** `2/250` (**%0.8**) | **Toplam Toplanan Ürün:** `11,406`
+> **Son Kontrol Tarihi:** `2026-10-19` | **Güncellenme Zamanı:** `2026-10-19 02:20:23` | **Genel Başarı:** `7/250` (**%2.8**) | **Toplam Toplanan Ürün:** `12,038`
 
 📁 **Ana CSV Matrisi:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Denetim Geçmişi:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -7,7 +7,7 @@
 | Kategori | Başarılı / Toplam | Oran | Toplanan Veri | Durum | Kategori CSV Matrisi |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`01_Food`** | 2 / 25 | %8.0 | 11,406 satır | 🔴 **Kritik Eksik** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
-| **`02_Alcohol_Tobacco`** | 0 / 15 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
+| **`02_Alcohol_Tobacco`** | 5 / 15 | %33.3 | 632 satır | 🔴 **Kritik Eksik** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 0 / 19 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 58 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
 | **`05_Furnishings`** | 0 / 31 | %0.0 | 0 satır | 🔴 **Kritik Eksik** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
@@ -59,24 +59,24 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 
 </details>
 
-<details><summary><b>📂 02_Alcohol_Tobacco — 7 Günlük CSV Matrisi (0/15 Aktif)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV Dosyası</a></summary>
+<details open><summary><b>📂 02_Alcohol_Tobacco — 7 Günlük CSV Matrisi (5/15 Aktif)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV Dosyası</a></summary>
 
 
 | Scraper / Kaynak | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `AlkolFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (333) | ✅ (333) | ✅ (333) | ❌ MISSING |
-| `AntalyaHurses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (55) | ✅ (55) | ✅ (55) | ❌ MISSING |
-| `AydinHavadisleri` | ❌ MISSING | ❌ MISSING | ✅ (322) | ✅ (322) | ✅ (322) | ✅ (322) | ❌ MISSING |
+| `AntalyaHurses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (55) | ✅ (55) | ✅ (55) | ✅ (55) |
+| `AydinHavadisleri` | ❌ MISSING | ❌ MISSING | ✅ (322) | ✅ (322) | ✅ (322) | ✅ (322) | ✅ (322) |
 | `BirGun` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (14) | ✅ (624) | ✅ (624) | ❌ MISSING |
 | `Butikicki` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (97) | ✅ (97) | ❌ MISSING |
 | `EnUcuzFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (20) | ✅ (20) | ❌ MISSING |
 | `HaberGazetesi` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (87) | ✅ (87) | ❌ MISSING |
-| `Karekod` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (80) | ✅ (80) | ✅ (80) | ❌ MISSING |
+| `Karekod` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (80) | ✅ (80) | ✅ (80) | ✅ (80) |
 | `KarekodMigros` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (749) | ✅ (749) | ✅ (749) | ❌ MISSING |
 | `KarekodSigara` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (142) | ✅ (142) | ✅ (142) | ❌ MISSING |
 | `MilliGazete` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (104) | ✅ (104) | ✅ (104) | ❌ MISSING |
-| `PiyasaDetay` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (118) | ✅ (118) | ✅ (118) | ❌ MISSING |
-| `RizeTakip` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (57) | ✅ (57) | ✅ (57) | ❌ MISSING |
+| `PiyasaDetay` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (118) | ✅ (118) | ✅ (118) | ✅ (118) |
+| `RizeTakip` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (57) | ✅ (57) | ✅ (57) | ✅ (57) |
 | `TekelList` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (922) | ✅ (922) | ✅ (922) | ❌ MISSING |
 | `WOWTURKEY` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (52) | ✅ (52) | ❌ MISSING |
 
@@ -417,18 +417,13 @@ Aşağıdaki tablolar `categories/*_daily_status.csv` dosyalarının güncel iç
 | `01_Food` | `sehzade` | ❌ MISSING |
 | `01_Food` | `sok_market` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AlkolFiyatlari` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `AntalyaHurses` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `AydinHavadisleri` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `BirGun` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `Butikicki` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `EnUcuzFiyatlari` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `HaberGazetesi` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `Karekod` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `KarekodMigros` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `KarekodSigara` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `MilliGazete` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `PiyasaDetay` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `RizeTakip` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `TekelList` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `WOWTURKEY` | ❌ MISSING |
 | `03_Clothing` | `Altınyıldız` | ❌ MISSING |
