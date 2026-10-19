@@ -1,23 +1,23 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-10-19` | **Updated At:** `2026-10-19 10:48:00` | **Overall Success:** `48/250` (**19.2%**) | **Total Items Collected:** `144,791`
+> **Audit Date:** `2026-10-19` | **Updated At:** `2026-10-19 23:55:47` | **Overall Success:** `107/272` (**39.3%**) | **Total Items Collected:** `336,203`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
 ## 1. 📈 13 Categories Daily Status Table
 | Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 9 / 25 | 36.0% | 48,662 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
-| **`02_Alcohol_Tobacco`** | 5 / 15 | 33.3% | 632 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
+| **`01_Food`** | 11 / 25 | 44.0% | 53,364 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`02_Alcohol_Tobacco`** | 15 / 15 | 100.0% | 3,762 rows | 🟢 **Complete (100%)** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 0 / 19 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 58 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 0 / 31 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
-| **`06_Health`** | 0 / 10 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
-| **`07_Transport`** | 0 / 18 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
+| **`05_Furnishings`** | 30 / 31 | 96.8% | 175,629 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`06_Health`** | 1 / 11 | 9.1% | 5,705 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
+| **`07_Transport`** | 9 / 18 | 50.0% | 584 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
-| **`09_Recreation`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
-| **`10_Education`** | 2 / 3 | 66.7% | 2,422 rows | 🟡 **Partial Success** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
-| **`11_Restaurants`** | 0 / 4 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
-| **`12_Insurance`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |
+| **`09_Recreation`** | 2 / 3 | 66.7% | 886 rows | 🟡 **Partial Success** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
+| **`10_Education`** | 5 / 5 | 100.0% | 3,168 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
+| **`11_Restaurants`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
+| **`12_Insurance`** | 2 / 2 | 100.0% | 30 rows | 🟢 **Complete (100%)** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
 | **`13_Personal_Care`** | 32 / 32 | 100.0% | 93,075 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
@@ -25,7 +25,7 @@
 ## 2. 🗓️ 7-Day CSV Tracking Matrices
 The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
-<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (9/25 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (11/25 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
@@ -37,9 +37,9 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Baskent` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `BizimMarket` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Cagri` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `CarrefourSA` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,791) | ✅ (5,794) | ✅ (5,866) | ❌ MISSING |
+| `CarrefourSA` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,791) | ✅ (5,794) | ✅ (5,866) | ✅ (3,533) |
 | `Gurmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Hakmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (1,190) | ✅ (1,190) | ❌ MISSING |
+| `Hakmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (1,190) | ✅ (1,190) | ✅ (1,169) |
 | `Hapeloglu` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (6,018) |
 | `HappyCenter` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Ideal` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -59,26 +59,26 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 02_Alcohol_Tobacco — 7-Day CSV Matrix (5/15 Active)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 02_Alcohol_Tobacco — 7-Day CSV Matrix (15/15 Active)</b> — <a href='./categories/02_Alcohol_Tobacco_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `AlkolFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (333) | ✅ (333) | ✅ (333) | ❌ MISSING |
+| `AlkolFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (333) | ✅ (333) | ✅ (333) | ✅ (333) |
 | `AntalyaHurses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (55) | ✅ (55) | ✅ (55) | ✅ (55) |
 | `AydinHavadisleri` | ❌ MISSING | ❌ MISSING | ✅ (322) | ✅ (322) | ✅ (322) | ✅ (322) | ✅ (322) |
-| `BirGun` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (14) | ✅ (624) | ✅ (624) | ❌ MISSING |
-| `Butikicki` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (97) | ✅ (97) | ❌ MISSING |
-| `EnUcuzFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (20) | ✅ (20) | ❌ MISSING |
-| `HaberGazetesi` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (87) | ✅ (87) | ❌ MISSING |
+| `BirGun` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (14) | ✅ (624) | ✅ (624) | ✅ (624) |
+| `Butikicki` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (97) | ✅ (97) | ✅ (97) |
+| `EnUcuzFiyatlari` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (20) | ✅ (20) | ✅ (20) |
+| `HaberGazetesi` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (87) | ✅ (87) | ✅ (87) |
 | `Karekod` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (80) | ✅ (80) | ✅ (80) | ✅ (80) |
-| `KarekodMigros` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (749) | ✅ (749) | ✅ (749) | ❌ MISSING |
-| `KarekodSigara` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (142) | ✅ (142) | ✅ (142) | ❌ MISSING |
-| `MilliGazete` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (104) | ✅ (104) | ✅ (104) | ❌ MISSING |
+| `KarekodMigros` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (749) | ✅ (749) | ✅ (749) | ✅ (749) |
+| `KarekodSigara` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (142) | ✅ (142) | ✅ (142) | ✅ (142) |
+| `MilliGazete` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (104) | ✅ (104) | ✅ (104) | ✅ (104) |
 | `PiyasaDetay` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (118) | ✅ (118) | ✅ (118) | ✅ (118) |
 | `RizeTakip` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (57) | ✅ (57) | ✅ (57) | ✅ (57) |
-| `TekelList` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (922) | ✅ (922) | ✅ (922) | ❌ MISSING |
-| `WOWTURKEY` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (52) | ✅ (52) | ❌ MISSING |
+| `TekelList` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (922) | ✅ (922) | ✅ (922) | ✅ (922) |
+| `WOWTURKEY` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (52) | ✅ (52) | ✅ (52) |
 
 
 </details>
@@ -178,48 +178,48 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (0/31 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (30/31 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,536) | ✅ (12,536) | ❌ MISSING | ✅ (12,536) | ✅ (12,536) | ✅ (12,536) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (29,714) | ✅ (30,127) | ❌ MISSING | ✅ (29,862) | ✅ (30,108) | ✅ (29,791) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Ereyon` | ✅ (1,339) | ✅ (1,334) | ✅ (1,339) | ✅ (1,355) | ✅ (1,410) | ✅ (1,410) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,300) | ✅ (1,300) | ✅ (1,302) | ✅ (1,304) | ✅ (1,308) | ✅ (1,308) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Hausmart` | ✅ (293) | ✅ (293) | ✅ (274) | ✅ (273) | ✅ (260) | ✅ (259) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Koctas` | ✅ (6,491) | ✅ (4,346) | ✅ (5,985) | ✅ (6,157) | ✅ (6,369) | ✅ (6,438) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,536) | ✅ (12,536) | ❌ MISSING | ✅ (12,536) | ✅ (12,536) | ✅ (12,536) | ✅ (12,536) |
+| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (29,714) | ✅ (30,127) | ❌ MISSING | ✅ (29,862) | ✅ (30,108) | ✅ (29,791) | ✅ (29,922) |
+| `ConstructionSuppliesMarkets/Ereyon` | ✅ (1,339) | ✅ (1,334) | ✅ (1,339) | ✅ (1,355) | ✅ (1,410) | ✅ (1,410) | ✅ (1,409) |
+| `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) |
+| `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,300) | ✅ (1,300) | ✅ (1,302) | ✅ (1,304) | ✅ (1,308) | ✅ (1,308) | ✅ (1,310) |
+| `ConstructionSuppliesMarkets/Hausmart` | ✅ (293) | ✅ (293) | ✅ (274) | ✅ (273) | ✅ (260) | ✅ (259) | ✅ (253) |
+| `ConstructionSuppliesMarkets/Koctas` | ✅ (6,491) | ✅ (4,346) | ✅ (5,985) | ✅ (6,157) | ✅ (6,369) | ✅ (6,438) | ✅ (6,423) |
 | `ConstructionSuppliesMarkets/Koçtaş` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `ConstructionSuppliesMarkets/LoyaMakina` | ✅ (1,618) | ✅ (1,618) | ❌ MISSING | ✅ (1,618) | ✅ (1,618) | ✅ (1,618) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Nalburadam` | ✅ (2,551) | ✅ (2,556) | ✅ (2,533) | ✅ (2,547) | ✅ (2,324) | ✅ (2,324) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Nalburcuk` | ✅ (19,105) | ✅ (19,082) | ✅ (19,084) | ✅ (19,074) | ✅ (19,062) | ✅ (19,062) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/LoyaMakina` | ✅ (1,618) | ✅ (1,618) | ❌ MISSING | ✅ (1,618) | ✅ (1,618) | ✅ (1,618) | ✅ (1,618) |
+| `ConstructionSuppliesMarkets/Nalburadam` | ✅ (2,551) | ✅ (2,556) | ✅ (2,533) | ✅ (2,547) | ✅ (2,324) | ✅ (2,324) | ✅ (2,323) |
+| `ConstructionSuppliesMarkets/Nalburcuk` | ✅ (19,105) | ✅ (19,082) | ✅ (19,084) | ✅ (19,074) | ✅ (19,062) | ✅ (19,062) | ✅ (19,049) |
 | `ConstructionSuppliesMarkets/Nalburdayim` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Nalburtek` | ✅ (5,140) | ✅ (5,138) | ❌ MISSING | ✅ (5,138) | ✅ (5,138) | ✅ (5,138) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/SanatYapiOnline` | ✅ (1,092) | ✅ (1,103) | ✅ (1,115) | ✅ (1,115) | ✅ (1,147) | ✅ (1,147) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/TasciYapiMarket` | ✅ (1,502) | ✅ (1,502) | ❌ MISSING | ✅ (1,502) | ✅ (1,502) | ✅ (1,502) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Yapıyoz` | ✅ (627) | ✅ (630) | ❌ MISSING | ✅ (631) | ✅ (636) | ✅ (636) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/yapimaks` | ✅ (8,326) | ✅ (8,324) | ❌ MISSING | ✅ (8,324) | ✅ (8,322) | ✅ (8,320) | ❌ MISSING |
-| `HomeGoods/Armut` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `HomeGoods/Bellona` | ✅ (1,394) | ✅ (1,409) | ✅ (1,410) | ✅ (1,415) | ✅ (1,415) | ✅ (1,415) | ❌ MISSING |
-| `HomeGoods/Chakra` | ✅ (1,617) | ✅ (1,581) | ✅ (1,573) | ✅ (1,558) | ✅ (1,513) | ✅ (1,496) | ❌ MISSING |
-| `HomeGoods/EnglishHome` | ✅ (4,391) | ✅ (4,220) | ✅ (4,174) | ✅ (4,377) | ✅ (4,513) | ✅ (4,423) | ❌ MISSING |
-| `HomeGoods/Ikea` | ✅ (19,928) | ✅ (20,158) | ✅ (20,158) | ✅ (20,148) | ✅ (20,146) | ✅ (20,146) | ❌ MISSING |
-| `HomeGoods/Istikbal` | ✅ (1,266) | ✅ (1,268) | ✅ (1,270) | ✅ (1,271) | ✅ (1,271) | ✅ (1,271) | ❌ MISSING |
-| `HomeGoods/Karaca` | ✅ (20,936) | ✅ (20,951) | ✅ (20,924) | ✅ (20,816) | ✅ (20,915) | ✅ (20,861) | ❌ MISSING |
-| `HomeGoods/LCW Home` | ✅ (1,894) | ✅ (1,863) | ✅ (1,883) | ✅ (1,827) | ✅ (1,868) | ✅ (1,932) | ❌ MISSING |
-| `HomeGoods/MadameCoco` | ✅ (3,986) | ✅ (4,042) | ✅ (4,065) | ✅ (4,029) | ✅ (4,030) | ✅ (4,004) | ❌ MISSING |
-| `HomeGoods/MediaMarkt` | ✅ (542) | ✅ (536) | ✅ (529) | ✅ (517) | ✅ (525) | ✅ (525) | ❌ MISSING |
-| `HomeGoods/OnlineKombi` | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ❌ MISSING |
-| `HomeGoods/Tchibo` | ✅ (505) | ✅ (488) | ✅ (486) | ✅ (480) | ✅ (462) | ✅ (461) | ❌ MISSING |
-| `HomeGoods/Vestel` | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ❌ MISSING |
-| `HomeGoods/Vivense` | ✅ (23,650) | ✅ (23,790) | ✅ (23,566) | ✅ (23,566) | ✅ (23,726) | ✅ (24,446) | ❌ MISSING |
-| `HomeGoods/jysk` | ✅ (3,591) | ✅ (3,587) | ✅ (3,580) | ✅ (3,582) | ✅ (3,576) | ✅ (3,576) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/Nalburtek` | ✅ (5,140) | ✅ (5,138) | ❌ MISSING | ✅ (5,138) | ✅ (5,138) | ✅ (5,138) | ✅ (5,140) |
+| `ConstructionSuppliesMarkets/SanatYapiOnline` | ✅ (1,092) | ✅ (1,103) | ✅ (1,115) | ✅ (1,115) | ✅ (1,147) | ✅ (1,147) | ✅ (1,147) |
+| `ConstructionSuppliesMarkets/TasciYapiMarket` | ✅ (1,502) | ✅ (1,502) | ❌ MISSING | ✅ (1,502) | ✅ (1,502) | ✅ (1,502) | ✅ (1,496) |
+| `ConstructionSuppliesMarkets/Yapıyoz` | ✅ (627) | ✅ (630) | ❌ MISSING | ✅ (631) | ✅ (636) | ✅ (636) | ✅ (638) |
+| `ConstructionSuppliesMarkets/yapimaks` | ✅ (8,326) | ✅ (8,324) | ❌ MISSING | ✅ (8,324) | ✅ (8,322) | ✅ (8,320) | ✅ (8,316) |
+| `HomeGoods/Armut` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `HomeGoods/Bellona` | ✅ (1,394) | ✅ (1,409) | ✅ (1,410) | ✅ (1,415) | ✅ (1,415) | ✅ (1,415) | ✅ (1,415) |
+| `HomeGoods/Chakra` | ✅ (1,617) | ✅ (1,581) | ✅ (1,573) | ✅ (1,558) | ✅ (1,513) | ✅ (1,496) | ✅ (1,465) |
+| `HomeGoods/EnglishHome` | ✅ (4,391) | ✅ (4,220) | ✅ (4,174) | ✅ (4,377) | ✅ (4,513) | ✅ (4,423) | ✅ (4,358) |
+| `HomeGoods/Ikea` | ✅ (19,928) | ✅ (20,158) | ✅ (20,158) | ✅ (20,148) | ✅ (20,146) | ✅ (20,146) | ✅ (20,146) |
+| `HomeGoods/Istikbal` | ✅ (1,266) | ✅ (1,268) | ✅ (1,270) | ✅ (1,271) | ✅ (1,271) | ✅ (1,271) | ✅ (1,271) |
+| `HomeGoods/Karaca` | ✅ (20,936) | ✅ (20,951) | ✅ (20,924) | ✅ (20,816) | ✅ (20,915) | ✅ (20,861) | ✅ (20,722) |
+| `HomeGoods/LCW Home` | ✅ (1,894) | ✅ (1,863) | ✅ (1,883) | ✅ (1,827) | ✅ (1,868) | ✅ (1,932) | ✅ (1,839) |
+| `HomeGoods/MadameCoco` | ✅ (3,986) | ✅ (4,042) | ✅ (4,065) | ✅ (4,029) | ✅ (4,030) | ✅ (4,004) | ✅ (3,899) |
+| `HomeGoods/MediaMarkt` | ✅ (542) | ✅ (536) | ✅ (529) | ✅ (517) | ✅ (525) | ✅ (525) | ✅ (521) |
+| `HomeGoods/OnlineKombi` | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) | ✅ (85) |
+| `HomeGoods/Tchibo` | ✅ (505) | ✅ (488) | ✅ (486) | ✅ (480) | ✅ (462) | ✅ (461) | ✅ (456) |
+| `HomeGoods/Vestel` | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) | ✅ (254) |
+| `HomeGoods/Vivense` | ✅ (23,650) | ✅ (23,790) | ✅ (23,566) | ✅ (23,566) | ✅ (23,726) | ✅ (24,446) | ✅ (23,727) |
+| `HomeGoods/jysk` | ✅ (3,591) | ✅ (3,587) | ✅ (3,580) | ✅ (3,582) | ✅ (3,576) | ✅ (3,576) | ✅ (3,577) |
 
 
 </details>
 
-<details><summary><b>📂 06_Health — 7-Day CSV Matrix (0/10 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 06_Health — 7-Day CSV Matrix (1/11 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
@@ -234,11 +234,12 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Medicine&Glasses&Lenses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Medicine_Glasses_Lenses` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Physical_Therapy` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Selcukecza` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,705) |
 
 
 </details>
 
-<details><summary><b>📂 07_Transport — 7-Day CSV Matrix (0/18 Active)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 07_Transport — 7-Day CSV Matrix (9/18 Active)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
@@ -251,15 +252,15 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `PublicTransportation/Taxi` | ✅ (19) | ✅ (19) | ✅ (19) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `PublicTransportation/Taxi/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `PublicTransportation/Train/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `motor_bicyle_car/Decathlon` | ❌ MISSING | ❌ MISSING | ✅ (87) | ✅ (90) | ✅ (90) | ✅ (90) | ❌ MISSING |
-| `motor_bicyle_car/Euromaster` | ❌ MISSING | ❌ MISSING | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (90) | ❌ MISSING |
-| `motor_bicyle_car/Honda` | ❌ MISSING | ❌ MISSING | ✅ (44) | ✅ (44) | ✅ (44) | ✅ (44) | ❌ MISSING |
-| `motor_bicyle_car/Hyundai` | ❌ MISSING | ❌ MISSING | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) | ❌ MISSING |
-| `motor_bicyle_car/Lastikcim` | ❌ MISSING | ❌ MISSING | ✅ (37) | ✅ (37) | ✅ (37) | ✅ (37) | ❌ MISSING |
-| `motor_bicyle_car/Mondial` | ❌ MISSING | ❌ MISSING | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) | ❌ MISSING |
-| `motor_bicyle_car/Renault` | ❌ MISSING | ❌ MISSING | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) | ❌ MISSING |
-| `motor_bicyle_car/Salcano` | ❌ MISSING | ❌ MISSING | ✅ (194) | ✅ (194) | ✅ (194) | ✅ (194) | ❌ MISSING |
-| `motor_bicyle_car/Toyota` | ❌ MISSING | ❌ MISSING | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) | ❌ MISSING |
+| `motor_bicyle_car/Decathlon` | ❌ MISSING | ❌ MISSING | ✅ (87) | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (90) |
+| `motor_bicyle_car/Euromaster` | ❌ MISSING | ❌ MISSING | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (90) |
+| `motor_bicyle_car/Honda` | ❌ MISSING | ❌ MISSING | ✅ (44) | ✅ (44) | ✅ (44) | ✅ (44) | ✅ (44) |
+| `motor_bicyle_car/Hyundai` | ❌ MISSING | ❌ MISSING | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) |
+| `motor_bicyle_car/Lastikcim` | ❌ MISSING | ❌ MISSING | ✅ (37) | ✅ (37) | ✅ (37) | ✅ (37) | ✅ (37) |
+| `motor_bicyle_car/Mondial` | ❌ MISSING | ❌ MISSING | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) |
+| `motor_bicyle_car/Renault` | ❌ MISSING | ❌ MISSING | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) |
+| `motor_bicyle_car/Salcano` | ❌ MISSING | ❌ MISSING | ✅ (194) | ✅ (194) | ✅ (194) | ✅ (194) | ✅ (194) |
+| `motor_bicyle_car/Toyota` | ❌ MISSING | ❌ MISSING | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) | ✅ (23) |
 | `motor_bicyle_car/akakce_scraper` | ✅ (64) | ✅ (64) | ✅ (64) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
@@ -307,39 +308,69 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 09_Recreation — 7-Day CSV Matrix (0/3 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 09_Recreation — 7-Day CSV Matrix (2/3 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Avansas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (510) | ❌ MISSING |
-| `Kitapyurdu/Kitapyurdu` | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) | ❌ MISSING | ❌ MISSING |
+| `Avansas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (510) | ✅ (509) |
+| `Kitapyurdu/Kitapyurdu` | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) |
 | `Nezih` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
 </details>
 
-<details open><summary><b>📂 10_Education — 7-Day CSV Matrix (2/3 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 10_Education — 7-Day CSV Matrix (5/5 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Kolejo` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (785) | ❌ MISSING |
+| `Kolejo` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (785) | ✅ (399) |
 | `Open_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (116) | ✅ (116) | ✅ (116) |
+| `Preschool_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (96) |
+| `Primary_Education` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (251) |
 | `Private_University` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) |
 
 
 </details>
 
-<details><summary><b>📂 11_Restaurants — 7-Day CSV Matrix (0/4 Active)</b> — <a href='./categories/11_Restaurants_daily_status.csv'>CSV File</a></summary>
+<details><summary><b>📂 11_Restaurants — 7-Day CSV Matrix (0/21 Active)</b> — <a href='./categories/11_Restaurants_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-13` | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `RestaurantMealPricesVenueHallRentalFees` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Accommodation/Accommodation/Dormitories/Private dormitory` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Accommodation/Accommodation/Dormitories/Public dormitory` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Accommodation/Accommodation/Hotels/Hotel` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Alcoholic beverages` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Ayran` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Breakfast` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Cold beverages` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Desserts` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Hot beverages` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Hot meals` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Kebabs` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Pide` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Sandwiches` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Soups` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Hamburger` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Pizza` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Çiğ köfte` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `TravelTourism/HajjUmrah` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `TravelTourism/HolidayPackages` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `TravelTourism/Hotels` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+
+
+</details>
+
+<details open><summary><b>📂 12_Insurance — 7-Day CSV Matrix (2/2 Active)</b> — <a href='./categories/12_Insurance_daily_status.csv'>CSV File</a></summary>
+
+
+| Scraper / Source | `2026-10-19` |
+| :--- | :---: |
+| `Banking/GarantiBBVA` | ✅ (12) |
+| `Banking/IsBank` | ✅ (18) |
 
 
 </details>
@@ -399,9 +430,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `01_Food` | `Baskent` | ❌ MISSING |
 | `01_Food` | `BizimMarket` | ❌ MISSING |
 | `01_Food` | `Cagri` | ❌ MISSING |
-| `01_Food` | `CarrefourSA` | ❌ MISSING |
 | `01_Food` | `Gurmar` | ❌ MISSING |
-| `01_Food` | `Hakmar` | ❌ MISSING |
 | `01_Food` | `HappyCenter` | ❌ MISSING |
 | `01_Food` | `Ideal` | ❌ MISSING |
 | `01_Food` | `Kim` | ❌ MISSING |
@@ -409,16 +438,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `01_Food` | `Sariyer` | ❌ MISSING |
 | `01_Food` | `SozSanal` | ❌ MISSING |
 | `01_Food` | `sok_market` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `AlkolFiyatlari` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `BirGun` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `Butikicki` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `EnUcuzFiyatlari` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `HaberGazetesi` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `KarekodMigros` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `KarekodSigara` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `MilliGazete` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `TekelList` | ❌ MISSING |
-| `02_Alcohol_Tobacco` | `WOWTURKEY` | ❌ MISSING |
 | `03_Clothing` | `Altınyıldız` | ❌ MISSING |
 | `03_Clothing` | `Avva` | ❌ MISSING |
 | `03_Clothing` | `Bershka/InflationData` | ❌ MISSING |
@@ -496,37 +515,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Çankırı` | ❌ MISSING |
 | `04_Housing` | `Çorum` | ❌ MISSING |
 | `04_Housing` | `Şırnak` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Ereyon` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/FiltasYapi` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/HanCivata` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Hausmart` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Koctas` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/LoyaMakina` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburadam` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburcuk` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburdayim` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburtek` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/SanatYapiOnline` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/TasciYapiMarket` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Yapıyoz` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/yapimaks` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Armut` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Bellona` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Chakra` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/EnglishHome` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Ikea` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Istikbal` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Karaca` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/LCW Home` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/MadameCoco` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/MediaMarkt` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/OnlineKombi` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Tchibo` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Vestel` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/Vivense` | ❌ MISSING |
-| `05_Furnishings` | `HomeGoods/jysk` | ❌ MISSING |
 | `06_Health` | `0613102_Contact_Lenses/LensMarket` | ❌ MISSING |
 | `06_Health` | `0613102_Contact_Lenses/LensOptik` | ❌ MISSING |
 | `06_Health` | `0613102_Contact_Lenses/LensOptikal` | ❌ MISSING |
@@ -545,15 +534,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `07_Transport` | `PublicTransportation/Taxi` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Taxi/Datas` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Train/Datas` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Decathlon` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Euromaster` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Honda` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Hyundai` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Lastikcim` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Mondial` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Renault` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Salcano` | ❌ MISSING |
-| `07_Transport` | `motor_bicyle_car/Toyota` | ❌ MISSING |
 | `07_Transport` | `motor_bicyle_car/akakce_scraper` | ❌ MISSING |
 | `08_Communication` | `AmazonPrime` | ❌ MISSING |
 | `08_Communication` | `Apple` | ❌ MISSING |
@@ -587,11 +567,25 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `08_Communication` | `Vodafone` | ❌ MISSING |
 | `08_Communication` | `Xiaomi` | ❌ MISSING |
 | `08_Communication` | `YouTubePremium` | ❌ MISSING |
-| `09_Recreation` | `Avansas` | ❌ MISSING |
-| `09_Recreation` | `Kitapyurdu/Kitapyurdu` | ❌ MISSING |
 | `09_Recreation` | `Nezih` | ❌ MISSING |
-| `10_Education` | `Kolejo` | ❌ MISSING |
 | `11_Restaurants` | `RestaurantMealPricesVenueHallRentalFees` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Accommodation/Accommodation/Dormitories/Private dormitory` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Accommodation/Accommodation/Dormitories/Public dormitory` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Accommodation/Accommodation/Hotels/Hotel` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Alcoholic beverages` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Ayran` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Breakfast` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Cold beverages` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Desserts` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Hot beverages` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Hot meals` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Kebabs` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Pide` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Sandwiches` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Full service/Soups` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Hamburger` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Pizza` | ❌ MISSING |
+| `11_Restaurants` | `Restaurants and accommodation/Food and beverage/Restaurants and cafés/Limited service/Çiğ köfte` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/HajjUmrah` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/HolidayPackages` | ❌ MISSING |
 | `11_Restaurants` | `TravelTourism/Hotels` | ❌ MISSING |
