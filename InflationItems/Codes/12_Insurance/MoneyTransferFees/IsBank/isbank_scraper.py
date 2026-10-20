@@ -92,7 +92,7 @@ def main():
 
     rows = extract_eft(html)
     root = find_project_root(Path(__file__).resolve())
-    target = root / "InflationItems" / "Datas" / "12_Insurance" / "Banking" / "IsBank" / f"isbank_eft_{args.date}.csv"
+    target = root / "InflationItems" / "Datas" / "12_Insurance" / "MoneyTransferFees" / "IsBank" / f"isbank_eft_{args.date}.csv"
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["product_name", "price"])

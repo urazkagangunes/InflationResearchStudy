@@ -99,7 +99,7 @@ def main() -> None:
     response = requests.get(URL, timeout=30)
     response.raise_for_status()
     items = scrape_eft(response.text)
-    output_dir = project_root() / "InflationItems" / "Datas" / "12_Insurance" / "Banking" / "GarantiBBVA"
+    output_dir = project_root() / "InflationItems" / "Datas" / "12_Insurance" / "MoneyTransferFees" / "GarantiBBVA"
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"garanti_bbva_eft_{args.date}.csv"
     with path.open("w", newline="", encoding="utf-8-sig") as file:
