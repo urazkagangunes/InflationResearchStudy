@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 import csv
 import time
 import datetime
+from pathlib import Path
 
 BASE_URL = "https://application2.ibb.gov.tr/tulasim/ucrettarife.aspx?ARACTUR=1"
 
@@ -97,15 +98,18 @@ for opt in options:
             continue
 
         ucret = ucret.replace("\xa0", " ").strip()
-        all_prices.append([opt_text, ucret])
+        product_name = f"{opt_text} | {binis_inis}"
+        all_prices.append([product_name, ucret])
 
     time.sleep(0.5)
 
 if all_prices:
-    filename = f"Datas/minibus_prices{datetime.date.today().month}-{datetime.date.today().day}.csv"
+    output_dir = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport" / "PublicTransportation" / "Minibus")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filename = output_dir / f"minibus_prices_{datetime.date.today():%Y-%m-%d}.csv"
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["Güzergah", "Ücret"])
+        writer.writerow(["product_name", "price"])
         writer.writerows(all_prices)
     print(f"Saved {len(all_prices)} rows to {filename}")
 else:

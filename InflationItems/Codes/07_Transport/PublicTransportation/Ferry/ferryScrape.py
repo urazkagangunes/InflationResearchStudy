@@ -1,24 +1,13 @@
 from selenium import webdriver
-from selenium.webdriver.edge.service import Service as EdgeService
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from webdriver_manager.microsoft import EdgeChromiumDriverManager
 from bs4 import BeautifulSoup
 import csv
 from datetime import date
+from pathlib import Path
 
-options = webdriver.EdgeOptions()
-options.add_argument("--headless=new")    
-options.add_argument("--disable-gpu")
-options.add_argument("window-size=1920,1080")
-options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36...")
-
-driver = webdriver.Edge(
-    service=EdgeService(EdgeChromiumDriverManager().install()),
-    options=options
-)
-
+driver = webdriver.Safari()
 URL = "https://www.ido.com.tr/tr/tarife/ucret-tarifesi"
 print("Loading page...")
 driver.get(URL)
@@ -45,20 +34,25 @@ for table in tables:
         if len(cols) >= 2:
             col1 = " ".join(cols[0].get_text(strip=True).split())
             col2 = " ".join(cols[1].get_text(strip=True).split())
-            col2 = col2.replace(" ", "")
-            col2 = col2.replace(".", "")
-            col2 = col2.replace(",", ".")
-            col2 = col2.replace("TL", "")
+            col2 = col2.replace(" ", "").replace("TL", "").replace("₺", "")
+            if "," in col2:
+                col2 = col2.replace(".", "").replace(",", ".")
+            elif col2.count(".") > 1:
+                col2 = col2.replace(".", "")
             try:
-                col2 = float(col2)
-            except Exception as e:
-                col2 = 0
-            all_rows.append([col1, col2])
+                price = float(col2)
+            except ValueError:
+                continue
+            if col1 and price > 0:
+                all_rows.append([col1, price])
 
 if all_rows:
-    filename = f"Datas\ido_fares_{date.today().month}-{date.today().day}.csv"
+    output_dir = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport" / "PublicTransportation" / "Ferry")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filename = output_dir / f"ido_fares_{date.today():%Y-%m-%d}.csv"
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
+        writer.writerow(["product_name", "price"])
         writer.writerows(all_rows)
     print(f"Saved {len(all_rows)} rows to {filename}")
 else:

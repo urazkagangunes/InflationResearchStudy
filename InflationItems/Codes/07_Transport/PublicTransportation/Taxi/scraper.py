@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 import csv
 import time
 import datetime
+from pathlib import Path
 
 BASE_URL = "https://application2.ibb.gov.tr/tulasim/ucrettarife.aspx?ARACTUR=1"
 
@@ -113,7 +114,10 @@ def scrape_routes(soup, hidden, vehicle_type):
                 ucret = cols[2].get_text(strip=True)
 
             ucret = ucret.replace("\xa0", " ").strip()
-            all_prices.append([opt_text, ucret])
+            if not any(char.isdigit() for char in ucret):
+                continue
+            product_name = f"{opt_text} | {binis_inis}"
+            all_prices.append([product_name, ucret])
 
         time.sleep(0.5)
 
@@ -125,10 +129,12 @@ taxi_data = scrape_routes(soup, hidden, "TAKSİ DOLMUŞ")
 all_rows.extend(taxi_data)
 
 if all_rows:
-    filename = f"Datas\\taxi_prices_{datetime.date.today().month}-{datetime.date.today().day}.csv"
+    output_dir = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport" / "PublicTransportation" / "Taxi")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filename = output_dir / f"taxi_prices_{datetime.date.today():%Y-%m-%d}.csv"
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["Güzergah","Ücret"])
+        writer.writerow(["product_name", "price"])
         writer.writerows(all_rows)
     print(f"Saved {len(all_rows)} rows to {filename}")
 else:
