@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-10-20` | **Updated At:** `2026-10-20 21:01:47` | **Overall Success:** `107/276` (**38.8%**) | **Total Items Collected:** `343,303`
+> **Audit Date:** `2026-10-20` | **Updated At:** `2026-10-20 23:21:33` | **Overall Success:** `113/276` (**40.9%**) | **Total Items Collected:** `350,021`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -12,9 +12,9 @@
 | **`04_Housing`** | 0 / 58 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
 | **`05_Furnishings`** | 30 / 31 | 96.8% | 176,348 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 6 / 12 | 50.0% | 13,530 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
-| **`07_Transport`** | 9 / 18 | 50.0% | 579 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
+| **`07_Transport`** | 13 / 18 | 72.2% | 6,412 rows | 🟡 **Partial Success** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 32 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
-| **`09_Recreation`** | 0 / 3 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
+| **`09_Recreation`** | 2 / 3 | 66.7% | 885 rows | 🟡 **Partial Success** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
 | **`10_Education`** | 5 / 5 | 100.0% | 3,167 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
 | **`12_Insurance`** | 5 / 5 | 100.0% | 148 rows | 🟢 **Complete (100%)** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
@@ -240,17 +240,17 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 07_Transport — 7-Day CSV Matrix (9/18 Active)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 07_Transport — 7-Day CSV Matrix (13/18 Active)</b> — <a href='./categories/07_Transport_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` | `2026-10-20` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `PublicTransportation/Boat` | ✅ (131) | ✅ (131) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `PublicTransportation/Ferry` | ✅ (46) | ✅ (46) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `PublicTransportation/Boat` | ✅ (131) | ✅ (131) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (131) |
+| `PublicTransportation/Ferry` | ✅ (46) | ✅ (46) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (18) |
 | `PublicTransportation/Ferry/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `PublicTransportation/Minibus` | ✅ (5,534) | ✅ (5,534) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `PublicTransportation/Minibus` | ✅ (5,534) | ✅ (5,534) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (5,665) |
 | `PublicTransportation/Minibus/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `PublicTransportation/Taxi` | ✅ (19) | ✅ (19) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
+| `PublicTransportation/Taxi` | ✅ (19) | ✅ (19) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (19) |
 | `PublicTransportation/Taxi/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `PublicTransportation/Train/Datas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `motor_bicyle_car/Decathlon` | ❌ MISSING | ✅ (87) | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (90) | ✅ (85) |
@@ -309,13 +309,13 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 09_Recreation — 7-Day CSV Matrix (0/3 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 09_Recreation — 7-Day CSV Matrix (2/3 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-14` | `2026-10-15` | `2026-10-16` | `2026-10-17` | `2026-10-18` | `2026-10-19` | `2026-10-20` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Avansas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (510) | ✅ (509) | ❌ MISSING |
-| `Kitapyurdu/Kitapyurdu` | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) | ❌ MISSING |
+| `Avansas` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (510) | ✅ (509) | ✅ (508) |
+| `Kitapyurdu/Kitapyurdu` | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) | ❌ MISSING | ✅ (377) | ✅ (377) |
 | `Nezih` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
@@ -534,12 +534,8 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `06_Health` | `Medicine&Glasses&Lenses` | ❌ MISSING |
 | `06_Health` | `Medicine_Glasses_Lenses` | ❌ MISSING |
 | `06_Health` | `Physical_Therapy` | ❌ MISSING |
-| `07_Transport` | `PublicTransportation/Boat` | ❌ MISSING |
-| `07_Transport` | `PublicTransportation/Ferry` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Ferry/Datas` | ❌ MISSING |
-| `07_Transport` | `PublicTransportation/Minibus` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Minibus/Datas` | ❌ MISSING |
-| `07_Transport` | `PublicTransportation/Taxi` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Taxi/Datas` | ❌ MISSING |
 | `07_Transport` | `PublicTransportation/Train/Datas` | ❌ MISSING |
 | `07_Transport` | `motor_bicyle_car/akakce_scraper` | ❌ MISSING |
@@ -575,8 +571,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `08_Communication` | `Vodafone` | ❌ MISSING |
 | `08_Communication` | `Xiaomi` | ❌ MISSING |
 | `08_Communication` | `YouTubePremium` | ❌ MISSING |
-| `09_Recreation` | `Avansas` | ❌ MISSING |
-| `09_Recreation` | `Kitapyurdu/Kitapyurdu` | ❌ MISSING |
 | `09_Recreation` | `Nezih` | ❌ MISSING |
 | `11_Restaurants` | `RestaurantMealPricesVenueHallRentalFees` | ❌ MISSING |
 | `11_Restaurants` | `Restaurants and accommodation/Accommodation/Accommodation/Dormitories/Private dormitory` | ❌ MISSING |
