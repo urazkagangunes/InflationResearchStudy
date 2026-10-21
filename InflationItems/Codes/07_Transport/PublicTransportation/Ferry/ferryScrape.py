@@ -51,8 +51,8 @@ if all_rows:
     filename = output_dir / f"ido_fares_{date.today():%Y-%m-%d}.csv"
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["product_name", "price"])
-        writer.writerows(all_rows)
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
+        writer.writerows([list(row) + ["07", "0734001"] for row in all_rows])
     print(f"Saved {len(all_rows)} rows to {filename}")
 else:
     print("No rows extracted.")

@@ -109,8 +109,8 @@ if all_prices:
     filename = output_dir / f"minibus_prices_{datetime.date.today():%Y-%m-%d}.csv"
     with open(filename, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["product_name", "price"])
-        writer.writerows(all_prices)
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
+        writer.writerows([list(row) + ["07", "0732106"] for row in all_prices])
     print(f"Saved {len(all_prices)} rows to {filename}")
 else:
     print("No data collected.")
