@@ -1,30 +1,18 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import requests
 from bs4 import BeautifulSoup
 import csv
 from datetime import date
 import re
 from pathlib import Path
-driver = webdriver.Safari()
+
 URL = "https://sehirhatlari.istanbul/tr/ucret-tarifeleri"
 print("Loading page...")
-driver.get(URL)
-
-try:
-    WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.TAG_NAME, "table"))
-    )
-    print("Tables loaded.")
-except:
-    print("Tables not found. The page may be empty or loading too slowly.")
-    driver.quit()
-    exit()
-
-soup = BeautifulSoup(driver.page_source, "html.parser")
-driver.quit()
-
+response = requests.get(
+    URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30
+)
+response.raise_for_status()
+soup = BeautifulSoup(response.text, "html.parser")
+print("Tables loaded.")
 tables = soup.find_all("table")
 print(f"Found {len(tables)} tables.")
 

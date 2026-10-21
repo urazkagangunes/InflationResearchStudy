@@ -1,29 +1,28 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 import csv
 from datetime import date
 from pathlib import Path
 
-driver = webdriver.Safari()
 URL = "https://www.ido.com.tr/tr/tarife/ucret-tarifesi"
 print("Loading page...")
-driver.get(URL)
+
 try:
-    WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.TAG_NAME, "table"))
-    )
-    print("Tables loaded.")
-except:
-    print("Tables not found – page may have changed or is slow.")
-    driver.quit()
-    exit()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        response = page.goto(URL, wait_until="domcontentloaded", timeout=45000)
+        if response is not None and response.status >= 400:
+            raise RuntimeError(f"Fare page returned HTTP {response.status}")
+        page.wait_for_selector("table", timeout=30000)
+        page_html = page.content()
+        browser.close()
+except Exception as error:
+    print(f"Could not load the fare tables: {error}")
+    raise SystemExit(1)
 
-soup = BeautifulSoup(driver.page_source, "html.parser")
-driver.quit()
-
+soup = BeautifulSoup(page_html, "html.parser")
+print("Tables loaded.")
 tables = soup.find_all("table")
 print(f"Found {len(tables)} tables.")
 
