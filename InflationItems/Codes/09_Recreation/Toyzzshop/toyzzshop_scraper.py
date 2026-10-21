@@ -161,12 +161,7 @@ def clean_name(text):
 
 
 def canonical_product_key(name):
-    """
-    Normalize product names for deduplication.
-
-    URL-only dedupe is not enough on Toyzz Shop because the same visible
-    product can occasionally be exposed with different serial URLs.
-    """
+   
     value = clean_name(name).casefold()
     value = value.replace("_", " ")
     value = re.sub(r"(?<=\d)\s*[,]\s*(?=\d)", ".", value)
@@ -402,14 +397,7 @@ def scrape_category(page, category_name, category_url, sub_category_number, max_
 
 
 def round_robin_unique(category_results, total_limit, global_urls=None, global_keys=None):
-    """
-    Select products evenly from multiple source categories.
-
-    Example: board games, plush toys and dolls all belong to official
-    sub-category 0921204. Instead of taking thousands from every source,
-    take one from each source in turn until the official sub-category limit
-    is reached.
-    """
+   
     global_urls = global_urls if global_urls is not None else set()
     global_keys = global_keys if global_keys is not None else set()
 
