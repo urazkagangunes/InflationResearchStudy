@@ -1,8 +1,8 @@
-﻿scraper,2026-10-19,2026-10-20
-Banking/GarantiBBVA,SUCCESS (12),N/A
-Banking/IsBank,SUCCESS (18),N/A
-MoneyTransferFees/Akbank,N/A,SUCCESS (52)
-MoneyTransferFees/DenizBank,N/A,SUCCESS (39)
-MoneyTransferFees/GarantiBBVA,N/A,SUCCESS (12)
-MoneyTransferFees/IsBank,N/A,SUCCESS (18)
-MoneyTransferFees/YapiKredi,N/A,SUCCESS (27)
+﻿scraper,2026-10-19,2026-10-20,2026-10-21
+Banking/GarantiBBVA,SUCCESS (12),N/A,N/A
+Banking/IsBank,SUCCESS (18),N/A,N/A
+MoneyTransferFees/Akbank,N/A,SUCCESS (52),MISSING
+MoneyTransferFees/DenizBank,N/A,SUCCESS (39),MISSING
+MoneyTransferFees/GarantiBBVA,N/A,SUCCESS (12),MISSING
+MoneyTransferFees/IsBank,N/A,SUCCESS (18),MISSING
+MoneyTransferFees/YapiKredi,N/A,SUCCESS (27),MISSING
