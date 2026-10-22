@@ -28,8 +28,8 @@ HEADERS = {
 }
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
-_INFLATION_ITEMS = _SCRIPT_DIR.parents[2]   # InflationItems/Codes/Health/MGL/ → [0]=Health [1]=Codes [2]=InflationItems
-OUTPUT_DIR = _INFLATION_ITEMS / "Datas" / "Health" / "Medicine_Glasses_Lenses"
+_INFLATION_ITEMS = _SCRIPT_DIR.parents[2]   # InflationItems/Codes/06_Health/MGL/ → [0]=06_Health [1]=Codes [2]=InflationItems
+OUTPUT_DIR = _INFLATION_ITEMS / "Datas" / "06_Health" / "Medicine_Glasses_Lenses"
 OUTPUT_PATH = OUTPUT_DIR / "health_prices_3months.csv"
 
 
