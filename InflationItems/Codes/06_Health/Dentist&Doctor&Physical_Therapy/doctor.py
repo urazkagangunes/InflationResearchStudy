@@ -6,6 +6,7 @@ Description: Automated pipeline designed to extract official private
 """
 
 import os
+import sys
 import re
 import requests
 from bs4 import BeautifulSoup
@@ -18,7 +19,7 @@ def scrape_university_doctor_fees():
     Connects to the hospital's patient guide registry, isolates the pricing tables,
     cleans the currency formatting into pure integers, and saves the output.
     """
-    url = "https://hastane.adu.edu.tr/hasta-rehberi.asp?id=6"
+    url = "https://hastane.adu.edu.tr/tr/ozel-muayene-ucretleri-48"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
@@ -32,10 +33,10 @@ def scrape_university_doctor_fees():
         response = requests.get(url, headers=headers, timeout=15)
         if response.status_code != 200:
             print(f"-> Execution anomaly: Received Status Code {response.status_code}. Terminating batch.")
-            return
+            sys.exit(1)
     except requests.exceptions.RequestException as e:
         print(f"-> Network request failed: {e}. Terminating pipeline.")
-        return
+        sys.exit(1)
 
     soup = BeautifulSoup(response.content, "html.parser")
     print("Step 2: Parsing DOM Structures for Medical Branches...")
@@ -61,14 +62,14 @@ def scrape_university_doctor_fees():
 
                 if numeric_str and service_name:
                     scraped_data.append({
-                        "Service": service_name,
-                        "Price": int(numeric_str)
+                        "product_name": service_name,
+                        "price": int(numeric_str)
                     })
                     processed_count += 1
 
     if not scraped_data:
         print("Pipeline Status: Operations complete. No tabular data matched the extraction criteria.")
-        return
+        sys.exit(1)
 
     print(f"-> Extraction complete. Captured {processed_count} medical branches.")
 
@@ -77,7 +78,10 @@ def scrape_university_doctor_fees():
 
     # Establish relative pipeline storage pathways inside project structures
     current_date = datetime.now().strftime("%Y-%m-%d")
-    output_dir = os.path.join("..", "..", "..", "Datas", "Health", "Doctor")
+    output_dir = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..", "..", "..", "Datas", "06_Health", "Doctor",
+    )
     os.makedirs(output_dir, exist_ok=True)
 
     output_file = os.path.join(output_dir, f"adu_hospital_{current_date}.csv")

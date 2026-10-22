@@ -6,6 +6,7 @@ Description: Automated pipeline designed to dynamically map, paginate, and extra
 """
 
 import os
+import sys
 import re
 import requests
 from bs4 import BeautifulSoup
@@ -108,8 +109,8 @@ def scrape_physical_therapy():
             # Normalization Block: Append valid metrics matching schema constraints
             if place_text and price_int is not None:
                 scraped_data.append({
-                    "Place": place_text,
-                    "Price": price_int
+                    "product_name": place_text,
+                    "price": price_int
                 })
                 cards_processed += 1
 
@@ -117,15 +118,18 @@ def scrape_physical_therapy():
         page += 1
 
     if not scraped_data:
-        print("Pipeline Status: Operations complete. Resulting matrix contains empty dimensions.")
-        return
+        print("Pipeline Status: No priced listings found. The site no longer shows session prices or its layout changed.")
+        sys.exit(1)
 
     # Process and map matrix into standardized tabular structures
     df = pd.DataFrame(scraped_data)
 
     # Establish relative pipeline storage pathways inside project structures
     current_date = datetime.now().strftime("%Y-%m-%d")
-    output_dir = os.path.join("..", "..", "..", "Datas", "Health", "Physical_Therapy")
+    output_dir = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..", "..", "..", "Datas", "06_Health", "Physical_Therapy",
+    )
     os.makedirs(output_dir, exist_ok=True)
 
     output_file = os.path.join(output_dir, f"physical_therapy_{current_date}.csv")
