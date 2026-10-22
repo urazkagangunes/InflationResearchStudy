@@ -1,5 +1,5 @@
 import datetime
-import os
+import sys
 from pathlib import Path
 import pandas as pd
 import requests
@@ -20,15 +20,22 @@ headers = {
 
 try:
     response = requests.get(url, headers=headers, timeout=15)
-    if response.status_code == 200:
-        html_metni = response.content
-        print("✅ Canlı siteye başarıyla bağlanıldı. Veriler işleniyor...")
-    else:
-        print(f"❌ HATA: Canlı siteye ulaşılamadı. Durum Kodu: {response.status_code}")
-        exit()
 except Exception as e:
     print(f"❌ Bağlantı hatası oluştu: {e}")
-    exit()
+    sys.exit(1)
+
+if response.status_code != 200:
+    print(f"❌ HATA: Canlı siteye ulaşılamadı. Durum Kodu: {response.status_code}")
+    sys.exit(1)
+
+# Sayfa kaldırılırsa site ana sayfaya 301 yönlendiriyor; o zaman tablo da yok.
+if response.url.rstrip("/") != url.rstrip("/"):
+    print(f"❌ HATA: Fiyat listesi sayfası kaldırılmış, {response.url} adresine yönlendirildi.")
+    print("   Bu kaynak için yeni bir URL bulunmalı.")
+    sys.exit(1)
+
+html_metni = response.content
+print("✅ Canlı siteye başarıyla bağlanıldı. Veriler işleniyor...")
 
 # ==========================================
 # 2. AŞAMA: REHBER HTML YAPISINA GÖRE PARS ETME
@@ -66,18 +73,18 @@ if tablo:
         # Sütun formatına uygun hale getirme (product-name, product-price)
         if sgk_li_fiyat and "karşılanmıyor" not in sgk_li_fiyat:
             tum_hizmetler.append({
-                "product-name": f"{hizmet_adi} (SGK'lı)",
-                "product-price": sgk_li_fiyat
+                "product_name": f"{hizmet_adi} (SGK'lı)",
+                "price": sgk_li_fiyat
             })
 
         if sgk_siz_fiyat:
             tum_hizmetler.append({
-                "product-name": f"{hizmet_adi} (SGK'sız)",
-                "product-price": sgk_siz_fiyat
+                "product_name": f"{hizmet_adi} (SGK'sız)",
+                "price": sgk_siz_fiyat
             })
 else:
     print("❌ HATA: Canlı sayfada beklenen fiyat tablosu bulunamadı!")
-    exit()
+    sys.exit(1)
 
 # ==========================================
 # 3. AŞAMA: VAKKO'DAN KOPYALANAN YOL AYARLARI VE KAYIT
@@ -86,7 +93,7 @@ mevcut_dosya = Path(__file__).resolve()
 proje_koku = mevcut_dosya.parents[3]  # Klasör hiyerarşine göre [3] değerini koruduk
 
 # Senden istenen hedef klasör yapısı
-hedef_klasor = proje_koku / "Datas" / "Health" / "Diagnostic&Surgical Services"
+hedef_klasor = proje_koku / "Datas" / "06_Health" / "Diagnostic&Surgical Services"
 hedef_klasor.mkdir(parents=True, exist_ok=True)
 
 bugunun_tarihi = datetime.datetime.now().strftime("%Y-%m-%d")
@@ -95,12 +102,12 @@ tam_dosya_yolu = hedef_klasor / f"ortopedi_istanbul_{bugunun_tarihi}.csv"
 df = pd.DataFrame(tum_hizmetler)
 
 if not df.empty:
-    # Sadece istenen iki sütun
-    sutun_sirasi = ["product-name", "product-price"]
+    # Sadece istenen iki sütun (README veri kuralı: product_name, price)
+    sutun_sirasi = ["product_name", "price"]
     df = df[sutun_sirasi]
 
     # Mükerrer kayıt temizliği
-    df.drop_duplicates(subset=['product-name'], inplace=True)
+    df.drop_duplicates(subset=['product_name'], inplace=True)
 
     # Standart virgül ayracıyla kayıt
     df.to_csv(tam_dosya_yolu, index=False, sep=',', encoding="utf-8-sig")
@@ -108,3 +115,4 @@ if not df.empty:
     print(f"📁 Dosya başarıyla kaydedildi:\n--> {tam_dosya_yolu}")
 else:
     print("⚠️ Sayfadan geçerli bir fiyat verisi ayıklanamadı.")
+    sys.exit(1)
