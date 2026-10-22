@@ -6,24 +6,24 @@ Scope:
 - collects the assigned `Kitap` and `Kirtasiye` categories
 - reads Nezih's embedded `PRODUCT_DATA` payloads instead of scraping visual text
 - paginates through `?pg=N` listing pages
-- writes daily CSVs to `InflationItems/Datas/BooksStationery/Nezih/`
+- writes daily CSVs to `InflationItems/Datas/09_Recreation/Nezih/`
 
 Run:
 
 ```bash
-uv run python InflationItems/Codes/BooksStationery/Nezih/nezih_scraper.py
+uv run python InflationItems/Codes/09_Recreation/Nezih/nezih_scraper.py
 ```
 
 From inside the scraper directory, this also works:
 
 ```bash
-cd InflationItems/Codes/BooksStationery/Nezih
+cd InflationItems/Codes/09_Recreation/Nezih
 uv run python -m scripts.run_scraper
 ```
 
 Useful smoke-test flags:
 
 ```bash
-uv run python InflationItems/Codes/BooksStationery/Nezih/nezih_scraper.py --page-limit 1 --output /tmp/nezih_smoke.csv
-uv run python InflationItems/Codes/BooksStationery/Nezih/nezih_scraper.py --only kitap --page-limit 2
+uv run python InflationItems/Codes/09_Recreation/Nezih/nezih_scraper.py --page-limit 1 --output /tmp/nezih_smoke.csv
+uv run python InflationItems/Codes/09_Recreation/Nezih/nezih_scraper.py --only kitap --page-limit 2
 ```

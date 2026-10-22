@@ -4,7 +4,7 @@ Nezih books and stationery scraper.
 Scrapes Nezih's top-level `Kitap` and `Kirtasiye` category listings into the
 repo's daily CSV format:
 
-    InflationItems/Datas/BooksStationery/Nezih/nezih_YYYY-MM-DD.csv
+    InflationItems/Datas/09_Recreation/Nezih/nezih_YYYY-MM-DD.csv
 
 The scraper reads the embedded `PRODUCT_DATA` JSON payloads on each listing
 page, paginates with `?pg=N`, and writes a combined daily CSV for both
@@ -29,6 +29,11 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
+
+try:
+    from curl_cffi import requests as curl_requests
+except ImportError:  # optional: only used when the plain request is blocked
+    curl_requests = None
 
 
 BASE_URL = "https://www.nezih.com.tr"
@@ -101,7 +106,7 @@ def _output_dir() -> Path:
         _project_root()
         / "InflationItems"
         / "Datas"
-        / "BooksStationery"
+        / "09_Recreation"
         / "Nezih"
     )
 
@@ -143,13 +148,49 @@ def _make_session() -> requests.Session:
     return session
 
 
+def _fetch_html_browser_tls(url: str) -> str | None:
+    if curl_requests is None:
+        return None
+    try:
+        response = curl_requests.get(
+            url,
+            headers=DEFAULT_HEADERS,
+            impersonate="chrome",
+            timeout=REQUEST_TIMEOUT,
+        )
+    except Exception as exc:
+        logging.warning("curl_cffi request failed for %s: %s", url, exc)
+        return None
+    if response.status_code == 200 and "PRODUCT_DATA" in response.text:
+        return response.text
+    logging.warning("curl_cffi got HTTP %s without product data for %s", response.status_code, url)
+    return None
+
+
+def _page_title(html: str) -> str:
+    title = BeautifulSoup(html, "html.parser").title
+    return _normalise_text(title.get_text()) if title else ""
+
+
 def _fetch_html(session: requests.Session, url: str) -> str:
     last_error: Exception | None = None
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT)
+            if response.status_code == 200 and "PRODUCT_DATA" in response.text:
+                return response.text
+
+            # Bot protection or a changed page: retry with a browser TLS fingerprint.
+            fallback_html = _fetch_html_browser_tls(url)
+            if fallback_html is not None:
+                logging.info("Fetched %s with curl_cffi fallback", url)
+                return fallback_html
+
             response.raise_for_status()
-            return response.text
+            raise requests.RequestException(
+                f"no PRODUCT_DATA in response (HTTP {response.status_code}, "
+                f"title: {_page_title(response.text)!r}, {len(response.text)} bytes)"
+            )
         except requests.RequestException as exc:
             last_error = exc
             if attempt == MAX_RETRIES:
@@ -383,10 +424,13 @@ def _dedupe_products(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _write_rows(rows: list[dict[str, Any]], output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    with output_path.open("w", newline="", encoding="utf-8-sig") as handle:
+    # Write to a temp file first so a crash never leaves an empty/partial CSV.
+    tmp_path = output_path.with_name(output_path.name + ".tmp")
+    with tmp_path.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
+    tmp_path.replace(output_path)
 
 
 def _parse_only_categories(raw_value: str | None) -> list[CategoryScope]:
@@ -445,13 +489,17 @@ def main() -> None:
     rows: list[dict[str, Any]] = []
 
     for category in categories:
-        rows.extend(
-            _scrape_category(
-                category,
-                page_limit=args.page_limit,
-                workers=args.workers,
-            )
+        category_rows = _scrape_category(
+            category,
+            page_limit=args.page_limit,
+            workers=args.workers,
         )
+        if not category_rows:
+            raise SystemExit(
+                f"{category.name}: 0 products scraped from {category.url}; "
+                "not writing a CSV. The site may be blocking this IP or its layout changed."
+            )
+        rows.extend(category_rows)
 
     unique_rows = _dedupe_products(rows)
     output_path = args.output or _default_output_path()
