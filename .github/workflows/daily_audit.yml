@@ -1,0 +1,46 @@
+name: Daily TÜİK Scraping Audit
+
+on:
+  schedule:
+    # Run every night at 20:30 UTC (23:30 Istanbul time TSI)
+    - cron: '30 20 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub UI anytime
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Daily Audit
+        run: |
+          python check_daily_data.py --allow-missing --markdown-summary
+
+      - name: Display Summary in GitHub Actions
+        run: |
+          if [ -f "InflationItems/Logs/Audit/README.md" ]; then
+            cat InflationItems/Logs/Audit/README.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Commit and Push Updated Audit Matrices
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add InflationItems/Logs/Audit/
+          if git diff --staged --quiet; then
+            echo "No changes in audit matrices to commit."
+          else
+            git commit -m "Auto-audit: Update scraping status matrices [skip ci]"
+            git push origin master
+          fi
