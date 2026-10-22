@@ -351,7 +351,7 @@ def fetch_products_for_category(
             if product is None:
                 continue
             # Deduplicate within this category scrape by pk (variant-level key)
-            pk_key = product["pk"] or product["sku"] or product["name"]
+            pk_key = product.get("pk") or product.get("sku") or product.get("product_name")
             if pk_key and pk_key in seen_pks:
                 continue
             if pk_key:

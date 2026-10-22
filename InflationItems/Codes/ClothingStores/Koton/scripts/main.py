@@ -215,7 +215,7 @@ def run_scraper(args: argparse.Namespace) -> None:
     ]
     
     # Filter to main categories only
-    categories = [c for c in categories if c["slug"] in MAIN_CATEGORIES]
+    categories = [c for c in categories if c["slug"] in MAIN_CATEGORIES or c["slug"] == args.category]
     logger.info("✓  Filtered to %d main categories: %s", 
                 len(categories), ", ".join(c["slug"] for c in categories))
     
