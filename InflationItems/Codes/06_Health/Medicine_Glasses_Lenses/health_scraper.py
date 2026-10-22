@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import re
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -14,8 +15,8 @@ TITCK_URL = "https://www.titck.gov.tr/dinamikmodul/100"
 SGK_OPTICAL_URL = (
     "https://www.optikgazete.com/2026-yili-optik-cam-cerceve-banka-ve-kurum-odemeleri"
 )
-# Target number of successful TİTCK price-list snapshots to collect
-MAX_TITCK_FILES = 3
+# Only the newest TİTCK list is used; older links on the page are years old (e.g. 2018)
+MAX_TITCK_FILES = 1
 # Max download attempts — some files on the page are not price lists; retry past them
 MAX_TITCK_ATTEMPTS = 10
 HEADERS = {
@@ -73,19 +74,37 @@ def _extract_date_from_url(url: str) -> date | None:
             try:
                 return date(yr, int(match.group(2)), int(match.group(3)))
             except ValueError:
-                pass  # fall through to archive-year pattern below
+                pass  # fall through to other patterns below
+    # Day-first dates such as "FİYAT LİSTESİ_5_10_2018"
+    match = re.search(r"(?<!\d)(\d{1,2})[-_.](\d{1,2})[-_.](20\d{2})(?!\d)", url)
+    if match:
+        try:
+            return date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
+        except ValueError:
+            pass
     # Fallback: year from /Archive/YYYY/ path (TİTCK URL structure)
     match = re.search(r"/[Aa]rchive/(\d{4})/", url)
     if match:
         try:
-            return date(int(match.group(1)), 12, 31)
+            return date(int(match.group(1)), 1, 1)
         except ValueError:
             return None
     return None
 
 
+def _promote_header_row(df: pd.DataFrame) -> pd.DataFrame:
+    """TİTCK sheets start with title rows; use the first row that names the drug column as header."""
+    for idx in range(min(15, len(df))):
+        cells = [str(v).upper() for v in df.iloc[idx].tolist()]
+        if any("ILAC ADI" in c or "İLAÇ ADI" in c for c in cells):
+            body = df.iloc[idx + 1:].reset_index(drop=True)
+            body.columns = [str(v).strip() for v in df.iloc[idx].tolist()]
+            return body
+    return df
+
+
 def _normalise_medicine_df(df: pd.DataFrame, snapshot_date: date) -> pd.DataFrame:
-    df = df.copy()
+    df = _promote_header_row(df)
     df.columns = [str(c).strip() for c in df.columns]
 
     name_col = next(
@@ -102,15 +121,15 @@ def _normalise_medicine_df(df: pd.DataFrame, snapshot_date: date) -> pd.DataFram
 
     result = pd.DataFrame({
         "date": snapshot_date.strftime("%Y-%m-%d"),
-        "product-name": df[name_col].astype(str).str.strip(),
-        "product-price": df[price_col].apply(lambda x: _parse_price(str(x))),
+        "product_name": df[name_col].astype(str).str.strip(),
+        "price": df[price_col].apply(lambda x: _parse_price(str(x))),
         "category": "İlaç",
         "source": "TİTCK",
     })
     return result[
-        result["product-price"].notna()
-        & (result["product-name"] != "")
-        & (result["product-name"] != "nan")
+        result["price"].notna()
+        & (result["product_name"] != "")
+        & (result["product_name"] != "nan")
     ].reset_index(drop=True)
 
 
@@ -138,12 +157,12 @@ def fetch_titck_medicine_prices() -> list[pd.DataFrame]:
     dated: list[tuple[date, str]] = []
     for href in excel_hrefs:
         d = _extract_date_from_url(href)
-        if d is None or d >= cutoff:
-            dated.append((d or date.today(), href))
+        if d is not None and d >= cutoff:
+            dated.append((min(d, date.today()), href))
 
     if not dated:
-        print("⚠ No files within 3-month window. Using latest available.")
-        dated = [(date.today(), h) for h in excel_hrefs[:MAX_TITCK_FILES]]
+        print("⚠ No TİTCK price list from the last 3 months found.")
+        return []
 
     # Cap attempts; stop early once we have MAX_TITCK_FILES successful frames
     dated = dated[:MAX_TITCK_ATTEMPTS]
@@ -205,16 +224,16 @@ def fetch_sgk_optical_prices() -> pd.DataFrame:
             if frame_price is not None:
                 rows.append({
                     "date": today,
-                    "product-name": f"{institution} — Çerçeve",
-                    "product-price": frame_price,
+                    "product_name": f"{institution} — Çerçeve",
+                    "price": frame_price,
                     "category": "Gözlük Çerçevesi",
                     "source": "SGK",
                 })
             if lens_price is not None:
                 rows.append({
                     "date": today,
-                    "product-name": f"{institution} — Cam",
-                    "product-price": lens_price,
+                    "product_name": f"{institution} — Cam",
+                    "price": lens_price,
                     "category": "Gözlük Camı",
                     "source": "SGK",
                 })
@@ -241,8 +260,8 @@ def save_consolidated(
         return
 
     combined = pd.concat(frames, ignore_index=True)
-    combined = combined[["product-name", "product-price"]]
-    combined = combined.dropna(subset=["product-price"])
+    combined = combined[["product_name", "price"]]
+    combined = combined.dropna(subset=["price"])
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     combined.to_csv(output_path, index=False, encoding="utf-8-sig")
@@ -271,28 +290,15 @@ def main() -> None:
     print("\n👓 Fetching optical prices from SGK...")
     optical_df = fetch_sgk_optical_prices()
 
-    n = len(medicine_frames)
-    if n == 0:
-        print("❌ No medicine data — cannot save monthly files.")
-        return
+    # The newest list always goes to the current month; older months are never overwritten
+    month_str = _month_start(0).strftime("%Y-%m")
+    output_path = OUTPUT_DIR / f"health_prices_{month_str}.csv"
+    if not medicine_frames:
+        print("❌ No TİTCK medicine list from the last 3 months — monthly file not written.")
+        sys.exit(1)
 
-    # Assign months oldest-first: frame[0] → n months ago, frame[n-1] → 1 month ago
-    for i, med_df in enumerate(medicine_frames):
-        months_back = n - 1 - i  # e.g. for n=3: 2, 1, 0 → oldest=2 months ago, newest=current
-        month_date = _month_start(months_back)
-        month_str = month_date.strftime("%Y-%m")     # e.g. "2026-03"
-        date_str = month_date.strftime("%Y-%m-%d")   # e.g. "2026-03-01"
-
-        med = med_df.copy()
-        med["date"] = date_str
-
-        opt = optical_df.copy() if not optical_df.empty else pd.DataFrame()
-        if not opt.empty:
-            opt["date"] = date_str
-
-        output_path = OUTPUT_DIR / f"health_prices_{month_str}.csv"
-        print(f"\n📅 {month_str}")
-        save_consolidated(med, opt, output_path)
+    print(f"\n📅 {month_str}")
+    save_consolidated(medicine_frames[0], optical_df, output_path)
 
 
 if __name__ == "__main__":
