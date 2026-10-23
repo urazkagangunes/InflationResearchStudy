@@ -67,7 +67,7 @@ _BERSHKA_DIR  = _SCRIPTS_DIR.parent                       # …/Codes/ClothingSt
 _PROJECT_ROOT = _BERSHKA_DIR.parent.parent.parent         # …/InflationResearchStudy
 
 # Base output directory
-BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "Datas" / "ClothingStores" / "Bershka")
+BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "Datas" / "03_Clothing" / "Bershka")
 
 # CSV / JSON output  →  Datas/ClothingStores/Bershka/ProductData/
 OUTPUT_DIR      = str(_Path(BASE_OUTPUT_DIR) / "ProductData")
