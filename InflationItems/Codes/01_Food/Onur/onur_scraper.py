@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 BASE_URL = "https://www.onur360.com/supermarket"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.abspath(
-    os.path.join(SCRIPT_DIR, "..", "..", "..", "Datas", "Markets", "Onur")
+    os.path.join(SCRIPT_DIR, "..", "..", "..", "Datas", "01_Food", "Onur")
 )
 WARN_MIN_PRODUCTS = 500
 #scrape products from onur360.com and save to csv. use price_fixer.py to fix prices.
@@ -360,7 +360,8 @@ def output_path(scrape_date: Optional[str]) -> str:
         date_str = scrape_date
     else:
         date_str = datetime.now().strftime("%d.%m.%Y")
-    return f"{OUTPUT_DIR}\\onur_{date_str}.csv"
+    # Use os.path.join so path separators are platform-independent (avoiding backslash in filenames)
+    return os.path.join(OUTPUT_DIR, f"onur_{date_str}.csv")
 
 
 def write_csv(rows: List[Tuple[str, str, float]], path: str) -> None:

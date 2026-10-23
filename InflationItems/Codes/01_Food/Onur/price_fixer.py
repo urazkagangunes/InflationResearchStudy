@@ -6,7 +6,7 @@ from typing import Optional
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.path.join(SCRIPT_DIR, "..", "..", "..", "Datas", "Markets", "Onur")
+    os.path.join(SCRIPT_DIR, "..", "..", "..", "Datas", "01_Food", "Onur")
 )
 #change price to float from string
 

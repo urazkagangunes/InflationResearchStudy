@@ -9,7 +9,7 @@ import iyisarap_scraper as scraper
 
 
 def product(identifier=1, price='1250.00', available=True, kind='Kırmızı Şarap'):
-    return {'id': identifier, 'title': 'Örnek Şarap', 'product_type': kind,
+    return {'id': identifier, 'title': f'Örnek Şarap {identifier}', 'product_type': kind,
             'body_html': '<ul><li><strong>Rekolte:</strong> 2022</li>'
                          '<li><strong>Hacim:</strong> 75 cl (750 ml)</li></ul>',
             'variants': [{'id': identifier * 10, 'product_id': identifier,
@@ -31,7 +31,9 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(stats['catalog_products'], 3)
         self.assertEqual(rows[0]['price'], '1250.00')  # current price, never compare-at
         self.assertIn('hacim: 75 cl (750 ml)', rows[0]['product_name'])
-        self.assertIn('rekolte: 2022', rows[0]['product_name'])
+        self.assertEqual(rows[0]['product_name'], 'Örnek Şarap 1 | hacim: 75 cl (750 ml)')
+        self.assertNotIn('rekolte', rows[0]['product_name'])
+        self.assertNotIn('IyiSarap:', rows[0]['product_name'])
         self.assertNotIn('9999', rows[0]['product_name'])  # shipping mass is not volume
 
     def test_variants_are_distinct_and_stock_is_respected(self):
@@ -43,6 +45,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(len({r['product_name'] for r in rows}), 2)
         self.assertEqual(stats['unavailable_variants'], 1)
+        self.assertIn('hacim: 150 cl', rows[1]['product_name'] + rows[0]['product_name'])
 
     def test_packages_are_not_divided_and_non_drinks_are_excluded(self):
         products = [product(1, kind='Bundle', price='3500.00'),
