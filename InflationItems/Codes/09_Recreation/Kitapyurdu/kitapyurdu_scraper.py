@@ -51,7 +51,7 @@ SUB_CATEGORY_NUMBERS = {
     "other_books": "0971902"
 }
 
-MAX_PAGES = 5
+MAX_PAGES = 20
 
 HEADERS = {
     "User-Agent": (
