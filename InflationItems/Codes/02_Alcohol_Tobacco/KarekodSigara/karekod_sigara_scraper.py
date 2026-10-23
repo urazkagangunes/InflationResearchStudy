@@ -1,7 +1,7 @@
 """Karekod'un sigara ve sarmalik tutun tablolarini gunluk CSV'ye yaz.
 
 python InflationItems/Codes/02_Alcohol_Tobacco/KarekodSigara/karekod_sigara_scraper.py
-Ilk dort sutun ortak fiyat formatidir. Her gun ayri dosya yazilir.
+CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir. Her gun ayri dosya yazilir.
 Ayrintili listeler esas alinir; genel ozet ve fiyat araliklari alinmaz.
 HD renk/boy satiri kullanici karariyla alti urune ayrilir. Rapor/yedek uretilmez.
 """
@@ -27,7 +27,9 @@ from urllib3.util.retry import Retry
 URL = "https://www.karekod.org/blog/sigara-fiyatlari-2026/"
 OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/KarekodSigara"
 TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = (
+FIELDS = ("product_name", "price", "category_number", "sub_category_number")
+# Internal observation fields used during parsing and conflict resolution.
+ROW_FIELDS = (
     "product_name", "price", "category_number", "sub_category_number",
     "volume_ml", "packaging_type", "package_count", "deposit_status", "category",
     "source_url", "collected_at", "price_date", "weight_g", "brand", "producer_group",
@@ -276,7 +278,7 @@ def deduplicate(observations):
                 conflicts += 1
                 LOGGER.warning("Tarihi karsilastirilamayan fiyatlar bos birakildi: %s (%s)",
                                preferred["product_name"], "; ".join(sorted({row['_raw_price'] for row in group})))
-        rows.append({field: preferred[field] for field in FIELDS})
+        rows.append({field: preferred[field] for field in ROW_FIELDS})
     return sorted(rows, key=lambda row: (row["sub_category_number"], key(row["product_name"]))), conflicts
 
 
@@ -301,7 +303,7 @@ def save_csv(rows, output_dir, date):
             temporary = Path(handle.name)
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
         temporary.replace(path)
     finally:
         if temporary is not None:

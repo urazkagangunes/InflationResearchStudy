@@ -27,12 +27,7 @@ BASE_URL = "https://www.butikicki.com"
 API_URL = BASE_URL + "/wp-json/wc/store/v1/products"
 OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/Butikicki"
 TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = (
-    "product_name", "price", "category_number", "sub_category_number",
-    "volume_ml", "weight_g", "package_count", "category", "stock_status",
-    "regular_price", "product_id", "variation_id", "sku", "variant",
-    "source_url", "collected_at",
-)
+FIELDS = ("product_name", "price", "category_number", "sub_category_number")
 SCOPE_ROOTS = {"kitler", "anason", "aromalar", "baslarken", "setler", "5-al-az-ode"}
 VOLUME_RE = re.compile(r"(?<![\d.,])\b(\d+(?:[.,]\d+)?)\s*(ml|cl|lt|litre|l)\b", re.I)
 WEIGHT_RE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(kg|gram|gr|g)\b", re.I)
@@ -274,7 +269,7 @@ def save_csv(rows, output_dir, date):
             temporary = Path(handle.name)
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
         temporary.replace(path)
     finally:
         if temporary is not None:
