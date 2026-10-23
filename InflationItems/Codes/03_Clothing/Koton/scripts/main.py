@@ -93,13 +93,11 @@ import config
 import sys
 import os
 
-# Add the new location of inflation.py to sys.path
-_inflation_dir = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), 
-    "..", "..", "..", "..", "..", "Inflations", "Codes", "03_Clothing", "Koton"
-)
-sys.path.append(os.path.abspath(_inflation_dir))
-import inflation
+# Optional inflation module
+try:
+    import inflation
+except ImportError:
+    inflation = None
 
 from category_fetcher import fetch_categories
 from product_fetcher import fetch_products_for_category
@@ -315,13 +313,14 @@ def run_scraper(args: argparse.Namespace) -> None:
     logger.info("Done! ✓  Total unique products: %d", final_count)
     logger.info("Output → %s", config.CSV_OUTPUT_FILE)
 
-    # 9. Calculate Inflation
-    logger.info("📈 Calculating inflation metrics...")
-    try:
-        inflation.calculate_inflation()
-        logger.info("✅ Inflation calculation complete")
-    except Exception as e:
-        logger.error("✗  Failed to calculate inflation: %s", e)
+    # 9. Calculate Inflation (optional)
+    if inflation is not None:
+        logger.info("📈 Calculating inflation metrics...")
+        try:
+            inflation.calculate_inflation()
+            logger.info("✅ Inflation calculation complete")
+        except Exception as e:
+            logger.error("✗  Failed to calculate inflation: %s", e)
 
 
 

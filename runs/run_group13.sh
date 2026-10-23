@@ -123,6 +123,13 @@ echo "--- Group 13 Services, Jewellery & Daycare Scrapers ---"
 python3 -u "$BASE/InflationItems/Codes/13_Personal_Care/PersonalCareServices/run_all_group13_scrapers.py" --services-only 2>&1 || true
 
 # =============================================
+# COICOP STANDARDIZATION (product_name, price, category_number, sub_category_number)
+# =============================================
+echo ""
+echo "--- Standardizing Group 13 Headers to TÜİK COICOP Schema ---"
+python3 "$BASE/InflationItems/Codes/13_Personal_Care/standardize_group13_headers.py" "$DATE" 2>&1 || true
+
+# =============================================
 # INFLATION CALCULATION
 # =============================================
 echo ""
