@@ -14,7 +14,6 @@ COOKIE = os.environ.get("PB_COOKIE", "")
 
 HEADERS = {
     "Accept": "application/json, text/plain, */*",
-    "Accept-Encoding": "gzip, deflate, br",
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
     "Connection": "keep-alive",
     "Origin": "https://www.pullandbear.com",
@@ -28,5 +27,23 @@ HEADERS = {
 if COOKIE:
     HEADERS["Cookie"] = COOKIE
 
-OUTPUT_FILE = "../Datas/ClothingStores/PullandBear/pullandbear_prices.csv"
+# Output goes to the canonical COICOP data folder (CWD-independent) with a
+# dated filename so the daily audit can detect it:
+#   InflationItems/Datas/03_Clothing/PullandBear/pullandbear_<DATE>.csv
+from datetime import date as _date
+from pathlib import Path as _Path
+
+def _find_data_dir() -> _Path:
+    cur = _Path(__file__).resolve()
+    for p in cur.parents:
+        cand = p / "InflationItems" / "Datas" / "03_Clothing" / "PullandBear"
+        if cand.parent.is_dir() or (p / "InflationItems").is_dir():
+            cand.mkdir(parents=True, exist_ok=True)
+            return cand
+    cand = cur.parents[4] / "InflationItems" / "Datas" / "03_Clothing" / "PullandBear"
+    cand.mkdir(parents=True, exist_ok=True)
+    return cand
+
+_DATA_DIR = _find_data_dir()
+OUTPUT_FILE = str(_DATA_DIR / f"pullandbear_{_date.today().isoformat()}.csv")
 BATCH_SIZE = 20

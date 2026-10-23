@@ -10,7 +10,15 @@ from datetime import datetime
 
 BASE_DOMAIN = "https://www.addax.com.tr"
 today = datetime.now().strftime("%Y-%m-%d")
-OUTPUT_FILE = f"addax_urunler_{today}.csv"
+# Write the CSV into the canonical COICOP data folder:
+# InflationItems/Datas/03_Clothing/addax/addax_urunler_<DATE>.csv
+import os
+_DATA_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    "Datas", "03_Clothing", "addax",
+)
+os.makedirs(_DATA_DIR, exist_ok=True)
+OUTPUT_FILE = os.path.join(_DATA_DIR, f"addax_urunler_{today}.csv")
 
 CATEGORIES = [
     "yeni-urunler",

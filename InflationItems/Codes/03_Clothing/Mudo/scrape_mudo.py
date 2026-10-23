@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # ==========================================
 current_script_path = os.path.abspath(__file__)
 base_project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(current_script_path))))
-data_dir = os.path.join(base_project_dir, "Datas", "ClothingStores", "Mudo")
+data_dir = os.path.join(base_project_dir, "Datas", "03_Clothing", "Mudo")
 os.makedirs(data_dir, exist_ok=True)
 
 OUTPUT_FILE = os.path.join(data_dir, f"mudo_clothing_{datetime.now().strftime('%Y-%m-%d')}.csv")

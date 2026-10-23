@@ -57,6 +57,12 @@ ALL_13_CATEGORIES = [
     "13_Personal_Care",
 ]
 
+# Stores explicitly excluded from audit per category (e.g. decommissioned/dormant scrapers)
+EXCLUDED_STORES = {
+    "05_Furnishings": {"koctas", "koçtaş", "nalburdayim", "nalburdayım"},
+    "13_Personal_Care": {"boyner"},
+}
+
 
 def count_csv_rows(file_path: Path) -> int:
     """Fast row counter for CSV files (excluding header)."""
@@ -84,8 +90,12 @@ def get_all_store_dirs(category_filter: str | None = None) -> list[Path]:
         if not cat_dir.exists():
             continue
         stores = set()
+        excluded = EXCLUDED_STORES.get(cat, set())
         for csv_file in cat_dir.glob("**/*.csv"):
-            stores.add(csv_file.parent)
+            store_dir = csv_file.parent
+            if store_dir.name.lower() in excluded:
+                continue
+            stores.add(store_dir)
         all_stores.extend(sorted(list(stores)))
 
     return all_stores
@@ -175,6 +185,13 @@ def update_matrix_file(matrix_path: Path, target_date: str, scraper_status_map: 
         if item_name not in data:
             data[item_name] = {}
         data[item_name][target_date] = status_str
+
+    # Clean up any excluded scrapers from historical rows
+    for item_name in list(data.keys()):
+        for excluded_set in EXCLUDED_STORES.values():
+            if any(exc in item_name.lower() for exc in excluded_set):
+                data.pop(item_name, None)
+                break
 
     with open(matrix_path, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)

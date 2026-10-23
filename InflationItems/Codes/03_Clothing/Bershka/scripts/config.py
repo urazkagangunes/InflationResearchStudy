@@ -62,14 +62,14 @@ from pathlib import Path as _Path
 
 # Resolve paths relative to this config file so the scraper works regardless
 # of the working directory from which main.py is invoked.
-_SCRIPTS_DIR  = _Path(__file__).resolve().parent          # …/Codes/ClothingStores/Bershka/scripts
-_BERSHKA_DIR  = _SCRIPTS_DIR.parent                       # …/Codes/ClothingStores/Bershka
+_SCRIPTS_DIR  = _Path(__file__).resolve().parent          # …/Codes/03_Clothing/Bershka/scripts
+_BERSHKA_DIR  = _SCRIPTS_DIR.parent                       # …/Codes/03_Clothing/Bershka
 _PROJECT_ROOT = _BERSHKA_DIR.parent.parent.parent         # …/InflationResearchStudy
 
 # Base output directory
 BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "Datas" / "03_Clothing" / "Bershka")
 
-# CSV / JSON output  →  Datas/ClothingStores/Bershka/ProductData/
+# CSV / JSON output  →  Datas/03_Clothing/Bershka/ProductData/
 OUTPUT_DIR      = str(_Path(BASE_OUTPUT_DIR) / "ProductData")
 INFLATION_DIR   = str(_Path(BASE_OUTPUT_DIR) / "InflationData")
 

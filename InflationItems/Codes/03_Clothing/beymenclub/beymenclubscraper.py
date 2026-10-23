@@ -1,97 +1,141 @@
-import os
-from datetime import datetime
+"""
+Beymen Club scraper (03_Clothing)
+=================================
+
+Beymen Club category pages are server-side rendered, so no browser is needed.
+The previous implementation relied on `scrapling`, which in turn requires the
+`patchright` browser package that is not installed on the scraping server
+(ModuleNotFoundError). This version uses `curl_cffi` (Chrome TLS fingerprint)
+with a plain `requests` fallback, and parses the HTML with BeautifulSoup.
+
+Pagination: `?sayfa=N` (50 products per page). We stop when a page returns no
+product cards or no product we have not already seen.
+
+Output:
+    InflationItems/Datas/03_Clothing/beymenclub/<YYYY-MM-DD>.csv
+    columns: Category, Product Name, Price
+"""
+
 import csv
-import logging
-from scrapling.spiders import Spider, Response
+import os
+import random
+import time
+from datetime import datetime
 
-# Set up logging to track progress
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+from bs4 import BeautifulSoup
 
-class BeymenSpider(Spider):
-    name = "beymen_club_spider"
-    
-    # Base category URLs for Men and Women
-    start_urls = [
-        "https://www.beymenclub.com/tr/erkek-30060",
-        "https://www.beymenclub.com/tr/kadin-30058"
-    ]
+try:
+    from curl_cffi import requests as http
+    _IMPERSONATE = {"impersonate": "chrome120"}
+except ImportError:  # pragma: no cover - fallback when curl_cffi is missing
+    import requests as http
+    _IMPERSONATE = {}
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Prepare directory and filename
-        today_str = datetime.now().strftime("%Y-%m-%d")
-        
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        data_dir = os.path.join(script_dir, '..', '..', '..', 'Datas', 'ClothingStores', 'beymenclub')
-        os.makedirs(data_dir, exist_ok=True)
-        
-        file_path = os.path.join(data_dir, f"{today_str}.csv")
-        
-        # Open CSV file to write products
-        self.csv_file = open(file_path, 'w', newline='', encoding='utf-8')
-        self.writer = csv.DictWriter(self.csv_file, fieldnames=["Category", "Product Name", "Price"])
-        self.writer.writeheader()
+BASE_URL = "https://www.beymenclub.com"
 
-    def __del__(self):
-        # Ensure the file is closed when the spider finishes
-        if hasattr(self, 'csv_file') and not self.csv_file.closed:
-            self.csv_file.close()
+# Top-level category listings (Men / Women).
+CATEGORIES = [
+    ("Erkek", f"{BASE_URL}/tr/erkek-30060"),
+    ("Kadın", f"{BASE_URL}/tr/kadin-30058"),
+]
 
-    async def parse(self, response: Response):
-        logging.info(f"Parsing page: {response.url}")
-        
-        # Determine category based on URL
-        category = "Erkek" if "/erkek" in response.url.lower() else "Kadın" if "/kadin" in response.url.lower() else "Unknown"
-        
-        # Select all product cards
-        products = response.css('.m-productCard')
-        logging.info(f"Found {len(products)} products on this page.")
-        
-        for product in products:
-            # Extract product title (brand is in title, desc is actual name)
-            title = product.xpath('.//*[contains(@class, "m-productCard__desc")]/text()').get()
-            if not title or not title.strip():
-                title = product.xpath('.//img/@alt').get()
-                
-            # Extract product price
-            price = product.css('.m-productCard__newPrice::text').get()
-            if not price:
-                price = product.css('.m-productCard__lastPrice::text').get()
-            if not price:
-                price = product.css('.m-productPrice__new::text').get()
-            
-            if title and price:
-                title = title.strip()
-                price = price.strip()
-                self.writer.writerow({
-                    "Category": category,
-                    "Product Name": title,
-                    "Price": price
-                })
-        
-        # Handle Pagination
-        # If products are found, manually construct the next page URL to continue until empty
-        if len(products) > 0:
-            import urllib.parse
-            parsed_url = urllib.parse.urlparse(response.url)
-            query_params = urllib.parse.parse_qs(parsed_url.query)
-            
-            # Beymen Club typically uses 'sayfa' parameter for pagination
-            current_page = int(query_params.get('sayfa', ['1'])[0])
-            
-            # For this test, let's limit to 50 pages to prevent infinite loops,
-            # or it will naturally stop when products list is empty.
-            if current_page < 50:
-                next_page_num = current_page + 1
-                query_params['sayfa'] = [str(next_page_num)]
-                new_query = urllib.parse.urlencode(query_params, doseq=True)
-                next_page_url = urllib.parse.urlunparse(parsed_url._replace(query=new_query))
-                
-                yield response.follow(next_page_url)
-            
+MAX_PAGES = 200          # safety limit per category
+REQUEST_TIMEOUT = 30
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+}
+
+# Canonical COICOP data folder (resolved relative to this file, CWD-independent).
+_INFLATION_ITEMS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+DATA_DIR = os.path.join(_INFLATION_ITEMS, "Datas", "03_Clothing", "beymenclub")
+
+
+def fetch(url: str, retries: int = 3) -> str | None:
+    """GET a page with retries; returns HTML text or None."""
+    for attempt in range(1, retries + 1):
+        try:
+            resp = http.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT, **_IMPERSONATE)
+            if resp.status_code == 200:
+                return resp.text
+            print(f"  [WARN] HTTP {resp.status_code} for {url} (attempt {attempt})")
+        except Exception as exc:  # network errors, timeouts
+            print(f"  [WARN] {exc} for {url} (attempt {attempt})")
+        time.sleep(3 * attempt)
+    return None
+
+
+def parse_cards(html: str):
+    """Yields (product_name, price_text, product_key) tuples from a listing page."""
+    soup = BeautifulSoup(html, "html.parser")
+    for card in soup.select(".m-productCard"):
+        name_el = card.select_one(".m-productCard__desc")
+        name = name_el.get_text(" ", strip=True) if name_el else ""
+        if not name:
+            img = card.select_one("img[alt]")
+            name = img.get("alt", "").strip() if img else ""
+
+        price_el = (
+            card.select_one(".m-productCard__newPrice")
+            or card.select_one(".m-productCard__lastPrice")
+            or card.select_one(".m-productPrice__new")
+        )
+        price = price_el.get_text(" ", strip=True) if price_el else ""
+
+        link = card.select_one("a[href]")
+        key = link.get("href") if link else f"{name}|{price}"
+
+        if name and price:
+            yield name, price, key
+
+
+def scrape_category(label: str, url: str, seen: set) -> list[dict]:
+    rows = []
+    for page in range(1, MAX_PAGES + 1):
+        page_url = url if page == 1 else f"{url}?sayfa={page}"
+        html = fetch(page_url)
+        if not html:
+            break
+
+        new_items = 0
+        total_cards = 0
+        for name, price, key in parse_cards(html):
+            total_cards += 1
+            if key in seen:
+                continue
+            seen.add(key)
+            new_items += 1
+            rows.append({"Category": label, "Product Name": name, "Price": price})
+
+        print(f"[{label}] page {page}: {total_cards} cards, {new_items} new (total {len(rows)})")
+        if total_cards == 0 or new_items == 0:
+            break
+        time.sleep(random.uniform(0.8, 1.6))
+    return rows
+
+
+def main():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    out_path = os.path.join(DATA_DIR, f"{datetime.now().strftime('%Y-%m-%d')}.csv")
+
+    seen: set = set()
+    all_rows: list[dict] = []
+    for label, url in CATEGORIES:
+        all_rows.extend(scrape_category(label, url, seen))
+
+    if not all_rows:
+        raise SystemExit("No products scraped from Beymen Club.")
+
+    with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["Category", "Product Name", "Price"])
+        writer.writeheader()
+        writer.writerows(all_rows)
+
+    print(f"Saved {len(all_rows)} products -> {out_path}")
+
+
 if __name__ == "__main__":
-    # Start the spider
-    logging.info("Starting Beymen Club Scraper...")
-    spider = BeymenSpider()
-    spider.start()
-    logging.info("Scraping completed. Data saved to products.csv")
+    main()

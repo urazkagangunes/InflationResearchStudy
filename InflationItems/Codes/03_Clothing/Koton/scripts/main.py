@@ -96,7 +96,7 @@ import os
 # Add the new location of inflation.py to sys.path
 _inflation_dir = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 
-    "..", "..", "..", "..", "..", "Inflations", "Codes", "ClothingStores", "Koton"
+    "..", "..", "..", "..", "..", "Inflations", "Codes", "03_Clothing", "Koton"
 )
 sys.path.append(os.path.abspath(_inflation_dir))
 import inflation

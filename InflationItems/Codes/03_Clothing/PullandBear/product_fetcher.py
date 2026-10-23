@@ -1,5 +1,8 @@
 
-import requests
+# curl_cffi impersonates a real Chrome TLS fingerprint. Plain `requests` is
+# blocked by the Inditex edge (Akamai) and receives an HTML/empty body, which
+# caused "Expecting value: line 1 column 1" JSON errors.
+from curl_cffi import requests
 import time
 from config import CATALOG_V3_URL, LANGUAGE_ID, APP_ID, HEADERS, BATCH_SIZE
 
@@ -10,7 +13,7 @@ def get_product_ids_for_category(category_id):
         f"?languageId={LANGUAGE_ID}&showProducts=false&priceFilter=true&appId={APP_ID}"
     )
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp = requests.get(url, headers=HEADERS, timeout=30, impersonate="chrome120")
         resp.raise_for_status()
         data = resp.json()
         return [str(pid) for pid in data.get("productIds", [])]
@@ -29,7 +32,7 @@ def get_products_detail(product_ids, category_id):
             f"?languageId={LANGUAGE_ID}&productIds={ids_str}&categoryId={category_id}&appId={APP_ID}"
         )
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp = requests.get(url, headers=HEADERS, timeout=30, impersonate="chrome120")
             resp.raise_for_status()
             data = resp.json()
             all_products.extend(data.get("products", []))

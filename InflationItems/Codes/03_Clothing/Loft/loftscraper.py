@@ -219,7 +219,7 @@ def main() -> None:
     session = requests.Session()
     final_rows = scrape_all_products(session)
 
-    out_dir = os.path.join(repo_root(), "Datas", "ClothingStores", "Loft")
+    out_dir = os.path.join(repo_root(), "Datas", "03_Clothing", "Loft")
     os.makedirs(out_dir, exist_ok=True)
 
     today = datetime.now().strftime("%Y-%m-%d")

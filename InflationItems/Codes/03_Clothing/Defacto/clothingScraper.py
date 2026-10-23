@@ -1,125 +1,164 @@
-import asyncio
-import random
-import tempfile
-import camoufox
-from camoufox.async_api import AsyncCamoufox
+"""
+DeFacto scraper (03_Clothing)
+=============================
+
+The previous implementation launched a Camoufox (Firefox) browser for every
+category. On the server Camoufox tried to download/unpack its ~700 MB browser
+bundle on each run and crashed with `OSError: [Errno 28] No space left on device`.
+
+DeFacto listing pages are server-side rendered; plain `requests` gets HTTP 403
+(bot protection by TLS fingerprint), but `curl_cffi` with a Chrome fingerprint
+receives the full HTML. Each listing page contains 24 product cards and a hidden
+`#totalCount` input with the total number of products in the category.
+
+    card  -> `.product-card__details`
+    name  -> `.product-card__title--name`
+    price -> `div.first-line` (current selling price, e.g. "399.99 TL")
+    page  -> `?page=N`
+
+Output:
+    InflationItems/Datas/03_Clothing/Defacto/defacto_<YYYY-MM-DD>.csv
+    columns: Category, Product Title, Price (TL)
+"""
+
 import csv
-import datetime
+import math
 import os
+import random
+import re
+import time
+from datetime import datetime
+
+from bs4 import BeautifulSoup
+from curl_cffi import requests
+
+BASE_URLS = [
+    ("Kadın", "https://www.defacto.com.tr/app/yeni-sezon-secim-kadin"),
+    ("Erkek", "https://www.defacto.com.tr/app/yeni-sezon-secim-erkek"),
+    ("Çocuk & Bebek", "https://www.defacto.com.tr/app/yeni-sezon-secim-cocuk-bebek"),
+]
+
+PAGE_SIZE = 24
+MAX_PAGES = 400          # safety limit per category
+MAX_EMPTY_PAGES = 3      # stop after this many consecutive pages without new products
+
+# Canonical COICOP data folder (resolved relative to this file, CWD-independent).
+_INFLATION_ITEMS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+DATA_DIR = os.path.join(_INFLATION_ITEMS, "Datas", "03_Clothing", "Defacto")
+
+session = requests.Session(impersonate="chrome120")
+session.headers.update({"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"})
 
 
+def fetch(url: str, retries: int = 4) -> str | None:
+    """GET a page with exponential backoff; returns HTML text or None."""
+    for attempt in range(1, retries + 1):
+        try:
+            resp = session.get(url, timeout=40)
+            if resp.status_code == 200:
+                return resp.text
+            print(f"  [WARN] HTTP {resp.status_code} for {url} (attempt {attempt})")
+        except Exception as exc:
+            print(f"  [WARN] {exc} for {url} (attempt {attempt})")
+        time.sleep(5 * attempt)
+    return None
 
-USER_DATA_DIR = tempfile.mkdtemp();
-month = datetime.date.today().month
-day = datetime.date.today().day
 
-base_urls = ["https://www.defacto.com.tr/app/yeni-sezon-secim-kadin","https://www.defacto.com.tr/app/yeni-sezon-secim-erkek","https://www.defacto.com.tr/app/yeni-sezon-secim-cocuk-bebek"]
+def parse_price(text: str) -> float | None:
+    """'1.299,99 TL' / '399.99 TL' -> float."""
+    if not text:
+        return None
+    cleaned = text.replace("TL", "").replace("₺", "").replace("\xa0", " ").strip()
+    cleaned = cleaned.split()[0] if cleaned.split() else cleaned
+    if "," in cleaned:  # Turkish format: thousands '.', decimals ','
+        cleaned = cleaned.replace(".", "").replace(",", ".")
+    cleaned = re.sub(r"[^\d.]", "", cleaned)
+    try:
+        return float(cleaned) if cleaned else None
+    except ValueError:
+        return None
 
-async def getProductNum(url):
-    async with AsyncCamoufox(humanize=True,
-            locale="tr-TR",
-            headless=True,
-            persistent_context=True,
-            i_know_what_im_doing=True,
-            config={'forceScopeAccess': True},
-            disable_coop=True,
-            user_data_dir=USER_DATA_DIR,
-            args=[f"--remote-debugging-port={random.randint(9222, 9322)}"],
-            geoip=True,) as camoufo:
-         page = await camoufo.new_page();
-         await page.goto(url, timeout=60000)
 
-         product_amount_elem = await page.query_selector("#totalCount")
-         product_amount = await product_amount_elem.get_attribute("value")
-         product_amount = int(product_amount) if product_amount else 0
-         return product_amount
-         await page.close()
+def parse_page(html: str):
+    """Returns (total_count, [(name, price, key), ...]) for one listing page."""
+    soup = BeautifulSoup(html, "html.parser")
+    total_el = soup.select_one("#totalCount")
+    try:
+        total = int(total_el.get("value")) if total_el and total_el.get("value") else 0
+    except ValueError:
+        total = 0
 
-async def scrape(url):
-     product_amount = await getProductNum(url)
-     async with AsyncCamoufox(humanize=True,
-            locale="tr-TR",
-            headless=True,
-            persistent_context=True,
-            i_know_what_im_doing=True,
-            config={'forceScopeAccess': True},
-            disable_coop=True,
-            user_data_dir=USER_DATA_DIR,
-            args=[f"--remote-debugging-port={random.randint(9222, 9322)}"],
-            geoip=True,) as camoufo:
-         page = await camoufo.new_page();
-         await page.goto(url, timeout=60000)
-         await page.wait_for_selector(".product-card__details", timeout=15000)
-         print(f"Scraping page: {url} total  items: {product_amount}")
-         page_data = []
+    items = []
+    for card in soup.select(".product-card__details"):
+        name_el = card.select_one(".product-card__title--name")
+        name = name_el.get_text(" ", strip=True) if name_el else ""
+        price_el = card.select_one("div.first-line div") or card.select_one("div.first-line")
+        price = parse_price(price_el.get_text(" ", strip=True) if price_el else "")
+        link = card.find_parent("a") or card.select_one("a[href]")
+        key = link.get("href") if link and link.get("href") else f"{name}|{price}"
+        if name and price:
+            items.append((name, price, key))
+    return total, items
 
-         if product_amount == 0:
-             return page_data
-         last_height = 0;
-         first_index = 0;
-         last_index = 25;
-         while len(page_data) <= int(product_amount):
-             item_elems = await page.query_selector_all(".product-card__details")
-             currentItem = len(item_elems)
-             try:
-                 for item_elem in item_elems[first_index:last_index]:
-                     product_title_elem = await item_elem.query_selector(".product-card__title--name");
-                     product_title = await product_title_elem.query_selector("span")
-                     product_title = await product_title.inner_text() if product_title else "N/A"
-                     product_title = product_title.strip()
 
-                     price_elem = await item_elem.query_selector("div.first-line")
-                     price_elem = await price_elem.query_selector("div")
-                     price = await price_elem.inner_text() if price_elem else 0;
-                     price = price.strip()
-                     price = price.replace("TL", "") if price else 0;
-                     price = float(price) if price else 0;
+def scrape(label: str, url: str, seen: set) -> list[list]:
+    rows = []
+    first = fetch(url)
+    if not first:
+        print(f"[{label}] first page could not be fetched, skipping.")
+        return rows
 
-                     page_data.append([product_title, price])
-             except Exception as e:
-                 print(e)
-                 continue
+    total, items = parse_page(first)
+    pages = min(MAX_PAGES, max(1, math.ceil(total / PAGE_SIZE))) if total else MAX_PAGES
+    print(f"[{label}] total products: {total} -> {pages} pages")
 
-             a = 0
-             while(len(item_elems) < last_index):
-                 item_elems = await page.query_selector_all(".product-card__details")
-                 await page.evaluate("window.scrollBy(0,1200)")
-                 await asyncio.sleep(random.randint(1, 3))
-                 print(f"Scrolling down , product amount:{len(page_data)}")
-                 a=a+1
-                 if a >= 6 and a <= 18:
-                     await page.evaluate("window.scrollBy(0,-1400)")
-                     await asyncio.sleep(random.randint(1, 3))
-                 if a > 18:
-                     break
-                 if len(item_elems) >= product_amount:
-                     break
-             if a > 18:
-                 break
+    empty_streak = 0
+    for page in range(1, pages + 1):
+        if page > 1:
+            html = fetch(f"{url}?page={page}")
+            if not html:
+                empty_streak += 1
+                if empty_streak >= MAX_EMPTY_PAGES:
+                    break
+                continue
+            _, items = parse_page(html)
 
-             first_index = last_index -1;
-             last_index = last_index + 24;
+        new_items = 0
+        for name, price, key in items:
+            if key in seen:
+                continue
+            seen.add(key)
+            new_items += 1
+            rows.append([label, name, price])
 
-     return page_data
+        empty_streak = 0 if new_items else empty_streak + 1
+        if page % 10 == 0 or page == pages:
+            print(f"[{label}] page {page}/{pages}: total collected {len(rows)}")
+        if empty_streak >= MAX_EMPTY_PAGES:
+            print(f"[{label}] {MAX_EMPTY_PAGES} pages without new products, stopping.")
+            break
+        time.sleep(random.uniform(0.6, 1.4))
+    return rows
 
-async def csvSaver(base_url):
-    all_data = await scrape(base_url)
-    header = ["Product Title","Price (TL)"]
-    filename = f"Cloths{str(month)}-{str(day)}.csv"
-    file_exists = os.path.isfile(filename)
-    write_header = not file_exists or os.path.getsize(filename) == 0
-    with open(filename, 'a', newline='',encoding="utf-8") as csvfile:
-        writer = csv.writer(csvfile)
-        if write_header:
-            writer.writerow(header)
-        writer.writerows(all_data)
-    print("Finished index:"+str(len(all_data)))
-    await asyncio.sleep(random.randint(1,3))
 
-async def main():
-    for a in base_urls:
-        await csvSaver(a)
+def main():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    out_path = os.path.join(DATA_DIR, f"defacto_{datetime.now().strftime('%Y-%m-%d')}.csv")
+
+    seen: set = set()
+    all_rows: list[list] = []
+    for label, url in BASE_URLS:
+        all_rows.extend(scrape(label, url, seen))
+
+    if not all_rows:
+        raise SystemExit("No products scraped from DeFacto.")
+
+    with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Category", "Product Title", "Price (TL)"])
+        writer.writerows(all_rows)
+    print(f"Saved {len(all_rows)} products -> {out_path}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
