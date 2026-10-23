@@ -1,6 +1,7 @@
 """İyişarap'ın herkese açık kataloğundan stoktaki içecekleri günlük CSV'ye yaz.
 
 Çıktı: product_name,price,category_number,sub_category_number.
+Ürün adı yalnız kaynak başlığı ve açık hacim bilgisidir; rekolte ve teknik kimlik eklenmez.
 Tekil şaraplar 2/212101, şarap paketleri 2/0 kodunu kullanır. Paket fiyatı
 şişe fiyatına bölünmez. Stokta olmayanlar, aksesuar ve hediye kartları alınmaz.
 Rapor/JSON dosyası üretilmez. Python 3.9+, yalnız standart kütüphane gerekir.
@@ -78,7 +79,7 @@ def details(body_html):
     for item in parser.items:
         label, separator, value = item.partition(':')
         key = normalize(clean(label))
-        if separator and key in ('hacim', 'rekolte') and clean(value):
+        if separator and key == 'hacim' and clean(value):
             value = clean(value)
             if key in result and result[key] != value:
                 raise ValueError(f'Çelişen ürün özelliği: {label}')
@@ -196,15 +197,12 @@ def collect(fetch=fetch_page, page_size=250, max_pages=100):
                 if not price.is_finite() or price <= 0 or price != price.quantize(Decimal('.01')):
                     raise ValueError(f'{title}: geçersiz fiyat')
                 parts = [title]
+                # Variant/source identifiers still validate the catalog internally.
+                # Export only an explicit volume, never vintage or other variant metadata.
                 variant_title = clean(variant.get('title', ''))
-                if variant_title and normalize(variant_title) not in ('default title', 'default'):
-                    if normalize(variant_title) not in normalize(title):
-                        parts.append(variant_title)
-                for label in ('hacim', 'rekolte'):
-                    if label in attrs:
-                        parts.append(f'{label}: {attrs[label]}')
-                # Stable source identifier distinguishes equal titles and variants.
-                parts.append(f'IyiSarap:{variant_id}')
+                volume = variant_title if re.fullmatch(r'\d+(?:[.,]\d+)?\s*(?:cl|ml|l)', variant_title, re.I) else attrs.get('hacim')
+                if volume:
+                    parts.append(f'hacim: {volume}')
                 name = ' | '.join(parts)
                 if name in names:
                     raise ValueError(f'Tekrarlanan ürün adı: {name}')
