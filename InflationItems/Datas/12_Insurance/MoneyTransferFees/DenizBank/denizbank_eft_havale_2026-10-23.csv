@@ -1,0 +1,40 @@
+﻿bank,transfer_type,channel,transaction,tier,fee_tl,last_updated,source_url
+DenizBank,Havale,Branch,"Hesaptan Hesaba- İsme, Kasadan Hesaba-İsme TL/YP/XAU Havale",Low,19.94,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Branch,"Hesaptan Hesaba- İsme, Kasadan Hesaba-İsme TL/YP/XAU Havale",Medium,39.88,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Branch,"Hesaptan Hesaba- İsme, Kasadan Hesaba-İsme TL/YP/XAU Havale",High,398.84,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Branch,Hesaptan Düzenli havale,Low,3.99,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Branch,Hesaptan Düzenli havale,Medium,7.98,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Branch,Hesaptan Düzenli havale,High,99.71,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Internet/Mobile/Kiosk,Hesaba veya İsme Havale,Low,3.99,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Internet/Mobile/Kiosk,Hesaba veya İsme Havale,Medium,7.98,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Internet/Mobile/Kiosk,Hesaba veya İsme Havale,High,99.71,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Call Center,Hesaba-İsme TL/YP/XAU Havale,Low,19.94,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Call Center,Hesaba-İsme TL/YP/XAU Havale,Medium,39.88,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Call Center,Hesaba-İsme TL/YP/XAU Havale,High,398.84,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,ATM,Hesaba veya İsme Havale,Low,13.92,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,ATM,Hesaba veya İsme Havale,Medium,27.85,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,ATM,Hesaba veya İsme Havale,High,199.42,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Bulk Payment,Hesaba Havale-Toplu Ödeme Sistemi,Low,3.99,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Bulk Payment,Hesaba Havale-Toplu Ödeme Sistemi,Medium,7.98,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,Havale,Bulk Payment,Hesaba Havale-Toplu Ödeme Sistemi,High,99.71,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan EFT/Fast-Kasadan EFT/Fast: Şube,Low,39.87,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan EFT/Fast-Kasadan EFT/Fast: Şube,Medium,79.76,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan EFT/Fast-Kasadan EFT/Fast: Şube,High,797.68,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,İsme Gelen EFT,Low,39.87,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,İsme Gelen EFT,Medium,79.76,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,İsme Gelen EFT,High,797.68,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan Düzenli EFT,Low,7.97,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan Düzenli EFT,Medium,15.96,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Branch,Hesaptan Düzenli EFT,High,199.41,07.02.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Internet/Mobile/Kiosk,"Hesaba, İsme, Kredi kartına EFT/Fast",Low,7.97,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Internet/Mobile/Kiosk,"Hesaba, İsme, Kredi kartına EFT/Fast",Medium,15.96,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Internet/Mobile/Kiosk,"Hesaba, İsme, Kredi kartına EFT/Fast",High,199.41,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Call Center,"Hesaba, İsme, Kredi kartına EFT/Fast",Low,39.87,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Call Center,"Hesaba, İsme, Kredi kartına EFT/Fast",Medium,79.76,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Call Center,"Hesaba, İsme, Kredi kartına EFT/Fast",High,797.68,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,ATM,"Hesaba, İsme, Kredi kartına EFT/Fast",Low,27.84,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,ATM,"Hesaba, İsme, Kredi kartına EFT/Fast",Medium,55.69,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,ATM,"Hesaba, İsme, Kredi kartına EFT/Fast",High,398.83,06.01.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Bulk Payment,"Hesaba, İsme, Kredi kartına EFT/Fast-Toplu Ödeme Sistemi",Low,7.97,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Bulk Payment,"Hesaba, İsme, Kredi kartına EFT/Fast-Toplu Ödeme Sistemi",Medium,15.96,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
+DenizBank,EFT/FAST,Bulk Payment,"Hesaba, İsme, Kredi kartına EFT/Fast-Toplu Ödeme Sistemi",High,199.41,20.07.2026,https://www.denizbank.com/urun-ve-hizmet-ucretleri
