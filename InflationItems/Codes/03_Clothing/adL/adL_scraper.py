@@ -110,7 +110,7 @@ print("API Scraping started...")
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(script_dir, '..', '..', '..'))
-save_dir = os.path.join(project_root, 'Datas', 'ClothingStores', 'adL')
+save_dir = os.path.join(project_root, 'Datas', '03_Clothing', 'adL')
 os.makedirs(save_dir, exist_ok=True)
 
 today_date = datetime.now().strftime('%Y-%m-%d')

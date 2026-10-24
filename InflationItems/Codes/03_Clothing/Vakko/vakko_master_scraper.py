@@ -127,10 +127,10 @@ for ana_kategori, id_list in kategoriler.items():
 # ==========================================
 print(f"\n✅ Tarama Bitti! Ham ürün sayısı: {len(tum_urunler_temiz)}")
 
-# Dinamik klasör yolu bulma (Senin istediğin Datas/ClothingStores/Vakko klasörüne)
+# Dinamik klasör yolu bulma (Senin istediğin Datas/03_Clothing/Vakko klasörüne)
 mevcut_dosya = Path(__file__).resolve()
 proje_koku = mevcut_dosya.parents[3]
-hedef_klasor = proje_koku / "Datas" / "ClothingStores" / "Vakko"
+hedef_klasor = proje_koku / "Datas" / "03_Clothing" / "Vakko"
 hedef_klasor.mkdir(parents=True, exist_ok=True)
 
 bugunun_tarihi = datetime.datetime.now().strftime("%Y-%m-%d")

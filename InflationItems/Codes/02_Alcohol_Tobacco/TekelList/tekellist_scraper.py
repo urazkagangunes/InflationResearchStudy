@@ -7,7 +7,7 @@ Cikti: InflationItems/Datas/02_Alcohol_Tobacco/TekelList/tekellist_YYYY-MM-DD.cs
 Kokteyl tarifleri ve bar/restoran fiyatlari alinmaz. Hacim ml cinsindedir;
 ambalaj turleri can, bottle, keg olarak yazilir. Kaynakta olmayan bilgiler
 bos kalir. Fiyat paket toplamidir; ayrica belirtilen depozito fiyata eklenmez.
-CSV Karekod Migros ile ayni 12 sutunu icerir; hacim/ambalaj ayri alanlardir.
+CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir.
 Ana kategori 02; eslesmeyen alt kategori 0. Her gun ayri CSV yazilir.
 Sarap cesitleri ayri urunlerdir: iki cesit ve iki fiyat sirayla eslestirilir,
 tek fiyat varsa her ceside ayni fiyat yazilir. Cesit/fiyat sayisi uyusmazsa
@@ -36,11 +36,7 @@ from urllib3.util.retry import Retry
 BASE_URL = "https://tekellist.com.tr/"
 OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/TekelList"
 TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = (
-    "product_name", "price", "category_number", "sub_category_number",
-    "volume_ml", "packaging_type", "package_count", "deposit_status", "category",
-    "source_url", "collected_at", "price_date",
-)
+FIELDS = ("product_name", "price", "category_number", "sub_category_number")
 SUBCATEGORIES = {
     "Rakı": "0211001", "Votka": "0211002", "Viski": "0211006",
     "Şarap": "0212101", "Bira": "0213001", "Sigara": "0230101",
@@ -335,7 +331,7 @@ def scrape(session, collected_at):
 
 
 def csv_row(row):
-    """Dogal urun adini ve kaynak ozelliklerini ortak 12 sutuna yansit."""
+    """Dogal urun adini ve kaynak ozelliklerini CSV yazimi icin hazirla."""
     name = re.sub(r"\s+\|\s+(?:\d+(?:[.,]\d+)?\s*ml|(?:packaging_type|package_count)=).*$",
                   "", row["product_name"])
     attributes = product_attributes(name, row["category"], row.get("_raw_price", ""))
@@ -360,7 +356,8 @@ def save_csv(rows, output_dir, date):
             temporary = Path(handle.name)
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(csv_row(row) for row in rows)
+            writer.writerows({field: value for field, value in csv_row(row).items()
+                              if field in FIELDS} for row in rows)
         temporary.replace(path)
     finally:
         if temporary is not None:

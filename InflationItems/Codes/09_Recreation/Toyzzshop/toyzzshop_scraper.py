@@ -97,11 +97,11 @@ MAX_PAGES = 120
 REQUEST_DELAY = 1.0
 
 
-DEFAULT_OTHER_TOYS_LIMIT = 1000
-DEFAULT_WHEELED_TOYS_LIMIT = 1000
+DEFAULT_OTHER_TOYS_LIMIT = 15000
+DEFAULT_WHEELED_TOYS_LIMIT = 15000
 
 
-DEFAULT_SCAN_LIMIT_PER_CATEGORY = 250
+DEFAULT_SCAN_LIMIT_PER_CATEGORY = 1500
 
 PRICE_PATTERN = re.compile(
     r"\d{1,3}(?:\s*\.\s*\d{3})*(?:\s*,\s*\d{2})?\s*(?:TL|TRY|₺)",
@@ -149,19 +149,27 @@ def convert_price(text):
 
 def clean_name(text):
     value = normalize_text(text)
-    value = html.unescape(value)
+
+
+    for _ in range(5):
+        decoded = html.unescape(value)
+        if decoded == value:
+            break
+        value = decoded
+
     for _ in range(6):
         previous = value
         for pattern in BADGE_PATTERNS:
             value = re.sub(pattern, "", value, flags=re.IGNORECASE).strip()
         if value == previous:
             break
+
     value = re.sub(r"\s*%\s*\d+\s*$", "", value).strip()
     return value
 
 
 def canonical_product_key(name):
-   
+
     value = clean_name(name).casefold()
     value = value.replace("_", " ")
     value = re.sub(r"(?<=\d)\s*[,]\s*(?=\d)", ".", value)
@@ -397,7 +405,7 @@ def scrape_category(page, category_name, category_url, sub_category_number, max_
 
 
 def round_robin_unique(category_results, total_limit, global_urls=None, global_keys=None):
-   
+
     global_urls = global_urls if global_urls is not None else set()
     global_keys = global_keys if global_keys is not None else set()
 
@@ -494,9 +502,11 @@ def save_to_csv(data, date_str):
     with open(output_file, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
-        for item in sorted(data, key=lambda x: (x["sub_category_number"], x["product_name"].casefold())):
+        for item in sorted(data, key=lambda x: (x["sub_category_number"], clean_name(x["product_name"]).casefold())):
+            final_name = clean_name(item["product_name"])
+
             writer.writerow([
-                item["product_name"],
+                final_name,
                 f'{item["price"]:.2f}',
                 item["category_number"],
                 item["sub_category_number"]
@@ -535,7 +545,6 @@ def main():
             "0 = no source-category cap)"
         ),
     )
-
 
     parser.add_argument(
         "--limit-per-category",

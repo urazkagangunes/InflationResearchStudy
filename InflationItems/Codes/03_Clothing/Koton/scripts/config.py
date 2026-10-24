@@ -176,18 +176,18 @@ from pathlib import Path as _Path
 
 # Resolve paths relative to this config file so the scraper works regardless
 # of the working directory from which main.py is invoked.
-_SCRIPTS_DIR  = _Path(__file__).resolve().parent          # …/Codes/ClothingStores/Koton/scripts
-_KOTON_DIR    = _SCRIPTS_DIR.parent                       # …/Codes/ClothingStores/Koton
+_SCRIPTS_DIR  = _Path(__file__).resolve().parent          # …/Codes/03_Clothing/Koton/scripts
+_KOTON_DIR    = _SCRIPTS_DIR.parent                       # …/Codes/03_Clothing/Koton
 _PROJECT_ROOT = _KOTON_DIR.parent.parent.parent           # …/InflationResearchStudy
 
 # Base output directory
-BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "Datas" / "ClothingStores" / "Koton")
+BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "Datas" / "03_Clothing" / "Koton")
 
-# CSV / JSON output  →  InflationItems/Datas/ClothingStores/Koton/
+# CSV / JSON output  →  InflationItems/Datas/03_Clothing/Koton/
 OUTPUT_DIR      = str(_Path(BASE_OUTPUT_DIR))
 INFLATION_DIR   = str(_Path(BASE_OUTPUT_DIR) / "InflationData")
 
-# Checkpoint files   →  InflationItems/Codes/ClothingStores/Koton/checkpoints/
+# Checkpoint files   →  InflationItems/Codes/03_Clothing/Koton/checkpoints/
 CHECKPOINT_DIR = str(_KOTON_DIR / "checkpoints")
 
 # Files are named with today's date so each daily run produces its own set.

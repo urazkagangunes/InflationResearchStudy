@@ -1,7 +1,7 @@
 """D&R scraper for TÜİK group 09 (stationery, toys, hobby, sport, games, books).
 
 Output: InflationItems/Datas/09_Recreation/DR/dr_YYYY-MM-DD.csv
-Columns: product_name, price, category_number, sub_category_number
+Columns: product_name, price, category_name, sub_category_number
 """
 
 from __future__ import annotations
@@ -22,8 +22,26 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.dr.com.tr"
-CATEGORY_NUMBER = "09"
-CSV_COLUMNS = ["product_name", "price", "category_number", "sub_category_number"]
+CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number"]
+
+# TÜİK 2026 CPI (COICOP 2018) kod -> ad eşlemesi (belgedeki İngilizce adlar)
+CATEGORY_NAMES = {
+    "0921104": "Electronic games (game consoles, etc.)",
+    "0921204": "Other toys",
+    "0921207": "Ride-on wheeled toys",
+    "0922102": "Home fitness equipment",
+    "0922103": "Sports equipment",
+    "0922107": "Special clothing and accessories for sporting activities",
+    "0971102": "Test books",
+    "0971103": "Textbooks",
+    "0971901": "Children's books",
+    "0971902": "Other books",
+    "0974001": "School notebooks",
+    "0974003": "Pens and pencils",
+    "0974004": "Paintings for paints",
+    "0974005": "Writing and drawing paper",
+    "0974009": "Other stationery items",
+}
 
 CATEGORIES = [
     ("Kırtasiye", f"{BASE_URL}/kategori/kirtasiye", None),
@@ -431,7 +449,7 @@ def main() -> None:
         if code == "0":
             continue
         rows.append({"product_name": p["product_name"], "price": p["price"],
-                     "category_number": CATEGORY_NUMBER, "sub_category_number": code})
+                     "category_name": CATEGORY_NAMES.get(code, ""), "sub_category_number": code})
 
     if not rows:
         log.error("No data collected.")

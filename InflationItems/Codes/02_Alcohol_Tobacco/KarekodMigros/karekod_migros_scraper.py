@@ -2,7 +2,7 @@
 
 python InflationItems/Codes/02_Alcohol_Tobacco/KarekodMigros/karekod_migros_scraper.py
 Yalniz verilen sayfa okunur; Metro ve baglantili sayfalar taranmaz.
-CSV dort temel sutun ve ayri urun/kaynak ozelliklerini icerir.
+CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir.
 Her gun ayri CSV yazilir; rapor veya yedek uretilmez.
 """
 
@@ -27,7 +27,9 @@ from urllib3.util.retry import Retry
 URL = "https://www.karekod.org/blog/alkol-fiyatlari/"
 ROOT = Path(__file__).resolve().parents[4]
 OUTPUT_DIR = ROOT / "InflationItems/Datas/02_Alcohol_Tobacco/KarekodMigros"
-FIELDS = (
+FIELDS = ("product_name", "price", "category_number", "sub_category_number")
+# Internal observation fields used during parsing and conflict resolution.
+ROW_FIELDS = (
     "product_name", "price", "category_number", "sub_category_number",
     "volume_ml", "packaging_type", "package_count", "deposit_status", "category",
     "source_url", "collected_at", "price_date",
@@ -378,7 +380,7 @@ def deduplicate(observations):
                 conflicts.append({"product_name": chosen["product_name"],
                                   "reason": "Guncelligi belirlenemeyen veya ayni tarihte celisen fiyatlar",
                                   "observations": group})
-        rows.append({field: chosen[field] for field in FIELDS})
+        rows.append({field: chosen[field] for field in ROW_FIELDS})
     return sorted(rows, key=lambda r: (r["sub_category_number"], key(r["product_name"]))), conflicts, selected
 
 
@@ -426,7 +428,7 @@ def main(argv=None):
         def write_csv(handle):
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
 
         atomic_write(path, write_csv)
     except (requests.RequestException, ValueError, OSError) as error:

@@ -1,15 +1,33 @@
+"""
+Zara Turkey scraper (03_Clothing)
+=================================
+
+For every category URL we read the numeric category id (`v1=` query param) and
+call Zara's public listing endpoint:
+
+    https://www.zara.com/tr/tr/category/<id>/products?ajax=true
+
+The JSON response contains `productGroups -> elements -> commercialComponents`
+entries of type "Product" with `name` and `price` (in kuruş, e.g. 359000 ->
+3590 TL). No browser is needed.
+
+Output:
+    InflationItems/Datas/03_Clothing/Zara/zara_<YYYY-MM-DD>.csv
+    columns: Category, Product Name, Price
+"""
+
 import os
 import csv
 import time
 import re
-import requests
 import json
-import shutil
 from datetime import datetime
 from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
-import undetected_chromedriver as uc
+# curl_cffi impersonates Chrome's TLS fingerprint, which is enough for Zara's
+# category JSON endpoint. The previous undetected_chromedriver/Selenium flow
+# crashed on the headless server ("cannot connect to chrome").
+from curl_cffi import requests
 
 
 WOMEN_URLS = [
@@ -36,21 +54,8 @@ MEN_URLS = [
     "https://www.zara.com/tr/tr/erkek-tum-urunler-l7465.html?v1=2443335",
 ]
 
-RESET_SELENIUM_PROFILE = True
-SCROLL_PAUSE_SEC = 1.8
-SCROLL_MAX_NO_CHANGE = 10
 MAX_ITEMS_PER_CATEGORY = None
-
-
-def setup_driver():
-    options = uc.ChromeOptions()
-    options.add_argument("--headless=new")
-    profile_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SeleniumProfile")
-    if RESET_SELENIUM_PROFILE and os.path.exists(profile_path):
-        shutil.rmtree(profile_path, ignore_errors=True)
-    options.add_argument(f"--user-data-dir={profile_path}")
-    driver = uc.Chrome(options=options)
-    return driver
+REQUEST_DELAY_SEC = 1.5
 
 
 def slug_to_category(url: str) -> str:
@@ -211,154 +216,28 @@ def _category_products_url(category_url: str):
     return "https://www.zara.com/tr/tr/products?ajax=true"
 
 
-def fetch_products_json(driver, category_url: str):
+session = requests.Session(impersonate="chrome120")
+session.headers.update({"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"})
+
+
+def fetch_products_json(category_url: str, retries: int = 4):
+    """Fetches the category listing JSON; returns the parsed dict or None."""
     products_url = _category_products_url(category_url)
-    session = requests.Session()
-    for cookie in driver.get_cookies():
-        session.cookies.set(cookie["name"], cookie["value"])
     headers = {
-        "User-Agent": "Mozilla/5.0",
         "Accept": "application/json, text/plain, */*",
         "X-Requested-With": "XMLHttpRequest",
         "Referer": category_url,
     }
-    resp = session.get(products_url, headers=headers, timeout=30)
-    if resp.status_code != 200:
-        return None
-    try:
-        return resp.json()
-    except Exception:
-        return None
-
-
-def _count_products_in_json(data) -> int:
-    if not data:
-        return 0
-    count = 0
-    if isinstance(data, dict) and "productGroups" in data:
-        for group in data.get("productGroups") or []:
-            for elem in group.get("elements") or []:
-                for comp in elem.get("commercialComponents") or []:
-                    if isinstance(comp, dict) and comp.get("type") == "Product":
-                        count += 1
-    return count
-
-
-def fetch_products_json_via_browser(driver, category_url: str):
-    products_url = _category_products_url(category_url)
-    current_url = driver.current_url
-    try:
-        driver.get(products_url)
-        time.sleep(1.2)
-        html = driver.page_source or ""
-        return json.loads(html)
-    except Exception:
-        return None
-    finally:
+    for attempt in range(1, retries + 1):
         try:
-            driver.get(current_url)
-        except Exception:
-            pass
-
-def _count_product_nodes(soup: BeautifulSoup) -> int:
-    return len(
-        soup.select(
-            "li.product-grid-product, div.product-grid-product__info-wrapper"
-        )
-    )
-
-
-def wait_for_products(driver, max_checks=10):
-    for _ in range(max_checks):
-        soup = BeautifulSoup(driver.page_source, "html.parser")
-        if _count_product_nodes(soup) > 0:
-            return soup
-        time.sleep(1.5)
-    return BeautifulSoup(driver.page_source, "html.parser")
-
-
-def set_view_3(driver):
-    script = r"""
-    (function(){
-      const selectors = [
-        "[data-qa-id='grid-3']",
-        "[data-qa-id='grid-03']",
-        "[data-view='3']",
-        "[aria-label*='3']",
-        "button[data-qa-action*='grid']",
-        "button"
-      ];
-      for (const sel of selectors) {
-        const nodes = Array.from(document.querySelectorAll(sel));
-        for (const node of nodes) {
-          const text = (node.textContent || '').trim();
-          if (text === "3" || text === "03" || text === "3x" || text === "3X") {
-            node.click();
-            return true;
-          }
-        }
-      }
-      return false;
-    })();
-    """
-    try:
-        driver.execute_script(script)
-        time.sleep(0.8)
-    except Exception:
-        pass
-
-
-def scroll_and_collect_soup(driver, pause_sec=SCROLL_PAUSE_SEC, max_no_change=SCROLL_MAX_NO_CHANGE):
-    last_count = 0
-    no_change = 0
-    soup = None
-    while True:
-        try:
-            driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-        except Exception:
-            break
-        time.sleep(pause_sec)
-        html = driver.page_source or ""
-        soup = BeautifulSoup(html, "html.parser")
-        count = _count_product_nodes(soup)
-        if count == last_count:
-            no_change += 1
-        else:
-            no_change = 0
-            last_count = count
-        if no_change >= max_no_change:
-            break
-    final_html = driver.page_source or ""
-    return soup or BeautifulSoup(final_html, "html.parser")
-
-
-def extract_products(soup: BeautifulSoup, category: str):
-    rows = []
-    items = soup.select("li.product-grid-product")
-    if not items:
-        items = soup.select("div.product-grid-product__info-wrapper")
-    for item in items:
-        name_elem = item.select_one(
-            "[data-qa-qualifier='product-name'], .product-grid-product-info__name, a.product-link[title], a.product-link[aria-label], a.product-link h3, h3"
-        )
-        name = ""
-        if name_elem:
-            name = (name_elem.get("title") or name_elem.get("aria-label") or name_elem.get_text(strip=True)).strip()
-
-        price_elem = item.select_one("span.money-amount__main")
-        price_text = price_elem.get_text(strip=True) if price_elem else ""
-        price_int = parse_price_to_int(price_text)
-
-        if not name or price_int is None:
-            continue
-
-        cat = _category_from_text(name) if name else category
-        rows.append({
-            "Category": cat,
-            "Product Name": name,
-            "Price": price_int,
-        })
-    return rows
+            resp = session.get(products_url, headers=headers, timeout=40)
+            if resp.status_code == 200:
+                return resp.json()
+            print(f"  [WARN] HTTP {resp.status_code} for {products_url} (attempt {attempt})")
+        except Exception as exc:
+            print(f"  [WARN] {exc} for {products_url} (attempt {attempt})")
+        time.sleep(5 * attempt)
+    return None
 
 
 def dedupe_rows(rows):
@@ -380,60 +259,35 @@ def limit_rows(rows, max_items):
 
 
 def main():
-    driver = setup_driver()
-    all_rows = []
+    # Canonical COICOP data folder (resolved relative to this file, CWD-independent).
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.abspath(os.path.join(script_dir, "..", "..", ".."))
-    save_dir = os.path.join(project_root, "Datas", "ClothingStores", "Zara")
+    save_dir = os.path.join(project_root, "Datas", "03_Clothing", "Zara")
     os.makedirs(save_dir, exist_ok=True)
     today_date = datetime.now().strftime("%Y-%m-%d")
     filename = os.path.join(save_dir, f"zara_{today_date}.csv")
-    file_exists = os.path.exists(filename)
-    try:
-        with open(filename, "a", newline="", encoding="utf-8-sig") as f:
-            writer = csv.DictWriter(f, fieldnames=["Category", "Product Name", "Price"])
-            if not file_exists:
-                writer.writeheader()
-                file_exists = True
 
-            for url in MEN_URLS + WOMEN_URLS:
-                category = slug_to_category(url)
-                print(f"Loading {category}: {url}")
-                driver.get(url)
+    all_rows = []
+    for url in MEN_URLS + WOMEN_URLS:
+        category = slug_to_category(url)
+        print(f"Loading {category}: {url}")
+        data = fetch_products_json(url)
+        rows = extract_products_from_json(data, category) if data else []
+        rows = limit_rows(dedupe_rows(rows), MAX_ITEMS_PER_CATEGORY)
+        print(f"{category} -> {len(rows)} products")
+        all_rows.extend(rows)
+        time.sleep(REQUEST_DELAY_SEC)
 
-                soup = wait_for_products(driver)
-                set_view_3(driver)
-                if not soup.select("li.product-grid-product"):
-                    print("No products detected. If a CAPTCHA or bot check appears, solve it in Chrome.")
-                    input("After products are visible, press ENTER here...")
-                    soup = wait_for_products(driver)
-                    set_view_3(driver)
-
-                data = fetch_products_json(driver, url)
-                if data and _count_products_in_json(data) == 0:
-                    data = fetch_products_json_via_browser(driver, url) or data
-                rows_json = extract_products_from_json(
-                    data,
-                    category,
-                ) if data else []
-
-                soup = scroll_and_collect_soup(driver)
-                rows_html = extract_products(soup, category)
-
-                rows = dedupe_rows(rows_json + rows_html)
-                rows = limit_rows(rows, MAX_ITEMS_PER_CATEGORY)
-                print(f"{category} -> {len(rows)} products")
-
-                for row in rows:
-                    writer.writerow(row)
-                    f.flush()
-                    all_rows.append(row)
-    finally:
-        driver.quit()
-
+    # Products listed in several categories are kept once (same name + price + category).
+    all_rows = dedupe_rows(all_rows)
     if not all_rows:
-        print("No data scraped.")
-        return
+        raise SystemExit("No data scraped from Zara.")
+
+    # Overwrite (not append) so re-runs on the same day do not duplicate rows.
+    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["Category", "Product Name", "Price"])
+        writer.writeheader()
+        writer.writerows(all_rows)
 
     print(f"Saved {len(all_rows)} products to {filename}")
 

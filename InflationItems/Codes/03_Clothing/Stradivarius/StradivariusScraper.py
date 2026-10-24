@@ -30,10 +30,10 @@ from pathlib import Path
 from typing import Optional
 
 # ── Repo-relative output path ─────────────────────────────────────────────────
-# Bu dosya: InflationItems/Codes/ClothingStores/Stradivarius/StradivariusScraper.py
-# Veri:     InflationItems/Datas/ClothingStores/Stradivarius/
+# Bu dosya: InflationItems/Codes/03_Clothing/Stradivarius/StradivariusScraper.py
+# Veri:     InflationItems/Datas/03_Clothing/Stradivarius/
 _REPO_ROOT = Path(__file__).resolve().parents[4]
-_DEFAULT_OUT_DIR = _REPO_ROOT / "InflationItems" / "Datas" / "ClothingStores" / "Stradivarius"
+_DEFAULT_OUT_DIR = _REPO_ROOT / "InflationItems" / "Datas" / "03_Clothing" / "Stradivarius"
 
 from curl_cffi import requests
 from tqdm import tqdm
@@ -568,7 +568,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--output-dir", default=str(_DEFAULT_OUT_DIR),
-        help="CSV cikti dizini (varsayilan: repo InflationItems/Datas/ClothingStores/Stradivarius)"
+        help="CSV cikti dizini (varsayilan: repo InflationItems/Datas/03_Clothing/Stradivarius)"
     )
     parser.add_argument(
         "--delay", type=float, default=0.2,

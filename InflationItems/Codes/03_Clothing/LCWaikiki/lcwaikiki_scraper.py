@@ -302,7 +302,7 @@ def main():
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
     output_path = os.path.join(
         project_root,
-        "InflationItems", "Datas", "ClothingStores", "LCWaikiki",
+        "InflationItems", "Datas", "03_Clothing", "LCWaikiki",
         OUTPUT_FILE
     )
     os.makedirs(os.path.dirname(output_path), exist_ok=True)

@@ -1,4 +1,4 @@
-"""Haber Gazetesi'nin Metro alkol listesini TekelList'in 12 sütunuyla kaydet.
+"""Haber Gazetesi'nin Metro alkol listesini dört sütunlu günlük CSV'ye kaydet.
 
 Çalıştırma: python InflationItems/Codes/02_Alcohol_Tobacco/HaberGazetesi/habergazetesi_scraper.py
 Çıktı: InflationItems/Datas/02_Alcohol_Tobacco/HaberGazetesi/habergazetesi_YYYY-MM-DD.csv
@@ -33,11 +33,7 @@ from urllib3.util.retry import Retry
 SOURCE_URL = "https://www.habergazetesi.com.tr/metro-alkol-fiyatlari"
 OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/HaberGazetesi"
 TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = (
-    "product_name", "price", "category_number", "sub_category_number",
-    "volume_ml", "packaging_type", "package_count", "deposit_status", "category",
-    "source_url", "collected_at", "price_date",
-)
+FIELDS = ("product_name", "price", "category_number", "sub_category_number")
 SUBCATEGORIES = {
     "Rakı": "0211001", "Votka": "0211002", "Viski": "0211006",
     "Şarap": "0212101", "Bira": "0213001", "Sigara": "0230101",
@@ -210,7 +206,7 @@ def save_csv(rows, output_dir, date):
             temporary = Path(handle.name)
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
         temporary.replace(path)
     finally:
         if temporary is not None:

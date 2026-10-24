@@ -124,7 +124,18 @@ def main():
     cols = ["kategori", "title", "price", "cart_discount_text",
             "image_urls", "product_url", "product_id"]
     df = df.reindex(columns=[c for c in cols if c in df.columns])
-    df.to_csv("lufian_urunler.csv", index=False, encoding="utf-8-sig")
+    # Save into the canonical COICOP data folder with a dated filename:
+    # InflationItems/Datas/03_Clothing/Lufian/lufian_urunler_<DATE>.csv
+    import os
+    from datetime import datetime
+    data_dir = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "Datas", "03_Clothing", "Lufian",
+    )
+    os.makedirs(data_dir, exist_ok=True)
+    out_path = os.path.join(data_dir, f"lufian_urunler_{datetime.now().strftime('%Y-%m-%d')}.csv")
+    df.to_csv(out_path, index=False, encoding="utf-8-sig")
+    print(f"Saved -> {out_path}")
 
     print(f"\n{'='*50}")
     print(f"  ✅ Tamamlandı!")

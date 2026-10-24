@@ -21,8 +21,18 @@ from selenium.webdriver.chrome.options import Options
 current_date = datetime.now().strftime("%Y-%m-%d")
 
 # Both files now use the current date so they reset on a new day!
-CSV_FILE = f"altinyildiz_tum_urunler_{current_date}.csv"
-COMPLETED_CATS_FILE = f"tamamlanan_kategoriler_{current_date}.txt"
+# Output goes to the canonical COICOP data folder, independent of the CWD:
+#   InflationItems/Datas/03_Clothing/Altınyıldız/altinyildiz_tum_urunler_<DATE>.csv
+# The resume file (completed categories) lives in the system temp dir so that
+# no non-CSV artefacts end up in the data or code folders.
+import tempfile
+_DATA_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    "Datas", "03_Clothing", "Altınyıldız",
+)
+os.makedirs(_DATA_DIR, exist_ok=True)
+CSV_FILE = os.path.join(_DATA_DIR, f"altinyildiz_tum_urunler_{current_date}.csv")
+COMPLETED_CATS_FILE = os.path.join(tempfile.gettempdir(), f"altinyildiz_completed_categories_{current_date}.txt")
 
 all_products_dict = {}
 completed_categories = set()
@@ -92,6 +102,18 @@ print("Tarayıcı başlatılıyor...")
 
 options = Options()
 options.page_load_strategy = 'eager'
+# Headless/server-safe flags: without these Chrome exits immediately on the
+# Linux server (no display, small /dev/shm, running as a non-sandboxed user).
+options.add_argument("--headless=new")
+options.add_argument("--no-sandbox")
+options.add_argument("--disable-dev-shm-usage")
+options.add_argument("--disable-gpu")
+options.add_argument("--window-size=1920,1080")
+options.add_argument("--disable-blink-features=AutomationControlled")
+options.add_argument(
+    "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
 driver.set_page_load_timeout(45)

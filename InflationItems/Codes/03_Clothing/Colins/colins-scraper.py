@@ -325,10 +325,15 @@ try:
             print(f"  ❌ {adi} hatası: {e}")
             continue
 
-    # CSV kaydet
-    os.makedirs("data", exist_ok=True)
+    # Save the CSV into the canonical COICOP data folder (independent of the
+    # current working directory): InflationItems/Datas/03_Clothing/Colins/
+    data_dir = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "Datas", "03_Clothing", "Colins",
+    )
+    os.makedirs(data_dir, exist_ok=True)
     tarih = datetime.now().strftime("%Y-%m-%d")
-    dosya = f"colins-data/colins_urunler_{tarih}.csv"
+    dosya = os.path.join(data_dir, f"colins_urunler_{tarih}.csv")
 
     with open(dosya, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(
