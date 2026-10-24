@@ -72,7 +72,9 @@ def _append_products(new_products: list[dict], output_format: str) -> None:
 
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
     df_new = pd.DataFrame(new_products)
-    df_new = df_new[["name", "shown_price"]]
+    df_new = df_new[["name", "shown_price"]].rename(
+        columns={"name": "product_name", "shown_price": "price"}
+    )
     if output_format in ("csv", "both"):
         write_header = not os.path.exists(config.CSV_OUTPUT_FILE)
         df_new.to_csv(
@@ -102,7 +104,7 @@ def _dedup_csv() -> int:
         return 0
     df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
     before = len(df)
-    df.drop_duplicates(subset=["name"], keep="first", inplace=True)
+    df.drop_duplicates(subset=["product_name"], keep="first", inplace=True)
     df.reset_index(drop=True, inplace=True)
     df.to_csv(config.CSV_OUTPUT_FILE, index=False, encoding="utf-8-sig")
     removed = before - len(df)

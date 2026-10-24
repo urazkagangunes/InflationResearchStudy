@@ -48,6 +48,13 @@ def _get_cid(session: requests.Session, category_url: str) -> Optional[str]:
     """
     try:
         resp = session.get(category_url, timeout=20, allow_redirects=True)
+        # 2026-10: OBAjaxFilterProducts anti-forgery token'sız POST'a 400 dönüyor.
+        # Token sayfadaki gizli input'ta; cookie'si session'da kalıyor.
+        token = re.search(
+            r'name="?__RequestVerificationToken"?\s+type="?hidden"?\s+value="?([^\s">]+)', resp.text
+        )
+        if token:
+            session.verification_token = token.group(1)
         # Redirect sonrası URL'de cid var mı?
         final_url = resp.url
         parsed = urlparse(final_url)
@@ -201,10 +208,10 @@ def _fetch_via_post(
 ) -> list[dict]:
     """POST /Catalog/OBAjaxFilterProducts ile ürünleri çek."""
     all_products: list[dict] = []
-    page = 0  # 0-indexed
+    page = 1  # site 1'den sayıyor; 0 ve 1 aynı sayfayı döndürür
 
     while True:
-        if page_limit and page >= page_limit:
+        if page_limit and page > page_limit:
             break
 
         form_data = {
@@ -218,6 +225,7 @@ def _fetch_via_post(
             "asv":  "false",
             "PagingFilteringContext[PageNumber]": str(page),
             "PagingFilteringContext[PageSize]":   str(config.PAGE_SIZE),
+            "__RequestVerificationToken": getattr(session, "verification_token", ""),
         }
 
         for attempt in range(1, config.MAX_RETRIES + 1):

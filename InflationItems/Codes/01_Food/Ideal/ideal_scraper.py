@@ -7,16 +7,25 @@ import os
 import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
-from supabase import create_client, Client
 
 # Load environment variables
 load_dotenv()
 
+# Supabase upload is optional: without SUPABASE_URL/SUPABASE_KEY (e.g. on the
+# scraping server) the scraper still writes the daily CSV.
 SUPABASE_URL = os.environ.get("SUPABASE_URL")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+supabase = None
+if SUPABASE_URL and SUPABASE_KEY:
+    from supabase import create_client
+    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 BASE_URL = "https://www.ideal.com.tr"
+# InflationItems/Datas/01_Food/Ideal/
+DATA_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    "Datas", "01_Food", "Ideal",
+)
 
 def get_session():
     session = requests.Session()
@@ -124,28 +133,36 @@ if __name__ == "__main__":
     categories = get_categories(session)
     
     all_products = []
-    # Tüm kategorileri gez
+    seen_urls = set()
+    # Tüm kategorileri gez (alt kategoriler üst kategorilerle örtüşüyor, URL'ye göre tekilleştir)
     for cat in categories:
         prods = scrape_category(session, cat)
-        all_products.extend(prods)
-        
+        for p in prods:
+            if p["url"] not in seen_urls:
+                seen_urls.add(p["url"])
+                all_products.append(p)
+
     print(f"\nToplam {len(all_products)} ürün çekildi.")
     if all_products:
         print("CSV dosyası oluşturuluyor...")
         try:
-            os.makedirs("Datas/Markets/Ideal", exist_ok=True)
+            os.makedirs(DATA_DIR, exist_ok=True)
             today_str = datetime.now().strftime("%Y-%m-%d")
-            csv_path = f"Datas/Markets/Ideal/ideal_prices_{today_str}.csv"
-            
+            csv_path = os.path.join(DATA_DIR, f"ideal_prices_{today_str}.csv")
+
             # CSV dosyasına sadece isim ve fiyat ekliyoruz
-            csv_payload = [{"name": p["name"], "price": p["price"]} for p in all_products]
+            csv_payload = [{"product_name": p["name"], "price": p["price"]} for p in all_products]
             df = pd.DataFrame(csv_payload)
             
             df.to_csv(csv_path, index=False, encoding="utf-8-sig")
             print(f"Veriler başarıyla {csv_path} dosyasına kaydedildi.")
         except Exception as e:
             print(f"CSV kaydedilirken hata oluştu: {e}")
+            raise SystemExit(1)
+    else:
+        raise SystemExit(1)
 
+    if all_products and supabase is not None:
         print("Supabase'e aktarılıyor...")
         try:
             # Supabase'e tüm veriyi formatıyla (isim, fiyat, link, sadecetarih) gönderiyoruz

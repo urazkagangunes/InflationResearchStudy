@@ -32,7 +32,7 @@ _SCRIPTS_DIR   = _Path(__file__).resolve().parent
 _MARKET_DIR    = _SCRIPTS_DIR.parent
 _PROJECT_ROOT  = _MARKET_DIR.parent.parent
 
-OUTPUT_DIR     = str(_PROJECT_ROOT / "Datas" / "Markets" / "Sariyer")
+OUTPUT_DIR     = str(_PROJECT_ROOT / "Datas" / "01_Food" / "Sariyer")
 CHECKPOINT_DIR = str(_SCRIPTS_DIR / "checkpoints")
 
 _TODAY = _dt.date.today().strftime("%Y-%m-%d")
