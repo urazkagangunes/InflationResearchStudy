@@ -131,6 +131,10 @@ MAX_RETRIES = 4
 # Retry backoff seed in seconds (actual wait = seed × attempt).
 RETRY_BACKOFF = 3
 
+# Times a page that comes back as another page is asked for again before
+# it counts as the end of the category.
+PAGE_MISMATCH_RETRIES = 3
+
 # Number of parallel category workers.
 DEFAULT_WORKERS = 3
 

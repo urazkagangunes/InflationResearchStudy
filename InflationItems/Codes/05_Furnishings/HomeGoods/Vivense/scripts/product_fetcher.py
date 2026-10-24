@@ -154,6 +154,18 @@ def _fetch_page_html(
     return None
 
 
+def _fetch_page_cards(
+    session: requests.Session,
+    url: str,
+    page: int,
+) -> tuple[BeautifulSoup, list]:
+    html = _fetch_page_html(session, url, page)
+    if html is None:
+        raise RuntimeError(f"page {page} fetch failed")
+    soup = BeautifulSoup(html, "lxml")
+    return soup, soup.select("div.product-card.product-content.parent")
+
+
 # ── Price parsing ────────────────────────────────────────────────────────────
 
 def _clean_price(price_str: str) -> float:
@@ -405,19 +417,27 @@ def fetch_products_for_category(
     logger.info("[%s] Starting scrape (url=%s)", cat_name, cat_url)
 
     while page <= hard_limit:
-        html = _fetch_page_html(session, cat_url, page)
-        if html is None:
-            raise RuntimeError(f"page {page} fetch failed")
+        soup, cards = _fetch_page_cards(session, cat_url, page)
 
-        soup = BeautifulSoup(html, "lxml")
-        cards = soup.select("div.product-card.product-content.parent")
+        # Past the last page the site redirects to page 1 of the category.
+        # Since 2026-10-24 it also serves page 1 for a real page now and then,
+        # so while products are still missing the page is asked for again.
+        for attempt in range(1, config.PAGE_MISMATCH_RETRIES + 1):
+            page_id = cards[0].get("data-page-id") if cards else None
+            if page_id is None or page_id == str(page):
+                break
+            if expected is not None and len(products) >= expected:
+                break
+            logger.info("[%s] Page %d came back as page %s; asking again (%d/%d).",
+                        cat_name, page, page_id, attempt, config.PAGE_MISMATCH_RETRIES)
+            time.sleep(config.RETRY_BACKOFF * attempt)
+            soup, cards = _fetch_page_cards(session, cat_url, page)
 
         if not cards:
             logger.info("[%s] No product cards on page %d — end of catalogue.",
                         cat_name, page)
             break
 
-        # Past the last page the site redirects to page 1 of the category.
         page_id = cards[0].get("data-page-id")
         if page_id is not None and page_id != str(page):
             logger.info("[%s] Page %d redirected to page %s: end of catalogue.",
