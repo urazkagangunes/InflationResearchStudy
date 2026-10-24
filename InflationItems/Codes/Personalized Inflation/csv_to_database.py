@@ -6,7 +6,7 @@ import pandas as pd
 from sqlalchemy import create_engine
 
 # Твоя строка подключения к Supabase
-DB_URL = "postgresql://postgres.kztxjlbtpmozcivourxx:AI201_Fall2026@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres"
+DB_URL = 
 
 
 # Подключаемся к облачной базе
