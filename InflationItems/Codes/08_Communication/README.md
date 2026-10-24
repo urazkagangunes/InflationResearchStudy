@@ -6,7 +6,39 @@ paket, abonelik planı ya da onarım fiyatı satırıdır.
 
 Her scraper'ın kendi README'sinde hangi kalemleri hangi site kategorisinden topladığı yazıyor.
 
-`BeymenTech` scraper'ı ve `deploy/scraper-server/` (cron sunucusu) inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`); bu repoda sadece BeymenTech'in verisi (`Datas/08_Communication/Beymen/beymen_tech_*`) var.
+## Ortak CSV kolonları
+
+2026-10-18'den itibaren her 08 scraper'ının CSV'si aynı dört kolonla başlar, scraper'a özel kolonlar
+bunlardan sonra gelir:
+
+`product_name, price, category_number, sub_category_number`
+
+- `category_number`: her satırda `8` (TÜİK TÜFE ana grubu 08, Bilgi ve iletişim).
+- `sub_category_number`: TÜİK "CPI methodological notes" Ek 1'deki (mal ve hizmet sepeti) 7 haneli kalem
+  kodu. 08 sitesinde satılan ama hiçbir 08 kalemine girmeyen ürün (oyun konsolu, küçük ev aleti, yazılım
+  lisansı, kargo bedeli, ...) `0` alır.
+- `price`: sayı (TL). Vatan da artık `59.999 TL` yerine `59999.0` yazar.
+
+| Kod | Kalem |
+|---|---|
+| `0812002` | Cep telefonu (Mobile phone) |
+| `0813101` | Bilgisayar: masaüstü, dizüstü, tablet (Computer) |
+| `0813209` | Bilgisayar çevre birimleri ve sarf malzemeleri (Computer peripherals) |
+| `0814001` | Ses ve görüntü ekipmanı (Audio-video equipment) |
+| `0814007` | Televizyon (Television) |
+| `0819103` | Diğer iletişim cihazları: akıllı saat, bileklik, takip cihazı, telsiz (Other communication devices) |
+| `0819201` | Bilgi ve iletişim aksesuarları (Info-communication accessories) |
+| `0832001` | Cep telefonu hizmet ücreti: `Telecom/scraper.py` |
+| `0833001` | İnternet hizmet ücreti: `Telecom/internet.py` |
+| `0835001` | Bilgi ve iletişim ekipmanı bakım/onarım ücreti: `Telecom/repair.py` |
+| `0839201` | Dijital içerik platformu aboneliği: `Telecom/streaming.py` |
+| `0` | 08 sitesinde ama 08 sepetinde değil |
+
+Kodlar ve sınıflandırma `tuik08.py` içinde. Samsung ve Huawei sitenin kendi kategorisinden birebir
+eşlenir. Beymen, BeymenTech, D&R, Pozitif ve Vatan için `tuik08.classify(ürün adı, site kategorisi)`
+anahtar kelime kurallarını kullanır. Kurallar 2026-10-18 verisinde örneklenerek kontrol edildi ve
+ürün adına dayandığı için birkaç yüz üründe hata payı var. `python tuik08.py` kural sırasını kontrol eder.
+2026-10-18'de eski dosyalar da bu düzene çevrildi (çevrilmeden önceki hali: `export/datas_08_before_tuik_columns_2026-10-18.tar.gz`, gitignore'da).
 
 ## Özet
 
@@ -20,7 +52,7 @@ Her scraper'ın kendi README'sinde hangi kalemleri hangi site kategorisinden top
 | Diğer iletişim cihazları | 7 | Vatan, Beymen, BeymenTech, Pozitif, DR, Huawei, Samsung | ~570 | ~460 |
 | Bilgi ve iletişim aksesuarları | 7 | Beymen, BeymenTech, Pozitif, Vatan, DR, Samsung, Huawei | ~11.500 | ~6.500 |
 | Cep telefonu hizmet ücreti | 1 (`Telecom/scraper.py`, 4 operatör) | Turkcell, Türk Telekom, Vodafone, NetGSM | ~760 | ~760 |
-| İnternet hizmet ücreti | 1 (`Telecom/internet.py`, 6 sağlayıcı) | Türk Telekom, Superonline, Kablonet, TurkNet, Vodafone, Milleni | ~360 | ~360 |
+| İnternet hizmet ücreti | 1 (`Telecom/internet.py`, 7 sağlayıcı) | Türk Telekom, Superonline, Kablonet, TurkNet, Vodafone, Milleni, GIBIRNet | ~380 | ~380 |
 | Bilgi ve iletişim ekipmanı bakım / onarım ücreti | 1 (`Telecom/repair.py`, 4 kaynak) | GSM İletişim, Huawei, Apple, Samsung | ~5.800 | ~5.800 |
 | Dijital içerik / streaming platform aboneliği | 1 (`Telecom/streaming.py`, 12 servis) | YouTube Premium, Disney+, Spotify, Tivibu, TV+, MUBI, Netflix, HBO Max, GAIN, Prime, Apple TV+, Tabii | ~34 | ~34 |
 
@@ -58,16 +90,12 @@ Nasıl sayıldı:
 **Kapsam dışı**: aynı CSV'lere düşen ama 08'e girmeyen ürünler. Oyun konsolları, VR gözlükleri,
 küçük ev aletleri, beyaz eşya, kişisel bakım cihazları ve yazılım lisansları.
 
-Koçtaş scraper'ı sadece elektrikli el aleti (matkap, testere, taşlama) topladığı için 2026-10-11'de
-05'e taşındı (`05_Furnishings/ConstructionSuppliesMarkets/Koctas`, TÜİK 055 Ev ve bahçe alet ve
-ekipmanları) ve 08 sunucusundan kaldırıldı.
-
 ## Hizmet kalemleri: kaynak başına
 
 | Kalem | Scraper | Kaynak başına satır (2026-10-10) | Toplam |
 |---|---|---|---|
 | Cep telefonu hizmet ücreti | `Telecom/scraper.py` | Türk Telekom ~420, Turkcell ~220, Vodafone ~110, NetGSM 8 | ~760 |
-| İnternet hizmet ücreti | `Telecom/internet.py` | Türk Telekom ~200, Superonline 92, Kablonet 27, TurkNet 14, Vodafone 11, Milleni 7 | ~360 |
+| İnternet hizmet ücreti | `Telecom/internet.py` | Türk Telekom ~200, Superonline 92, Kablonet 27, TurkNet 14, Vodafone 11, Milleni 7, GIBIRNet 22 | ~380 |
 | Bilgi ve iletişim ekipmanı bakım / onarım ücreti | `Telecom/repair.py` | GSM İletişim ~4.500, Huawei ~600, Apple ~530, Samsung ~170 | ~5.800 |
 | Dijital içerik / streaming platform aboneliği | `Telecom/streaming.py` | YouTube Premium 5, Disney+ 4, Spotify 4, Tivibu 4, TV+ 4, MUBI 3, Netflix 3, HBO Max 2, GAIN 2, Prime 1, Apple TV+ 1, Tabii 1 | 34 |
 

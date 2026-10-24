@@ -22,7 +22,9 @@ from bs4 import BeautifulSoup
 
 from scraper import OUT_ROOT, Blocked, Fetcher, log, row, run, tl, tr_lower
 
-FIELDS = ["date", "operator", "group", "product_id", "product_name", "service", "price", "list_price", "url"]
+import tuik08  # noqa: E402  (scraper.py put 08_Communication/ on sys.path)
+
+FIELDS = tuik08.COLUMNS + ["date", "operator", "group", "product_id", "service", "list_price", "url"]
 
 
 def rrow(operator, model, service, price, url, group="", pid=None, list_price=None):
@@ -207,4 +209,4 @@ SOURCES = {"apple": apple, "samsung": samsung, "huawei": huawei, "gsmiletisim": 
 DIR_NAMES = {"apple": "Apple", "samsung": "Samsung", "huawei": "Huawei", "gsmiletisim": "GSMIletisim"}
 
 if __name__ == "__main__":
-    run(SOURCES, DIR_NAMES, OUT_ROOT, FIELDS, "telecom_repair", __doc__, kind="_repair")
+    run(SOURCES, DIR_NAMES, OUT_ROOT, FIELDS, "telecom_repair", __doc__, tuik08.REPAIR, kind="_repair")

@@ -31,10 +31,10 @@ filtrelenebilir.
 python InflationItems/Codes/08_Communication/PozitifTeknoloji/pozitifTeknoloji_scraper.py
 ```
 
-Sunucuda `bin/run_scraper.sh pozitif` ile her gün 01:20'de çalışır (`deploy/scraper-server/`, inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`)).
+Sunucuda `bin/run_scraper.sh pozitif` ile her gün 01:20'de çalışır (`deploy/scraper-server/`).
 
 ## Çıktı
 
 `InflationItems/Datas/08_Communication/PozitifTeknoloji/pozitifTeknoloji_YYYY-MM-DD.csv`
 
-`name, category, price, regular_price, sku, product_id, in_stock, is_outlet, categories, url`
+`product_name, price, category_number, sub_category_number, category, regular_price, sku, product_id, in_stock, is_outlet, categories, url` (ilk dört kolon `product_name, price, category_number, sub_category_number` (bkz. `../README.md`))

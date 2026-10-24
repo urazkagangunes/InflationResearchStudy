@@ -17,8 +17,8 @@
 | Dijital içerik / streaming platform aboneliği | — | |
 
 Kapsam dışı (aynı CSV'ye yazılır): `ev-mutfak`, `kisisel-bakim-urunleri`, `iklimlendirme`,
-`oyun-hobi`, `outlet` kök kategorilerinden gelen ürünler. CSV'de kategori kolonu olmadığı için
-bunlar ürün adından ayrılmalı.
+`oyun-hobi`, `outlet` kök kategorilerinden gelen ürünler. Bunlar `sub_category_number = 0` alır
+(ürün adı + taranan kategori URL'sinden `tuik08.classify`).
 
 ## Nasıl çalışır
 
@@ -32,10 +32,10 @@ kategori). Ürün listelerinde sayfa başına 24 ürünle `?page=N` sayfalama ya
 python InflationItems/Codes/08_Communication/VatanComputer/vatan_comp.py
 ```
 
-Sunucuda `bin/run_scraper.sh vatan` ile her gün 04:00'te çalışır (`deploy/scraper-server/`, inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`)).
+Sunucuda `bin/run_scraper.sh vatan` ile her gün 04:00'te çalışır (`deploy/scraper-server/`).
 
 ## Çıktı
 
 `InflationItems/Datas/08_Communication/VatanComputer/vatan_computer_YYYY-MM-DD.csv`
 
-Başlıksız, `;` ayraçlı iki kolon: `ürün adı;fiyat` (fiyat sitedeki metin, ör. `59.999 TL`).
+Başlıklı, virgül ayraçlı: `product_name, price, category_number, sub_category_number` (ortak 08 kolonları, bkz. `../README.md`). Fiyat sayıdır (`59.999 TL` → `59999.0`). Upstream formatı (başlıksız `ürün adı;fiyat`) ile yazılmış eski dosyalar 2026-10-18'de bu düzene çevrildi.

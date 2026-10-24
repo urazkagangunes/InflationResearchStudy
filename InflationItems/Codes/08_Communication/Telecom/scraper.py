@@ -31,13 +31,16 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
 REPO_ROOT = Path(__file__).resolve().parents[4]
 OUT_ROOT = REPO_ROOT / "InflationItems" / "Datas" / "08_Communication"
 LOG_DIR = REPO_ROOT / "logs"
 TODAY = date.today().isoformat()
 
-FIELDS = ["date", "operator", "segment", "group", "product_id", "product_name", "price",
-          "list_price", "period", "data_gb", "minutes", "sms", "commitment_months", "url"]
+FIELDS = tuik08.COLUMNS + ["date", "operator", "segment", "group", "product_id",
+                           "list_price", "period", "data_gb", "minutes", "sms", "commitment_months", "url"]
 
 log = logging.getLogger("telecom")
 
@@ -400,8 +403,10 @@ def write(out, rows, fields):
     return out
 
 
-def run(operators, dir_names, out_root, fields, log_name, doc, kind=""):
+def run(operators, dir_names, out_root, fields, log_name, doc, sub_category, kind=""):
     """Shared CLI: --operator X|all, --limit N; one CSV per operator; exit 1 if any operator failed.
+
+    sub_category is the TÜİK item code every row of this scraper gets (e.g. tuik08.MOBILE_SERVICE).
 
     kind ("_internet", "_repair") goes into the file name: these share retailer folders with other
     08_Communication scrapers (Vodafone mobile, Huawei products), so the date alone would collide."""
@@ -426,7 +431,8 @@ def run(operators, dir_names, out_root, fields, log_name, doc, kind=""):
         unique = {}
         for r in rows:
             unique.setdefault((r.get("segment", ""), str(r["product_id"])), r)
-        rows = [r for r in unique.values() if r["price"] != ""]
+        rows = [{**r, "category_number": tuik08.CATEGORY_NUMBER, "sub_category_number": sub_category}
+                for r in unique.values() if r["price"] != ""]
         if args.limit:
             rows = rows[:args.limit]
         if not rows:  # keep the last good snapshot instead of an empty CSV
@@ -443,4 +449,4 @@ def run(operators, dir_names, out_root, fields, log_name, doc, kind=""):
 
 
 if __name__ == "__main__":
-    run(OPERATORS, DIR_NAMES, OUT_ROOT, FIELDS, "telecom", __doc__)
+    run(OPERATORS, DIR_NAMES, OUT_ROOT, FIELDS, "telecom", __doc__, tuik08.MOBILE_SERVICE)

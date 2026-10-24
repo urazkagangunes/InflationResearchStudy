@@ -13,6 +13,9 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
 
 class VatanScraper:
     BASE_URL = "https://www.vatanbilgisayar.com"
@@ -150,6 +153,12 @@ class VatanScraper:
 
         # Vatan listing sayfalarında güncel fiyat genelde ilk TL fiyatı oluyor.
         return self.clean_text(matches[0].group(0))
+
+    @staticmethod
+    def price_number(price):
+        """'59.999 TL' / '1.249,90 TL' -> 59999.0 / 1249.9"""
+        digits = (price or "").upper().replace("TL", "").strip().replace(".", "").replace(",", ".")
+        return float(digits) if digits else ""
 
     def extract_name(self, text):
         text = self.clean_text(text)
@@ -419,9 +428,9 @@ class VatanScraper:
 
                 self.seen_product_urls.add(product_url)
 
-                # CSV formatı: isim;fiyat
-                # Header yok.
-                writer.writerow([name, price])
+                # ortak 08 kolonları: product_name, price, category_number, sub_category_number
+                writer.writerow([name, self.price_number(price), tuik08.CATEGORY_NUMBER,
+                                 tuik08.classify(name, category_url)])
 
                 self.total_written += 1
                 new_count += 1
@@ -454,7 +463,8 @@ class VatanScraper:
     def run(self):
         self.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         with open(self.OUTPUT_FILE, "w", encoding="utf-8-sig", newline="") as csv_file:
-            writer = csv.writer(csv_file, delimiter=";")
+            writer = csv.writer(csv_file)
+            writer.writerow(tuik08.COLUMNS)
 
             for category_url in self.CATEGORY_URLS:
                 if self.banned:

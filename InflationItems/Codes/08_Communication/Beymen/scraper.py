@@ -27,6 +27,9 @@ from pathlib import Path
 
 from curl_cffi import requests as cffi_requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
 BASE_API_URL = "https://www.beymen.com/api/product/list"
 TARGET_WEB_URL = "https://www.beymen.com/tr/teknoloji-95935"
 CATEGORY_ID = "95935"
@@ -159,7 +162,7 @@ def scrape_beymen():
 
     with tmp_file.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["Tarih", "UrunID", "UrunAdi", "FiyatFloat"])
+        writer.writerow(tuik08.COLUMNS + ["Tarih", "UrunID"])
         page = 1
         total_pages = None
         while page <= min(total_pages or MAX_PAGES, MAX_PAGES):
@@ -192,7 +195,9 @@ def scrape_beymen():
                 if pid in seen:  # listing order can shift between pages during a run
                     continue
                 seen.add(pid)
-                writer.writerow([date_str, pid, item.get("displayName"), item.get("actualPrice")])
+                name = item.get("displayName")
+                writer.writerow([name, item.get("actualPrice"), tuik08.CATEGORY_NUMBER,
+                                 tuik08.classify(name), date_str, pid])
                 total += 1
             f.flush()
             log.info("Page %d saved (%d products, total %d)", page, len(products), total)

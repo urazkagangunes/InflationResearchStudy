@@ -17,8 +17,7 @@
 | Dijital içerik / streaming platform aboneliği | — | |
 
 Kapsam dışı (aynı CSV'ye yazılır): oyun konsolları ve VR gözlükleri, küçük ev aletleri
-(süpürge, kahve makinesi, ütü), kişisel bakım cihazları. CSV'de kategori kolonu olmadığı için
-bunlar ürün adından ayrılmalı.
+(süpürge, kahve makinesi, ütü), kişisel bakım cihazları. Bunlar `sub_category_number = 0` alır (ürün adından `tuik08.classify`).
 
 ## Nasıl çalışır
 
@@ -28,7 +27,7 @@ açılmaz. API sadece 403 dönerse tek bir headless undetected-chromedriver aç�
 cookie'leri alınıp diske yazılır (`.beymen_cookies.json`, git'te yok sayılıyor) ve istekler
 `curl_cffi` ile devam eder. Toplu isteklerden önce tarayıcı her zaman kapatılır.
 
-Aynı kategoriyi GitHub Actions üzerinde ayrıca `BeymenTech` scraper'ı çeker (`beymen_tech_*`); o scraper inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`).
+Aynı kategoriyi GitHub Actions üzerinde ayrıca `../BeymenTech/` çeker (`beymen_tech_*`).
 
 ## Çalıştırma
 
@@ -36,10 +35,10 @@ Aynı kategoriyi GitHub Actions üzerinde ayrıca `BeymenTech` scraper'ı çeker
 python InflationItems/Codes/08_Communication/Beymen/scraper.py
 ```
 
-Sunucuda `bin/run_scraper.sh beymen` ile her gün 02:00'de çalışır (`deploy/scraper-server/`, inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`)).
+Sunucuda `bin/run_scraper.sh beymen` ile her gün 02:00'de çalışır (`deploy/scraper-server/`).
 
 ## Çıktı
 
 `InflationItems/Datas/08_Communication/Beymen/beymen_YYYY-MM-DD.csv`
 
-`Tarih, UrunID, UrunAdi, FiyatFloat`
+`product_name, price, category_number, sub_category_number, Tarih, UrunID` (ilk dört kolon `product_name, price, category_number, sub_category_number` (bkz. `../README.md`))

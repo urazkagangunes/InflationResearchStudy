@@ -35,10 +35,10 @@ filtrelenebilir.
 python InflationItems/Codes/08_Communication/Huawei/huawei_scraper.py
 ```
 
-Sunucuda `bin/run_scraper.sh huawei` ile her gün 01:10'da çalışır (`deploy/scraper-server/`, inflationstudymirror reposunda (`vinnipukh/inflationstudymirror`)).
+Sunucuda `bin/run_scraper.sh huawei` ile her gün 01:10'da çalışır (`deploy/scraper-server/`).
 
 ## Çıktı
 
 `InflationItems/Datas/08_Communication/Huawei/huawei_YYYY-MM-DD.csv`
 
-`Product ID, Product Name, Price, Category, listed_on_site, Product URL`
+`product_name, price, category_number, sub_category_number, Product ID, Category, listed_on_site, Product URL` (ilk dört kolon `product_name, price, category_number, sub_category_number` (bkz. `../README.md`); kalem kodu `Category` etiketinden)

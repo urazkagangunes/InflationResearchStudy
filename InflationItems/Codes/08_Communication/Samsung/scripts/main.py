@@ -58,13 +58,50 @@ from category_fetcher import fetch_categories
 from product_fetcher import fetch_products_for_category
 from sitemap_sweep import sweep
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
+# Samsung's own top-level categories map 1:1 to TÜİK items; anything else
+# (home appliances, sitemap-sweep "Other (...)") falls back to the name rules.
+TUIK_ITEMS = {
+    "Smartphones": tuik08.MOBILE_PHONE,
+    "Tablets": tuik08.COMPUTER,
+    "Watches": tuik08.OTHER_DEVICES,
+    "Rings": tuik08.OTHER_DEVICES,
+    "Audio Sound": tuik08.AUDIO_VIDEO,
+    "Mobile Accessories": tuik08.ACCESSORIES,
+    "TVs": tuik08.TELEVISION,
+    "Lifestyle TVs": tuik08.TELEVISION,
+    "Other (movable-screens)": tuik08.TELEVISION,  # The Movingstyle portable screen
+    "TV Accessories": tuik08.ACCESSORIES,
+    "Projectors": tuik08.AUDIO_VIDEO,
+    "Audio Devices": tuik08.AUDIO_VIDEO,
+    "Monitors": tuik08.PERIPHERALS,
+    "Memory & Storage": tuik08.PERIPHERALS,
+    "Washers & Dryers": tuik08.NOT_IN_BASKET,
+    "Refrigerators": tuik08.NOT_IN_BASKET,
+    "Air Purifier": tuik08.NOT_IN_BASKET,
+    "Air Conditioners": tuik08.NOT_IN_BASKET,
+    "Vacuum Cleaners": tuik08.NOT_IN_BASKET,
+    "Cooking Appliances": tuik08.NOT_IN_BASKET,
+    "Dishwashers": tuik08.NOT_IN_BASKET,
+    "Microwave Ovens": tuik08.NOT_IN_BASKET,
+}
+
+
+def _tuik_row(p: dict) -> dict:
+    """Shared 08 columns first (product_name, price, category_number, sub_category_number)."""
+    item = TUIK_ITEMS.get(p["category"]) or tuik08.classify(p["product_name"], p["category"])
+    rest = {k: v for k, v in p.items() if k not in ("product_name", "price")}
+    return tuik08.with_category(p["product_name"], p["price"], item, **rest)
+
 # ── Inflation module (best-effort import) ────────────────────────────────────
 # Add the location of inflation.py to sys.path so we can call it after a
 # successful scrape, mirroring the Migros / Rossmann / Bauhaus convention.
 _inflation_dir = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "..", "..", "..", "..", "..",
-    "Inflations", "Codes", "08_Communication", "Samsung",
+    "Inflations", "Codes", "TechnologicalProducts", "Samsung",
 )
 sys.path.append(os.path.abspath(_inflation_dir))
 try:
@@ -128,7 +165,7 @@ def _append_products(new_products: list[dict]) -> None:
         return
 
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-    df_new = pd.DataFrame(new_products)
+    df_new = pd.DataFrame([_tuik_row(p) for p in new_products])
 
     with _csv_lock:
         write_header = not os.path.exists(config.CSV_OUTPUT_FILE)
@@ -152,7 +189,8 @@ def _dedup_csv() -> int:
     """
     if not os.path.exists(config.CSV_OUTPUT_FILE):
         return 0
-    df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
+    # keep the item code's leading zero ("0812002")
+    df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig", dtype={"sub_category_number": str})
     before = len(df)
     if "id" in df.columns:
         df.drop_duplicates(subset=["id"], inplace=True)

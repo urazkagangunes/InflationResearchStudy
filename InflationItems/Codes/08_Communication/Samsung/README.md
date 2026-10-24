@@ -116,15 +116,6 @@ InflationItems/Codes/08_Communication/Samsung/
 
 InflationItems/Datas/08_Communication/Samsung/      ← scraped CSV output
 └── samsung_<DATE>.csv
-
-Inflations/Codes/TechnologicalProducts/Samsung/
-├── inflation.py             # Inflation calculator triggered by main.py
-├── tuik_config.py           # TUIK weights + Samsung→TUIK category map
-└── README.md
-
-Inflations/Datas/TechnologicalProducts/Samsung/          ← inflation outputs
-├── samsung_inflation_<DATE>.csv
-└── inflation_summary.csv
 ```
 
 ## Scraping Pipeline
@@ -154,24 +145,17 @@ main.py
 
 ## Data Schema
 
-Each row in `samsung_<DATE>.csv` represents one Samsung SKU:
+Each row in `samsung_<DATE>.csv` represents one Samsung SKU. The first four
+columns are shared by every 08_Communication scraper (see `../README.md`):
 
-| Field           | Type   | Description                                                        |
-| --------------- | ------ | ------------------------------------------------------------------ |
-| `id`            | string | Samsung modelCode (e.g. `SM-S931BLGGTUR`) – primary key            |
-| `sku`           | string | Same as `id` – `shopSKU` / `modelCode` are identical for Samsung   |
-| `name`          | string | Product display name (Turkish) – `displayName` or family fallback  |
-| `brand`         | string | Always `"Samsung"`                                                 |
-| `category`      | string | Top-level category being scraped (e.g. `Smartphones`, `TVs`)       |
-| `sub_category`  | string | `categorySubTypeName` (e.g. `Galaxy S`, `Bespoke AI`)              |
-| `family`        | string | `fmyMarketingName` (e.g. `Galaxy S25 Ultra`)                       |
-| `regular_price` | float  | `listPrice` or `lowestWasPrice` (falls back to `shown_price`)      |
-| `shown_price`   | float  | `price` (what the customer actually pays after promos)             |
-| `discount_rate` | float  | Derived percent off, clamped at 0                                  |
-| `unit`          | string | Always `"PIECE"` – Samsung is a durable-goods retailer             |
-| `status`        | string | `IN_STOCK` / `OUT_OF_STOCK` / `COMING_SOON` / `PRE_ORDER` / …       |
-| `image_url`     | string | Product thumbnail URL                                              |
-| `product_url`   | string | Full PDP URL on samsung.com/tr                                     |
+| Field                 | Type   | Description                                                        |
+| --------------------- | ------ | ------------------------------------------------------------------ |
+| `product_name`        | string | Product display name (Turkish) – `displayName` or family fallback  |
+| `price`               | float  | `price` (what the customer actually pays after promos)             |
+| `category_number`     | int    | Always `8` (TÜİK CPI division 08)                                  |
+| `sub_category_number` | string | TÜİK item code from `TUIK_ITEMS` in `scripts/main.py` (by `category`), `0` for home appliances |
+| `id`                  | string | Samsung modelCode (e.g. `SM-S931BLGGTUR`) – primary key            |
+| `category`            | string | Top-level category being scraped (e.g. `Smartphones`, `TVs`)       |
 
 **Price source**: the `pfv2` endpoint returns prices already in TRY
 (native JSON numbers, no kuruş conversion). We round to 2 decimals.
@@ -410,15 +394,10 @@ The scraper follows a strict modular separation:
 
 ## Inflation Integration
 
-After a successful scrape, `main.py` automatically calls
-`inflation.calculate_inflation()` from
-`Inflations/Codes/TechnologicalProducts/Samsung/inflation.py`.  See
-the inflation calculator's
-[README](../../../../Inflations/Codes/TechnologicalProducts/Samsung/README.md)
-for details.
-
-If the inflation module cannot be imported (e.g. during local
-development of the scraper alone), the scraper logs a warning and
+After a successful scrape, `main.py` tries to import
+`Inflations/Codes/TechnologicalProducts/Samsung/inflation.py` and call
+`calculate_inflation()`. The inflation calculators are not part of this
+repository, so the import fails, the scraper logs a warning and
 continues without failing.
 
 ---

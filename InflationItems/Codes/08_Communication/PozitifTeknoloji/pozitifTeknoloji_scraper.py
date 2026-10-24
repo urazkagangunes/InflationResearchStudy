@@ -23,6 +23,9 @@ from datetime import datetime
 
 import requests
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
 BASE_URL = "https://www.pt.com.tr"
 STORE_API = f"{BASE_URL}/wp-json/wc/store/v1/products"
 PER_PAGE = 100
@@ -42,7 +45,7 @@ HEADERS = {
     "Referer": BASE_URL + "/",
 }
 
-FIELDS = ["name", "category", "price", "regular_price", "sku", "product_id",
+FIELDS = tuik08.COLUMNS + ["category", "regular_price", "sku", "product_id",
           "in_stock", "is_outlet", "categories", "url"]
 
 # Klasör yolu (önceki scraper'larla aynı mantık)
@@ -80,19 +83,20 @@ def money(prices, key):
 def to_row(p):
     cats = p.get("categories") or []
     names = [c.get("name", "") for c in cats]
-    return {
-        "name": (p.get("name") or "").strip(),
+    name = (p.get("name") or "").strip()
+    path = " > ".join(names)
+    return tuik08.with_category(
+        name, money(p.get("prices"), "price"), tuik08.classify(name, path),
         # deepest category is listed last by WooCommerce (e.g. Mac > MacBook Air)
-        "category": names[-1] if names else "",
-        "price": money(p.get("prices"), "price"),
-        "regular_price": money(p.get("prices"), "regular_price"),
-        "sku": p.get("sku") or "",
-        "product_id": p.get("id"),
-        "in_stock": bool(p.get("is_in_stock")),
-        "is_outlet": any("outlet" in (c.get("slug") or "") for c in cats),
-        "categories": " > ".join(names),
-        "url": p.get("permalink") or "",
-    }
+        category=names[-1] if names else "",
+        regular_price=money(p.get("prices"), "regular_price"),
+        sku=p.get("sku") or "",
+        product_id=p.get("id"),
+        in_stock=bool(p.get("is_in_stock")),
+        is_outlet=any("outlet" in (c.get("slug") or "") for c in cats),
+        categories=path,
+        url=p.get("permalink") or "",
+    )
 
 
 def main():
@@ -113,7 +117,7 @@ def main():
             break
         for p in products:
             row = to_row(p)
-            if row["product_id"] in seen or not row["name"] or row["price"] is None:
+            if row["product_id"] in seen or not row["product_name"] or row["price"] is None:
                 continue
             seen.add(row["product_id"])
             rows.append(row)
@@ -126,7 +130,7 @@ def main():
         sys.exit(1)
 
     os.makedirs(data_dir, exist_ok=True)
-    rows.sort(key=lambda r: (r["category"], r["name"]))
+    rows.sort(key=lambda r: (r["category"], r["product_name"]))
     with open(OUTPUT_FILE, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()

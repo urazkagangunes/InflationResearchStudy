@@ -31,6 +31,9 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+
 BASE = "https://consumer.huawei.com"
 CATALOG_API = f"{BASE}/.rest/service/ecommerce/v1/products/tr"
 PRICE_API = "https://itrinity-de.c.huawei.com/convert/queryMinPriceAndInv"
@@ -61,7 +64,13 @@ HEADERS = {
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
 PRICE_BATCH = 20
-FIELDS = ["Product ID", "Product Name", "Price", "Category", "listed_on_site", "Product URL"]
+FIELDS = tuik08.COLUMNS + ["Product ID", "Category", "listed_on_site", "Product URL"]
+# Huawei category label -> TÜİK item code (unknown labels fall back to the name rules)
+TUIK_ITEMS = {
+    "Telefon": tuik08.MOBILE_PHONE, "PC": tuik08.COMPUTER, "Tablet": tuik08.COMPUTER,
+    "Akıllı Saat": tuik08.OTHER_DEVICES, "Ses": tuik08.AUDIO_VIDEO, "Router": tuik08.PERIPHERALS,
+    "Monitör": tuik08.PERIPHERALS, "Aksesuar": tuik08.ACCESSORIES,
+}
 
 # "marketingName":"HUAWEI nova 13 Pro","productId":"SPCG...",...,"ecProductId":"18090..."
 PRODUCT_RE = re.compile(r'"marketingName":"([^"]+)"[^{}]*?"ecProductId":"(\d+)"')
@@ -161,8 +170,9 @@ def main():
         else:
             continue  # priced id with neither a name nor a catalogue entry
         url = BASE + link.replace("/content/huawei-cbg-site", "").replace(".html", "/") if link else ""
-        rows.append({"Product ID": pid, "Product Name": name, "Price": prices[pid], "Category": category,
-                     "listed_on_site": listed, "Product URL": url})
+        item = TUIK_ITEMS.get(category) or tuik08.classify(name, category)
+        rows.append(tuik08.with_category(name, prices[pid], item, **{
+            "Product ID": pid, "Category": category, "listed_on_site": listed, "Product URL": url}))
 
     if not rows:
         log.error("No data collected.")

@@ -20,6 +20,7 @@ import csv
 import json
 import logging
 import os
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -30,6 +31,9 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tuik08  # noqa: E402  (08_Communication/tuik08.py)
 
 
 BASE_URL = "https://www.dr.com.tr"
@@ -81,8 +85,7 @@ PAGE_DELAY = 0.5
 DEFAULT_WORKERS = 1
 
 CSV_COLUMNS = [
-    "product_name",
-    "price",
+    *tuik08.COLUMNS,
     "Product Original Cost",
     "Currency",
     "Product ID",
@@ -372,6 +375,8 @@ def _parse_card(card: Any, category: Category) -> dict[str, Any] | None:
     return {
         "product_name": product_name,
         "price": current_price,
+        "category_number": tuik08.CATEGORY_NUMBER,
+        "sub_category_number": tuik08.classify(product_name, f"{mid_category} {subcategory}"),
         "Product Original Cost": original_price if original_price is not None else current_price,
         "Currency": _normalise_text(str(gtm.get("currency", "TRY"))) or "TRY",
         "Product ID": product_id,
