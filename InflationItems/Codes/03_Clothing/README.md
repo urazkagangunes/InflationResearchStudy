@@ -7,6 +7,7 @@ This directory contains the automated daily web scrapers for **Category 03 (03_C
 ## 📋 Table of Contents
 1. [Architecture & Workflow](#architecture--workflow)
 2. [Data Output Standard](#data-output-standard)
+   - [COICOP Basket Codes](#coicop-basket-codes)
 3. [Master Runner (`run_clothing_scrapers.py`)](#master-runner)
 4. [Store Scrapers Technical Reference](#store-scrapers-technical-reference)
    - [Addax](#1-addax)
@@ -91,6 +92,29 @@ Every file is UTF-8 encoded (with BOM `utf-8-sig` where applicable) and must con
 - Product name / title
 - Cleaned numeric price (TL)
 - Category classification
+
+---
+
+## 🏷 COICOP Basket Codes
+
+Every data file carries two extra columns at the end, filled by `standardize_group03.py`:
+
+| Column | Value |
+| :--- | :--- |
+| `category_number` | `03` |
+| `sub_category_number` | 7-digit TÜİK 2026 basket code with its leading zero (e.g. `0312152` boys' trousers), or `0` when the basket has no item for the product (shorts, girls' dresses, bags, ...) |
+
+`coicop_group03.py` decides the code in two steps: who the product is for (baby, girls, boys, women, men) and what it is (trousers, sweatshirt, socks, ...). It reads the product name first and the store's own category columns (`Category`, `kategori`, `product_type`, ...) second, so `Pierre Cardin 6-9 Yaş Pantolon` listed under `Erkek Çocuk Pantolon` becomes `0312152`. When a name has more than one garment word, the last one decides (`Triko Bluz` is a blouse, `Kapüşonlu Hırka` a cardigan, `Oxford Gömlek` a shirt). Babies are under 2 years (`6-18 Ay`), as in the basket.
+
+```bash
+# Add codes to one day's files (run after the scrapers)
+python3 InflationItems/Codes/03_Clothing/standardize_group03.py 2026-10-24
+
+# Re-code every file after a rule change
+python3 InflationItems/Codes/03_Clothing/standardize_group03.py
+```
+
+Stores whose files do not say who a product is for (`Koton`, `Zara`, `Pull & Bear`, `Bershka`) mostly get `0` until their scrapers write the site category.
 
 ---
 
