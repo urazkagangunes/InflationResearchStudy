@@ -91,6 +91,26 @@ Each row of `koton_<DATE>.csv` has these columns:
 
 Koton's product names leave out who the product is for ("Kız Çocuk" is not in the name), so `category` is what tells girls' trousers from women's trousers. `standardize_group03.py` reads it and appends `category_number` and `sub_category_number`.
 
+### Fields the parser reads
+
+`_parse_product` in `product_fetcher.py` reads all of these for every product. Until 2026-05-30 all of them were written to the CSV; the "new column structure" commit (`7f7630b1`) cut the output to `product_name` and `price`. `name`, `sale_price` and `category` are the ones written today, as `product_name`, `price` and `category`.
+
+| Field           | Type    | Description                                                  |
+| --------------- | ------- | ------------------------------------------------------------ |
+| `pk`            | string  | Koton internal product-variant identifier                    |
+| `sku`           | string  | EAN barcode number                                           |
+| `base_code`     | string  | Style code (e.g., `6SAK60098EW`)                             |
+| `name`          | string  | Complete product display name                                |
+| `brand`         | string  | Brand name (always `Koton`)                                  |
+| `category`      | string  | Full taxonomy path (e.g., `WOMEN > WOVEN TOPS > SHIRTS LS`)  |
+| `color`         | string  | Color variant specification                                  |
+| `size`          | string  | Size variant information                                     |
+| `regular_price` | float   | Standard retail price (TRY)                                  |
+| `sale_price`    | float   | Current discounted price (TRY)                               |
+| `discount_pct`  | float   | Discount percentage (0 if no discount)                       |
+| `currency`      | string  | Currency code (always `TRY`)                                 |
+| `stock`         | integer | Available stock quantity for variant (null when unavailable) |
+
 ## Installation & Setup
 
 ### Prerequisites
