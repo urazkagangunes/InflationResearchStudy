@@ -11,11 +11,6 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 
-
-# ==========================================
-# CONFIGURATION
-# ==========================================
-
 BASE_URL = "https://www.decathlon.com.tr"
 
 CATEGORY_URL = (
@@ -65,10 +60,6 @@ logging.basicConfig(
 logger = logging.getLogger("decathlon")
 
 
-# ==========================================
-# PRICE NORMALIZATION
-# ==========================================
-
 def normalize_price(price_text):
 
     if not price_text:
@@ -98,10 +89,6 @@ def normalize_price(price_text):
     except InvalidOperation:
         return None
 
-
-# ==========================================
-# PRODUCT EXTRACTION
-# ==========================================
 
 def extract_product(card):
 
@@ -160,10 +147,6 @@ def extract_product(card):
         "_product_url": product_url
     }
 
-
-# ==========================================
-# FETCH PAGE
-# ==========================================
 
 def fetch_page(session, page_number):
 
@@ -240,14 +223,7 @@ def fetch_page(session, page_number):
     return products
 
 
-# ==========================================
-# PRODUCT IDENTIFICATION
-# ==========================================
-
 def product_key(product):
-
-    # Preserve product variations by including
-    # the complete product name in the key.
 
     product_url = product["_product_url"]
 
@@ -266,10 +242,6 @@ def product_key(product):
         product["product_name"].strip().casefold()
     )
 
-
-# ==========================================
-# CSV EXPORT
-# ==========================================
 
 def save_csv(products):
 
@@ -298,11 +270,6 @@ def save_csv(products):
         "CSV saved: %s",
         OUTPUT_FILE
     )
-
-
-# ==========================================
-# SCRAPE ALL PAGES
-# ==========================================
 
 def scrape_all_pages():
 
@@ -408,11 +375,6 @@ def scrape_all_pages():
         session.close()
 
     return all_products
-
-
-# ==========================================
-# MAIN
-# ==========================================
 
 def main():
 
