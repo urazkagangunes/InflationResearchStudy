@@ -139,9 +139,9 @@ _MIGROS_DIR     = _SCRIPTS_DIR.parent                       # …/InflationItems
 _PROJECT_ROOT   = _MIGROS_DIR.parent.parent.parent.parent   # …/InflationResearchStudy
 
 # Base output directory
-BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "InflationItems" / "Datas" / "Markets" / "Migros")
+BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "InflationItems" / "Datas" / "01_Food" / "Migros")
 
-# CSV / JSON output  →  InflationItems/Datas/Markets/Migros/
+# CSV / JSON output  →  InflationItems/Datas/01_Food/Migros/
 OUTPUT_DIR      = str(_Path(BASE_OUTPUT_DIR))
 INFLATION_DIR   = str(_Path(BASE_OUTPUT_DIR) / "InflationData")
 

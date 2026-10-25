@@ -173,6 +173,7 @@ def _parse_product(raw: dict, category_name: str) -> dict:
     return {
         "product_name": raw.get("name") or "",
         "price":        to_tl(shown_price),
+        "category":     product_category,
     }
 
 

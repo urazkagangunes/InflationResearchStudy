@@ -1,12 +1,16 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+import sys
 import time
 import json
 import os
-import pandas as pd
 from datetime import datetime
+from pathlib import Path
 from dotenv import load_dotenv
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 # Load environment variables
 load_dotenv()
@@ -21,11 +25,6 @@ if SUPABASE_URL and SUPABASE_KEY:
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 BASE_URL = "https://www.ideal.com.tr"
-# InflationItems/Datas/01_Food/Ideal/
-DATA_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
-    "Datas", "01_Food", "Ideal",
-)
 
 def get_session():
     session = requests.Session()
@@ -133,29 +132,23 @@ if __name__ == "__main__":
     categories = get_categories(session)
     
     all_products = []
-    seen_urls = set()
+    category_of = {}
     # Tüm kategorileri gez (alt kategoriler üst kategorilerle örtüşüyor, URL'ye göre tekilleştir)
     for cat in categories:
         prods = scrape_category(session, cat)
         for p in prods:
-            if p["url"] not in seen_urls:
-                seen_urls.add(p["url"])
+            if p["url"] not in category_of:
+                category_of[p["url"]] = cat.rstrip("/").split("/")[-1].replace("_", " ")
                 all_products.append(p)
 
     print(f"\nToplam {len(all_products)} ürün çekildi.")
     if all_products:
         print("CSV dosyası oluşturuluyor...")
         try:
-            os.makedirs(DATA_DIR, exist_ok=True)
-            today_str = datetime.now().strftime("%Y-%m-%d")
-            csv_path = os.path.join(DATA_DIR, f"ideal_prices_{today_str}.csv")
-
-            # CSV dosyasına sadece isim ve fiyat ekliyoruz
-            csv_payload = [{"product_name": p["name"], "price": p["price"]} for p in all_products]
-            df = pd.DataFrame(csv_payload)
-            
-            df.to_csv(csv_path, index=False, encoding="utf-8-sig")
-            print(f"Veriler başarıyla {csv_path} dosyasına kaydedildi.")
+            # Ortak 4 sütunlu format: Datas/01_Food/Ideal/ideal_prices_YYYY-MM-DD.csv
+            rows = ((p["name"], p["price"], category_of[p["url"]]) for p in all_products)
+            csv_path, count = coicop_food.write_csv("Ideal", rows, prefix="ideal_prices")
+            print(f"Veriler başarıyla {csv_path} dosyasına kaydedildi ({count} ürün).")
         except Exception as e:
             print(f"CSV kaydedilirken hata oluştu: {e}")
             raise SystemExit(1)

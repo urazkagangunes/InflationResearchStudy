@@ -2,7 +2,7 @@
 =============================================================
   Marketzade Web Scraper — AI201 Intro to Data Science
   Sınıf Adı  : MarketzadeScraper
-  CSV Çıktısı: YYYY-MM-DD.csv  (o günün tarihi)
+  CSV Çıktısı: Datas/01_Food/Marketzade/marketzade_YYYY-MM-DD.csv (coicop_food formatı)
 
   WooCommerce Store API kullanır — tarayıcı gerekmez.
 
@@ -11,17 +11,19 @@
 =============================================================
 """
 
-import csv
 import os
 import re
 import logging
 import sys
 import time
-from datetime import date
+
 from pathlib import Path
 from html import unescape
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 logging.basicConfig(
     level=logging.INFO,
@@ -32,8 +34,6 @@ log = logging.getLogger(__name__)
 
 
 class MarketzadeScraper:
-
-    CSV_HEADERS = ["product_name", "price"]
 
     API_BASE = "https://marketzade.com/wp-json/wc/store/v1/products"
 
@@ -54,12 +54,9 @@ class MarketzadeScraper:
     RETRY_DELAY = 2
 
     def __init__(self):
-        self.today = str(date.today())
-        _SCRIPT_DIR = Path(__file__).resolve().parent
-        _REPO_ROOT  = _SCRIPT_DIR.parents[3]
-        _DATA_DIR   = _REPO_ROOT / "InflationItems" / "Datas" / "Markets" / "Marketzade"
-        _DATA_DIR.mkdir(parents=True, exist_ok=True)
-        self.csv_file      = str(_DATA_DIR / f"{self.today}.csv")
+        self.today = coicop_food.today()
+        self.csv_file      = str(coicop_food.daily_path("Marketzade", "marketzade", self.today))
+        self.products      = []
         self.total_scraped = 0
         self._ensure_file()
         self.session = self._init_session()
@@ -87,16 +84,8 @@ class MarketzadeScraper:
             )
             sys.exit(0)
 
-        with open(self.csv_file, "w", newline="", encoding="utf-8-sig") as f:
-            csv.DictWriter(f, fieldnames=self.CSV_HEADERS).writeheader()
-        log.info(f"Dosya oluşturuldu: {self.csv_file}")
-
     def _save_products(self, products: list):
-        if not products:
-            return
-        with open(self.csv_file, "a", newline="", encoding="utf-8-sig") as f:
-            csv.DictWriter(f, fieldnames=self.CSV_HEADERS).writerows(products)
-        self.total_scraped += len(products)
+        self.products.extend(products)
 
     # ── API İSTEKLERİ ────────────────────────────────────────
     def _fetch_page(self, category_id: int, page: int) -> list | None:
@@ -145,10 +134,7 @@ class MarketzadeScraper:
                 if not name:
                     continue
 
-                products.append({
-                    "product_name": name,
-                    "price":        price,
-                })
+                products.append((name, price, category))
 
             log.info(f"  Sayfa {page}: {len(data)} ürün alındı (toplam {len(products)})")
 
@@ -198,6 +184,9 @@ class MarketzadeScraper:
                     log.error(f"Kategori '{category}' hatası: {e}")
         finally:
             self.session.close()
+            if self.products:
+                _, self.total_scraped = coicop_food.write_csv(
+                    "Marketzade", self.products, prefix="marketzade", date=self.today)
             elapsed = time.time() - start
             log.info("=" * 55)
             log.info(f"  TAMAMLANDI — {self.total_scraped} ürün → '{self.csv_file}'")
@@ -208,3 +197,5 @@ class MarketzadeScraper:
 if __name__ == "__main__":
     scraper = MarketzadeScraper()
     scraper.run()
+    if not scraper.total_scraped:
+        sys.exit(1)

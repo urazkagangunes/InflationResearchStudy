@@ -10,16 +10,21 @@ Kullanim:
     python a101_scraper.py
 """
 
+import sys
 import time
-import datetime
+from pathlib import Path
+
 import requests
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 # ─────────────────────────────────────────────────────────
 BASE_URL   = "https://www.a101.com.tr"
 RIO_BASE   = "https://rio.a101.com.tr/dbmk89vnr/CALL"
 STORE_ID   = "VS032"          # Varsayilan magaza (Istanbul)
-OUTPUT_CSV = f"a101_kapida_{datetime.date.today()}.csv"
+# Cikti: InflationItems/Datas/01_Food/A101/a101_kapida_YYYY-MM-DD.csv (4 sutun)
 
 # Scrape edilecek ana kategoriler — bos birakirsan HEPSINI ceker
 # Ornek: ["C05", "C01"]  veya  []  (tum kategoriler)
@@ -222,20 +227,20 @@ def main():
     print(f"\n{'=' * 65}")
     if not all_products:
         print("  Hic urun bulunamadi!")
-        return
+        sys.exit(1)
 
-    df = pd.DataFrame(all_products)
-    cols = ["ana_kategori", "alt_kategori", "marka", "ad", "fiyat", "normal_fiyat",
-            "indirimli", "stok", "urun_id", "barkod", "resim_url", "url"]
-    df = df.reindex(columns=[c for c in cols if c in df.columns])
-    df.drop_duplicates(subset=["urun_id"], inplace=True)
-    df.to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
+    df = pd.DataFrame(all_products).drop_duplicates(subset=["urun_id"])
+    rows = (
+        (r["ad"], r["fiyat"], f"{r.get('ana_kategori', '')} > {r.get('alt_kategori', '')}")
+        for _, r in df.iterrows()
+    )
+    path, count = coicop_food.write_csv("A101", rows, prefix="a101_kapida")
 
     print(f"  Tamamlandi!")
-    print(f"  Toplam urun          : {len(df)}")
+    print(f"  Toplam urun          : {count}")
     print(f"  Ana kategori sayisi  : {df['ana_kategori'].nunique()}")
     print(f"  Alt kategori sayisi  : {df['alt_kategori'].nunique()}")
-    print(f"  Dosya                : {OUTPUT_CSV}")
+    print(f"  Dosya                : {path}")
     print("=" * 65)
 
 

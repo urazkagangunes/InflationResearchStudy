@@ -1,10 +1,14 @@
-import requests
-from bs4 import BeautifulSoup
-import csv
-import os
 import re
+import sys
 import time
 from datetime import datetime
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 # 2026-10: site moved to Ticimax. Old URL /kategori/tum-urunler returns 404;
 # listing is now /tum-urunler?sayfa=N and wraps around after the last page.
@@ -54,23 +58,11 @@ def scrape():
                 all_data[name] = price
         time.sleep(0.5)
 
-    # Path: InflationItems/Datas/01_Food/Baskent/
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    folder_path = os.path.join(base_dir, "Datas", "01_Food", "Baskent")
-    os.makedirs(folder_path, exist_ok=True)
-
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    file_path = os.path.join(folder_path, f"baskent_{today_str}.csv")
-
-    with open(file_path, mode="w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.writer(file)
-        writer.writerow(["product_name", "price"])
-        for name, price in all_data.items():
-            writer.writerow([name, f"{price:.2f}"])
-
-    print(f"Success: {len(all_data)} items ({total_pages} pages) saved to: {file_path}")
     if not all_data:
-        raise SystemExit(1)
+        raise SystemExit("No products found")
+    # InflationItems/Datas/01_Food/Baskent/baskent_YYYY-MM-DD.csv
+    file_path, count = coicop_food.write_csv("Baskent", all_data.items(), prefix="baskent")
+    print(f"Success: {count} items ({total_pages} pages) saved to: {file_path}")
 
 
 if __name__ == "__main__":

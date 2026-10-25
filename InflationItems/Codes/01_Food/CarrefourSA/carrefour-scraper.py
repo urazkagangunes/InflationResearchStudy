@@ -8,7 +8,12 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 # from webdriver_manager.chrome import ChromeDriverManager
 import os
+import sys
+from pathlib import Path
 import undetected_chromedriver as uc
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 market_url = "https://www.carrefoursa.com"
 categories = [
@@ -46,14 +51,8 @@ def scroll_to_bottom(driver):
 options = uc.ChromeOptions()
 driver = uc.Chrome(options=options)
 
-data_dir = "InflationItems/Datas/Markets/CarrefourSA"
-os.makedirs(data_dir, exist_ok=True)
-date = datetime.now().strftime("%Y-%m-%d")
-filename = f"InflationItems/Datas/Markets/CarrefourSA/carrefourSA_{date}.csv"
-
-with open(filename, "w", newline="", encoding="utf-8") as f:
-    writer = csv.writer(f)
-    writer.writerow(["product_name", "price (TL)"])
+# Output: InflationItems/Datas/01_Food/CarrefourSA/carrefourSA_YYYY-MM-DD.csv (coicop_food format)
+products = []
 
 for cat in categories:
     driver.get(market_url + cat)
@@ -77,27 +76,27 @@ for cat in categories:
         cards = soup.find_all("div", class_="product-card") # collect all cards to parse
         # print("cards count:", len(cards))
 
-        with open(filename, "a", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
+        for card in cards:
+            name_tag = card.find("h3", class_="item-name")
+            name = name_tag.text.strip() if name_tag else None
 
-            for card in cards:
-                name_tag = card.find("h3", class_="item-name")
-                name = name_tag.text.strip() if name_tag else None
+            price = None
+            price_tag = card.find("span", class_="item-price")
+            if price_tag and price_tag.has_attr("content"):
+                raw_content = price_tag["content"].strip()
+                if raw_content:
+                    try:
+                        raw_price = float(raw_content)
+                        price = round(raw_price, 2)
+                    except ValueError:
+                        price = None
 
-                price = None
-                price_tag = card.find("span", class_="item-price")
-                if price_tag and price_tag.has_attr("content"):
-                    raw_content = price_tag["content"].strip()
-                    if raw_content:
-                        try:
-                            raw_price = float(raw_content)
-                            price = round(raw_price, 2)
-                        except ValueError:
-                            price = None
-
-                if name and price:
-                    writer.writerow([name, price])
+            if name and price:
+                products.append((name, price, cat))
 
 driver.quit()
 
-print("done.")
+if not products:
+    sys.exit("no products found")
+filename, count = coicop_food.write_csv("CarrefourSA", products, prefix="carrefourSA")
+print(f"done. {count} products -> {filename}")

@@ -12,9 +12,9 @@ from urllib.request import Request, urlopen
 
 BASE_URL = "https://www.onur360.com/supermarket"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.abspath(
-    os.path.join(SCRIPT_DIR, "..", "..", "..", "Datas", "01_Food", "Onur")
-)
+sys.path.insert(0, os.path.dirname(SCRIPT_DIR))  # Codes/01_Food
+import coicop_food  # noqa: E402
+
 WARN_MIN_PRODUCTS = 500
 #scrape products from onur360.com and save to csv. use price_fixer.py to fix prices.
 
@@ -355,20 +355,21 @@ def scrape_products() -> List[Tuple[str, str, float]]:
     return products
 
 
-def output_path(scrape_date: Optional[str]) -> str:
-    if scrape_date:
-        date_str = scrape_date
-    else:
-        date_str = datetime.now().strftime("%d.%m.%Y")
-    # Use os.path.join so path separators are platform-independent (avoiding backslash in filenames)
-    return os.path.join(OUTPUT_DIR, f"onur_{date_str}.csv")
+def iso_date(scrape_date: Optional[str]) -> Optional[str]:
+    """Accept YYYY-MM-DD or the old DD.MM.YYYY argument; None means today."""
+    if not scrape_date:
+        return None
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(scrape_date, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    raise SystemExit(f"Unrecognised date: {scrape_date}")
 
 
-def write_csv(rows: List[Tuple[str, str, float]], path: str) -> None:
-    with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["Brand", "productName", "Price"])
-        writer.writerows(rows)
+def full_name(brand: str, name: str) -> str:
+    brand, name = (brand or "").strip(), (name or "").strip()
+    return name if not brand or name.lower().startswith(brand.lower()) else f"{brand} {name}"
 
 
 def main() -> None:
@@ -376,9 +377,10 @@ def main() -> None:
     if len(sys.argv) > 1:
         scrape_date = sys.argv[1].strip()
     products = scrape_products()
-    path = output_path(scrape_date)
-    write_csv(products, path)
-    print(f"Saved {len(products)} products to {path}")
+    # Shared 4-column format: InflationItems/Datas/01_Food/Onur/onur_YYYY-MM-DD.csv
+    rows = ((full_name(brand, name), price) for brand, name, price in products)
+    path, count = coicop_food.write_csv("Onur", rows, prefix="onur", date=iso_date(scrape_date))
+    print(f"Saved {count} products to {path}")
 
 
 if __name__ == "__main__":

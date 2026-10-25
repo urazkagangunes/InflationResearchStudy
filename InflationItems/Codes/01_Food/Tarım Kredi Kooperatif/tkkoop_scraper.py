@@ -1,8 +1,12 @@
 import asyncio
+import sys
+from pathlib import Path
+
 import aiohttp
 from bs4 import BeautifulSoup
-import csv
-from datetime import datetime
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 base_url = "https://www.tkkoop.com.tr/arama?page={}"
 headers = {"User-Agent": "Mozilla/5.0"}
@@ -55,19 +59,16 @@ async def main():
 
     all_products.sort(key=lambda x: x[0].lower())
 
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    filename = f"Datas/Markets/Tarım Kredi Kooperatif/{today_str}_products.csv"
+    if not all_products:
+        sys.exit("Hiç ürün çekilemedi.")
+    # Ortak 4 sütunlu format: Datas/01_Food/Tarım Kredi Kooperatif/tkkoop_YYYY-MM-DD.csv
+    filename, count = coicop_food.write_csv("Tarım Kredi Kooperatif", all_products, prefix="tkkoop")
 
-    with open(filename, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["Ürün Adı", "Fiyat"])
-        writer.writerows(all_products)
-
-    print(f"{filename} oluşturuldu ve alfabetik olarak sıralandı.")
+    print(f"{filename} oluşturuldu ({count} ürün, alfabetik sıralı).")
 
 if __name__ == "__main__":
     try:
         asyncio.run(main())
     except Exception as e:
         print("Hata oluştu:", e)
-        input("Enter ile çık")
+        sys.exit(1)

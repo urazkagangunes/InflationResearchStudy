@@ -12,6 +12,9 @@ from datetime import datetime
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
+
 # ========== CONFIGURATION ==========
 BASE_API_URL = "https://api.cagri.com/product/product/all/WEB"
 HEADERS = {
@@ -148,12 +151,11 @@ def save_data(products):
         return
     
     df = pd.DataFrame(products)
-    
-    # 1. Daily snapshot (with timestamp)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    daily_file = DATA_PATH / f"cagri_products_{timestamp}.csv"
-    df.to_csv(daily_file, index=False, encoding='utf-8-sig')
-    print(f"\nSaved: {daily_file}")
+
+    # 1. Daily snapshot: InflationItems/Datas/01_Food/Cagri/cagri_products_YYYY-MM-DD.csv (coicop_food format)
+    rows = zip(df['product_name'], df['price_tl'], df['category'])
+    daily_file, count = coicop_food.write_csv("Cagri", rows, prefix="cagri_products")
+    print(f"\nSaved: {daily_file} ({count} products)")
     
     # 2. History file (all products)
     history_file = DATA_PATH / "cagri_all_products.csv"
@@ -195,11 +197,14 @@ def main():
             print("Done!")
         else:
             print("\nNo products found!")
-            
+            sys.exit(1)
+
     except KeyboardInterrupt:
         print("\n\nStopped by user")
+        sys.exit(1)
     except Exception as e:
         print(f"\nError: {e}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

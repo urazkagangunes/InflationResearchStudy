@@ -24,6 +24,9 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
+
 BASE = "https://www.sokmarket.com.tr"
 SEARCH_URL = f"{BASE}/api/v2/search"
 STORE_ID = "13412"          # Sitenin varsayılan mağazası
@@ -444,8 +447,15 @@ def main():
         sys.exit(1)
 
     df = pd.DataFrame(rows)
-    df[["price_name", "price", "category_number", "subcategory_number"]].to_csv(
-        OUT_CSV, index=False, encoding="utf-8-sig")
+    # Ortak 4 sütunlu format (coicop_food): kendi 7 haneli kodumuz varsa o, yoksa ortak kurallar.
+    def kodlar(r):
+        sub = str(r["subcategory_number"])
+        if len(sub) == 7:
+            return sub[:2], sub
+        return coicop_food.codes(r["price_name"], r["alt_kategori"], "sok_market")
+    df[["category_number", "sub_category_number"]] = df.apply(kodlar, axis=1, result_type="expand")
+    df["product_name"] = df["price_name"]
+    df[coicop_food.FIELDS].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
     if SAVE_EXTRA_FILES:
         df.to_csv(DETAIL_CSV, index=False, encoding="utf-8-sig")
 

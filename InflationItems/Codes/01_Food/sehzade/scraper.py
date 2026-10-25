@@ -1,6 +1,7 @@
-import csv
 import re
+import sys
 import time
+from pathlib import Path
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
@@ -8,7 +9,9 @@ from urllib.parse import urljoin, urlparse, parse_qs, urlencode, urlunparse
 import requests
 from bs4 import BeautifulSoup, Tag
 
-from datetime import datetime
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 BASE = "https://sehzadeonline.com"
 SITEMAP_URL = f"{BASE}/sitemap"
@@ -141,42 +144,47 @@ def extract_products_from_listing(soup: BeautifulSoup) -> Dict[str, Product]:
     return out
 
 
-def scrape_all_products(output_csv: str = "sehzade_products.csv", delay_s: float = 0.35) -> None:
+def scrape_all_products(delay_s: float = 0.35) -> None:
     session = requests.Session()
 
     sitemap_soup = get_soup(session, SITEMAP_URL)
     category_urls = extract_category_urls(sitemap_soup)
 
     all_products: Dict[str, Product] = {}
+    category_of: Dict[str, str] = {}
 
     for ci, cat_url in enumerate(category_urls, start=1):
         first_soup = get_soup(session, cat_url)
         last_page = find_last_page(first_soup)
 
+        slug = urlparse(cat_url).path.strip("/").split("/")[-1].replace("-", " ")
+
+        def keep(found: Dict[str, Product]) -> None:
+            all_products.update(found)
+            for key in found:
+                category_of.setdefault(key, slug)
+
         # page 1
-        all_products.update(extract_products_from_listing(first_soup))
+        keep(extract_products_from_listing(first_soup))
         time.sleep(delay_s)
 
         # pages 2..N
         for p in range(2, last_page + 1):
             page_url = with_page(cat_url, p)
             soup = get_soup(session, page_url)
-            all_products.update(extract_products_from_listing(soup))
+            keep(extract_products_from_listing(soup))
             time.sleep(delay_s)
 
         print(f"[{ci}/{len(category_urls)}] {cat_url} -> pages:{last_page} | total_products:{len(all_products)}")
 
-    # CSV yaz
-    with open(output_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["isim", "fiyat"])
-        for prod in all_products.values():
-            w.writerow([prod.name, prod.price])
+    if not all_products:
+        sys.exit("Hiç ürün bulunamadı.")
+    # CSV yaz: Datas/01_Food/sehzade/sehzade_products_YYYY-MM-DD.csv (coicop_food formatı)
+    rows = ((prod.name, prod.price, category_of.get(key, "")) for key, prod in all_products.items())
+    output_csv, count = coicop_food.write_csv("sehzade", rows, prefix="sehzade_products")
 
-    print(f"\nBitti. CSV: {output_csv} | Ürün sayısı: {len(all_products)}")
+    print(f"\nBitti. CSV: {output_csv} | Ürün sayısı: {count}")
 
 
 if __name__ == "__main__":
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    filename = f"sehzade_products_{today_str}.csv"
-    scrape_all_products(filename)
+    scrape_all_products()

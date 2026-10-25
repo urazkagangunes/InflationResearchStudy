@@ -37,6 +37,9 @@ import config
 from category_fetcher import fetch_categories
 from product_fetcher import fetch_products_for_category
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # Codes/01_Food
+import coicop_food  # noqa: E402
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -72,7 +75,7 @@ def _append_products(new_products: list[dict], output_format: str) -> None:
 
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
     df_new = pd.DataFrame(new_products)
-    df_new = df_new[["name", "shown_price"]].rename(
+    df_new = df_new[["name", "shown_price", "category"]].rename(
         columns={"name": "product_name", "shown_price": "price"}
     )
     if output_format in ("csv", "both"):
@@ -103,14 +106,18 @@ def _dedup_csv() -> int:
     if not os.path.exists(config.CSV_OUTPUT_FILE):
         return 0
     df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
+    if "sub_category_number" in df.columns:      # zaten son formatta
+        return len(df)
     before = len(df)
-    df.drop_duplicates(subset=["product_name"], keep="first", inplace=True)
-    df.reset_index(drop=True, inplace=True)
-    df.to_csv(config.CSV_OUTPUT_FILE, index=False, encoding="utf-8-sig")
-    removed = before - len(df)
+    category = df["category"] if "category" in df.columns else [""] * len(df)
+    # Son dosya ortak 4 sütunlu formatta (coicop_food); write_csv tekrar eden adları da atar.
+    _, count = coicop_food.write_csv(
+        "Sariyer", zip(df["product_name"], df["price"], category), prefix="sariyermarket",
+        path=config.CSV_OUTPUT_FILE)
+    removed = before - count
     if removed:
-        logger.info("%d yinelenen kayıt silindi. Son satır sayısı: %d", removed, len(df))
-    return len(df)
+        logger.info("%d yinelenen kayıt silindi. Son satır sayısı: %d", removed, count)
+    return count
 
 
 def _dedup_json() -> None:

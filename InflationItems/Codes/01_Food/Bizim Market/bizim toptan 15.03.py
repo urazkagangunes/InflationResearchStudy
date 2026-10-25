@@ -15,11 +15,12 @@ Bizim Toptan Scraper - Timestamped & Incremental
 
 import os
 import re
-import csv
+import sys
 import time
 import html
 import json
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import urljoin, urlparse, parse_qs
 import requests
 from bs4 import BeautifulSoup
@@ -33,14 +34,13 @@ HEADERS = {
 }
 
 REQUEST_DELAY = 0.7
-OUTPUT_DIR = "bizimtoptan_output"
+# Output: InflationItems/Datas/01_Food/BizimMarket/bizimtoptan_urunler_YYYY-MM-DD.csv (coicop_food format)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
-# Generate filename with current date and time
-current_time = datetime.now().strftime("%Y%m%d_%H%M")
-PRODUCTS_CSV = os.path.join(OUTPUT_DIR, f"bizimtoptan_urunler_{current_time}.csv")
-
-# Global set to track IDs across the entire session
+# Global set to track IDs across the entire session, and the products in scrape order
 global_seen_ids = set()
+all_products = []
 
 session = requests.Session()
 session.headers.update(HEADERS)
@@ -144,26 +144,23 @@ def extract_products_from_page(soup, category_text):
     return products
 
 def append_to_csv(products):
-    """Writes results to the CSV file immediately."""
-    if not products: return 0
-    file_exists = os.path.isfile(PRODUCTS_CSV)
-    os.makedirs(os.path.dirname(PRODUCTS_CSV), exist_ok=True)
-    
+    """Keeps the new products and rewrites the day's CSV, so a run cut short keeps what it has."""
     written_count = 0
-    with open(PRODUCTS_CSV, "a", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["product_id", "product_name", "category", "price"])
-        if not file_exists:
-            writer.writeheader()
-        
-        for p in products:
-            if p["product_id"] not in global_seen_ids:
-                writer.writerow(p)
-                global_seen_ids.add(p["product_id"])
-                written_count += 1
+    for p in products:
+        if p["product_id"] not in global_seen_ids:
+            all_products.append(p)
+            global_seen_ids.add(p["product_id"])
+            written_count += 1
+    if written_count:
+        save_csv()
     return written_count
 
+def save_csv():
+    rows = ((p["product_name"], p["price"], p["category"]) for p in all_products)
+    return coicop_food.write_csv("BizimMarket", rows, prefix="bizimtoptan_urunler")
+
 def main():
-    print(f"Scraper started. File: {PRODUCTS_CSV}")
+    print("Scraper started.")
     main_cats = discover_main_categories()
     
     for m_cat in main_cats:
@@ -199,8 +196,12 @@ def main():
             print(f"\n[!] Error in category {m_cat['main_category']}: {e}")
             continue
 
-    print(f"\n\nDone! Total unique products saved: {len(global_seen_ids)}")
-    print(f"Final CSV: {PRODUCTS_CSV}")
+    if not all_products:
+        print("\nNo products found.")
+        sys.exit(1)
+    path, count = save_csv()
+    print(f"\n\nDone! Total unique products saved: {count}")
+    print(f"Final CSV: {path}")
 
 if __name__ == "__main__":
     main() 

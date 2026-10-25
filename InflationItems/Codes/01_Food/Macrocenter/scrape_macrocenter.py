@@ -1,8 +1,11 @@
 import requests
-import pandas as pd
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import os
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 
 # ─────────────────────────────────────────
@@ -12,18 +15,7 @@ BASE_URL = "https://www.macrocenter.com.tr/rest/products/search"
 PAGE_SIZE = 100
 MAX_WORKERS = 5
 
-# 1. Mevcut dosyanın (scrape_macrocenter.py) konumunu al
-current_script_path = os.path.abspath(__file__)
-
-# 2. 'Codes/Markets/Macrocenter' klasöründen 3 seviye yukarı çıkarak ana proje klasörüne ulaş
-# PythonProject/Codes/Markets/Macrocenter -> PythonProject
-base_project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(current_script_path))))
-
-# 3. Yolları bu ana dizine göre birleştir
-data_dir = os.path.join(base_project_dir, "Datas", "Markets", "Macrocenter")
-os.makedirs(data_dir, exist_ok=True)
-
-OUTPUT_FILE = os.path.join(data_dir, f"macrocenter_prices_{time.strftime('%Y-%m-%d')}.csv")
+# Cikti: InflationItems/Datas/01_Food/Macrocenter/macrocenter_prices_YYYY-MM-DD.csv (coicop_food formati)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -132,11 +124,12 @@ def main():
                 print(f"  ! Worker hatasi: {e}")
 
     if all_products:
-        df = pd.DataFrame(all_products)
-        df.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
-        print(f"\nTamamlandi! {len(all_products)} urun -> {OUTPUT_FILE}")
+        rows = ((p["Name"], p["Price"], f"{p['Category']} > {p['Subcategory']}") for p in all_products)
+        path, count = coicop_food.write_csv("Macrocenter", rows, prefix="macrocenter_prices")
+        print(f"\nTamamlandi! {count} urun -> {path}")
     else:
         print("Hic urun bulunamadi.")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

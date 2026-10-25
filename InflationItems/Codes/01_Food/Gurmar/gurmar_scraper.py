@@ -1,10 +1,13 @@
 import time
-import csv
 import re
+import sys
+from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
-from datetime import datetime
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 # -------------------------------------------------------------------
 # KATEGORİLER
@@ -121,17 +124,13 @@ def main():
 
     driver.quit()
 
-    # ── CSV'ye kaydet ────────────────────────────────────────────────
-    bugunun_tarihi = datetime.now().strftime("%Y-%m-%d")
-    csv_dosyasi = f"Datas/Markets/Gurmar/gurmar_prices_{bugunun_tarihi}.csv"
+    # ── CSV'ye kaydet: Datas/01_Food/Gurmar/gurmar_prices_YYYY-MM-DD.csv (coicop_food formatı) ──
+    if not tum_urunler:
+        sys.exit("Hiç ürün çekilemedi.")
+    satirlar = ((u["product_name"], u["product_price"], u["kategori"]) for u in tum_urunler)
+    csv_dosyasi, sayi = coicop_food.write_csv("Gurmar", satirlar, prefix="gurmar_prices")
 
-    with open(csv_dosyasi, "w", newline="", encoding="utf-8-sig") as file:
-        fieldnames = ["kategori", "product_name", "product_price"]
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(tum_urunler)
-
-    print(f"\n🎉 İşlem tamam! Toplam {len(tum_urunler)} ürün '{csv_dosyasi}' dosyasına kaydedildi.")
+    print(f"\n🎉 İşlem tamam! Toplam {sayi} ürün '{csv_dosyasi}' dosyasına kaydedildi.")
 
 
 if __name__ == "__main__":

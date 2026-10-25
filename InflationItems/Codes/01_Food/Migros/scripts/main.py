@@ -85,16 +85,20 @@ import pandas as pd
 import requests
 from tqdm import tqdm
 
-import sys
 import config
 
-# Add the new location of inflation.py to sys.path
-_inflation_dir = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), 
-    "..", "..", "..", "..", "..", "Inflations", "Codes", "Markets", "Migros"
-)
-sys.path.append(os.path.abspath(_inflation_dir))
+# Add the location of inflation.py to sys.path (Inflations/Codes/01_Food/Migros since
+# the COICOP restructure; the old Markets folder is kept for older checkouts).
+for _group in ("01_Food", "Markets"):
+    _inflation_dir = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..", "..", "..", "..", "..", "Inflations", "Codes", _group, "Migros"
+    )
+    sys.path.append(os.path.abspath(_inflation_dir))
 import inflation
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 from category_fetcher import fetch_categories
 from product_fetcher import fetch_products_for_category
@@ -201,13 +205,18 @@ def _dedup_csv() -> int:
     if not os.path.exists(config.CSV_OUTPUT_FILE):
         return 0
     df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
+    if "sub_category_number" in df.columns:      # already in the final format
+        return len(df)
     before = len(df)
-    df.drop_duplicates(subset=["product_name"], inplace=True)
-    df.reset_index(drop=True, inplace=True)
-    df.to_csv(config.CSV_OUTPUT_FILE, index=False, encoding="utf-8-sig")
-    if len(df) < before:
-        logger.info("Removed %d duplicate rows. Final count: %d", before - len(df), len(df))
-    return len(df)
+    category = df["category"] if "category" in df.columns else [""] * len(df)
+    # Final file in the shared 4-column format (coicop_food); write_csv also drops
+    # repeated product names.
+    _, count = coicop_food.write_csv(
+        "Migros", zip(df["product_name"], df["price"], category), prefix="migros",
+        path=config.CSV_OUTPUT_FILE)
+    if count < before:
+        logger.info("Removed %d duplicate or unpriced rows. Final count: %d", before - count, count)
+    return count
 
 
 # ── Per-worker session factory ───────────────────────────────────────────────────

@@ -1,13 +1,17 @@
-import datetime
-import requests
-import csv
+import sys
 import time
+from pathlib import Path
+
+import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 url = "https://www.kimgeldi.com/Catalog/OBAjaxFilterProducts"
-dateM = datetime.datetime.now().month
-dateD = datetime.datetime.now().day
+# Output: InflationItems/Datas/01_Food/Kim/kim_YYYY-MM-DD.csv (coicop_food format)
+
+
 def scrapeDaily():
 
 
@@ -73,14 +77,16 @@ def scrapeDaily():
                 productPriceList.append(product.find("span", {"class": "price actual-price"}).text.strip())
 
             for title, price in zip(productTitleList, productPriceList):
-                Marketdata.append([title, price])
+                Marketdata.append((title, price, category["name"]))
 
         time.sleep(1)
 
-    documentName = "products" + str(dateM)+"-" + str(dateD) + ".csv"
-    with open(documentName, "w", newline="", encoding="utf-8") as csvfile:
-        writer = csv.writer(csvfile)
-        writer.writerows(Marketdata)
+    if not Marketdata:
+        sys.exit("no products found")
+    path, count = coicop_food.write_csv("Kim", Marketdata, prefix="kim")
+    print(f"{count} products -> {path}")
 
-scrapeDaily()
+
+if __name__ == "__main__":
+    scrapeDaily()
 

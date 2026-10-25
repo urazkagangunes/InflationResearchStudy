@@ -1,9 +1,12 @@
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
+import sys
 import time
-from datetime import datetime
-import os
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 # --- Configuration ---
 BASE_URL = "https://mopas.com.tr"
@@ -94,7 +97,8 @@ def scrape_entire_market():
                         full_name = f"{title} {quantity}".strip()
                         clean_price = raw_price.replace('₺', '').replace('.', '').replace(',', '.').strip()
 
-                        all_products_data.append({"name": full_name, "price": clean_price})
+                        all_products_data.append({"name": full_name, "price": clean_price,
+                                                  "category": category_url.split("/c/")[0].rstrip("/").split("/")[-1]})
                         current_page_items.append(full_name)
                         items_scraped_this_page += 1
 
@@ -120,20 +124,15 @@ def scrape_entire_market():
         # Drops duplicates from promo pages
         df.drop_duplicates(subset=['name'], keep='first', inplace=True)
 
-        today_date = datetime.now().strftime("%Y-%m-%d")
+        # Shared 4-column format: InflationItems/Datas/01_Food/Mopas/mopas_prices_YYYY-MM-DD.csv
+        rows = zip(df['name'], df['price'], df['category'])
+        filename, count = coicop_food.write_csv("Mopas", rows, prefix="mopas_prices")
 
-        today_date = datetime.now().strftime("%Y-%m-%d")
-        
-        # Create a specific 'mopas' folder inside Datas/Markets
-        os.makedirs("Datas/Markets/Mopas", exist_ok=True)
-        filename = f"Datas/Markets/Mopas/mopas_prices_{today_date}.csv"
-
-        df.to_csv(filename, index=False, encoding='utf-8-sig')
-
-        print(f"\nSUCCESS! Scraped and cleaned a total of {len(df)} unique items.")
+        print(f"\nSUCCESS! Scraped and cleaned a total of {count} unique items.")
         print(f"Data saved to {filename}")
     else:
         print("\nNo data was collected.")
+        sys.exit(1)
 
 
 # Run the crawler

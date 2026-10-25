@@ -12,8 +12,9 @@ from datetime import datetime
 
 # Add project root to path so 'from src...' works
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # Codes/01_Food
 
-from src.config import OUTPUT_DIR
+import coicop_food  # noqa: E402
 from src.utils import setup_logger
 from src.scraper import scrape_all
 
@@ -29,20 +30,13 @@ def main():
     df = scrape_all()
     if df.empty:
         print("No products scraped. Check logs.")
-        return
+        sys.exit(1)
 
-    # Add date columns
-    df["scrape_date"] = timestamp.strftime("%Y-%m-%d")
-    df["scrape_timestamp"] = timestamp.isoformat()
+    # Shared 4-column format: InflationItems/Datas/01_Food/HappyCenter/happycenter_YYYY-MM-DD.csv
+    rows = zip(df["name"], df["current_price"], df["category"])
+    filepath, count = coicop_food.write_csv("HappyCenter", rows, prefix="happycenter")
 
-    # Save CSV and TSV
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    filename = f"happycenter_{timestamp.strftime('%Y-%m-%d')}.csv"
-    filepath = os.path.join(OUTPUT_DIR, filename)
-    df.to_csv(filepath, index=False, encoding="utf-8-sig")
-
-
-    print(f"\nDone! {len(df)} products -> {filepath}")
+    print(f"\nDone! {count} products -> {filepath}")
 
 
 if __name__ == "__main__":

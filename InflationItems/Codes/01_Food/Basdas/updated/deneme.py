@@ -1,19 +1,17 @@
-import os
 import re
-import csv
-from datetime import datetime
+import sys
+from pathlib import Path
 from typing import Optional, List, Tuple
 
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # Codes/01_Food
+import coicop_food  # noqa: E402
+
 BASE_URL = "https://basdasonline.com"
 LIST_URL = f"{BASE_URL}/tab-lists.asp"
-
-TODAY = datetime.now().strftime("%Y-%m-%d")
-CSV_PATH = f"basdas_{TODAY}.csv"
-
-HEADERS = ["tarih", "grup_id", "urun_adi", "fiyat"]
+# Cikti: InflationItems/Datas/01_Food/Basdas/basdas_YYYY-MM-DD.csv (4 sutun)
 
 _price_clean_re = re.compile(r"[^\d,\.]")
 
@@ -57,50 +55,6 @@ def parse_products(html: str) -> List[Tuple[str, float]]:
     return products
 
 
-def load_existing_keys() -> set:
-    existing = set()
-
-    if not os.path.exists(CSV_PATH):
-        return existing
-
-    with open(CSV_PATH, "r", newline="", encoding="utf-8") as f:
-        reader = csv.reader(f)
-        next(reader, None)  # header'ı geç
-
-        for row in reader:
-            if len(row) < 3:
-                continue
-            existing.add((row[0], row[1], row[2]))
-
-    return existing
-
-
-def append_rows(rows: List[Tuple[str, int, str, float]]) -> None:
-    if not rows:
-        return
-
-    existing = load_existing_keys()
-    file_exists = os.path.exists(CSV_PATH)
-
-    new_count = 0
-
-    with open(CSV_PATH, "a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-
-        if not file_exists:
-            writer.writerow(HEADERS)
-
-        for r in rows:
-            key = (str(r[0]), str(r[1]), str(r[2]))
-
-            if key not in existing:
-                writer.writerow(r)
-                existing.add(key)
-                new_count += 1
-
-    print(f"Yeni eklenen satır: {new_count}")
-
-
 def main():
     s = requests.Session()
     s.headers.update({
@@ -115,8 +69,7 @@ def main():
     # Siteye ilk giriş
     s.get(BASE_URL + "/", timeout=20)
 
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    all_rows: List[Tuple[str, int, str, float]] = []
+    all_rows: List[Tuple[str, float]] = []
 
     for gid in range(0, 101):
         try:
@@ -127,16 +80,18 @@ def main():
 
             if products:
                 print(f"[OK] grupID={gid} → {len(products)} ürün")
-                for name, price in products:
-                    all_rows.append((now, gid, name, price))
+                all_rows.extend(products)
 
         except Exception as e:
             print(f"[ERR] grupID={gid} → {e}")
 
-    append_rows(all_rows)
+    if not all_rows:
+        print("Hiç ürün bulunamadı.")
+        sys.exit(1)
+    path, count = coicop_food.write_csv("Basdas", all_rows, prefix="basdas")
 
-    print(f"\nCSV'ye yazıldı: {CSV_PATH}")
-    print(f"Toplam bulunan satır: {len(all_rows)}")
+    print(f"\nCSV'ye yazıldı: {path}")
+    print(f"Toplam bulunan satır: {len(all_rows)}, yazılan: {count}")
 
 
 if __name__ == "__main__":

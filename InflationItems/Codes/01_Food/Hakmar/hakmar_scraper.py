@@ -11,12 +11,16 @@ Konum:       Bu dosya repoda InflationItems/Codes/01_Food/Hakmar/ klasöründe d
 import datetime
 import json
 import re
+import sys
 import time
 from pathlib import Path
 from urllib.parse import quote
 
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 API = "https://api.hakmarexpress.com.tr/api"
 TODAY = datetime.date.today().isoformat()
@@ -390,8 +394,15 @@ def main():
         return
 
     df = pd.DataFrame(rows)
-    df[["price_name", "price", "category_number", "subcategory_number"]].to_csv(
-        OUT_CSV, index=False, encoding="utf-8-sig")
+    # Ortak 4 sütunlu format (coicop_food): kendi 7 haneli kodumuz varsa o, yoksa ortak kurallar.
+    def kodlar(r):
+        sub = str(r["subcategory_number"])
+        if len(sub) == 7:
+            return sub[:2], sub
+        return coicop_food.codes(r["price_name"], r["alt_kategori"], "Hakmar")
+    df[["category_number", "sub_category_number"]] = df.apply(kodlar, axis=1, result_type="expand")
+    df["product_name"] = df["price_name"]
+    df[coicop_food.FIELDS].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
     if SAVE_EXTRA_FILES:
         df.to_csv(DETAIL_CSV, index=False, encoding="utf-8-sig")
 

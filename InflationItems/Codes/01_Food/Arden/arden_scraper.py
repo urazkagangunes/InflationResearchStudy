@@ -6,17 +6,18 @@ popup, and failed every night on the server. Category pages are server-rendered
 Magento, so plain HTTP is enough: ?p=N pages the main list, and a page past the
 end repeats the last page.
 
-Output: InflationItems/Datas/01_Food/Arden/arden_urunler_YYYY-MM-DD.csv
+Output: InflationItems/Datas/01_Food/Arden/arden_urunler_YYYY-MM-DD.csv (coicop_food format)
 """
-import csv
-import os
 import re
 import sys
 import time
-from datetime import datetime
+from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -41,11 +42,6 @@ KATEGORILER = [
     "https://ardenmarket.com.tr/bebek.html",
     "https://ardenmarket.com.tr/evcil-hayvan-urunleri.html",
 ]
-
-DATA_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
-    "Datas", "01_Food", "Arden",
-)
 
 
 def fiyat_oku(urun):
@@ -117,16 +113,9 @@ def main():
         print("Hiç ürün çekilemedi.")
         sys.exit(1)
 
-    os.makedirs(DATA_DIR, exist_ok=True)
-    tarih = datetime.now().strftime("%Y-%m-%d")
-    dosya_adi = os.path.join(DATA_DIR, f"arden_urunler_{tarih}.csv")
-    with open(dosya_adi, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["product_name", "price", "category", "link"])
-        writer.writeheader()
-        for u in tum_urunler.values():
-            writer.writerow({**u, "price": f"{u['price']:.2f}"})
-
-    print(f"TOPLAM ÜRÜN: {len(tum_urunler)} -> {dosya_adi}")
+    rows = ((u["product_name"], u["price"], u["category"]) for u in tum_urunler.values())
+    dosya_adi, sayi = coicop_food.write_csv("Arden", rows, prefix="arden_urunler")
+    print(f"TOPLAM ÜRÜN: {sayi} -> {dosya_adi}")
 
 
 if __name__ == "__main__":

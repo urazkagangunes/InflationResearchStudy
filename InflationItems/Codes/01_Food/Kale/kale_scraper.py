@@ -1,5 +1,5 @@
-import csv
 import re
+import sys
 import time
 import os
 from datetime import datetime
@@ -9,6 +9,9 @@ from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 
 KATEGORILER = [
@@ -28,9 +31,6 @@ KATEGORILER = [
 
 
 
-BASE_DIR = os.getcwd()
-OUT_DIR = os.path.join(BASE_DIR, "Datas", "Markets", "Kale")
-os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def make_driver() -> webdriver.Chrome:
@@ -114,8 +114,6 @@ def norm_key(s: str) -> str:
 def main():
 
     bugun = datetime.now(ZoneInfo("Europe/Istanbul")).strftime("%Y-%m-%d")
-    csv_file_name = f"kalemarketleri_prices_{bugun}.csv"
-    csv_path = os.path.join(OUT_DIR, csv_file_name)
 
     driver = make_driver()
     seen = set()
@@ -177,13 +175,13 @@ def main():
         driver.quit()
 
     if rows:
-        with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
-            writer = csv.DictWriter(f, fieldnames=["kategori", "product_name", "product_price"])
-            writer.writeheader()
-            writer.writerows(rows)
-        print(f"\n🎉 İşlem tamam! {len(rows)} ürün '{csv_path}' dosyasına kaydedildi.")
+        # Ortak 4 sütunlu format: Datas/01_Food/Kale/kalemarketleri_prices_YYYY-MM-DD.csv
+        satirlar = ((r["product_name"], r["product_price"], r["kategori"]) for r in rows)
+        csv_path, sayi = coicop_food.write_csv("Kale", satirlar, prefix="kalemarketleri_prices", date=bugun)
+        print(f"\n🎉 İşlem tamam! {sayi} ürün '{csv_path}' dosyasına kaydedildi.")
     else:
         print("\n❌ Hiç ürün çekilemedi!")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

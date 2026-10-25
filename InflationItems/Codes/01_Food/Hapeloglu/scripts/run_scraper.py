@@ -11,8 +11,9 @@ import sys
 from datetime import date, datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # Codes/01_Food
 
-from src.config import OUTPUT_DIR
+import coicop_food  # noqa: E402
 from src.utils import setup_logger
 from src.scraper import scrape_all
 
@@ -34,23 +35,14 @@ def main():
     df = scrape_all()
     if df.empty:
         print("No products scraped. Check logs.")
-        return
+        sys.exit(1)
 
-    df["scrape_date"] = timestamp.strftime("%Y-%m-%d")
-    df["scrape_timestamp"] = timestamp.isoformat()
+    # Shared 4-column format: InflationItems/Datas/01_Food/Hapeloglu/hapeloglu_YYYY-MM-DD.csv
+    rows = zip(df["name"], df["current_price"], df["category"])
+    filepath, count = coicop_food.write_csv(
+        "Hapeloglu", rows, prefix="hapeloglu", date=timestamp.strftime("%Y-%m-%d"))
 
-    # Standardize columns: product_name first, price second
-    df = df.rename(columns={"name": "product_name", "current_price": "price"})
-    cols = ["product_name", "price"] + [c for c in df.columns if c not in ("product_name", "price")]
-    df = df[cols]
-
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    filename = f"hapeloglu_{timestamp.strftime('%Y-%m-%d')}.csv"
-    filepath = os.path.join(OUTPUT_DIR, filename)
-    # Save CSV
-    df.to_csv(filepath, index=False, encoding="utf-8-sig")
-
-    print(f"\n[DONE] {len(df)} items saved to {filepath}")
+    print(f"\n[DONE] {count} items saved to {filepath}")
 
 
 if __name__ == "__main__":
