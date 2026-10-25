@@ -81,23 +81,15 @@ main.py
 
 ## Data Schema
 
-The scraper extracts comprehensive product information with the following structure:
+Each row of `koton_<DATE>.csv` has these columns:
 
-| Field           | Type    | Description                                                  |
-| --------------- | ------- | ------------------------------------------------------------ | --- |
-| `pk`            | string  | Koton internal product-variant identifier                    |
-| `sku`           | string  | EAN barcode number                                           |
-| `base_code`     | string  | Style code (e.g., `6SAK60098EW`)                             |
-| `name`          | string  | Complete product display name                                |
-| `brand`         | string  | Brand name (always `Koton`)                                  |
-| `category`      | string  | Full taxonomy path (e.g., `WOMEN > WOVEN TOPS > SHIRTS LS`)  |
-| `color`         | string  | Color variant specification                                  |
-| `size`          | string  | Size variant information                                     |
-| `regular_price` | float   | Standard retail price (TRY)                                  |
-| `sale_price`    | float   | Current discounted price (TRY)                               |
-| `discount_pct`  | float   | Discount percentage (0 if no discount)                       |
-| `currency`      | string  | Currency code (always `TRY`)                                 |
-| `stock`         | integer | Available stock quantity for variant (null when unavailable) |     |
+| Field          | Type   | Description                                                                          |
+| -------------- | ------ | ------------------------------------------------------------------------------------ |
+| `product_name` | string | Product display name                                                                 |
+| `price`        | float  | Current (sale) price in TRY                                                          |
+| `category`     | string | Koton's taxonomy path, e.g. `KIDSWEAR > GIRLSWEAR > GIRLS > DENIM > TROUSERS`        |
+
+Koton's product names leave out who the product is for ("Kız Çocuk" is not in the name), so `category` is what tells girls' trousers from women's trousers. `standardize_group03.py` reads it and appends `category_number` and `sub_category_number`.
 
 ## Installation & Setup
 

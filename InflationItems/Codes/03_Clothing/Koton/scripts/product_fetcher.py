@@ -235,6 +235,7 @@ def _parse_product(wrapper, category_name: str) -> Optional[dict]:
     return {
         "product_name": name,
         "price":        round(sale_price, 2),
+        "category":     category,
     }
 
 

@@ -114,7 +114,7 @@ python3 InflationItems/Codes/03_Clothing/standardize_group03.py 2026-10-24
 python3 InflationItems/Codes/03_Clothing/standardize_group03.py
 ```
 
-Stores whose files do not say who a product is for (`Koton`, `Zara`, `Pull & Bear`, `Bershka`) mostly get `0` until their scrapers write the site category.
+Stores whose files do not say who a product is for (`Zara`, `Pull & Bear`, `Bershka`, and Koton files before its `category` column) mostly get `0` until their scrapers write the site category.
 
 ---
 
@@ -244,7 +244,7 @@ A centralized runner script is located in the `runs/` directory:
   2. Filters for main clothing categories (`kadin`, `erkek`, `bebek`, `cocuk`).
   3. Fetches products with checkpoint resume support (`checkpoints/koton_checkpoint_<DATE>.json`).
   4. Writes validated CSV dataset.
-- **Output:** `InflationItems/Datas/03_Clothing/Koton/koton_<YYYY-MM-DD>.csv`
+- **Output:** `InflationItems/Datas/03_Clothing/Koton/koton_<YYYY-MM-DD>.csv` with `product_name`, `price` and `category` (Koton's taxonomy path, e.g. `KIDSWEAR > GIRLSWEAR > GIRLS > DENIM > TROUSERS`, which says whether a product is for girls, boys, babies, women or men).
 
 ### 12. LC Waikiki
 - **Directory:** `InflationItems/Codes/03_Clothing/LCWaikiki/`
