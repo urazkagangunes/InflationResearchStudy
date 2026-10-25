@@ -35,11 +35,20 @@ def process_csv_file(csv_path: Path) -> bool:
 
     raw = csv_path.read_bytes()
     has_bom = raw.startswith(b"\xef\xbb\xbf")
-    rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        print(f"Skipped {csv_path}: not UTF-8")
+        return False
+    rows = list(csv.reader(io.StringIO(text, newline="")))
     if not rows:
         return False
 
     header = rows[0]
+    # Rewriting would drop cells that have no header, so leave such files alone
+    if any(any(cell for cell in row[len(header):]) for row in rows[1:]):
+        print(f"Skipped {csv_path}: a row has more cells than the header")
+        return False
     keep = [i for i, col in enumerate(header) if col not in CODE_COLUMNS]
     name_idx = next((header.index(c) for c in NAME_COLUMNS if c in header), None)
     if name_idx is None:
@@ -55,8 +64,11 @@ def process_csv_file(csv_path: Path) -> bool:
         cat_no, sub_no = classify_clothing_product(row[name_idx], context, store_name)
         new_rows.append([row[i] for i in keep] + [cat_no, sub_no])
 
+    # Keep the file's own line endings
+    first_line = raw[:raw.find(b"\n") + 1]
+    line_end = "\r\n" if first_line.endswith(b"\r\n") else "\n"
     with open(csv_path, "w", newline="", encoding="utf-8-sig" if has_bom else "utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator=line_end)
         writer.writerows(new_rows)
 
     return True
