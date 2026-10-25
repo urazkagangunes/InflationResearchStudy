@@ -1,118 +1,124 @@
+"""Sağlık Bakanlığı Kamu Sağlık Hizmetleri Fiyat Tarifesi (KSHFT, EK-2).
+
+ortopediistanbul.com.tr fiyat listesi sayfasını kaldırdı (anasayfaya 301), bu
+yüzden kaynak resmi tarifeye taşındı. Tarife sayfasındaki EK-2 Excel dosyası
+indirilir; içinde tetkik, ameliyat, paket ve robotik cerrahi fiyatları var
+(yaklaşık 8.000 kalem).
+
+Çıktı: Datas/06_Health/Diagnostic&Surgical Services/kshft_YYYY-MM-DD.csv
+Sütunlar: product_name, price, code, section
+"""
+
 import datetime
+import io
+import re
 import sys
 from pathlib import Path
+from urllib.parse import urljoin
+
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-print("🚀 Ortopedi İstanbul Canlı Scraper Başlatılıyor...\n")
+print("🚀 Kamu Sağlık Hizmetleri Fiyat Tarifesi Scraper Başlatılıyor...\n")
 
-# ==========================================
-# 1. AŞAMA: CANLI SİTEDEN VERİ ÇEKME
-# ==========================================
-url = "https://www.ortopediistanbul.com.tr/ortopedi-ameliyat-fiyat-listesi"
+# Yeni yılın tarifesi yayımlanınca bu adres güncellenmeli.
+PAGE_URL = "https://shgmsgudb.saglik.gov.tr/TR-116727/kamu-saglik-hizmetleri-fiyat-tarifesi-2026-yili.html"
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-    "Accept-Language": "tr,tr-TR;q=0.9,en-US;q=0.8,en;q=0.7"
+    "Accept-Language": "tr,tr-TR;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-try:
-    response = requests.get(url, headers=headers, timeout=15)
-except Exception as e:
-    print(f"❌ Bağlantı hatası oluştu: {e}")
-    sys.exit(1)
 
-if response.status_code != 200:
-    print(f"❌ HATA: Canlı siteye ulaşılamadı. Durum Kodu: {response.status_code}")
-    sys.exit(1)
+def get(url):
+    try:
+        response = requests.get(url, headers=headers, timeout=60)
+    except Exception as e:
+        print(f"❌ Bağlantı hatası oluştu: {e}")
+        sys.exit(1)
+    if response.status_code != 200:
+        print(f"❌ HATA: {url} adresine ulaşılamadı. Durum Kodu: {response.status_code}")
+        sys.exit(1)
+    return response
 
-# Sayfa kaldırılırsa site ana sayfaya 301 yönlendiriyor; o zaman tablo da yok.
-if response.url.rstrip("/") != url.rstrip("/"):
-    print(f"❌ HATA: Fiyat listesi sayfası kaldırılmış, {response.url} adresine yönlendirildi.")
-    print("   Bu kaynak için yeni bir URL bulunmalı.")
-    sys.exit(1)
-
-html_metni = response.content
-print("✅ Canlı siteye başarıyla bağlanıldı. Veriler işleniyor...")
 
 # ==========================================
-# 2. AŞAMA: REHBER HTML YAPISINA GÖRE PARS ETME
+# 1. AŞAMA: TARİFE SAYFASINDAN EK-2 EXCEL LİNKİNİ BULMA
 # ==========================================
-soup = BeautifulSoup(html_metni, "html.parser")
-tablo = soup.find("table", class_="table")
+soup = BeautifulSoup(get(PAGE_URL).content, "html.parser")
+excel_url = None
+for a in soup.find_all("a", href=True):
+    href = a["href"].lower()
+    if href.endswith((".xlsx", ".xls")) and "fiyat-tarifesi" in href:
+        excel_url = urljoin(PAGE_URL, a["href"])
+        break
+
+if not excel_url:
+    print("❌ HATA: Tarife sayfasında EK-2 fiyat tarifesi Excel dosyası bulunamadı.")
+    sys.exit(1)
+
+print(f"✅ Excel bulundu: {excel_url}")
+
+# ==========================================
+# 2. AŞAMA: EXCEL'İ OKUMA
+# ==========================================
+# 1. satır başlık (SAĞLIK HİZMETLERİ FİYAT TARİFESİ), 2. satır sütun adları.
+df_raw = pd.read_excel(io.BytesIO(get(excel_url).content), header=1, dtype=object)
+df_raw.columns = [str(c).strip() for c in df_raw.columns]
+
+for kolon in ["KODU", "İŞLEM ADI", "FİYAT"]:
+    if kolon not in df_raw.columns:
+        print(f"❌ HATA: Excel'de beklenen '{kolon}' sütunu yok. Sütunlar: {list(df_raw.columns)}")
+        sys.exit(1)
+
+# Kodsuz satırlar başlık satırıdır; "A- SAĞLIK RAPORLARI" gibi ana bölümler section olur.
+bolum_deseni = re.compile(r"^[A-ZÇĞİÖŞÜ]{1,2}-\s")
 
 tum_hizmetler = []
+bolum = ""
+for _, satir in df_raw.iterrows():
+    kod = satir["KODU"]
+    ad = satir["İŞLEM ADI"]
+    fiyat = satir["FİYAT"]
+    ad = " ".join(str(ad).split()) if pd.notna(ad) else ""
 
-if tablo:
-    satirlar = tablo.find_all("tr")
+    if pd.isna(kod) or not str(kod).strip():
+        if bolum_deseni.match(ad):
+            bolum = ad
+        continue
 
-    for satir in satirlar:
-        hucreler = satir.find_all(["td", "th"])
+    if not ad or not isinstance(fiyat, (int, float)) or pd.isna(fiyat):
+        continue
 
-        # En az 3 sütun (Hizmet Adı, SGK'lı, SGK'sız) araması
-        if len(hucreler) < 3:
-            continue
-
-        hizmet_adi = hucreler[0].get_text(strip=True)
-        sgk_li_fiyat = hucreler[1].get_text(strip=True)
-        sgk_siz_fiyat = hucreler[2].get_text(strip=True)
-
-        # Kaynak koddaki kategori başlıklarını ve tablo başlığını süzme
-        if (not hizmet_adi or
-                hizmet_adi.endswith(":") or
-                "Fiyatları" in hizmet_adi or
-                "Hastalarda" in sgk_li_fiyat):
-            continue
-
-        # Görünmez karakter temizliği (Source koddaki \xa0 ve zero-width temizliği için)
-        sgk_li_fiyat = sgk_li_fiyat.replace("\xa0", "").replace("‌", "").strip()
-        sgk_siz_fiyat = sgk_siz_fiyat.replace("\xa0", "").replace("‌", "").strip()
-
-        # Sütun formatına uygun hale getirme (product-name, product-price)
-        if sgk_li_fiyat and "karşılanmıyor" not in sgk_li_fiyat:
-            tum_hizmetler.append({
-                "product_name": f"{hizmet_adi} (SGK'lı)",
-                "price": sgk_li_fiyat
-            })
-
-        if sgk_siz_fiyat:
-            tum_hizmetler.append({
-                "product_name": f"{hizmet_adi} (SGK'sız)",
-                "price": sgk_siz_fiyat
-            })
-else:
-    print("❌ HATA: Canlı sayfada beklenen fiyat tablosu bulunamadı!")
-    sys.exit(1)
+    kod = str(kod).strip()
+    tum_hizmetler.append({
+        # Aynı işlem adı farklı kodlarla geçebiliyor; kod ismi tekil yapıyor.
+        "product_name": f"{ad} ({kod})",
+        "price": round(float(fiyat), 2),
+        "code": kod,
+        "section": bolum,
+    })
 
 # ==========================================
-# 3. AŞAMA: VAKKO'DAN KOPYALANAN YOL AYARLARI VE KAYIT
+# 3. AŞAMA: KAYIT
 # ==========================================
 mevcut_dosya = Path(__file__).resolve()
-proje_koku = mevcut_dosya.parents[3]  # Klasör hiyerarşine göre [3] değerini koruduk
+proje_koku = mevcut_dosya.parents[3]
 
-# Senden istenen hedef klasör yapısı
 hedef_klasor = proje_koku / "Datas" / "06_Health" / "Diagnostic&Surgical Services"
 hedef_klasor.mkdir(parents=True, exist_ok=True)
 
 bugunun_tarihi = datetime.datetime.now().strftime("%Y-%m-%d")
-tam_dosya_yolu = hedef_klasor / f"ortopedi_istanbul_{bugunun_tarihi}.csv"
+tam_dosya_yolu = hedef_klasor / f"kshft_{bugunun_tarihi}.csv"
 
-df = pd.DataFrame(tum_hizmetler)
+df = pd.DataFrame(tum_hizmetler, columns=["product_name", "price", "code", "section"])
 
-if not df.empty:
-    # Sadece istenen iki sütun (README veri kuralı: product_name, price)
-    sutun_sirasi = ["product_name", "price"]
-    df = df[sutun_sirasi]
-
-    # Mükerrer kayıt temizliği
-    df.drop_duplicates(subset=['product_name'], inplace=True)
-
-    # Standart virgül ayracıyla kayıt
-    df.to_csv(tam_dosya_yolu, index=False, sep=',', encoding="utf-8-sig")
-    print(f"\n🧹 Temizlik sonrası toplam benzersiz veri sayısı: {len(df)}")
-    print(f"📁 Dosya başarıyla kaydedildi:\n--> {tam_dosya_yolu}")
-else:
-    print("⚠️ Sayfadan geçerli bir fiyat verisi ayıklanamadı.")
+if df.empty:
+    print("⚠️ Excel'den geçerli bir fiyat verisi ayıklanamadı.")
     sys.exit(1)
+
+df.drop_duplicates(subset=["product_name"], inplace=True)
+df.to_csv(tam_dosya_yolu, index=False, sep=",", encoding="utf-8-sig")
+print(f"\n🧹 Toplam benzersiz hizmet sayısı: {len(df)}")
+print(f"📁 Dosya başarıyla kaydedildi:\n--> {tam_dosya_yolu}")
