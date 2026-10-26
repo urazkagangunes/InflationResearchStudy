@@ -42,5 +42,8 @@ jobs:
             echo "No changes in audit matrices to commit."
           else
             git commit -m "Auto-audit: Update scraping status matrices [skip ci]"
-            git push origin master
+            for i in 1 2 3; do
+              git pull --rebase origin master && git push origin master && break
+              sleep 5
+            done
           fi
