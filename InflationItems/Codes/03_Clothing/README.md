@@ -106,8 +106,10 @@ Every data file carries two extra columns at the end, filled by `standardize_gro
 
 `coicop_group03.py` decides the code in two steps: who the product is for (baby, girls, boys, women, men) and what it is (trousers, sweatshirt, socks, ...). It reads the product name first and the store's own category columns (`Category`, `kategori`, `product_type`, ...) second, so `Pierre Cardin 6-9 Yaş Pantolon` listed under `Erkek Çocuk Pantolon` becomes `0312152`. When a name has more than one garment word, the last one decides (`Triko Bluz` is a blouse, `Kapüşonlu Hırka` a cardigan, `Oxford Gömlek` a shirt). Babies are under 2 years (`6-18 Ay`), as in the basket.
 
+The master runner (`runs/run_group3.sh`) does this for the run's date after the scrapers finish. By hand:
+
 ```bash
-# Add codes to one day's files (run after the scrapers)
+# Add codes to one day's files
 python3 InflationItems/Codes/03_Clothing/standardize_group03.py 2026-10-24
 
 # Re-code every file after a rule change
@@ -131,6 +133,7 @@ A centralized runner script is located in the `runs/` directory:
 - **Automated Logging:** Each store's stdout/stderr is redirected to `logs/<YYYY-MM-DD>/03_Clothing__<Store>.log`.
 - **Integrity Validation:** Inspects whether a valid CSV was created/updated for the current date and contains at least 10 non-empty rows (`DATA_OK` vs `NO_DATA` vs `PROCESS_ERROR`).
 - **Timeout Protection:** Configurable per-scraper timeout (default 2 hours).
+- **Basket Codes:** After all scrapers finish, runs `standardize_group03.py` for the run's date, so every new CSV gets `category_number` and `sub_category_number`. Its output goes to `logs/<YYYY-MM-DD>/03_Clothing__standardize.log`, and the summary shows `Codes: OK` or `Codes: FAILED`.
 
 ### Usage Examples
 ```bash

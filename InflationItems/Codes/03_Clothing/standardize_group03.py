@@ -79,12 +79,19 @@ def main():
     pattern = f"*{target_date}*.csv" if target_date else "*.csv"
 
     count = 0
+    errors = 0
     for p in sorted(DATAS_DIR.glob(f"**/{pattern}")):
-        if process_csv_file(p):
-            count += 1
+        # One bad file must not stop the rest of the day's files
+        try:
+            if process_csv_file(p):
+                count += 1
+        except Exception as e:
+            print(f"Failed {p}: {e}")
+            errors += 1
 
     print(f"Standardized {count} CSV files under {DATAS_DIR}")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
