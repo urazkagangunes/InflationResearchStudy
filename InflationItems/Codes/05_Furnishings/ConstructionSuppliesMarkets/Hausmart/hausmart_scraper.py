@@ -62,7 +62,9 @@ CATEGORIES = [
     {"name": "İş Güvenliği",          "url": f"{BASE_URL}/is-guvenligi-amazon"},
 ]
 
-PAGE_LOAD_TIMEOUT = 30
+# A page takes ~20 s on the 2-core server with one Chrome and over 30 s with
+# three; a timeout here ends the category, so the whole day is lost.
+PAGE_LOAD_TIMEOUT = 90
 PRODUCT_WAIT      = 20    # JS render için max bekleme (saniye)
 POST_LOAD_SLEEP   = 3.0   # Render sonrası ek bekleme (saniye)
 BASE_DELAY        = 1.5
