@@ -6,13 +6,16 @@ Columns: product_name, price, category_name, sub_category_number
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import logging
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -78,6 +81,7 @@ else:
 
 log = logging.getLogger("dr09")
 SEEN_IDS: set[str] = set()
+SEEN_LOCK = threading.Lock()
 
 # gtm kategori yolunda geçenler 09 dışıdır (mobilya 05, çanta 13, ayakkabı 03, 08'in kapsamı)
 EXCLUDE_PATH_WORDS = ["ofis teknolojileri", "bavul", "valiz", "ofis mobilya", "mobilya", "ayakkabi",
@@ -357,9 +361,9 @@ def sub_links(soup: BeautifulSoup, current_url: str) -> list[str]:
 
 
 def scrape_category(session: requests.Session, name: str, url: str, book: bool = False,
-                    depth: int = 0) -> list[dict[str, Any]]:
+                    depth: int = 0, max_pages: int = MAX_PAGES) -> list[dict[str, Any]]:
     first = BeautifulSoup(fetch_html(session, url), "lxml")
-    pages = min(total_pages(first), MAX_PAGES)
+    pages = min(total_pages(first), max_pages)
 
     if pages == 0:
         # vitrin sayfası: alt kategorilere in (en fazla bir seviye)
@@ -372,7 +376,7 @@ def scrape_category(session: requests.Session, name: str, url: str, book: bool =
                 continue
             time.sleep(PAGE_DELAY)
             try:
-                out.extend(scrape_category(session, f"{name} > {slug[:40]}", link, book, depth + 1))
+                out.extend(scrape_category(session, f"{name} > {slug[:40]}", link, book, depth + 1, max_pages=max_pages))
             except Exception as exc:
                 log.error("%s hata verdi: %s", link, exc)
         return out
@@ -380,11 +384,13 @@ def scrape_category(session: requests.Session, name: str, url: str, book: bool =
     products = parse_page(first)
     log.info("%s sayfa 1/%d -> %d ürün", name, pages, len(products))
     if book and products:
-        # kitap dışı ya da ilk sayfası tamamen daha önce alınmış liste atlanır
-        if all(nonbook_root(p["path"]) for p in products) or all(p["product_id"] in SEEN_IDS for p in products):
-            log.info("  liste atlandı (kitap dışı veya çakışan)")
-            return []
-    SEEN_IDS.update(p["product_id"] for p in products)
+        with SEEN_LOCK:
+            # kitap dışı ya da ilk sayfası tamamen daha önce alınmış liste atlanır
+            if all(nonbook_root(p["path"]) for p in products) or all(p["product_id"] in SEEN_IDS for p in products):
+                log.info("  liste atlandı (kitap dışı veya çakışan)")
+                return []
+    with SEEN_LOCK:
+        SEEN_IDS.update(p["product_id"] for p in products)
 
     for n in range(2, pages + 1):
         time.sleep(PAGE_DELAY)
@@ -395,7 +401,8 @@ def scrape_category(session: requests.Session, name: str, url: str, book: bool =
             continue
         log.info("%s sayfa %d/%d -> %d ürün", name, n, pages, len(got))
         products.extend(got)
-        SEEN_IDS.update(p["product_id"] for p in got)
+        with SEEN_LOCK:
+            SEEN_IDS.update(p["product_id"] for p in got)
     return products
 
 
@@ -409,56 +416,141 @@ def write_csv(rows: list[dict[str, Any]], out: Path) -> None:
     os.replace(part, out)
 
 
-def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
-    session = requests.Session()
-    session.headers.update(HEADERS)
+def process_product(
+    p: dict[str, Any],
+    seen_ids: set[str],
+    seen_name_price: set[tuple[str, float]],
+) -> dict[str, Any] | None:
+    pid = p.get("product_id", "")
+    if pid in seen_ids:
+        return None
+    seen_ids.add(pid)
 
-    raw: list[dict[str, Any]] = []
-    for name, url, book_default in CATEGORIES:
-        try:
-            got = scrape_category(session, name, url, book=book_default is not None)
-        except Exception as exc:
-            log.error("Kategori %s hata verdi: %s", name, exc)
-            continue
-        for p in got:
-            p["book_default"] = book_default
-        raw.extend(got)
+    is_book = p.get("book_default") is not None
+    if is_book:
+        if book_excluded(p["product_name"]) or nonbook_root(p["path"]):
+            return None
+    elif (any(w in norm(p["path"]) for w in EXCLUDE_PATH_WORDS)
+          or name_excluded(p["product_name"], p["path"])):
+        return None
 
-    seen_ids: set[str] = set()
-    seen_name_price: set[tuple[str, float]] = set()
+    # aynı ad + aynı fiyat (satıcı varyantları) tek satır
+    key = (norm(p["product_name"]), p["price"])
+    if key in seen_name_price:
+        return None
+    seen_name_price.add(key)
+
+    code = (book_code(p["product_name"], p["path"], p["book_default"]) if is_book
+            else assign_subcategory(p["product_name"], p["sub_text"]))
+    if code == "0":
+        return None
+
+    return {
+        "product_name": p["product_name"],
+        "price": p["price"],
+        "category_name": CATEGORY_NAMES.get(code, ""),
+        "sub_category_number": code,
+    }
+
+
+def load_existing_csv(out_path: Path) -> tuple[list[dict[str, Any]], set[str], set[tuple[str, float]]]:
     rows: list[dict[str, Any]] = []
-    for p in raw:
-        if p["product_id"] in seen_ids:
-            continue
-        seen_ids.add(p["product_id"])
-        is_book = p["book_default"] is not None
-        if is_book:
-            if book_excluded(p["product_name"]) or nonbook_root(p["path"]):
-                continue
-        elif (any(w in norm(p["path"]) for w in EXCLUDE_PATH_WORDS)
-              or name_excluded(p["product_name"], p["path"])):
-            continue
-        # aynı ad + aynı fiyat (satıcı varyantları) tek satır
-        key = (norm(p["product_name"]), p["price"])
-        if key in seen_name_price:
-            continue
-        seen_name_price.add(key)
-        code = (book_code(p["product_name"], p["path"], p["book_default"]) if is_book
-                else assign_subcategory(p["product_name"], p["sub_text"]))
-        if code == "0":
-            continue
-        rows.append({"product_name": p["product_name"], "price": p["price"],
-                     "category_name": CATEGORY_NAMES.get(code, ""), "sub_category_number": code})
+    seen_name_price: set[tuple[str, float]] = set()
+    seen_ids: set[str] = set()
+    if not out_path.exists() or out_path.stat().st_size == 0:
+        return rows, seen_ids, seen_name_price
+    try:
+        with out_path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            for r in reader:
+                name = (r.get("product_name") or "").strip()
+                try:
+                    price = float(r.get("price", "0"))
+                except ValueError:
+                    continue
+                code = (r.get("sub_category_number") or "").strip()
+                cat_name = (r.get("category_name") or "").strip()
+                if name and price > 0:
+                    key = (norm(name), price)
+                    if key not in seen_name_price:
+                        seen_name_price.add(key)
+                        rows.append({
+                            "product_name": name,
+                            "price": price,
+                            "category_name": cat_name,
+                            "sub_category_number": code,
+                        })
+        log.info("Önceki çalışmadan %d ürün yüklendi (%s)", len(rows), out_path.name)
+    except Exception as exc:
+        log.warning("Önceki CSV okunamadı: %s", exc)
+    return rows, seen_ids, seen_name_price
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="D&R scraper for TÜİK group 09")
+    parser.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"), help="Target date YYYY-MM-DD")
+    parser.add_argument("--output", type=Path, default=None, help="Explicit output CSV path")
+    parser.add_argument("--page-limit", type=int, default=MAX_PAGES, help="Max pages per category/subcategory")
+    parser.add_argument("--only", type=str, default=None, help="Filter categories by keyword (e.g. 'Kitap', 'Kırtasiye')")
+    parser.add_argument("--workers", type=int, default=1, help="Number of concurrent category workers (default 1)")
+    args = parser.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
+
+    out = args.output if args.output else (OUT_DIR / f"dr_{args.date}.csv")
+    rows, seen_ids, seen_name_price = load_existing_csv(out)
+
+    categories = CATEGORIES
+    if args.only:
+        kw = args.only.lower()
+        categories = [c for c in CATEGORIES if kw in c[0].lower()]
+        if not categories:
+            log.warning("Filtreye uyan kategori bulunamadı ('%s'). Mevcutlar: %s", args.only, [c[0] for c in CATEGORIES])
+            return
+
+    save_lock = threading.Lock()
+
+    def process_and_save(got_products: list[dict[str, Any]], cat_name: str):
+        with save_lock:
+            added = 0
+            for p in got_products:
+                row = process_product(p, seen_ids, seen_name_price)
+                if row:
+                    rows.append(row)
+                    added += 1
+            if rows:
+                write_csv(rows, out)
+            log.info("Kategori '%s' bitti -> +%d yeni ürün eklendi (Toplam kaydedilen: %d satır)", cat_name, added, len(rows))
+
+    def worker_job(name: str, url: str, book_default: str | None):
+        session = requests.Session()
+        session.headers.update(HEADERS)
+        try:
+            got = scrape_category(session, name, url, book=book_default is not None, max_pages=args.page_limit)
+            for p in got:
+                p["book_default"] = book_default
+            process_and_save(got, name)
+        except Exception as exc:
+            log.error("Kategori '%s' hata verdi: %s", name, exc)
+
+    if args.workers > 1 and len(categories) > 1:
+        log.info("Multi-threaded tarama başlatılıyor (workers=%d, kategoriler=%d)...", args.workers, len(categories))
+        with ThreadPoolExecutor(max_workers=args.workers) as executor:
+            futures = [executor.submit(worker_job, name, url, bdef) for name, url, bdef in categories]
+            for f in as_completed(futures):
+                try:
+                    f.result()
+                except Exception as exc:
+                    log.error("Worker hatası: %s", exc)
+    else:
+        for name, url, book_default in categories:
+            worker_job(name, url, book_default)
 
     if not rows:
         log.error("No data collected.")
         sys.exit(1)
 
-    out = OUT_DIR / f"dr_{datetime.now().strftime('%Y-%m-%d')}.csv"
-    write_csv(rows, out)
-    log.info("Ham: %d | tekil: %d | yazılan: %d", len(raw), len(seen_ids), len(rows))
-    log.info("Saved %d rows to %s", len(rows), out)
+    log.info("Tarama tamamlandı. Toplam %d satır kaydedildi: %s", len(rows), out)
 
 
 if __name__ == "__main__":

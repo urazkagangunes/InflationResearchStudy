@@ -23,7 +23,7 @@ USER_AGENT = "InflationResearchStudy/1.0 (academic product-price research)"
 REQUEST_DELAY = 2.0
 REQUEST_TIMEOUT = 25
 RETRY_BASE_SECONDS = 5
-CSV_COLUMNS = ["product_name", "price", "category", "coicop_code"]
+CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number"]
 ISTANBUL_TIME = ZoneInfo("Europe/Istanbul")
 
 # Only these 24 site categories are visited. No unrelated store categories are crawled.
@@ -290,6 +290,23 @@ def main():
         description="Scrape only Zuhal Müzik categories selected for the COICOP-09 subset."
     )
     parser.add_argument(
+        "--date",
+        default=None,
+        help="Target date for the CSV filename (YYYY-MM-DD)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Explicit output path for the CSV",
+    )
+    parser.add_argument(
+        "--page-limit",
+        type=int,
+        default=None,
+        help="Max pages to fetch per category (for testing)",
+    )
+    parser.add_argument(
         "--test-random",
         action="store_true",
         help="Test three random target categories, fetching only the first product page of each.",
@@ -297,8 +314,11 @@ def main():
     args = parser.parse_args()
 
     now = datetime.now(ISTANBUL_TIME)
-    today = now.date().isoformat()
-    if args.test_random:
+    today = args.date if args.date else now.date().isoformat()
+    if args.output:
+        output_path = args.output
+        output_dir = output_path.parent
+    elif args.test_random:
         output_dir = Path.home() / "Downloads" / "Zuhal_Muzik_Random_Test"
         output_path = output_dir / f"zuhal_muzik_test_{today}_{now.strftime('%H-%M-%S')}.csv"
     else:
@@ -376,8 +396,8 @@ def main():
                 for row in csv.DictReader(existing_file):
                     name = (row.get("product_name") or "").strip()
                     price = parse_price(row.get("price"))
-                    stored_category = (row.get("category") or "").strip()
-                    stored_code = (row.get("coicop_code") or "").strip()
+                    stored_category = (row.get("category_name") or row.get("category") or "").strip()
+                    stored_code = (row.get("sub_category_number") or row.get("coicop_code") or "").strip()
                     key = normalize(name)
                     if not name or not price or not key or key in products:
                         continue
@@ -386,8 +406,8 @@ def main():
                         products[key] = {
                             "product_name": name,
                             "price": price,
-                            "category": stored_category,
-                            "coicop_code": stored_code,
+                            "category_name": stored_category,
+                            "sub_category_number": stored_code,
                         }
                     else:
                         # Legacy CSV stored the store category in the category column.
@@ -397,8 +417,8 @@ def main():
                             products[key] = {
                                 "product_name": name,
                                 "price": price,
-                                "category": label,
-                                "coicop_code": code,
+                                "category_name": label,
+                                "sub_category_number": code,
                             }
                         else:
                             removed_existing_rows += 1
@@ -411,14 +431,14 @@ def main():
     print(
         "TEST MODE: three random categories; only the first product page from each will be fetched."
         if args.test_random else
-        "FULL MODE: all product pages in the 24 configured target categories will be fetched."
+        "FULL MODE: all product pages in the configured target categories will be fetched."
     )
     print(f"CSV: {output_path}")
     print(f"At least {REQUEST_DELAY:.0f} seconds will separate request starts.")
     print("Temporary connection/server errors and HTTP 429 are retried with increasing waits.")
     print("HTTP 403 pages/categories are skipped; duplicate product names are not added.")
     print(f"Unique products loaded from the existing CSV: {len(products)}")
-    print("CSV columns: product_name, price, category (COICOP label), coicop_code.\n")
+    print("CSV columns: product_name, price, category_name (COICOP label), sub_category_number.\n")
 
     robots = RobotFileParser()
     robots.set_url(f"{BASE_URL}/robots.txt")
@@ -470,8 +490,8 @@ def main():
             products[key] = {
                 "product_name": name,
                 "price": price,
-                "category": label,
-                "coicop_code": code,
+                "category_name": label,
+                "sub_category_number": code,
             }
             added += 1
         return added
@@ -554,7 +574,12 @@ def main():
             continue
 
         total_pages = (total_products + page_size - 1) // page_size
-        pages_to_fetch = min(total_pages, 1) if args.test_random else total_pages
+        if args.test_random:
+            pages_to_fetch = min(total_pages, 1)
+        elif args.page_limit is not None:
+            pages_to_fetch = min(total_pages, args.page_limit)
+        else:
+            pages_to_fetch = total_pages
         category_incomplete = False
 
         for page_number in range(2, pages_to_fetch + 1):
