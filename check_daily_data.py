@@ -202,7 +202,149 @@ def update_matrix_file(matrix_path: Path, target_date: str, scraper_status_map: 
             writer.writerow(row)
 
 
-def record_audit_results(target_date: str, results: list[dict], checked_at: str) -> None:
+def get_previous_day_data(target_date: str, compare_date: str | None = None) -> tuple[str | None, dict[str, dict]]:
+    """
+    Finds the reference comparison date (calendar yesterday or latest prior date with audit data)
+    and loads the store status and row counts for that date.
+    Returns: (ref_date, prev_data_map)
+    where prev_data_map keys are relative_dir strings (e.g. '01_Food/CarrefourSA')
+    as well as (category, store) tuples.
+    """
+    ref_date = compare_date
+    all_dates = []
+    history_records_by_date = {}
+
+    if AUDIT_HISTORY_CSV.exists():
+        try:
+            with open(AUDIT_HISTORY_CSV, "r", encoding="utf-8-sig") as f:
+                reader = csv.DictReader(f)
+                for r in reader:
+                    d = r.get("date")
+                    if not d:
+                        continue
+                    if d not in history_records_by_date:
+                        history_records_by_date[d] = []
+                    history_records_by_date[d].append(r)
+            all_dates = sorted(list(history_records_by_date.keys()))
+        except Exception:
+            history_records_by_date = {}
+            all_dates = []
+
+    if not ref_date:
+        # Try calendar yesterday first
+        calendar_yesterday = None
+        try:
+            dt = datetime.strptime(target_date, "%Y-%m-%d")
+            calendar_yesterday = (dt - timedelta(days=1)).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+
+        if calendar_yesterday and calendar_yesterday in history_records_by_date:
+            ref_date = calendar_yesterday
+        else:
+            prior_dates = [d for d in all_dates if d < target_date]
+            if prior_dates:
+                ref_date = prior_dates[-1]
+            elif calendar_yesterday:
+                ref_date = calendar_yesterday
+
+    if not ref_date:
+        return None, {}
+
+    prev_data = {}
+    if ref_date in history_records_by_date:
+        for r in history_records_by_date[ref_date]:
+            sub = r.get("subcategory", "")
+            cat = r.get("category", "")
+            store = r.get("store", "")
+            rel_dir = f"{cat}/{sub}/{store}" if sub else f"{cat}/{store}"
+            try:
+                row_cnt = int(r.get("row_count", 0))
+            except (ValueError, TypeError):
+                row_cnt = 0
+            entry = {
+                "category": cat,
+                "subcategory": sub,
+                "store": store,
+                "relative_dir": rel_dir,
+                "status": r.get("status", ""),
+                "row_count": row_cnt,
+            }
+            prev_data[rel_dir] = entry
+            prev_data[(cat, store)] = entry
+    else:
+        # Fallback to scanning disk for ref_date if history not yet present
+        all_stores = get_all_store_dirs()
+        for s_dir in all_stores:
+            res = audit_store(s_dir, ref_date)
+            prev_data[res["relative_dir"]] = res
+            prev_data[(res["category"], res["store"])] = res
+
+    return ref_date, prev_data
+
+
+def detect_data_loss_warnings(
+    results: list[dict],
+    prev_data: dict[str, dict],
+    loss_threshold_pct: float = 10.0,
+    min_rows: int = 10,
+) -> list[dict]:
+    """
+    Identifies scrapers where data was collected today (status == SUCCESS and row_count > 0),
+    but the row count dropped by >= loss_threshold_pct compared to the reference day.
+    """
+    warnings = []
+    for r in results:
+        # Only check scrapers where data was collected today
+        if r.get("status") != "SUCCESS" or r.get("row_count", 0) <= 0:
+            continue
+
+        rel_dir = r.get("relative_dir", "")
+        cat = r.get("category", "")
+        store = r.get("store", "")
+
+        prev_entry = prev_data.get(rel_dir) or prev_data.get((cat, store))
+        if not prev_entry:
+            continue
+
+        # If reference day was not SUCCESS, we don't treat today as a drop
+        if prev_entry.get("status") != "SUCCESS":
+            continue
+
+        prev_rows = prev_entry.get("row_count", 0)
+        curr_rows = r.get("row_count", 0)
+
+        if prev_rows < min_rows:
+            continue
+
+        if curr_rows < prev_rows:
+            loss_rows = prev_rows - curr_rows
+            drop_pct = (loss_rows / prev_rows) * 100.0
+            if drop_pct >= loss_threshold_pct:
+                warnings.append({
+                    "category": cat,
+                    "subcategory": r.get("subcategory", ""),
+                    "store": store,
+                    "relative_dir": rel_dir,
+                    "prev_rows": prev_rows,
+                    "curr_rows": curr_rows,
+                    "loss_rows": loss_rows,
+                    "drop_pct": round(drop_pct, 1),
+                })
+
+    # Sort by largest percentage drop, then largest absolute loss
+    warnings.sort(key=lambda x: (x["drop_pct"], x["loss_rows"]), reverse=True)
+    return warnings
+
+
+def record_audit_results(
+    target_date: str,
+    results: list[dict],
+    checked_at: str,
+    loss_warnings: list[dict] | None = None,
+    ref_date: str | None = None,
+    loss_threshold_pct: float = 10.0,
+) -> None:
     """
     Records audit results:
       - Appends/updates master history CSV
@@ -275,7 +417,14 @@ def record_audit_results(target_date: str, results: list[dict], checked_at: str)
     daily_md_file = reports_dir / f"daily_report_{target_date}.md"
     readme_md_file = AUDIT_LOG_DIR / "README.md"
 
-    md_content = generate_report_markdown(target_date, results, checked_at)
+    md_content = generate_report_markdown(
+        target_date,
+        results,
+        checked_at,
+        loss_warnings=loss_warnings,
+        ref_date=ref_date,
+        loss_threshold_pct=loss_threshold_pct,
+    )
     with open(daily_md_file, "w", encoding="utf-8") as f:
         f.write(md_content)
     with open(readme_md_file, "w", encoding="utf-8") as f:
@@ -324,7 +473,14 @@ def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
         return ""
 
 
-def generate_report_markdown(target_date: str, results: list[dict], checked_at: str) -> str:
+def generate_report_markdown(
+    target_date: str,
+    results: list[dict],
+    checked_at: str,
+    loss_warnings: list[dict] | None = None,
+    ref_date: str | None = None,
+    loss_threshold_pct: float = 10.0,
+) -> str:
     """Formats audit results and 7-day CSV matrices into a rich GitHub Flavored Markdown dashboard."""
     results = [r for r in results if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")]
 
@@ -398,10 +554,35 @@ def generate_report_markdown(target_date: str, results: list[dict], checked_at: 
     else:
         md.append("### 🎉 Congratulations! Data collection is fully complete across all categories.\n")
 
+    # 4. Significant Data Loss Warnings (Data collected but dropped vs last day)
+    md.append("\n---\n")
+    loss_warnings = loss_warnings or []
+    threshold_str = f"{loss_threshold_pct:g}"
+    if ref_date and loss_warnings:
+        md.append(f"<details open><summary><b>⚠️ 4. Significant Data Loss Warnings (Data Collected but Dropped &ge; {threshold_str}% vs. {ref_date})</b></summary>\n\n")
+        md.append("| Category | Scraper / Store | Last Day Rows | Today Rows | Lost Rows | Drop % | Status |")
+        md.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: |")
+        for w in loss_warnings:
+            store_name = w["relative_dir"].replace(f"{w['category']}/", "")
+            severity = "⚠️ Severe Loss" if w["drop_pct"] >= 50.0 else "⚠️ Partial Loss"
+            md.append(
+                f"| `{w['category']}` | `{store_name}` | {w['prev_rows']:,} | {w['curr_rows']:,} | -{w['loss_rows']:,} | **-{w['drop_pct']:.1f}%** | {severity} |"
+            )
+        md.append("\n</details>\n")
+    elif ref_date:
+        md.append(f"### ✅ 4. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
+
     return "\n".join(md)
 
 
-def generate_report_text(target_date: str, results: list[dict], checked_at: str) -> str:
+def generate_report_text(
+    target_date: str,
+    results: list[dict],
+    checked_at: str,
+    loss_warnings: list[dict] | None = None,
+    ref_date: str | None = None,
+    loss_threshold_pct: float = 10.0,
+) -> str:
     """Formats audit results into a readable text report covering all 13 categories."""
     lines = []
     lines.append("=" * 80)
@@ -453,6 +634,21 @@ def generate_report_text(target_date: str, results: list[dict], checked_at: str)
             else:
                 lines.append(f"  {status_icon} {path_display:<40} : MISSING")
 
+    loss_warnings = loss_warnings or []
+    if ref_date:
+        threshold_str = f"{loss_threshold_pct:g}"
+        lines.append("\n" + "=" * 80)
+        lines.append(f"DATA LOSS WARNINGS (Data collected, but dropped >= {threshold_str}% vs. {ref_date}):")
+        lines.append("-" * 80)
+        if loss_warnings:
+            for w in loss_warnings:
+                path_display = w["relative_dir"].replace(f"{w['category']}/", "")
+                lines.append(
+                    f"  ⚠️  [{w['category']}] {path_display:<35} : {w['prev_rows']:,} -> {w['curr_rows']:,} rows (-{w['loss_rows']:,} rows, -{w['drop_pct']:.1f}%)"
+                )
+        else:
+            lines.append("  ✓ No significant data loss detected in collected datasets.")
+
     lines.append("\n" + "=" * 80)
     lines.append("OVERALL AUDIT SUMMARY:")
     overall_pct = (total_success / total_checked * 100) if total_checked > 0 else 0.0
@@ -460,6 +656,9 @@ def generate_report_text(target_date: str, results: list[dict], checked_at: str)
     lines.append(f"  Successfully Collected : {total_success} ({overall_pct:.1f}%)")
     lines.append(f"  Missing Datasets       : {total_missing}")
     lines.append(f"  Empty Datasets         : {total_empty}")
+    if ref_date:
+        threshold_str = f"{loss_threshold_pct:g}"
+        lines.append(f"  Data Loss Warnings     : {len(loss_warnings)} scraper(s) dropped >= {threshold_str}%")
     lines.append(f"  Total Product Rows     : {total_rows:,}")
     lines.append(f"  Per-Category Matrices  : {CATEGORIES_LOG_DIR}/<category>_daily_status.csv")
     lines.append(f"  Master Matrix CSV      : {ALL_CATEGORIES_MATRIX_CSV}")
@@ -468,7 +667,15 @@ def generate_report_text(target_date: str, results: list[dict], checked_at: str)
     return "\n".join(lines)
 
 
-def run_audit_for_date(target_date: str, category_filter: str | None = None, all_historical: bool = True, quiet: bool = False) -> tuple[int, int]:
+def run_audit_for_date(
+    target_date: str,
+    category_filter: str | None = None,
+    all_historical: bool = True,
+    quiet: bool = False,
+    compare_date: str | None = None,
+    loss_threshold_pct: float = 10.0,
+    min_rows: int = 10,
+) -> tuple[int, int, int]:
     """Runs a single audit pass for target_date across all 13 categories and records all outputs."""
     checked_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -482,18 +689,42 @@ def run_audit_for_date(target_date: str, category_filter: str | None = None, all
         ]
 
     if not store_dirs:
-        return 0, 0
+        return 0, 0, 0
 
     results = [audit_store(s, target_date) for s in store_dirs]
-    record_audit_results(target_date, results, checked_at)
+
+    ref_date, prev_data = get_previous_day_data(target_date, compare_date=compare_date)
+    loss_warnings = detect_data_loss_warnings(
+        results,
+        prev_data,
+        loss_threshold_pct=loss_threshold_pct,
+        min_rows=min_rows,
+    )
+
+    record_audit_results(
+        target_date,
+        results,
+        checked_at,
+        loss_warnings=loss_warnings,
+        ref_date=ref_date,
+        loss_threshold_pct=loss_threshold_pct,
+    )
 
     if not quiet:
-        report_text = generate_report_text(target_date, results, checked_at)
+        report_text = generate_report_text(
+            target_date,
+            results,
+            checked_at,
+            loss_warnings=loss_warnings,
+            ref_date=ref_date,
+            loss_threshold_pct=loss_threshold_pct,
+        )
         print(report_text)
 
     success_count = sum(1 for r in results if r["status"] == "SUCCESS")
     missing_count = sum(1 for r in results if r["status"] != "SUCCESS")
-    return success_count, missing_count
+    loss_count = len(loss_warnings)
+    return success_count, missing_count, loss_count
 
 
 def main():
@@ -505,6 +736,10 @@ def main():
     parser.add_argument("--quiet", action="store_true", help="Suppress terminal output (logs written quietly)")
     parser.add_argument("--allow-missing", action="store_true", help="Exit with 0 even if datasets are missing (ideal for CI/CD audit)")
     parser.add_argument("--markdown-summary", action="store_true", help="Generate latest_summary.md for GitHub step summary")
+    parser.add_argument("--loss-threshold", type=float, default=10.0, help="Percentage drop threshold to flag data loss warning (default: 10.0)")
+    parser.add_argument("--min-rows", type=int, default=10, help="Minimum baseline rows to check for data loss (default: 10)")
+    parser.add_argument("--compare-date", type=str, default=None, help="Explicit reference date YYYY-MM-DD for comparison (default: previous day)")
+    parser.add_argument("--fail-on-loss", action="store_true", help="Exit with 1 if any data loss warning is detected")
     args = parser.parse_args()
 
     # Backfill mode
@@ -513,19 +748,32 @@ def main():
         today = datetime.now()
         for i in range(args.backfill - 1, -1, -1):
             day_str = (today - timedelta(days=i)).strftime("%Y-%m-%d")
-            s, m = run_audit_for_date(day_str, category_filter=args.category, all_historical=args.all_historical, quiet=True)
-            print(f"  Day {day_str}: {s} collected, {m} missing.")
+            s, m, l = run_audit_for_date(
+                day_str,
+                category_filter=args.category,
+                all_historical=args.all_historical,
+                quiet=True,
+                loss_threshold_pct=args.loss_threshold,
+                min_rows=args.min_rows,
+            )
+            print(f"  Day {day_str}: {s} collected, {m} missing, {l} data loss warnings.")
         print(f"✅ Backfill complete! Matrices updated in {CATEGORIES_LOG_DIR}/")
         return
 
     # Single date mode
     target_date = args.date or datetime.now().strftime("%Y-%m-%d")
-    success_count, missing_count = run_audit_for_date(
+    success_count, missing_count, loss_count = run_audit_for_date(
         target_date,
         category_filter=args.category,
         all_historical=args.all_historical,
-        quiet=args.quiet
+        quiet=args.quiet,
+        compare_date=args.compare_date,
+        loss_threshold_pct=args.loss_threshold,
+        min_rows=args.min_rows,
     )
+
+    if args.fail_on_loss and loss_count > 0:
+        sys.exit(1)
 
     if args.allow_missing:
         sys.exit(0)
