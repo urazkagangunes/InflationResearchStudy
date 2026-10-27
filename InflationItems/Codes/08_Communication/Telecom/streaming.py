@@ -6,7 +6,7 @@ One public page per service, plain HTTP (recon 2026-10-09, docs/site-analysis/te
   disney      disneyplus.com/tr-tr plan cards (monthly + yearly)
   hbomax      hbomax.com/tr/tr plan cards
   prime       amazon.com.tr/prime ("Prime sadece 69,90₺/ay", includes Prime Video)
-  appletv     tv.apple.com/tr?l=tr FAQ ("Aylık abonelik sadece ₺49,99/ay"); apple.com/tr/apple-tv-plus/ is gone
+  appletv     tv.apple.com/tr?l=tr FAQ ("Abonelikler ₺49,99 başlangıç fiyatıyla"; iCloud+ bundle since 2026-10-20); apple.com/tr/apple-tv-plus/ is gone
   youtube     youtube.com/premium ytInitialData optionItemRenderer entries
   spotify     spotify.com/tr-tr/premium plan texts
   mubi        api.mubi.com/v4/subscription_plans with Client-Country: TR (the page's plans follow the IP)
@@ -27,7 +27,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-from scraper import OUT_ROOT, Blocked, Fetcher, row, run, tl, tr_lower
+from scraper import OUT_ROOT, Blocked, Fetcher, Skipped, row, run, tl, tr_lower
 
 import tuik08  # noqa: E402  (scraper.py put 08_Communication/ on sys.path)
 
@@ -79,7 +79,8 @@ def netflix(limit):
 def disney(limit):
     url = "https://www.disneyplus.com/tr-tr"
     t = text_of(page(url, url))
-    names = re.findall(r"DISNEY\+ (REKLAMLI|REKLAMSIZ)", t)[:2]
+    # plan names switched from "DISNEY+ REKLAMLI" to "Disney+ Reklamlı" on 2026-10-27 -> match either case
+    names = [n.upper() for n in re.findall(r"(?i)DISNEY\+ (REKLAML[Iı]|REKLAMS[Iı]Z)", t)][:2]
     monthly = re.findall(r"([\d.,]+) TL / ay", t)[:2]
     yearly = re.findall(r"([\d.,]+) TL / yıl", t)[:2]
     label = {"REKLAMLI": "Reklamlı", "REKLAMSIZ": "Reklamsız"}
@@ -108,10 +109,13 @@ def prime(limit):
 
 
 def appletv(limit):
-    # apple.com/tr/apple-tv-plus/ redirects to /tr/home/ since 2026-10; the price is in the tv.apple.com FAQ
+    # apple.com/tr/apple-tv-plus/ redirects to /tr/home/ since 2026-10; the price is in the tv.apple.com FAQ.
+    # Since 2026-10-20 Apple TV is not sold separately in TR, only inside iCloud+: the FAQ gives the
+    # cheapest iCloud+ plan ("Abonelikler ₺49,99 başlangıç fiyatıyla sunulur"). Same row id kept for continuity.
     url = "https://tv.apple.com/tr?l=tr"  # without l=tr the storefront answers in English
     t = text_of(page("https://tv.apple.com/tr", url))
-    m = re.search(r"Aylık abonelik sadece ₺([\d.,]+)/ay", t)
+    m = (re.search(r"Aylık abonelik sadece ₺([\d.,]+)/ay", t)
+         or re.search(r"Abonelikler ₺([\d.,]+) başlangıç fiyatıyla", t))
     return need([srow("appletv", "Apple TV+ aylık", m.group(1), "1_ay", url)] if m else [], "appletv")
 
 
@@ -214,7 +218,13 @@ def tivibu(limit):
 def tod(limit):
     url = "https://www.todtv.com.tr/satinal"
     # the homepage redirects to a small "/mac-basliyor/" splash on match days -> open the shop page directly
-    soup = BeautifulSoup(page(url, url), "html.parser")
+    try:
+        html = page(url, url)
+    except Blocked as e:
+        if "-> 403" in str(e):  # CloudFront refuses datacenter IPs (all paths, every TLS fingerprint)
+            raise Skipped(f"{e}; IP blocked by CloudFront, no row written") from e
+        raise
+    soup = BeautifulSoup(html, "html.parser")
     rows, seen = [], set()
     for card in soup.select(".package-card[data-item-name]"):
         name = card["data-item-name"]
