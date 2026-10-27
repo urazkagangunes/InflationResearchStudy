@@ -1,33 +1,34 @@
 import csv
-import os
 import re
-import sqlite3
+import sys
 import time
 from datetime import datetime
+from pathlib import Path
 
-import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+
+# The data folder mirrors this code folder (InflationItems/Codes/... ->
+# InflationItems/Datas/...), so the path holds in any category layout.
+_PARTS = Path(__file__).resolve().parent.parts
+_ROOT = _PARTS.index("InflationItems")
+OUT_DIR = Path(*_PARTS[:_ROOT + 1], "Datas", *_PARTS[_ROOT + 2:])
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
 
 URL = (
     "https://selcukecza.com.tr/sayfa/ilac-fiyat-ve-barkod-arama/"
     "ilac-ve-barkod-arama?sayfa={sayfa}"
 )
 KAYNAK = "Selçuk Ecza"
-DB_DOSYASI = "saglik_fiyat_verileri.db"
-EXCEL_DOSYASI = "saglik_fiyat_verileri.xlsx"
+MAGAZA = "Selcukecza"
 
 MAX_SAYFA = 2000           # güvenlik sınırı
 ART_ARDA_HATA_LIMITI = 5  # üst üste bu kadar sayfa çekilemezse dur
 SAYFA_ARASI_BEKLEME = 1   # sn
-EXCEL_SATIR_LIMITI = 1_000_000
 SAYFA_BOYUTU = 30         # sitede sayfa başına ilaç sayısı (son sayfa daha az olur)
-MAX_TUR = 1               # tek tur yeterli (teşhis: ek taramalar yeni ilaç getirmedi)
-
-# TÜFE formatında günlük CSV ayarları
-CSV_KLASORU = "veriler"
-CSV_KATEGORI = "06"
-CSV_ALT_KATEGORI = "0611101"   # İlaçlar (COICOP)
+MIN_KAYIT = 4000          # 5705 medicines in October 2026; far fewer means the site changed
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -120,61 +121,18 @@ def sayfa_ayristir(html, bugun):
     return kayitlar, ham_sayi
 
 
-# ------------------------------------------------------------------ veritabanı
-def db_hazirla():
-    con = sqlite3.connect(DB_DOSYASI)
-    con.execute(
-        """
-        CREATE TABLE IF NOT EXISTS fiyatlar (
-            tarih     TEXT NOT NULL,
-            kaynak    TEXT NOT NULL,
-            barkod    TEXT NOT NULL,
-            urun_adi  TEXT,
-            firma     TEXT,
-            fiyat_ham TEXT,
-            fiyat     REAL,
-            PRIMARY KEY (tarih, kaynak, barkod)
-        )
-        """
-    )
-    # Önceki çalıştırmalardan kalmış gürültü kayıtlarını sil
-    silinen = con.execute(
-        "DELETE FROM fiyatlar WHERE barkod GLOB '*[^0-9]*' "
-        "OR UPPER(firma) LIKE '%URETILMEYEN%'"
-    ).rowcount
-    if silinen:
-        print(f"Veritabanından {silinen} eski gürültü kaydı silindi.")
-    con.commit()
-    return con
-
-
-def db_kaydet(con, kayitlar):
-    # Aynı gün tekrar çalıştırılırsa kayıt güncellenir (kopya oluşmaz)
-    con.executemany(
-        "INSERT OR REPLACE INTO fiyatlar VALUES (?, ?, ?, ?, ?, ?, ?)", kayitlar
-    )
-    con.commit()
-
-
 # ------------------------------------------------------------------- ana akış
-def veri_cek(con):
-    bugun = datetime.now().strftime("%Y-%m-%d")
-    session = requests.Session()
-    session.headers.update(
-        {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            )
-        }
-    )
+def veri_cek(session, kayitlar, sayfalar, bugun):
+    """Fetches the given pages into kayitlar (barcode -> record).
 
+    Returns the pages that could not be fetched. Without a page list it walks
+    from page 1 until a short page, the way the site paginates.
+    """
     atlanan = []
-    toplam = 0
-    elenen = 0
     art_arda_hata = 0
+    tara = sayfalar or range(1, MAX_SAYFA + 1)
 
-    for sayfa in range(1, MAX_SAYFA + 1):
+    for sayfa in tara:
         print(f"Sayfa {sayfa} taranıyor...")
         html = sayfa_cek(session, sayfa)
 
@@ -194,113 +152,79 @@ def veri_cek(con):
         sonuc = sayfa_ayristir(html, bugun)
 
         if sonuc is None or sonuc[1] == 0:
+            if sayfalar:
+                atlanan.append(sayfa)
+                continue
             # Tablo yok ya da boş: son sayfa olabilir ya da site yapısı değişmiştir
             print(f"Sayfa {sayfa} boş/tablosuz geldi. Son sayfa kabul edildi.")
             if sayfa == 1:
                 print("Uyarı: ilk sayfa boş! Site yapısı değişmiş olabilir.")
             break
 
-        kayitlar, ham_sayi = sonuc
-        if len(kayitlar) < ham_sayi:
-            print(f"  {ham_sayi - len(kayitlar)} gürültü kaydı elendi (sayfa {sayfa}).")
-            elenen += ham_sayi - len(kayitlar)
-
-        db_kaydet(con, kayitlar)
-        toplam += len(kayitlar)
+        sayfa_kayitlari, ham_sayi = sonuc
+        if len(sayfa_kayitlari) < ham_sayi:
+            print(f"  {ham_sayi - len(sayfa_kayitlari)} gürültü kaydı elendi (sayfa {sayfa}).")
+        for kayit in sayfa_kayitlari:
+            kayitlar[kayit[2]] = kayit  # same barcode twice: the page order shifted
 
         # Sayfa boyutundan az (ham) satır içeren sayfa son sayfadır
-        if ham_sayi < SAYFA_BOYUTU:
+        if not sayfalar and ham_sayi < SAYFA_BOYUTU:
             print(f"Sayfa {sayfa} son sayfa ({ham_sayi} satır).")
             break
         time.sleep(SAYFA_ARASI_BEKLEME)
     else:
-        print(f"Uyarı: MAX_SAYFA ({MAX_SAYFA}) sınırına ulaşıldı.")
+        if not sayfalar:
+            print(f"Uyarı: MAX_SAYFA ({MAX_SAYFA}) sınırına ulaşıldı.")
 
-    if elenen:
-        print(f"Toplam {elenen} gürültü kaydı elendi.")
-    return bugun, toplam, atlanan
+    return atlanan
 
 
-def excel_aktar(con, bugun):
-    df = pd.read_sql_query(
-        "SELECT tarih AS Tarih, kaynak AS Kaynak, barkod AS Barkod, "
-        "urun_adi AS Urun_Adi, firma AS Firma, fiyat AS Fiyat "
-        "FROM fiyatlar ORDER BY tarih, barkod",
-        con,
+def csv_yaz(kayitlar, bugun):
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    dosya = OUT_DIR / f"selcuk_ecza_{bugun}.csv"
+    with open(dosya, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(coicop.FIELDS)
+        for barkod in sorted(kayitlar):
+            ad, fiyat = kayitlar[barkod][3], kayitlar[barkod][6]
+            if fiyat is not None:
+                w.writerow(coicop.row(ad, fiyat, "ilac", MAGAZA))
+    return dosya
+
+
+def main():
+    print("Veri çekme işlemi başlatıldı...")
+    bugun = datetime.now().strftime("%Y-%m-%d")
+    session = requests.Session()
+    session.headers.update(
+        {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            )
+        }
     )
-    if len(df) > EXCEL_SATIR_LIMITI - 1:
-        print("Uyarı: Excel satır sınırı aşılıyor, sadece bugünün verisi aktarılıyor.")
-        df = df[df["Tarih"] == bugun]
-    df.to_excel(EXCEL_DOSYASI, index=False, engine="openpyxl")
-    return len(df)
 
+    kayitlar = {}
+    atlanan = veri_cek(session, kayitlar, None, bugun)
+    if atlanan:
+        print(f"Çekilemeyen {len(atlanan)} sayfa yeniden deneniyor: {atlanan}")
+        time.sleep(30)
+        atlanan = veri_cek(session, kayitlar, atlanan, bugun)
 
-def csv_aktar(con, bugun):
-    """Veritabanındaki her gün için TÜFE formatında CSV yazar.
+    # A missing page would silently drop 30 medicines from the index, so no file
+    # is written; the scheduled retry runs it again.
+    if atlanan:
+        print(f"HATA: çekilemeyen sayfalar ({len(atlanan)}): {atlanan}. CSV yazılmadı.")
+        return 1
+    if len(kayitlar) < MIN_KAYIT:
+        print(f"HATA: yalnız {len(kayitlar)} ilaç okundu (beklenen en az {MIN_KAYIT}). CSV yazılmadı.")
+        return 1
 
-    Bugünün dosyası her çalıştırmada yenilenir. Eski günlerin dosyası yoksa
-    bir kereliğine oluşturulur; varsa dokunulmaz. Veritabanına hiçbir şey yazılmaz.
-    """
-    os.makedirs(CSV_KLASORU, exist_ok=True)
-    tarihler = [
-        t[0]
-        for t in con.execute(
-            "SELECT DISTINCT tarih FROM fiyatlar ORDER BY tarih"
-        ).fetchall()
-    ]
-    yazilan = []
-    for tarih in tarihler:
-        dosya = os.path.join(CSV_KLASORU, f"selcuk_ilac_{tarih}.csv")
-        if tarih != bugun and os.path.exists(dosya):
-            continue
-        satirlar = con.execute(
-            "SELECT urun_adi, fiyat FROM fiyatlar WHERE tarih = ? ORDER BY barkod",
-            (tarih,),
-        ).fetchall()
-        with open(dosya, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            w.writerow(["product_name", "price", "category_number", "sub_category_number"])
-            for ad, fiyat in satirlar:
-                w.writerow([ad, fiyat, CSV_KATEGORI, CSV_ALT_KATEGORI])
-        yazilan.append((dosya, len(satirlar)))
-    return yazilan
+    dosya = csv_yaz(kayitlar, bugun)
+    print(f"CSV'ye {len(kayitlar)} ilaç yazıldı: {dosya}")
+    return 0
 
 
 if __name__ == "__main__":
-    print("Veri çekme işlemi başlatıldı...")
-    con = db_hazirla()
-    bugun, toplam, atlanan = datetime.now().strftime("%Y-%m-%d"), 0, []
-    onceki_tekil = 0
-    try:
-        # Site sıralaması sayfalar arasında kayabiliyor (bazı ilaçlar iki kez
-        # görünüp bazıları hiç görünmeyebiliyor). Bu yüzden yeni kayıt gelmeyene
-        # kadar baştan tarıyoruz; veritabanı anahtarı tekrarları zaten eler.
-        for tur in range(1, MAX_TUR + 1):
-            print(f"\n=== Tur {tur}/{MAX_TUR} ===")
-            bugun, tur_toplam, atlanan = veri_cek(con)
-            toplam += tur_toplam
-            tekil = con.execute(
-                "SELECT COUNT(*) FROM fiyatlar WHERE tarih = ?", (bugun,)
-            ).fetchone()[0]
-            print(f"Tur {tur}: {tur_toplam} satır okundu, bugün için tekil kayıt: {tekil}")
-            if tekil == onceki_tekil:
-                print("Yeni kayıt gelmedi, turlar tamamlandı.")
-                break
-            onceki_tekil = tekil
-    except KeyboardInterrupt:
-        print("\nKullanıcı durdurdu. Şimdiye kadar çekilen veri veritabanında duruyor.")
-
-    if toplam == 0:
-        print("Bugün için hiç veri çekilemedi. Bağlantını veya site yapısını kontrol et.")
-    else:
-        satir = excel_aktar(con, bugun)
-        print(f"\nBu çalıştırmada toplam {toplam} satır okundu, bugünün tekil kayıt sayısı: {onceki_tekil}.")
-        print(f"Excel'e {satir} satır aktarıldı: {EXCEL_DOSYASI}")
-        print(f"Veritabanı: {DB_DOSYASI}")
-        for dosya, adet in csv_aktar(con, bugun):
-            print(f"CSV'ye {adet} satır yazıldı: {dosya}")
-
-    if atlanan:
-        print(f"UYARI: Çekilemeyen sayfalar ({len(atlanan)}): {atlanan}")
-        print("Bugünün verisi eksik olabilir; scripti tekrar çalıştırmayı dene.")
-    con.close()
+    sys.exit(main())

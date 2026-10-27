@@ -1,14 +1,14 @@
 """
-ido_tarife_scraper.py
+ido_org_scraper.py
 
 TDB / İDO 2026 Ağız Diş Sağlığı Muayene ve Tedavi Ücret Tarifesi (PDF) -> CSV
 
-Output columns (same as the other scrapers):
-    product_name, price, category_number, sub_category_number
+Output: InflationItems/Datas/06_Health/ido_org/ido_org_YYYY-MM-DD.csv with
+product_name, price, category_number, sub_category_number. Items are coded by
+coicop with the tariff section as the category (coicop/rules.py, İDO rules);
+items without a basket item get 0 in both code columns.
 
-- category_number     : always "06" (Health)
-- sub_category_number : COICOP code from the "Eksik Kalemler" sheet, "0" if there is no match
-- price               : VAT-inclusive (10%) price by default; set USE_KDV_DAHIL = False for VAT-exclusive
+- price: VAT-inclusive (10%) price by default; set USE_KDV_DAHIL = False for VAT-exclusive
 """
 
 import csv
@@ -22,80 +22,35 @@ from zoneinfo import ZoneInfo
 import pdfplumber
 import requests
 
+# The data folder mirrors this code folder (InflationItems/Codes/... ->
+# InflationItems/Datas/...), so the path holds in any category layout.
+_PARTS = Path(__file__).resolve().parent.parts
+_ROOT = _PARTS.index("InflationItems")
+OUTPUT_DIR = Path(*_PARTS[:_ROOT + 1], "Datas", *_PARTS[_ROOT + 2:])
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+
 PDF_URL = "https://www.ido.org.tr/userfiles/files/2026_Yili_Rehber_Tarife_Kitapcigi.pdf"
-OUTPUT_DIR = Path("veriler")
-CATEGORY_NUMBER = "06"
+STORE = "ido_org"
 USE_KDV_DAHIL = True
 MIN_EXPECTED_ITEMS = 250  # The PDF has ~294 items; far fewer means the PDF structure has changed
+
+# Section headings of the tariff ("1 TEŞHİS VE TEDAVİ PLANLAMASI KDV Hariç ...")
+SECTIONS = {
+    1: "Teşhis ve Tedavi Planlaması",
+    2: "Tedavi ve Endodonti",
+    3: "Pedodonti",
+    4: "Protez",
+    5: "Ağız-Diş ve Çene Cerrahisi",
+    6: "Periodontoloji",
+    7: "Ortodonti",
+}
 
 # "1-1 Dişhekimi Muayenesi 1.500,00 1.650,00"
 ITEM_START = re.compile(r"^\d{1,2}-\d{1,3}\s")
 PRICE = r"\d{1,3}(?:\.\d{3})*,\d{2}"
 ITEM_FULL = re.compile(rf"^(\d{{1,2}})-(\d{{1,3}})\s+(.+?)\s+({PRICE})\s+({PRICE})$")
-
-# --- Sub-category (COICOP) matching rules ---------------------------------------
-RE_DOLGU = re.compile(
-    r"^(amalgam|kompozit|cam ionomer|kompomer) dolgu(\s|$)|^black v kole dolgusu"
-)
-RE_MUAYENE = re.compile(r"^(uzman )?dişhekimi muayenesi$")
-RE_BUYUK_CERRAHI = re.compile(
-    r"^(çene kırığı|açık eklem cerrahisi|genioplasti|segmental osteotomi|osteotomi)"
-)
-RE_KURON_PROTEZ = re.compile(
-    r"^(tam protez|bölümlü protez|hassas tutuculu protez|implant destekli hareketli protez"
-    r"|tek parça döküm kuron|veneer kuron|implant üstü veneer kuron|jaket kuron"
-    r"|tam seramik kuron|teleskop kuron|zirkonyum kron|diş üstü protezi)"
-)
-
-
-def tr_lower(text: str) -> str:
-    """Turkish-aware lowercasing (handles the İ/I problem)."""
-    return text.replace("İ", "i").replace("I", "ı").lower()
-
-
-def classify(section: int, name: str) -> str:
-    """Maps an item to its COICOP code; returns '0' if there is no match."""
-    n = tr_lower(name)
-
-    # 0623101 Doctor examination fee: dentist and specialist dentist examinations
-    # (follow-up/control examination is excluded)
-    if section == 1 and RE_MUAYENE.match(n):
-        return "0623101"
-
-    # 0641008 Laboratory test fee: saliva tests in section 1
-    if section == 1 and n.startswith("tükürük"):
-        return "0641008"
-
-    # 0631002 Surgery fee: only major surgeries (jaw fracture, osteotomy, genioplasty, open joint surgery)
-    if section == 5 and RE_BUYUK_CERRAHI.match(n):
-        return "0631002"
-
-    # 0641001 X-ray fee: all film / radiography items in section 1
-    if section == 1 and ("film" in n or "radyografi" in n) and "tetkik" not in n:
-        return "0641001"
-
-    # 0623103 Physiotherapy fee
-    if "fizik tedavi" in n:
-        return "0623103"
-
-    # 0622902 Dental filling fee: amalgam, composite, glass ionomer, compomer, Black V
-    # (inlay/onlay, filling repair and filling removal are excluded)
-    if section in (2, 3) and RE_DOLGU.match(n):
-        return "0622902"
-
-    # 0622907 Root canal fee (excludes the "additional canal" surcharge and dressing/removal/retreatment)
-    if section in (2, 3) and "kanal tedavisi" in n and "ilave" not in n:
-        return "0622907"
-
-    # 0622906 Dental implant fee
-    if section == 5 and n.startswith("kemik içi implant"):
-        return "0622906"
-
-    # 0622908 Dental crown and prosthesis fee (permanent crowns/prostheses; excludes temporary, repair, removal)
-    if section == 4 and RE_KURON_PROTEZ.match(n):
-        return "0622908"
-
-    return "0"
 
 
 # --- PDF reading -------------------------------------------------------------
@@ -122,9 +77,9 @@ def to_float(tr_number: str) -> float:
     return float(tr_number.replace(".", "").replace(",", "."))
 
 
-def parse_items(lines: list[str]) -> list[dict]:
+def parse_items(lines: list[str]) -> list[list]:
     """Extracts items from lines; joins long names that wrap onto the next line."""
-    items: list[dict] = []
+    items: list[list] = []
     buf, extra = None, 0
 
     for line in lines:
@@ -145,29 +100,20 @@ def parse_items(lines: list[str]) -> list[dict]:
             name = re.sub(r"\s+", " ", m.group(3)).strip(" ,")
             price_hariç = to_float(m.group(4))
             price_dahil = to_float(m.group(5))
-            items.append(
-                {
-                    "product_name": name,
-                    "price": price_dahil if USE_KDV_DAHIL else price_hariç,
-                    "category_number": CATEGORY_NUMBER,
-                    "sub_category_number": classify(section, name),
-                }
-            )
+            price = price_dahil if USE_KDV_DAHIL else price_hariç
+            items.append(coicop.row(name, price, f"{section} {SECTIONS.get(section, '')}", STORE))
             buf = None
 
     return items
 
 
-def save_csv(items: list[dict]) -> Path:
-    OUTPUT_DIR.mkdir(exist_ok=True)
+def save_csv(items: list[list]) -> Path:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     today = datetime.now(ZoneInfo("Europe/Istanbul")).strftime("%Y-%m-%d")
     path = OUTPUT_DIR / f"ido_org_{today}.csv"
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=["product_name", "price", "category_number", "sub_category_number"],
-        )
-        writer.writeheader()
+        writer = csv.writer(f)
+        writer.writerow(coicop.FIELDS)
         writer.writerows(items)
     return path
 
@@ -181,7 +127,7 @@ def main() -> int:
         return 1
 
     path = save_csv(items)
-    matched = sum(1 for i in items if i["sub_category_number"] != "0")
+    matched = sum(1 for i in items if i[3] != "0")
     print(f"{len(items)} kalem kaydedildi -> {path}")
     print(f"Alt kategori eşleşen: {matched}, eşleşmeyen (0): {len(items) - matched}")
     return 0
