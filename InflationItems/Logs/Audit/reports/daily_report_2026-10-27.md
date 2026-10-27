@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-10-27` | **Updated At:** `2026-10-27 14:32:40` | **Overall Success:** `71/295` (**24.1%**) | **Total Items Collected:** `317,443`
+> **Audit Date:** `2026-10-27` | **Updated At:** `2026-10-27 14:41:48` | **Overall Success:** `71/295` (**24.1%**) | **Total Items Collected:** `317,443`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -30,7 +30,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 | Scraper / Source | `2026-10-20` | `2026-10-21` | `2026-10-22` | `2026-10-23` | `2026-10-24` | `2026-10-26` | `2026-10-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `01_Food` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `A101` | ✅ (8,550) | ✅ (8,554) | ✅ (8,630) | ✅ (8,606) | ✅ (8,606) | ✅ (8,492) | ✅ (8,495) |
 | `Arden` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (6,542) | ✅ (6,542) | ✅ (6,541) |
 | `Basdas` | ❌ MISSING | ✅ (2,726) | ✅ (2,654) | ✅ (2,654) | ✅ (2,665) | ❌ MISSING | ❌ MISSING |
@@ -117,7 +116,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 | Scraper / Source | `2026-10-20` | `2026-10-21` | `2026-10-22` | `2026-10-23` | `2026-10-24` | `2026-10-26` | `2026-10-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `04_Housing` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Adana` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Ankara` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Antalya` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |

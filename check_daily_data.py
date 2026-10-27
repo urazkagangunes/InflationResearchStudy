@@ -94,6 +94,8 @@ def get_all_store_dirs(category_filter: str | None = None) -> list[Path]:
         excluded = EXCLUDED_STORES.get(cat, set())
         for csv_file in cat_dir.glob("**/*.csv"):
             store_dir = csv_file.parent
+            if store_dir == cat_dir or store_dir.name in ALL_13_CATEGORIES:
+                continue
             if store_dir.name.lower() in excluded:
                 continue
             stores.add(store_dir)
@@ -187,8 +189,12 @@ def update_matrix_file(matrix_path: Path, target_date: str, scraper_status_map: 
             data[item_name] = {}
         data[item_name][target_date] = status_str
 
-    # Clean up any excluded scrapers from historical rows
+    # Clean up any excluded scrapers or stray category names from historical rows
+    category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     for item_name in list(data.keys()):
+        if item_name in category_names_set:
+            data.pop(item_name, None)
+            continue
         for excluded_set in EXCLUDED_STORES.values():
             if any(exc in item_name.lower() for exc in excluded_set):
                 data.pop(item_name, None)
@@ -391,6 +397,13 @@ def record_audit_results(
         writer.writerows(existing_rows)
 
     # 2. Update Per-Category Day-by-Day Matrices
+    category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
+    results = [
+        r for r in results
+        if r["store"] not in category_names_set
+        and r["relative_dir"] not in category_names_set
+    ]
+
     by_category = {}
     master_matrix_map = {}
 
@@ -443,7 +456,12 @@ def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
                 return ""
             row_key = fieldnames[0]
             date_cols = [c for c in fieldnames[1:]][-max_days:]
-            rows = [r for r in reader if r.get(row_key) != "Cosmetics/Boyner"]
+            category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
+            rows = [
+                r for r in reader
+                if r.get(row_key) != "Cosmetics/Boyner"
+                and r.get(row_key) not in category_names_set
+            ]
 
         if not rows or not date_cols:
             return ""
@@ -482,7 +500,13 @@ def generate_report_markdown(
     loss_threshold_pct: float = 10.0,
 ) -> str:
     """Formats audit results and 7-day CSV matrices into a rich GitHub Flavored Markdown dashboard."""
-    results = [r for r in results if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")]
+    category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
+    results = [
+        r for r in results
+        if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")
+        and r["store"] not in category_names_set
+        and r["relative_dir"] not in category_names_set
+    ]
 
     by_category = {}
     for r in results:
@@ -589,6 +613,13 @@ def generate_report_text(
     lines.append(f"  TÜİK INFLATION DATA AUDIT REPORT — DATE: {target_date}")
     lines.append(f"  Audit Executed At: {checked_at}")
     lines.append("=" * 80)
+
+    category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
+    results = [
+        r for r in results
+        if r["store"] not in category_names_set
+        and r["relative_dir"] not in category_names_set
+    ]
 
     by_category = {}
     for r in results:
