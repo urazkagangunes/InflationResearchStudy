@@ -59,6 +59,7 @@ ALL_13_CATEGORIES = [
 
 # Stores explicitly excluded from audit per category (e.g. decommissioned/dormant scrapers)
 EXCLUDED_STORES = {
+    "01_Food": {"onur", "sozsanal", "sözsanal"},
     "03_Clothing": {"inflationdata"},
     "05_Furnishings": {"koctas", "koçtaş", "nalburdayim", "nalburdayım"},
     "13_Personal_Care": {"boyner"},
@@ -400,7 +401,8 @@ def record_audit_results(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if r["store"] not in category_names_set
+        if r["store"].lower() not in EXCLUDED_STORES.get(r["category"], set())
+        and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
 
@@ -457,10 +459,11 @@ def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
             row_key = fieldnames[0]
             date_cols = [c for c in fieldnames[1:]][-max_days:]
             category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
+            excluded_all = set().union(*EXCLUDED_STORES.values())
             rows = [
                 r for r in reader
-                if r.get(row_key) != "Cosmetics/Boyner"
-                and r.get(row_key) not in category_names_set
+                if r.get(row_key) not in category_names_set
+                and not any(exc in (r.get(row_key) or "").lower() for exc in excluded_all)
             ]
 
         if not rows or not date_cols:
@@ -503,7 +506,7 @@ def generate_report_markdown(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if not (r["category"] == "13_Personal_Care" and r["store"] == "Boyner")
+        if r["store"].lower() not in EXCLUDED_STORES.get(r["category"], set())
         and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
@@ -617,7 +620,8 @@ def generate_report_text(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if r["store"] not in category_names_set
+        if r["store"].lower() not in EXCLUDED_STORES.get(r["category"], set())
+        and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
 

@@ -1,12 +1,12 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-10-27` | **Updated At:** `2026-10-27 14:41:48` | **Overall Success:** `71/295` (**24.1%**) | **Total Items Collected:** `317,443`
+> **Audit Date:** `2026-10-27` | **Updated At:** `2026-10-27 14:46:15` | **Overall Success:** `71/293` (**24.2%**) | **Total Items Collected:** `317,502`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
 ## 1. 📈 13 Categories Daily Status Table
 | Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 18 / 24 | 75.0% | 76,947 rows | 🟡 **Partial Success** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`01_Food`** | 17 / 22 | 77.3% | 76,607 rows | 🟡 **Partial Success** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 0 / 16 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 19 / 19 | 100.0% | 126,288 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 58 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
@@ -15,7 +15,7 @@
 | **`07_Transport`** | 0 / 26 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 33 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
 | **`09_Recreation`** | 1 / 12 | 8.3% | 12,150 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
-| **`10_Education`** | 0 / 6 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
+| **`10_Education`** | 1 / 6 | 16.7% | 399 rows | 🔴 **Critical Missing** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
 | **`12_Insurance`** | 0 / 5 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
 | **`13_Personal_Care`** | 32 / 32 | 100.0% | 94,012 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
@@ -25,7 +25,7 @@
 ## 2. 🗓️ 7-Day CSV Tracking Matrices
 The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
-<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (18/24 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (17/22 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-20` | `2026-10-21` | `2026-10-22` | `2026-10-23` | `2026-10-24` | `2026-10-26` | `2026-10-27` |
@@ -48,9 +48,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Marketzade` | ✅ (2,832) | ✅ (2,807) | ✅ (2,808) | ✅ (2,809) | ✅ (2,808) | ✅ (2,786) | ✅ (2,782) |
 | `Migros` | ✅ (3,035) | ✅ (3,286) | ✅ (3,135) | ✅ (3,177) | ✅ (3,105) | ❌ MISSING | ❌ MISSING |
 | `Mopas` | ✅ (5,545) | ✅ (5,587) | ✅ (5,441) | ✅ (5,484) | ✅ (5,655) | ✅ (5,587) | ✅ (5,611) |
-| `Onur` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (346) | ✅ (340) |
 | `Sariyer` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (6,279) | ✅ (6,127) | ✅ (6,129) |
-| `SozSanal` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Tarım Kredi Kooperatif` | ✅ (2,860) | ✅ (2,859) | ✅ (2,859) | ✅ (2,858) | ✅ (2,900) | ✅ (2,731) | ✅ (2,731) |
 | `sehzade` | ✅ (6,582) | ✅ (6,601) | ✅ (9,166) | ✅ (9,172) | ✅ (9,224) | ✅ (9,174) | ✅ (9,206) |
 | `sok_market` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (1,607) |
@@ -399,12 +397,12 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 10_Education — 7-Day CSV Matrix (0/6 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 10_Education — 7-Day CSV Matrix (1/6 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-20` | `2026-10-21` | `2026-10-22` | `2026-10-23` | `2026-10-24` | `2026-10-26` | `2026-10-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Kolejo` | ✅ (398) | ✅ (391) | ✅ (391) | ✅ (391) | ✅ (391) | ❌ MISSING | ❌ MISSING |
+| `Kolejo` | ✅ (398) | ✅ (391) | ✅ (391) | ✅ (391) | ✅ (391) | ❌ MISSING | ✅ (399) |
 | `Open_Education` | ✅ (116) | ✅ (110) | ✅ (110) | ✅ (110) | ✅ (110) | ✅ (110) | ❌ MISSING |
 | `Preschool_Education` | ✅ (96) | ✅ (97) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Primary_Education` | ✅ (251) | ✅ (244) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -514,7 +512,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `01_Food` | `Gurmar` | ❌ MISSING |
 | `01_Food` | `Kale` | ❌ MISSING |
 | `01_Food` | `Migros` | ❌ MISSING |
-| `01_Food` | `SozSanal` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AlkolFiyatlari` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AntalyaHurses` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AydinHavadisleri` | ❌ MISSING |
@@ -701,7 +698,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `09_Recreation` | `Petlebi` | ❌ MISSING |
 | `09_Recreation` | `ToyzzShop` | ❌ MISSING |
 | `09_Recreation` | `Zuhal_Muzik` | ❌ MISSING |
-| `10_Education` | `Kolejo` | ❌ MISSING |
 | `10_Education` | `Open_Education` | ❌ MISSING |
 | `10_Education` | `Preschool_Education` | ❌ MISSING |
 | `10_Education` | `Primary_Education` | ❌ MISSING |
