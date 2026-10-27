@@ -3,10 +3,10 @@
 # Aligned with TÜİK COICOP 2026 standards.
 #
 # Usage:
-#   ./runs/run_group3.sh                # Run all 18 store scrapers (2 workers parallel)
+#   ./runs/run_group3.sh                # Run all 19 store scrapers (2 workers parallel)
 #   ./runs/run_group3.sh Zara Civil     # Run specific store scrapers only
 #   ./runs/run_group3.sh --workers 4    # Run with 4 parallel worker threads
-#   ./runs/run_group3.sh --list         # List all 18 configured scrapers
+#   ./runs/run_group3.sh --list         # List all 19 configured scrapers
 #
 # Cron example (daily at 00:00):
 #   0 0 * * * /home/onurkaandemirtas/InflationResearchStudy/runs/run_group3.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group03_cron.log 2>&1

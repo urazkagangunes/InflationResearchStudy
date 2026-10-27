@@ -59,6 +59,7 @@ ALL_13_CATEGORIES = [
 
 # Stores explicitly excluded from audit per category (e.g. decommissioned/dormant scrapers)
 EXCLUDED_STORES = {
+    "03_Clothing": {"inflationdata"},
     "05_Furnishings": {"koctas", "koçtaş", "nalburdayim", "nalburdayım"},
     "13_Personal_Care": {"boyner"},
 }

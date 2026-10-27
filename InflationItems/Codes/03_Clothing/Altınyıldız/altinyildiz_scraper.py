@@ -1,31 +1,60 @@
 # -*- coding: utf-8 -*-
 """
 Altınyıldız Classics Scraper
+============================
+altinyildizclassics.com ürün listeleme sayfalarını sunucu tarafında (SSR)
+`div.ac-pc-fb` kartları ile render etmektedir. Selenium + sayfa başı 4 sn
+bekleme (ve kampanya/hediye kategorilerinin tekrarı) 2 saatlik zaman aşımına
+takıldığı için `curl_cffi` + `BeautifulSoup` ile tüm gerçek ürün kategorileri
+hızlı ve eksiksiz şekilde çekilir.
 """
 
 import time
 import re
 import os
+import tempfile
 import pandas as pd
 from datetime import datetime
+from bs4 import BeautifulSoup
 
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.chrome.options import Options
+try:
+    from curl_cffi import requests as http
+    _IMPERSONATE = {"impersonate": "chrome120"}
+except ImportError:
+    import requests as http
+    _IMPERSONATE = {}
+
+BASE_URL = "https://www.altinyildizclassics.com"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+}
+
+# Kampanya / vitrin şemsiye kategorileri (ürün tipini belirtmeyen ve alt
+# kategorilerdeki ürünleri birebir tekrarlayan sayfalar):
+EXCLUDED_CATEGORY_KEYWORDS = (
+    "hediye",
+    "yildiz-gunleri",
+    "firsat",
+    "cok-satanlar",
+    "fiyati-dusenler",
+    "yeni-sezon",
+    "yeni-gelenler",
+    "internete-ozel",
+    "homepagecategory",
+    "sansli-saatler",
+    "outlet-c",
+    "/giyim-c",
+)
 
 # -------------------------
 # 1. FILE SETUP & RESUME LOGIC
 # -------------------------
 current_date = datetime.now().strftime("%Y-%m-%d")
 
-# Both files now use the current date so they reset on a new day!
-# Output goes to the canonical COICOP data folder, independent of the CWD:
-#   InflationItems/Datas/03_Clothing/Altınyıldız/altinyildiz_tum_urunler_<DATE>.csv
-# The resume file (completed categories) lives in the system temp dir so that
-# no non-CSV artefacts end up in the data or code folders.
-import tempfile
 _DATA_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
     "Datas", "03_Clothing", "Altınyıldız",
@@ -37,110 +66,97 @@ COMPLETED_CATS_FILE = os.path.join(tempfile.gettempdir(), f"altinyildiz_complete
 all_products_dict = {}
 completed_categories = set()
 
-# Load already completed categories for TODAY
 if os.path.exists(COMPLETED_CATS_FILE):
     with open(COMPLETED_CATS_FILE, "r", encoding="utf-8") as f:
         completed_categories = set(line.strip() for line in f if line.strip())
     print(f"Kaldığı yerden devam ediliyor... {len(completed_categories)} kategori zaten tamamlanmış.")
 
-# Load existing products from TODAY'S CSV
 if os.path.exists(CSV_FILE):
     try:
         df_existing = pd.read_csv(CSV_FILE)
         for _, row in df_existing.iterrows():
-            cats = set(row['kategori'].split(' | ')) if pd.notna(row['kategori']) else set()
-            all_products_dict[row['url']] = {
-                "id": str(row.get('id', '')),
-                "urun": row['urun'],
-                "fiyat": row['fiyat'],
+            cats = set(str(row["kategori"]).split(" | ")) if pd.notna(row.get("kategori")) else set()
+            all_products_dict[row["url"]] = {
+                "id": str(row.get("id", "")),
+                "urun": row["urun"],
+                "fiyat": row["fiyat"],
                 "kategori": cats,
-                "url": row['url']
+                "url": row["url"],
             }
         print(f"Önceki veriler yüklendi. Veritabanında {len(all_products_dict)} eşsiz ürün bulunuyor.\n")
     except Exception as e:
         print(f"Önceki veriler yüklenirken bir hata oluştu: {e}\n")
+
 
 def save_current_progress():
     """Converts the dictionary to a DataFrame and safely saves to CSV."""
     data_to_save = []
     for url, p_data in all_products_dict.items():
         row = p_data.copy()
-        row['kategori'] = " | ".join(row['kategori'])
+        row["kategori"] = " | ".join(sorted(row["kategori"]))
         data_to_save.append(row)
 
     df = pd.DataFrame(data_to_save)
-    
-    try:
-        df.to_csv(CSV_FILE, index=False, encoding="utf-8-sig")
-    except PermissionError:
-        print(f"\n⚠️ UYARI: '{CSV_FILE}' şu anda başka bir programda (örn. Excel) açık!")
-        print("Lütfen dosyayı kapatın. Veri kaybetmemek için 10 saniye bekleyip tekrar deneyeceğim...")
-        time.sleep(10)
-        
-        try:
-            df.to_csv(CSV_FILE, index=False, encoding="utf-8-sig")
-            print("Dosya kapatıldı, başarıyla kaydedildi.")
-        except PermissionError:
-            backup_file = CSV_FILE.replace(".csv", "_yedek.csv")
-            df.to_csv(backup_file, index=False, encoding="utf-8-sig")
-            print(f"Dosya hâlâ açık! Veriler geçici olarak '{backup_file}' dosyasına kaydedildi.")
+    df.to_csv(CSV_FILE, index=False, encoding="utf-8-sig")
 
-def extract_product_id(url):
+
+def extract_product_id(url: str) -> str:
     """Extracts the product slug from the URL."""
     try:
         slug = url.rstrip("/").split("/")[-1]
         if slug.endswith("-p"):
             return slug[:-2]
         return slug
-    except:
+    except Exception:
         return "Unknown"
 
-# -------------------------
-# 2. SETUP DRIVER
-# -------------------------
-print("Tarayıcı başlatılıyor...")
 
-options = Options()
-options.page_load_strategy = 'eager'
-# Headless/server-safe flags: without these Chrome exits immediately on the
-# Linux server (no display, small /dev/shm, running as a non-sandboxed user).
-options.add_argument("--headless=new")
-options.add_argument("--no-sandbox")
-options.add_argument("--disable-dev-shm-usage")
-options.add_argument("--disable-gpu")
-options.add_argument("--window-size=1920,1080")
-options.add_argument("--disable-blink-features=AutomationControlled")
-options.add_argument(
-    "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-)
+def fetch_soup(url: str, retries: int = 3) -> BeautifulSoup | None:
+    for attempt in range(1, retries + 1):
+        try:
+            resp = http.get(url, headers=HEADERS, timeout=30, **_IMPERSONATE)
+            if resp.status_code == 200:
+                return BeautifulSoup(resp.text, "html.parser")
+            print(f"  [UYARI] HTTP {resp.status_code} ({url}) [Deneme {attempt}/{retries}]")
+        except Exception as e:
+            print(f"  [UYARI] Bağlantı hatası ({url}) [Deneme {attempt}/{retries}]: {e}")
+        time.sleep(2 * attempt)
+    return None
 
-driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
-driver.set_page_load_timeout(45)
-
-base_url = "https://www.altinyildizclassics.com/"
-driver.get(base_url)
-time.sleep(5)
 
 # -------------------------
-# 3. COLLECT CATEGORIES
+# 2. COLLECT CATEGORIES
 # -------------------------
-links = driver.find_elements(By.TAG_NAME, "a")
-categories = set()
+print("Ana sayfa üzerinden kategoriler toplanıyor...")
+home_soup = fetch_soup(BASE_URL + "/")
+if not home_soup:
+    raise SystemExit("Altınyıldız ana sayfasına ulaşılamadı.")
 
-for l in links:
-    try:
-        href = l.get_attribute("href")
-        if href and "-c" in href and "altinyildizclassics.com" in href:
-            categories.add(href)
-    except:
+categories_set = set()
+for a in home_soup.find_all("a", href=True):
+    href = a["href"].strip().split("?")[0].rstrip("/")
+    if not href or "\\" in href:
         continue
+    if href.startswith("http"):
+        if "altinyildizclassics.com" not in href:
+            continue
+        full_url = href
+    else:
+        full_url = BASE_URL + (href if href.startswith("/") else "/" + href)
 
-categories = list(categories)
+    # Sadece gerçek kategori URL'lerini (-c ile bitenler) al; ürün (-p) veya kampanya sayfalarını atla
+    if not full_url.endswith("-c"):
+        continue
+    lower_url = full_url.lower()
+    if any(kw in lower_url for kw in EXCLUDED_CATEGORY_KEYWORDS):
+        continue
+    categories_set.add(full_url)
+
+categories = sorted(categories_set)
 print("Toplam Kategori sayısı:", len(categories))
 
 # -------------------------
-# 4. SCRAPE CATEGORIES
+# 3. SCRAPE CATEGORIES
 # -------------------------
 for cat in categories:
     if cat in completed_categories:
@@ -151,39 +167,46 @@ for cat in categories:
 
     page = 1
     seen_in_category = set()
+    total_products = None
 
     while True:
         url = cat if page == 1 else f"{cat}{'&' if '?' in cat else '?'}pagenumber={page}"
+        soup = fetch_soup(url)
+        if not soup:
+            print("Sayfa yüklenemedi. Bu kategori sonlandırılıyor.")
+            break
 
-        # --- RETRY MECHANISM ---
-        max_retries = 3
-        products = []
-        for attempt in range(max_retries):
-            try:
-                driver.get(url)
-                time.sleep(4)
-                products = driver.find_elements(By.CLASS_NAME, "ac-pc")
-                break 
-            except Exception as e:
-                print(f"Bağlantı hatası (Deneme {attempt + 1}/{max_retries}). 5 saniye bekleniyor...")
-                time.sleep(5)
-                if attempt == max_retries - 1:
-                    print("Sayfa yüklenemedi. Bu sayfa atlanıyor.")
-        # -----------------------
-
+        products = soup.select("div.ac-pc-fb")
         print(f"Sayfa {page} → {len(products)} ürün")
 
-        if len(products) == 0:
+        if not products:
             print("Ürün yok, kategori bitti")
             break
+
+        if page == 1:
+            try:
+                count_el = soup.select_one(".product-count")
+                if count_el:
+                    nums = re.findall(r"\d+", count_el.get_text())
+                    if nums:
+                        total_products = int(nums[0])
+                        print("Toplam ürün:", total_products)
+            except Exception:
+                pass
 
         new_found = 0
 
         for p in products:
             try:
-                link = p.find_element(By.TAG_NAME, "a").get_attribute("href")
+                a_tag = p.select_one("a.ac-pc-fb__link") or p.find("a", href=True)
+                if not a_tag:
+                    continue
+                href = (a_tag.get("href") or "").strip()
+                if not href:
+                    continue
+                link = href if href.startswith("http") else BASE_URL + (href if href.startswith("/") else "/" + href)
 
-                if not link or link in seen_in_category:
+                if link in seen_in_category:
                     continue
 
                 seen_in_category.add(link)
@@ -197,53 +220,46 @@ for cat in categories:
                 product_id = extract_product_id(link)
 
                 price = "NA"
-                for selector in [".ac-pc__price", "[class*='price']"]:
-                    try:
-                        price = p.find_element(By.CSS_SELECTOR, selector).text.strip()
-                        if price:
+                price_spans = p.select("span.ac-pc-fb__price")
+                if price_spans:
+                    # İndirimli/güncel satış fiyatı son span'da yer alır
+                    price = price_spans[-1].get_text(" ", strip=True)
+                if not price or price == "NA":
+                    for selector in [".ac-pc__price", "[class*='price']"]:
+                        el = p.select_one(selector)
+                        if el and el.get_text(strip=True):
+                            price = el.get_text(" ", strip=True)
                             break
-                    except:
-                        pass
 
                 all_products_dict[link] = {
                     "id": product_id,
                     "urun": name,
                     "fiyat": price,
                     "kategori": {cat},
-                    "url": link
+                    "url": link,
                 }
-
-            except:
+            except Exception:
                 continue
 
         if new_found == 0:
             print("Yeni ürün gelmedi, kategori bitti")
             break
 
-        try:
-            count_text = driver.find_element(By.CLASS_NAME, "product-count").text
-            total_products = int(re.findall(r"\d+", count_text)[0])
-            if page == 1:
-                print("Toplam ürün:", total_products)
-
-            if len(seen_in_category) >= total_products:
-                print("Toplam ürün sayısına ulaşıldı")
-                break
-        except:
-            pass
+        if total_products is not None and len(seen_in_category) >= total_products:
+            print("Toplam ürün sayısına ulaşıldı")
+            break
 
         page += 1
+        time.sleep(0.25)
 
     # -------------------------
-    # 5. SAVE AFTER EACH CATEGORY
+    # 4. SAVE AFTER EACH CATEGORY
     # -------------------------
     completed_categories.add(cat)
-    
     with open(COMPLETED_CATS_FILE, "a", encoding="utf-8") as f:
         f.write(cat + "\n")
 
     save_current_progress()
     print(f"Ara Kayıt: {cat} bitti, veriler kaydedildi.")
 
-driver.quit()
 print(f"\nScraping Tamamlandı! Toplam çekilen eşsiz ürün: {len(all_products_dict)}")

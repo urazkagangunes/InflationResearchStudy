@@ -236,7 +236,11 @@ A centralized runner script is located in the `runs/` directory:
 
 ### 10. H&M
 - **Directory:** `InflationItems/Codes/03_Clothing/H&M/`
-- **Status:** Placeholder pending integration.
+- **Main Script:** `hm_scraper.py`
+- **Method:** Direct JSON Search API (`https://api.hm.com/search-services/v1/tr_tr/listing/resultpage`) using `curl_cffi` (`impersonate="chrome"`).
+- **Target Categories:** 26 clothing, footwear, and accessory categories across Baby (`Bebek`), Girls (`Kız Çocuk` 2-8Y & 9-14Y), Boys (`Erkek Çocuk` 2-8Y & 9-14Y), Women (`Kadın`), and Men (`Erkek`).
+- **Workflow:** Queries H&M's search-services REST endpoint (`page-size=72`), extracts product titles, article IDs, active and regular prices, colors, and category codes (`mainCatCode`), deduplicates across categories in segment-priority order, and assigns TÜİK 2026 COICOP basket codes (`category_number`, `sub_category_number`).
+- **Output:** `InflationItems/Datas/03_Clothing/H&M/hm_<YYYY-MM-DD>.csv`
 
 ### 11. Koton
 - **Directory:** `InflationItems/Codes/03_Clothing/Koton/`
@@ -252,8 +256,9 @@ A centralized runner script is located in the `runs/` directory:
 ### 12. LC Waikiki
 - **Directory:** `InflationItems/Codes/03_Clothing/LCWaikiki/`
 - **Main Script:** `lcwaikiki_scraper.py`
-- **Method:** Internal REST API with JSON response parsing.
-- **Workflow:** Queries category search endpoints, iterates page tokens/cursors, extracts titles, model codes, and prices, exporting to CSV.
+- **Method:** Internal REST API with JSON response parsing (`curl_cffi` impersonating Chrome).
+- **Target Categories:** 5 core demographic categories (`kadin`, `erkek`, `kiz-cocuk`, `erkek-cocuk`, `bebek`), 4,000 unique products each (~20,000 total).
+- **Workflow:** Queries the internal catalog JSON endpoint (`/tr/ajax/ProductList/ProductListPageData`), extracts brand, title, regular & cart discount prices, and full breadcrumb category taxonomy, exporting clean records with COICOP codes.
 - **Output:** `InflationItems/Datas/03_Clothing/LCWaikiki/LCWaikiki_<YYYY-MM-DD>.csv`
 
 ### 13. Loft

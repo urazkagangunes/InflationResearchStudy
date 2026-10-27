@@ -75,6 +75,7 @@ SCRAPERS: list[tuple[str, str, int]] = [
     ("Civil",        "Civil/civil_scraper.py",                   DEFAULT_TIMEOUT),
     ("Colins",       "Colins/colins-scraper.py",                 DEFAULT_TIMEOUT),
     ("Defacto",      "Defacto/clothingScraper.py",               DEFAULT_TIMEOUT),
+    ("H&M",          "H&M/hm_scraper.py",                        DEFAULT_TIMEOUT),
     ("Koton",        "Koton/scripts/main.py",                    DEFAULT_TIMEOUT),
     ("LCWaikiki",    "LCWaikiki/lcwaikiki_scraper.py",           DEFAULT_TIMEOUT),
     ("Loft",         "Loft/loftscraper.py",                      DEFAULT_TIMEOUT),

@@ -6,7 +6,11 @@ HTML yapısı (F12 ile doğrulandı):
   Ürün data    : div.productbox → data-ga attribute (JSON: name + price)
   Link + isim  : a.product-name → href ve title attribute
 
-Çalıştır: python colins_scraper.py
+Sayfalama `?pagenumber=N` ile sunucu tarafında (SSR) render edildiği için
+tarayıcı (Selenium) zaman aşımlarına ve 4. sayfadan sonra duran #moreBtn
+hatasına takılmadan `curl_cffi` + `BeautifulSoup` ile tüm sayfalar çekilir.
+
+Çalıştır: python colins-scraper.py
 """
 
 import time
@@ -15,36 +19,23 @@ import os
 import json
 import re
 from datetime import datetime
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.chrome.options import Options
+from bs4 import BeautifulSoup
 
-# ──────────────────────────────────────────────────────────────
-# Chrome ayarları
-# ──────────────────────────────────────────────────────────────
-chrome_options = Options()
-chrome_options.add_argument("--headless=new")  # görünmez mod istersen aç
-chrome_options.add_argument("--no-sandbox")
-chrome_options.add_argument("--disable-dev-shm-usage")
-chrome_options.add_argument("--window-size=1920,1080")
-chrome_options.add_argument("--disable-blink-features=AutomationControlled")
-chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-chrome_options.add_experimental_option("useAutomationExtension", False)
-chrome_options.add_argument(
-    "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-)
-
-driver = webdriver.Chrome(
-    service=Service(ChromeDriverManager().install()), options=chrome_options
-)
-wait = WebDriverWait(driver, 20)
+try:
+    from curl_cffi import requests as http
+    _IMPERSONATE = {"impersonate": "chrome120"}
+except ImportError:
+    import requests as http
+    _IMPERSONATE = {}
 
 BASE = "https://www.colins.com.tr"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+}
 
 # ──────────────────────────────────────────────────────────────
 # Kategoriler — (ad, path)
@@ -106,33 +97,27 @@ def fiyat_parse(fiyat_str: str) -> float:
         return 0.0
 
 
-def scroll_to_bottom():
-    onceki = 0
-    for _ in range(30):
-        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-        time.sleep(1.2)
-        yeni = driver.execute_script("return document.body.scrollHeight")
-        if yeni == onceki:
-            break
-        onceki = yeni
-
-
-def urunleri_bekle():
-    """div.productCartMain DOM'a girene kadar bekle (max 15s)."""
-    try:
-        wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, "div.productCartMain")
-        ))
-    except Exception:
-        pass  # timeout olursa devam et, belki kategori boş
+def sayfa_getir(url: str, retries: int = 3) -> BeautifulSoup | None:
+    """URL'yi yeniden denemeli olarak çeker ve BeautifulSoup nesnesi döner."""
+    for attempt in range(1, retries + 1):
+        try:
+            resp = http.get(url, headers=HEADERS, timeout=30, **_IMPERSONATE)
+            if resp.status_code == 200:
+                return BeautifulSoup(resp.text, "html.parser")
+            print(f"  ⚠️ HTTP {resp.status_code} ({url}) [Deneme {attempt}/{retries}]")
+        except Exception as e:
+            print(f"  ⚠️ Bağlantı hatası ({url}) [Deneme {attempt}/{retries}]: {e}")
+        time.sleep(2 * attempt)
+    return None
 
 
 # ──────────────────────────────────────────────────────────────
 # Ürün toplama — kesin seçicilerle
 # ──────────────────────────────────────────────────────────────
-def urunleri_topla(kategori_adi: str) -> list[dict]:
-    kartlar = driver.find_elements(By.CSS_SELECTOR, "div.productCartMain")
+def urunleri_topla(soup: BeautifulSoup, kategori_adi: str, kategori_linkleri: set[str]) -> tuple[list[dict], int]:
+    kartlar = soup.select("div.productCartMain")
     sayfa_urunleri = []
+    kategori_yeni = 0
 
     for kart in kartlar:
         try:
@@ -141,55 +126,56 @@ def urunleri_topla(kategori_adi: str) -> list[dict]:
             link      = ""
 
             # ── Birincil: data-ga JSON (isim + fiyat) ────────
-            # Örnek: data-ga='{"name":"Comfort Fit...","price":"1199,90 TL",...}'
-            try:
-                productbox = kart.find_element(By.CSS_SELECTOR, "div.productbox")
-                data_ga    = productbox.get_attribute("data-ga") or ""
+            productbox = kart.select_one("div.productbox")
+            if productbox:
+                data_ga = productbox.get("data-ga") or ""
                 if data_ga:
-                    ga        = json.loads(data_ga)
-                    isim      = ga.get("name", "").strip()
-                    fiyat_str = str(ga.get("price", "")).strip()
-            except Exception:
-                pass
+                    try:
+                        ga        = json.loads(data_ga)
+                        isim      = str(ga.get("name", "")).strip()
+                        fiyat_str = str(ga.get("price", "")).strip()
+                    except Exception:
+                        pass
 
             # ── Link + yedek isim: a.product-name ────────────
-            try:
-                a_tag = kart.find_element(By.CSS_SELECTOR, "a.product-name")
-                href  = a_tag.get_attribute("href") or ""
-                link  = href if href.startswith("http") else BASE + href
+            a_tag = kart.select_one("a.product-name")
+            if a_tag:
+                href = (a_tag.get("href") or "").strip()
+                if href:
+                    link = href if href.startswith("http") else BASE + href
                 if not isim:
                     isim = (
-                        a_tag.get_attribute("title")
-                        or a_tag.text
+                        a_tag.get("title")
+                        or a_tag.get_text(" ", strip=True)
                         or ""
                     ).strip()
-            except Exception:
-                pass
 
             # ── Yedek fiyat: productWrapper içindeki span'lar ─
             if not fiyat_str:
-                try:
-                    for span_sel in [
-                        "div.productWrapper span",
-                        "div.product-text-container span",
-                        "[class*='price']",
-                    ]:
-                        spans = kart.find_elements(By.CSS_SELECTOR, span_sel)
-                        for s in spans:
-                            txt = s.text.strip()
-                            if txt and any(c.isdigit() for c in txt):
-                                fiyat_str = txt
-                                break
-                        if fiyat_str:
+                for span_sel in [
+                    "div.productWrapper span",
+                    "div.product-text-container span",
+                    "[class*='price']",
+                ]:
+                    for s in kart.select(span_sel):
+                        txt = s.get_text(" ", strip=True)
+                        if txt and any(c.isdigit() for c in txt):
+                            fiyat_str = txt
                             break
-                except Exception:
-                    pass
+                    if fiyat_str:
+                        break
 
-            fiyat_float = fiyat_parse(fiyat_str)
+            if not link:
+                continue
 
-            # Linki olmayan veya daha önce eklenmiş ürünleri atla
-            if link and link not in tum_linkler:
+            if link not in kategori_linkleri:
+                kategori_linkleri.add(link)
+                kategori_yeni += 1
+
+            # Global olarak daha önce eklenmiş ürünleri atla
+            if link not in tum_linkler:
                 tum_linkler.add(link)
+                fiyat_float = fiyat_parse(fiyat_str)
                 sayfa_urunleri.append({
                     "kategori":  kategori_adi,
                     "isim":      isim,
@@ -201,48 +187,17 @@ def urunleri_topla(kategori_adi: str) -> list[dict]:
         except Exception:
             continue
 
-    return sayfa_urunleri
+    return sayfa_urunleri, kategori_yeni
 
 
-# ──────────────────────────────────────────────────────────────
-# Sayfalama — "Daha Fazla Ürün Göster" butonu (div#moreBtn)
-# span#pageNumber    → mevcut sayfa
-# span#totalpagesNumber → toplam sayfa
-# ──────────────────────────────────────────────────────────────
-def toplam_sayfa() -> int:
+def toplam_sayfa(soup: BeautifulSoup) -> int:
     try:
-        return int(driver.find_element(By.ID, "totalpagesNumber").text.strip())
+        el = soup.select_one("#totalpagesNumber")
+        if el:
+            return max(1, int(el.get_text(strip=True)))
     except Exception:
-        return 1
-
-
-def mevcut_sayfa() -> int:
-    try:
-        return int(driver.find_element(By.ID, "pageNumber").text.strip())
-    except Exception:
-        return 1
-
-
-def more_btn_tikla() -> bool:
-    """
-    #moreBtn butonuna tıkla, yeni kartlar yüklenene kadar bekle.
-    Başarılıysa True, buton yoksa/gizliyse False döner.
-    """
-    try:
-        btn = driver.find_element(By.ID, "moreBtn")
-        if not btn.is_displayed():
-            return False
-        onceki_kart_sayisi = len(driver.find_elements(By.CSS_SELECTOR, "div.productCartMain"))
-        driver.execute_script("arguments[0].click();", btn)
-        # Yeni kartlar DOM'a eklenene kadar bekle (max 10s)
-        for _ in range(20):
-            time.sleep(0.5)
-            yeni_kart_sayisi = len(driver.find_elements(By.CSS_SELECTOR, "div.productCartMain"))
-            if yeni_kart_sayisi > onceki_kart_sayisi:
-                return True
-        return True  # zaman aşımı olsa da devam
-    except Exception:
-        return False
+        pass
+    return 1
 
 
 # ──────────────────────────────────────────────────────────────
@@ -252,78 +207,56 @@ def kategori_isle(adi: str, path: str):
     base_url = BASE + path
     print(f"\n📂 {adi}")
 
-    driver.get(base_url)
-    time.sleep(4)
-    urunleri_bekle()
-    # İlk scroll — görünür kartları yükle
-    driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-    time.sleep(2)
+    ilk_soup = sayfa_getir(base_url)
+    if not ilk_soup:
+        print(f"  ❌ {adi} sayfası alınamadı.")
+        return
 
-    son = toplam_sayfa()
+    son = toplam_sayfa(ilk_soup)
     print(f"  📊 Toplam sayfa: {son}")
-    ardisik_sifir = 0
 
-    # Tüm sayfaları "Daha Fazla Ürün Göster" ile yükle
-    while True:
-        mevcut = mevcut_sayfa()
-        # Butona tıklamadan önce sayfayı en alta kaydır (lazy-load tetikle)
-        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-        time.sleep(1)
+    kategori_linkleri: set[str] = set()
+    ardisik_bos_sayfa = 0
 
-        yeni = urunleri_topla(adi)
-        tum_urunler.extend(yeni)
-        print(f"  📄 Sayfa {mevcut}/{son} → {len(yeni)} yeni | Toplam: {len(tum_urunler)}")
-
-        if len(yeni) == 0:
-            ardisik_sifir += 1
+    for sayfa in range(1, son + 1):
+        if sayfa == 1:
+            soup = ilk_soup
         else:
-            ardisik_sifir = 0
+            sep = "&" if "?" in base_url else "?"
+            soup = sayfa_getir(f"{base_url}{sep}pagenumber={sayfa}")
+            if not soup:
+                break
 
-        if ardisik_sifir >= 3:
-            print("   Art arda yeni urun gelmedi, kategori sonlandiriliyor.")
-            break
+        yeni, kategori_yeni = urunleri_topla(soup, adi, kategori_linkleri)
+        tum_urunler.extend(yeni)
+        print(f"  📄 Sayfa {sayfa}/{son} → {len(yeni)} yeni (kategoride +{kategori_yeni}) | Toplam: {len(tum_urunler)}")
 
-        if mevcut >= son:
-            break  # son sayfadayız
+        if kategori_yeni == 0:
+            ardisik_bos_sayfa += 1
+            if ardisik_bos_sayfa >= 2:
+                print("   Bu kategoride yeni ürün kalmadı, kategori tamamlandı.")
+                break
+        else:
+            ardisik_bos_sayfa = 0
 
-        basarili = more_btn_tikla()
-        if not basarili:
-            break
+        time.sleep(0.3)
 
 
 # ──────────────────────────────────────────────────────────────
 # Ana akış
 # ──────────────────────────────────────────────────────────────
-try:
-    print("🌐 Colin's açılıyor...")
-    driver.get(BASE)
-    time.sleep(4)
+def main():
+    print("🌐 Colin's taranıyor...")
 
-    # Popup/cookie banner kapat
-    for sel in [
-        "button[id*='accept']", "button[class*='accept']",
-        "button[class*='cookie']",
-        "//button[contains(text(),'Onayla')]",
-        "//button[contains(text(),'Kabul')]",
-    ]:
-        try:
-            by = By.XPATH if sel.startswith("//") else By.CSS_SELECTOR
-            el = driver.find_element(by, sel)
-            if el.is_displayed():
-                el.click()
-                print("✅ Popup kapatıldı")
-                time.sleep(1)
-                break
-        except Exception:
-            pass
-
-    # Tüm kategorileri işle
     for adi, path in KATEGORILER:
         try:
             kategori_isle(adi, path)
         except Exception as e:
             print(f"  ❌ {adi} hatası: {e}")
             continue
+
+    if not tum_urunler:
+        raise SystemExit("Colin's: hiç ürün toplanamadı.")
 
     # Save the CSV into the canonical COICOP data folder (independent of the
     # current working directory): InflationItems/Datas/03_Clothing/Colins/
@@ -349,5 +282,6 @@ try:
     print(f"💾 {dosya}")
     print(f"{'='*55}")
 
-finally:
-    driver.quit()
+
+if __name__ == "__main__":
+    main()

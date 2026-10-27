@@ -44,7 +44,6 @@ WOMEN_URLS = [
     "https://www.zara.com/tr/tr/kadin-etekler-l1299.html?v1=2420454",
     "https://www.zara.com/tr/tr/kadin-body-l1057.html?v1=2420490",
     "https://www.zara.com/tr/tr/kadin-pantolonlar-shortlar-l1355.html?v1=2420480",
-    "https://www.zara.com/tr/tr/kadin-deri-l1174.html?v1=2418883",
     "https://www.zara.com/tr/tr/kadin-esh-desenli-takimlar-l1061.html?v1=2420285",
     "https://www.zara.com/tr/tr/kadin-sweatshirtler-l1320.html?v1=2467841",
     "https://www.zara.com/tr/tr/kadin-ic-camasiri-l4021.html?v1=2419807",
