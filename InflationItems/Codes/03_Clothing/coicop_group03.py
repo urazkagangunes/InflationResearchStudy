@@ -51,7 +51,7 @@ SEGMENT_RULES = [
 ]
 
 # 0312401: Okul forması (wins wherever it appears: "Okul Polo Tişört")
-SCHOOL = re.compile(r"\bokul (formas|uniforma|pantolon|etek|eteg|gomle|tisort|polo|yelek|sweat|esofman|elbise|jile|hirka|kaza[kg])\w*")
+SCHOOL = re.compile(r"\bokul (formas|uniforma|pantolon|etek|eteg|gomle|tisort|polo|yele[kg]|sweat|esofman|elbise|jile|hirka|kaza[kg])\w*")
 # Gift sets ("Cüzdan Fular Set", "Hediye Kutulu 3'lü Boxer Parfüm Cüzdan Set") have no single basket item
 GIFT_SET = re.compile(r"\b(hediye kutu\w*|cuzdan\w*|kartlik|parfum\w*)")
 # Sets ("Tişört Pantolon 2'li Takım", "Kot ceket ve pantolon takımı") count only as packs of one garment
@@ -89,6 +89,9 @@ GARMENT_RULES = [
     (None, re.compile(r"\besofman (takim|alt ust)\w*")),
     # Şort, kapri, bermuda, mayo: no basket item
     (None, re.compile(r"\b(sort|sortu|sortlar\w*|shorts?|bermuda|kapri|mayo\w*|bikini)\b")),
+    # Yelek: no basket item, also as "Şişme Yelek" or "Triko Yelek" ("yelekli takım" is not a vest;
+    # "okul yeleği" is caught by SCHOOL first)
+    (None, re.compile(r"\b(yelek|yelegi|yelekler\w*)\b")),
     # Takım elbise (before dress), elbise (before skirt: "etekli elbise")
     ("suit", re.compile(r"\b(?<!esofman )takim elbise\w*")),
     ("dress", re.compile(r"\b(elbise\w*|dress|dresses|jile)\b")),

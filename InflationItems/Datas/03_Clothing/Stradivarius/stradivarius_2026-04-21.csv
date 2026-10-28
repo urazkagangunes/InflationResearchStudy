@@ -1,8 +1,8 @@
 product_name,price,category_number,sub_category_number
-Qipao halter yaka düğmeli üst - Kahverengi,1090.0,03,0
-Qipao halter yaka düğmeli üst - Beyaz,1090.0,03,0
-Qipao halter yaka düğmeli üst - Turkuaz,1090.0,03,0
-Qipao halter yaka düğmeli üst - Açık pembe,1090.0,03,0
+Qipao halter yaka düğmeli üst - Kahverengi,1090.0,03,0312224
+Qipao halter yaka düğmeli üst - Beyaz,1090.0,03,0312224
+Qipao halter yaka düğmeli üst - Turkuaz,1090.0,03,0312224
+Qipao halter yaka düğmeli üst - Açık pembe,1090.0,03,0312224
 Ayarlanabilir düğmeli keten karışımlı bol paça pantolon - Haki,1590.0,03,0312216
 Ayarlanabilir düğmeli keten karışımlı bol paça pantolon - Ekru,1590.0,03,0312216
 Ayarlanabilir düğmeli keten karışımlı bol paça pantolon - Mavi,1590.0,03,0312216
@@ -55,7 +55,7 @@ Dökümlü Sarong Pantolon - Siyah,1490.0,03,0312216
 Çok bantlı topuklu sandalet - ALTIN,1790.0,03,0321201
 Keten görünümlü straight fit pantolon - Kahverengi,1590.0,03,0312216
 Keten görünümlü straight fit pantolon - Ekru,1590.0,03,0312216
-Bengalinden halter yaka üst - Kahverengi,1090.0,03,0
+Bengalinden halter yaka üst - Kahverengi,1090.0,03,0312224
 Keten görünümlü yarasa kollu gömlek - Altın rengi,1590.0,03,0312222
 Keten görünümlü yarasa kollu gömlek - Beyaz,1590.0,03,0312222
 Keten görünümlü yarasa kollu gömlek - Lacivert,1590.0,03,0312222
@@ -719,10 +719,10 @@ Dar kesim uzun kollu bolero - Açık sarı,990.0,03,0312217
 Dantelli halter top - Açık pembe,790.0,03,0312224
 Dantelli büzgülü top - Açık pembe,1190.0,03,0312224
 Dantelli askılı bluz - Açık pembe,790.0,03,0312222
-Poliamid askılı üst - Ekru,490.0,03,0
-Poliamid askılı üst - Siyah,490.0,03,0
-Poliamid askılı üst - Altın rengi,490.0,03,0
-Poliamid askılı üst - Kahverengi,490.0,03,0
+Poliamid askılı üst - Ekru,490.0,03,0312224
+Poliamid askılı üst - Siyah,490.0,03,0312224
+Poliamid askılı üst - Altın rengi,490.0,03,0312224
+Poliamid askılı üst - Kahverengi,490.0,03,0312224
 Dantelli askılı bluz - Açık mavi,790.0,03,0312222
 Halter yaka t-shirt - Beyaz,590.0,03,0312224
 Halter yaka t-shirt - Siyah,590.0,03,0312224
@@ -1143,8 +1143,8 @@ Saten halter top - Kahverengi,1090.0,03,0312224
 Peplum kolsuz top - Siyah,1090.0,03,0312224
 Peplum kolsuz top - Kırmızı,1090.0,03,0312224
 Çizgili peplum kolsuz top - Lacivert,1090.0,03,0312224
-Drapeli poliamid üst - Kahverengi,790.0,03,0
-Qipao üst - Siyah,990.0,03,0
+Drapeli poliamid üst - Kahverengi,790.0,03,0312224
+Qipao üst - Siyah,990.0,03,0312224
 Dantel Qipao büstiyer - Siyah,1190.0,03,0312238
 Dantel Qipao büstiyer - Beyaz,1190.0,03,0312238
 Dantel Qipao büstiyer - Altın rengi,1190.0,03,0312238
@@ -1185,14 +1185,14 @@ Saten yüzeyli dantel askılı top - Kahverengi,1090.0,03,0312224
 Halter body - Açık mavi,990.0,03,0
 Halter body - Siyah,990.0,03,0
 Halter body - Kahverengi,990.0,03,0
-Düğmeli dokulu üst - Ekru,990.0,03,0
-Düğmeli dokulu üst - Siyah,990.0,03,0
-Düğmeli dokulu üst - Krem rengi,990.0,03,0
-Düğmeli dokulu üst - Açık kahverengi,990.0,03,0
+Düğmeli dokulu üst - Ekru,990.0,03,0312224
+Düğmeli dokulu üst - Siyah,990.0,03,0312224
+Düğmeli dokulu üst - Krem rengi,990.0,03,0312224
+Düğmeli dokulu üst - Açık kahverengi,990.0,03,0312224
 Dantelli halter top - Siyah,790.0,03,0312224
 Drape çift katlı yaka top - Ekru,790.0,03,0312224
 İşlemeli askılı top - Kahverengi,1790.0,03,0312224
-Halter dantel detaylı üst - Ekru,1090.0,03,0
+Halter dantel detaylı üst - Ekru,1090.0,03,0312224
 Halter bengalin top - Açık mavi,1090.0,03,0312224
 Halter bengalin top - Beyaz,1090.0,03,0312224
 Kolsuz peplum top - Kahverengi,1090.0,03,0312224
@@ -1202,7 +1202,7 @@ Kroşe straplez bluz - Koyu yeşil,990.0,03,0312222
 Kroşe straplez bluz - Beyaz,990.0,03,0312222
 Kroşe straplez bluz - Koyu lacivert,990.0,03,0312222
 Kroşe straplez bluz - Krem rengi,990.0,03,0312222
-Zımba detaylı halter yaka üst - Siyah,990.0,03,0
+Zımba detaylı halter yaka üst - Siyah,990.0,03,0312224
 Dantel askılı body - Siyah,990.0,03,0
 Dantel askılı body - Ekru,990.0,03,0
 Dantel askılı body - Kahverengi,990.0,03,0
@@ -1708,8 +1708,8 @@ Kruvaze hırka - Siyah,1490.0,03,0312217
 Kruvaze hırka - Açık pembe,1490.0,03,0312217
 Hakim yaka düğmeli triko hırka - Kırmızı,1090.0,03,0312217
 Hakim yaka düğmeli triko hırka - Koyu lacivert,1090.0,03,0312217
-Omuz pedli triko yelek - Koyu mavi,1190.0,03,0312219
-Omuz pedli triko yelek - Ekru,1190.0,03,0312219
+Omuz pedli triko yelek - Koyu mavi,1190.0,03,0
+Omuz pedli triko yelek - Ekru,1190.0,03,0
 Önü açık triko hırka - Kahverengi,990.0,03,0312217
 Ajurlu bolero - Ekru,1190.0,03,0312217
 Ajurlu bolero - Haki,1190.0,03,0312217
@@ -2396,7 +2396,7 @@ DİKDÖRTGEN GÖZLÜK - Siyah,590.0,03,0
 KÜÇÜK OVAL EPOKSİ GÜNEŞ GÖZLÜĞÜ - Siyah,590.0,03,0
 DİKDÖRTGEN MAVİ IŞIK GÖZLÜĞÜ - Siyah,590.0,03,0
 Kare pilot güneş gözlüğü - Pembe,790.0,03,0
-Düz üst metal güneş gözlüğü - Mavi,790.0,03,0
+Düz üst metal güneş gözlüğü - Mavi,790.0,03,0312224
 METALİK MAVİ IŞIK FİLTRELİ GÖZLÜK - Altın rengi,790.0,03,0
 Dantelli çizgili pareo - Mavi,790.0,03,0
 Zincir desenli fular - Mavi,590.0,03,0313110

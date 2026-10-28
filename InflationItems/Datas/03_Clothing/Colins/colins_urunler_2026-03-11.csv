@@ -18,11 +18,11 @@ Regular Fit     Kadın Ekru Ceket,1999.9,03,0312214
 Regular Fit     Kadın Yeşil Yağmurluk,2499.9,03,0312205
 Regular Fit     Kadın Ekru Yağmurluk,2199.9,03,0312205
 Regular Fit Dik Yaka Fermuarlı Astarlı Çift Yönlü Kadın Ekru Yelek,1799.9,03,0
-Regular Fit     Kadın Mid İndigo Denim Yelek,1499.9,03,0312216
-Regular Fit Kapüşonlu Fermuarlı Astarlı Çıkarılabilir Kapüşonlu Kadın Yeşil Yelek,1799.9,03,0312223
-Regular Fit Kapüşonlu Fermuarlı Astarlı Suya Dayanıklı Kadın Taş Yelek,1799.9,03,0312223
+Regular Fit     Kadın Mid İndigo Denim Yelek,1499.9,03,0
+Regular Fit Kapüşonlu Fermuarlı Astarlı Çıkarılabilir Kapüşonlu Kadın Yeşil Yelek,1799.9,03,0
+Regular Fit Kapüşonlu Fermuarlı Astarlı Suya Dayanıklı Kadın Taş Yelek,1799.9,03,0
 Regular Fit Dik Yaka Çıtçıtlı Astarlı Çift Yönlü Kadın Yeşil Yelek,1799.9,03,0
-Regular Fit Kapüşonlu Fermuarlı Astarlı Kaplamalı Kadın Ekru Yelek,1799.9,03,0312223
+Regular Fit Kapüşonlu Fermuarlı Astarlı Kaplamalı Kadın Ekru Yelek,1799.9,03,0
 Regular Fit Polo Yaka Düz Kadın Beyaz Kazak,1799.9,03,0312219
 Regular Fit Polo Yaka Düz Kadın Kahverengi Kazak,999.9,03,0312219
 Slim Fit Yuvarlak Yaka Çizgili Kadın Ekru Kazak,999.9,03,0312219
@@ -594,8 +594,8 @@ Slim Fit Düğmeli Astarsız  Kadın Mavi Ceket,1799.99,03,0312214
 Oversize Fit Fermuarlı Astarsız  Kadın Mavi Ceket,1799.99,03,0312214
 Regular Fit    Kadın Mavi Ceket,1799.99,03,0312214
 Regular Fit Düğmeli Astarsız  Kadın Mavi Ceket,1149.95,03,0312214
-Slim Fit     Kadın Denim Yelek,1299.99,03,0312216
-Regular Fit     Kadın Denim Yelek,899.95,03,0312216
+Slim Fit     Kadın Denim Yelek,1299.99,03,0
+Regular Fit     Kadın Denim Yelek,899.95,03,0
 Regular Fit     Kadın Mavi Yelek,1299.99,03,0
 Regular Fit     Kadın Mavi Yelek,1299.99,03,0
 Barrel Fit   Kadın İndigo Jean Pantolon,799.99,03,0312216
@@ -1162,7 +1162,7 @@ Comfort Fit   Erkek Lacivert Sweatshirt,1299.9,03,0312116
 Comfort Fit   Erkek Lacivert Sweatshirt,899.9,03,0312116
 Oversize Fit   Erkek Antrasit Sweatshirt,1499.9,03,0312116
 Comfort Fit   Erkek Kahverengi Sweatshirt,899.9,03,0312116
-Oversize Fit Klasik Yaka Düğmeli Astarsız  Erkek Mid İndigo Denim Yelek,1899.9,03,0312110
+Oversize Fit Klasik Yaka Düğmeli Astarsız  Erkek Mid İndigo Denim Yelek,1899.9,03,0
 Regular Fit     Erkek Kahverengi Yelek,1999.9,03,0
 Regular Fit     Erkek Siyah Yelek,1999.9,03,0
 Regular Fit   Erkek Siyah Hırka,1499.9,03,0312112
@@ -1680,7 +1680,7 @@ Oversize Fit   Erkek Yeşil Shacket,1399.9,03,0
 Regular Fit   Erkek Colour Denim Shacket,1899.9,03,0312110
 Regular Fit   Erkek Light İndigo Denim Shacket,1899.9,03,0312110
 Oversize Fit   Erkek Antrasit Shacket,1899.9,03,0
-Oversize Fit   Erkek Mavi Shacket,1899.9,03,0
+Oversize Fit   Erkek Mavi Shacket,1899.9,03,0312110
 Comfort Fit   Erkek Yeşil Shacket,1399.9,03,0
 Erkek  Bej Şapka,399.9,03,0
 Erkek  Çok Renkli Şapka,399.9,03,0
@@ -2459,7 +2459,7 @@ Slim Fit Turtle Neck Jakarlı Erkek Mor Kazak,599.99,03,0312112
 Comfort Fit Kapüşonlu Jakarlı Erkek Gri Kazak,599.99,03,0312112
 Comfort Fit Yuvarlak Yaka Düz Erkek Taş Kazak,599.99,03,0312112
 Regular Fit Yuvarlak Yaka Baskılı Erkek Siyah Kazak,599.99,03,0312112
-Regular Fit Kapüşonlu Fermuarlı Kadın Siyah Yelek,1299.99,03,0312223
+Regular Fit Kapüşonlu Fermuarlı Kadın Siyah Yelek,1299.99,03,0
 Regular Fit Yuvarlak Yaka  Erkek Ekru Kazak,699.99,03,0312112
 Regular Fit Yuvarlak Yaka Jakarlı Erkek Mavi Kazak,899.95,03,0312112
 Regular Fit Yuvarlak Yaka Jakarlı Erkek Siyah Kazak,499.99,03,0312112
@@ -2484,7 +2484,7 @@ Regular Fit Yuvarlak Yaka  Erkek Siyah Kazak,699.99,03,0312112
 Regular Fit Yuvarlak Yaka Jakarlı Erkek Bej Kazak,699.99,03,0312112
 Regular Fit Yuvarlak Yaka Jakarlı Erkek Lacivert Kazak,599.99,03,0312112
 Slim Fit Yuvarlak Yaka Jakarlı Erkek Yeşil Kazak,499.99,03,0312112
-Regular Fit Kapüşonlu Fermuarlı Astarlı Suya Dayanıklı Kadın Siyah Yelek,1299.99,03,0312223
+Regular Fit Kapüşonlu Fermuarlı Astarlı Suya Dayanıklı Kadın Siyah Yelek,1299.99,03,0
 Regular Fit Balıkçı Yaka  Erkek Bej Kazak,400.0,03,0312112
 Regular Fit Balıkçı Yaka  Erkek Gri Kazak,400.0,03,0312112
 Regular Fit Dik Yaka Jakarlı Erkek Yeşil Kazak,699.99,03,0312112
@@ -2535,7 +2535,7 @@ Regular Fit Yuvarlak Yaka Jakarlı Erkek Siyah Triko Kazak,400.0,03,0312112
 Slim Fit Turtle Neck Baskılı Erkek Siyah Kazak,599.99,03,0312112
 Slim Fit Yuvarlak Yaka  Erkek Bordo Kazak,699.99,03,0312112
 Regular Fit Dik Yaka    Kadın Beyaz Yelek,1299.99,03,0
-Regular Fit Kapüşonlu    Kadın Siyah Yelek,1299.99,03,0312223
+Regular Fit Kapüşonlu    Kadın Siyah Yelek,1299.99,03,0
 Regular Fit Shirt Neck    Kadın Beyaz Yelek,1299.99,03,0
 Comfort Fit Yuvarlak Yaka Cepli Jakarlı Erkek Siyah Kazak,599.95,03,0312112
 Regular Fit Balıkçı Yaka  Erkek Siyah Kazak,400.0,03,0312112
@@ -3247,7 +3247,7 @@ Regular Fit Yüksel Bel Düz Paça Kadın Yeşil  Pantolon,699.99,03,0312216
 Regular Fit Yüksel Bel Geniş Paça Kadın Beyaz  Pantolon,699.99,03,0312216
 Regular Fit Yüksel Bel Geniş Paça Kadın Siyah  Pantolon,699.99,03,0312216
 Straıght Fıt Yüksek Bel Geniş Paça Kadın Antrasit  Pantolon,649.95,03,0312216
-Regular Fit Kapüşonlu Erkek Siyah Yelek,1299.99,03,0312116
+Regular Fit Kapüşonlu Erkek Siyah Yelek,1299.99,03,0
 Slim Fit     Erkek Ekru Yelek,1299.99,03,0
 Regular Fit Düşük Bel Düz Paça Kadın Bej  Pantolon,699.99,03,0312216
 Regular Fit Orta Bel Geniş Paça Kadın Yeşil  Pantolon,699.99,03,0312216

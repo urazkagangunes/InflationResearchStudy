@@ -829,8 +829,8 @@ Kısa blazer ceket - Lacivert,1790.0,03,0312214
 Kısa blazer ceket - Siyah,1790.0,03,0312214
 Yumuşak Dokulu Düğmeli Triko Hırka - Siyah,1490.0,03,0312217
 Yumuşak Dokulu Düğmeli Triko Hırka - Krem rengi,1490.0,03,0312217
-Omuz pedli triko yelek - Koyu mavi,1190.0,03,0312219
-Omuz pedli triko yelek - Ekru,1190.0,03,0312219
+Omuz pedli triko yelek - Koyu mavi,1190.0,03,0
+Omuz pedli triko yelek - Ekru,1190.0,03,0
 Bisiklet yaka triko top - Kahverengi,1190.0,03,0312224
 Bisiklet yaka triko top - Ekru,1190.0,03,0312224
 Suni deri efektli blazer - Kahverengi,2490.0,03,0312214
@@ -906,10 +906,10 @@ Basic askılı tişört - Koyu lacivert,490.0,03,0312224
 Basic askılı tişört - Pembe,490.0,03,0312224
 Basic askılı tişört - Açık sarı,490.0,03,0312224
 Basic askılı tişört - Bej,490.0,03,0312224
-Poliamid askılı üst - Kahverengi,490.0,03,0
-Poliamid askılı üst - Siyah,490.0,03,0
-Poliamid askılı üst - Ekru,490.0,03,0
-Poliamid askılı üst - Altın rengi,490.0,03,0
+Poliamid askılı üst - Kahverengi,490.0,03,0312224
+Poliamid askılı üst - Siyah,490.0,03,0312224
+Poliamid askılı üst - Ekru,490.0,03,0312224
+Poliamid askılı üst - Altın rengi,490.0,03,0312224
 Asimetrik saten top - Ekru,1190.0,03,0312224
 Vücuda oturan denim üst - SOLUK EFEKTLİ AÇIK ORTA MAVİ DENIM,1590.0,03,0312216
 Vücuda oturan denim üst - SOLUK EFEKTLİ ORTA MAVİ DENIM,1590.0,03,0312216
@@ -947,15 +947,15 @@ Fitilli çapraz askılı t-shirt - Açık sarı,490.0,03,0312224
 Qipao tarzı dantel t-shirt - Ekru,990.0,03,0312224
 Qipao tarzı dantel t-shirt - Siyah,990.0,03,0312224
 Qipao tarzı dantel t-shirt - Kahverengi,990.0,03,0312224
-Düğmeli dokulu üst - Krem rengi,990.0,03,0
-Düğmeli dokulu üst - Siyah,990.0,03,0
-Düğmeli dokulu üst - Ekru,990.0,03,0
-Düğmeli dokulu üst - Açık kahverengi,990.0,03,0
+Düğmeli dokulu üst - Krem rengi,990.0,03,0312224
+Düğmeli dokulu üst - Siyah,990.0,03,0312224
+Düğmeli dokulu üst - Ekru,990.0,03,0312224
+Düğmeli dokulu üst - Açık kahverengi,990.0,03,0312224
 V Yaka Büzgülü Crop Top - Siyah,990.0,03,0312224
 Peplum kolsuz top - Siyah,1090.0,03,0312224
 Peplum kolsuz top - Kırmızı,1090.0,03,0312224
 Çizgili peplum kolsuz top - Lacivert,1090.0,03,0312224
-Drapeli poliamid üst - Kahverengi,790.0,03,0
+Drapeli poliamid üst - Kahverengi,790.0,03,0312224
 Halter yaka büzgülü top - Siyah,790.0,03,0312224
 Halter yaka büzgülü top - Ekru,790.0,03,0312224
 Halter bengalin top - Beyaz,1090.0,03,0312224
@@ -988,9 +988,9 @@ Büzgülü dokulu tişört - Ekru,790.0,03,0312224
 Büzgülü dokulu tişört - Siyah,790.0,03,0312224
 Büzgülü dokulu tişört - Kahverengi,790.0,03,0312224
 Büzgülü dokulu tişört - Haki,790.0,03,0312224
-Halter dantel detaylı üst - Ekru,1090.0,03,0
+Halter dantel detaylı üst - Ekru,1090.0,03,0312224
 Pencere detaylı sırt dekolteli body - Kahverengi,990.0,03,0
-Bengalinden halter yaka üst - Kahverengi,1090.0,03,0
+Bengalinden halter yaka üst - Kahverengi,1090.0,03,0312224
 Asimetrik kolsuz zımbalı bluz - Kahverengi,990.0,03,0312222
 Dantelli askılı bluz - Açık mavi,790.0,03,0312222
 Yanları büzgülü dantel top - Açık mavi,1190.0,03,0312224
@@ -1002,7 +1002,7 @@ Basic askılı top - Siyah,490.0,03,0312224
 Volanlı kroşe top - Lacivert,990.0,03,0312224
 Volanlı kroşe top - Beyaz,990.0,03,0312224
 Metal detaylı halter yaka top - Siyah,790.0,03,0312224
-Zımba detaylı halter yaka üst - Siyah,990.0,03,0
+Zımba detaylı halter yaka üst - Siyah,990.0,03,0312224
 Basic çapraz askılı top - Siyah,550.0,03,0312224
 Basic çapraz askılı top - Beyaz,550.0,03,0312224
 Keten Karışımlı Geniş Yaka Triko Bluz - Pembe,1090.0,03,0312222
@@ -1011,7 +1011,7 @@ Keten Karışımlı Geniş Yaka Triko Bluz - Kahverengi,1090.0,03,0312222
 Payetli halter yaka t-shirt One Dilemma - Gri,1490.0,03,0312224
 Cupro parlak One Dilemma t-shirt - Siyah,1790.0,03,0312224
 Kolsuz peplum top - Kahverengi,1090.0,03,0312224
-Qipao üst - Siyah,990.0,03,0
+Qipao üst - Siyah,990.0,03,0312224
 Büzgülü tül body - Mor,990.0,03,0
 Büzgülü tül body - Siyah,990.0,03,0
 Büzgülü tül body - Kahverengi,990.0,03,0
@@ -1917,7 +1917,7 @@ Kare epoksi cat eye güneş gözlüğü detaylı - Kahverengi,790.0,03,0
 Kare renkli camlı epoksi güneş gözlüğü - Kahverengi,790.0,03,0
 Dantelli çizgili pareo - Mavi,790.0,03,0
 Kare pilot güneş gözlüğü - Pembe,790.0,03,0
-Düz üst metal güneş gözlüğü - Mavi,790.0,03,0
+Düz üst metal güneş gözlüğü - Mavi,790.0,03,0312224
 METALİK MAVİ IŞIK FİLTRELİ GÖZLÜK - Altın rengi,790.0,03,0
 Metal detaylı fitilli bere - Ekru,490.0,03,0
 Metal detaylı fitilli bere - Siyah,490.0,03,0
