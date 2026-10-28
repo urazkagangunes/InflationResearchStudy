@@ -427,11 +427,14 @@ def fetch_products_for_category(
         # Since 2026-10-24 it also serves page 1 for a real page now and then,
         # so while products are still missing the page is asked for again.
         # On 2026-10-28 these answers were a 302 to the bare category URL
-        # for any IP or session, lasting up to about 18 minutes, while page 1
-        # still reported the full count; main.py tries such categories later.
+        # for any IP or session, lasting from minutes to about an hour, while
+        # page 1 still reported the full count; main.py tries such categories
+        # later. The same redirect on page 1 keeps the page id but drops the
+        # sort, and the default order overlaps the sorted pages.
         for attempt in range(1, config.PAGE_MISMATCH_RETRIES + 1):
             page_id = cards[0].get("data-page-id") if cards else None
-            if page_id is None or page_id == str(page):
+            unsorted = moved_to is not None and "sort=" not in moved_to
+            if not unsorted and (page_id is None or page_id == str(page)):
                 break
             if expected is not None and len(products) >= expected:
                 break

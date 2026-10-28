@@ -138,8 +138,8 @@ PAGE_MISMATCH_RETRIES = 6
 
 # Categories that fail in the main pass are scraped again after a pause,
 # up to this many rounds.  On 2026-10-28 single pages were redirected to
-# page 1 for up to about 18 minutes before coming back, so an immediate
-# retry failed the same way.
+# page 1 for 15 to more than 50 minutes before coming back, so an immediate
+# retry failed the same way; what is still missing waits for the next run.
 LATE_RETRY_ROUNDS = 2
 LATE_RETRY_WAIT = 600
 

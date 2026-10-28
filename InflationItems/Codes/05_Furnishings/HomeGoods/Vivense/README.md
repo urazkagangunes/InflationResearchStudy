@@ -67,7 +67,10 @@ current price (matching the convention used for Migros, Rossmann and Bauhaus).
 Vivense uses 1-indexed `?page=N` pagination, returning ~60 products per page.
 Pages are requested with `&sort=price_asc` (`config.SORT_ORDER`): the default
 order repeats some products on adjacent pages and never shows others.
-A page number past the end redirects to page 1 of the category.
+A page number past the end redirects to page 1 of the category. Since late
+October the site also redirects real pages, page 1 included, to the bare
+category URL; that answer is in the default order, so it is asked for again
+while products are still missing.
 The scraper terminates a category on the **first** of these conditions:
 
 1. The page contains zero `product-card.product-content.parent` elements,
@@ -106,12 +109,15 @@ calculator at `Inflations/Codes/HomeGoods/Vivense/inflation.py`.
 A category that fails (page fetch error, or fewer than 90 % of the site's own
 "N Ürün" count collected) is scraped again from page 1 after the other
 categories, after a 10 minute pause, up to two rounds; the site sometimes
-redirects a real page to page 1 for a quarter of an hour. Between 90 % and 98 %
+redirects a real page to page 1 for minutes to about an hour. Between 90 % and 98 %
 the category is kept and logged as a warning, because some listings stay a few
 percent below their own count for hours. If a category still fails the
 run writes no CSV, skips the inflation step and exits with code 1, because the
 daily runner counts any CSV as success. Rows of the finished categories stay
-in `checkpoints/vivense_partial_YYYY-MM-DD.part` for `--resume`.
+in `checkpoints/vivense_partial_YYYY-MM-DD.part`. The next full run on the
+same day (the runner's 08:00 and 12:00 retries) resumes from them on its own
+and scrapes only the failed categories; delete
+`checkpoints/vivense_checkpoint_YYYY-MM-DD.json` to start the day over.
 
 ## Categories
 

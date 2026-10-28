@@ -14,8 +14,8 @@ Pipeline
 --------
 1. Resolve the curated top-level category list via
    ``category_fetcher.fetch_categories``.
-2. (Optional) Load today's checkpoint to skip already-completed
-   categories.
+2. Load today's checkpoint to skip already-completed categories, with
+   ``--resume`` or when an earlier run today wrote no CSV.
 3. Fan out categories to a ``ThreadPoolExecutor`` — each worker owns
    its own ``requests.Session`` to avoid race conditions.
 4. After every completed category: append products to the daily CSV
@@ -318,7 +318,14 @@ def run_scraper(args: argparse.Namespace) -> None:
             )
             sys.exit(1)
 
-    # 3. Load checkpoint for resume support
+    # 3. Load checkpoint for resume support. The runner's same-day retries
+    # pass no flags; starting over would throw away the categories an earlier
+    # run finished and draw every redirect again.
+    if (not args.resume and not args.category and not args.limit
+            and os.path.exists(config.CHECKPOINT_FILE)
+            and not os.path.exists(config.CSV_OUTPUT_FILE)):
+        logger.info("Today's run has a checkpoint and no CSV yet; resuming it.")
+        args.resume = True
     checkpoint = _load_checkpoint() if args.resume else {"done": []}
 
     # 4. On a fresh run, clear any old output and staging file for today
