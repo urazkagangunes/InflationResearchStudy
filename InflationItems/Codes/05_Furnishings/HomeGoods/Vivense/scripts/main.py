@@ -46,6 +46,7 @@ import logging
 import os
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -241,8 +242,8 @@ def _scrape_category_worker(
     Creates a private :class:`requests.Session` so it does not share
     connection state with the other workers, then delegates to
     :func:`product_fetcher.fetch_products_for_category`.  A category that
-    raises (fetch failure or coverage below 90 %) is retried once from
-    page 1; a second failure propagates to the caller.
+    raises (fetch failure or coverage below 90 %) propagates to the
+    caller, which tries it again after the main pass.
 
     Args
     ----
@@ -261,18 +262,6 @@ def _scrape_category_worker(
     list[dict]
         Normalised product records for every page of ``cat``.
     """
-    try:
-        return fetch_products_for_category(
-            category=cat,
-            session=_make_session(),
-            delay=delay,
-            page_limit=page_limit,
-        )
-    except Exception as exc:
-        logger.warning(
-            "Category '%s' failed (%r); retrying once from the start.",
-            cat["name"], exc,
-        )
     return fetch_products_for_category(
         category=cat,
         session=_make_session(),
@@ -294,7 +283,9 @@ def run_scraper(args: argparse.Namespace) -> None:
     4. Clear any stale output file when not resuming.
     5. Dispatch remaining categories to a
        :class:`~concurrent.futures.ThreadPoolExecutor`; persist products
-       and update the checkpoint after every completed category.
+       and update the checkpoint after every completed category.  Failed
+       categories are dispatched again after :data:`config.LATE_RETRY_WAIT`
+       seconds, up to :data:`config.LATE_RETRY_ROUNDS` times.
     6. Run a final deduplication pass on the output file.
     7. Trigger the inflation calculator (when the module is importable).
 
@@ -367,58 +358,74 @@ def run_scraper(args: argparse.Namespace) -> None:
     )
 
     # 5. Parallel scraping with ThreadPoolExecutor
-    futures = {}
-    failed: list[tuple[str, str]] = []
-    with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        for cat in categories_to_scrape:
-            future = executor.submit(
-                _scrape_category_worker, cat, args.delay, args.limit,
-            )
-            futures[future] = cat
+    def scrape_batch(batch: list[dict]) -> list[tuple[dict, str]]:
+        nonlocal total_products
+        futures = {}
+        failed: list[tuple[dict, str]] = []
+        with ThreadPoolExecutor(max_workers=args.workers) as executor:
+            for cat in batch:
+                future = executor.submit(
+                    _scrape_category_worker, cat, args.delay, args.limit,
+                )
+                futures[future] = cat
 
-        with tqdm(total=len(futures), unit="category", desc="Categories") as pbar:
-            for future in as_completed(futures):
-                cat = futures[future]
-                pbar.set_postfix_str(cat["name"])
-                try:
-                    cat_products = future.result()
-                except Exception as exc:
-                    logger.exception(
-                        "Category '%s' failed: %r", cat["name"], exc,
-                    )
-                    failed.append((cat["name"], repr(exc)))
-                    cat_products = None
+            with tqdm(total=len(futures), unit="category", desc="Categories") as pbar:
+                for future in as_completed(futures):
+                    cat = futures[future]
+                    pbar.set_postfix_str(cat["name"])
+                    try:
+                        cat_products = future.result()
+                    except Exception as exc:
+                        logger.exception(
+                            "Category '%s' failed: %r", cat["name"], exc,
+                        )
+                        failed.append((cat, repr(exc)))
+                        cat_products = None
 
-                # Persist immediately so nothing is lost on interruption
-                if cat_products:
-                    _append_products(cat_products)
-                    with _counter_lock:
-                        total_products += len(cat_products)
+                    # Persist immediately so nothing is lost on interruption
+                    if cat_products:
+                        _append_products(cat_products)
+                        with _counter_lock:
+                            total_products += len(cat_products)
 
-                # Failed categories stay out of the checkpoint so that
-                # --resume retries them.
-                if cat_products is not None:
-                    with _checkpoint_lock:
-                        checkpoint["done"].append(cat["id"])
-                    _save_checkpoint(checkpoint)
+                    # Failed categories stay out of the checkpoint so that
+                    # --resume retries them.
+                    if cat_products is not None:
+                        with _checkpoint_lock:
+                            checkpoint["done"].append(cat["id"])
+                        _save_checkpoint(checkpoint)
 
-                if cat_products:
-                    logger.info(
-                        "Category '%s': +%d products (total so far: %d)",
-                        cat["name"], len(cat_products), total_products,
-                    )
+                    if cat_products:
+                        logger.info(
+                            "Category '%s': +%d products (total so far: %d)",
+                            cat["name"], len(cat_products), total_products,
+                        )
 
-                pbar.update(1)
+                    pbar.update(1)
+        return failed
+
+    failed = scrape_batch(categories_to_scrape)
+    for round_no in range(1, config.LATE_RETRY_ROUNDS + 1):
+        if not failed:
+            break
+        logger.info(
+            "Retrying %d failed categor%s in %d s (round %d/%d).",
+            len(failed), "y" if len(failed) == 1 else "ies",
+            config.LATE_RETRY_WAIT, round_no, config.LATE_RETRY_ROUNDS,
+        )
+        time.sleep(config.LATE_RETRY_WAIT)
+        failed = scrape_batch([cat for cat, _ in failed])
 
     # The daily runner counts any CSV as success, so a partial catalogue
     # must not produce one.
     if failed:
         logger.error(
-            "%d categor%s failed after one retry:",
+            "%d categor%s failed after %d retry round(s):",
             len(failed), "y" if len(failed) == 1 else "ies",
+            config.LATE_RETRY_ROUNDS,
         )
-        for name, reason in failed:
-            logger.error("  %s: %s", name, reason)
+        for cat, reason in failed:
+            logger.error("  %s: %s", cat["name"], reason)
         logger.error(
             "No CSV written and inflation step skipped; scraped rows kept in "
             "%s for --resume.", config.PARTIAL_FILE,
