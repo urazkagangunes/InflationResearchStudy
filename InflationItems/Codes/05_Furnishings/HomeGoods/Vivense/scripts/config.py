@@ -132,8 +132,16 @@ MAX_RETRIES = 4
 RETRY_BACKOFF = 3
 
 # Times a page that comes back as another page is asked for again before
-# it counts as the end of the category.
-PAGE_MISMATCH_RETRIES = 3
+# it counts as the end of the category.  On 2026-10-28 the same URL came
+# back right or wrong from one request to the next, so a few more tries pay.
+PAGE_MISMATCH_RETRIES = 6
+
+# Categories that fail in the main pass are scraped again after a pause,
+# up to this many rounds.  On 2026-10-28 single pages were redirected to
+# page 1 for up to about 18 minutes before coming back, so an immediate
+# retry failed the same way.
+LATE_RETRY_ROUNDS = 2
+LATE_RETRY_WAIT = 600
 
 # Number of parallel category workers.
 DEFAULT_WORKERS = 3
