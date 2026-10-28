@@ -621,10 +621,10 @@ Basic bandeau - Beyaz,490.0,03,0
 Basic bandeau - Açık sarı,490.0,03,0
 Askılı saten top - Altın rengi,1190.0,03,0312224
 Boxy uzun kollu t-shirt - Beyaz,790.0,03,0312224
-Poliamid askılı üst - Ekru,490.0,03,0
-Poliamid askılı üst - Siyah,490.0,03,0
-Poliamid askılı üst - Altın rengi,490.0,03,0
-Poliamid askılı üst - Kahverengi,490.0,03,0
+Poliamid askılı üst - Ekru,490.0,03,0312224
+Poliamid askılı üst - Siyah,490.0,03,0312224
+Poliamid askılı üst - Altın rengi,490.0,03,0312224
+Poliamid askılı üst - Kahverengi,490.0,03,0312224
 Büzgülü açık omuzlu t-shirt - Kahverengi,920.0,03,0312224
 Poliamid tişört - Siyah,590.0,03,0312224
 Poliamid tişört - Ekru,590.0,03,0312224
@@ -937,8 +937,8 @@ Vücuda oturan blazer ceket - Kırmızı,1370.0,03,0312214
 Crop suni deri blazer ceket - Siyah,1370.0,03,0312214
 Kısa blazer ceket - Siyah,1790.0,03,0312214
 Kısa blazer ceket - Lacivert,1790.0,03,0312214
-Omuz pedli triko yelek - Koyu mavi,1190.0,03,0312219
-Omuz pedli triko yelek - Ekru,1190.0,03,0312219
+Omuz pedli triko yelek - Koyu mavi,1190.0,03,0
+Omuz pedli triko yelek - Ekru,1190.0,03,0
 Basic keten karışımlı yelek - Mavi,1490.0,03,0
 Saten yüzeyli blazer - Kahverengi,2290.0,03,0312214
 Kısa blazer ceket - Beyaz,1790.0,03,0312214
@@ -1068,7 +1068,7 @@ Dantel askılı body - Kahverengi,990.0,03,0
 Dantel askılı body - Siyah,990.0,03,0
 Dantel askılı body - Ekru,990.0,03,0
 İşlemeli halter top - Siyah,1790.0,03,0312224
-Drapeli poliamid üst - Kahverengi,790.0,03,0
+Drapeli poliamid üst - Kahverengi,790.0,03,0312224
 Peplum kolsuz top - Siyah,1090.0,03,0312224
 Peplum kolsuz top - Kırmızı,1090.0,03,0312224
 Çizgili peplum kolsuz top - Lacivert,1090.0,03,0312224
@@ -1081,7 +1081,7 @@ Büzgülü dokulu tişört - Kahverengi,790.0,03,0312224
 Büzgülü dokulu tişört - Siyah,790.0,03,0312224
 Büzgülü dokulu tişört - Ekru,790.0,03,0312224
 Büzgülü dokulu tişört - Haki,790.0,03,0312224
-Qipao üst - Siyah,990.0,03,0
+Qipao üst - Siyah,990.0,03,0312224
 Puantiye desenli halter top - Kahverengi,790.0,03,0312224
 Puantiye desenli halter top - Ekru,790.0,03,0312224
 Qipao tarzı dantel t-shirt - Ekru,990.0,03,0312224
@@ -1094,7 +1094,7 @@ Kare yaka çift katmanlı tişört - Pembe,590.0,03,0312224
 Kare yaka çift katmanlı tişört - Açık gri,590.0,03,0312224
 Kolsuz denim peplum top - SOLUK EFEKTLİ PARÇA BOYAMA DENIM,1190.0,03,0312216
 Parıltılı denim büstiyer üst - SOLUK EFEKTLİ AÇIK ORTA MAVİ DENIM,1590.0,03,0312238
-Bengalinden halter yaka üst - Kahverengi,1090.0,03,0
+Bengalinden halter yaka üst - Kahverengi,1090.0,03,0312224
 Saten halter top - Açık mavi,1090.0,03,0312224
 Saten halter top - Siyah,1090.0,03,0312224
 Saten halter top - Beyaz,1090.0,03,0312224
@@ -1120,11 +1120,11 @@ Saten yüzeyli dantel askılı top - Kahverengi,1090.0,03,0312224
 Keten Karışımlı Geniş Yaka Triko Bluz - Kahverengi,1090.0,03,0312222
 Keten Karışımlı Geniş Yaka Triko Bluz - Pembe,1090.0,03,0312222
 Keten Karışımlı Geniş Yaka Triko Bluz - Açık sarı,1090.0,03,0312222
-Düğmeli dokulu üst - Krem rengi,990.0,03,0
-Düğmeli dokulu üst - Siyah,990.0,03,0
-Düğmeli dokulu üst - Ekru,990.0,03,0
-Düğmeli dokulu üst - Açık kahverengi,990.0,03,0
-Zımba detaylı halter yaka üst - Siyah,990.0,03,0
+Düğmeli dokulu üst - Krem rengi,990.0,03,0312224
+Düğmeli dokulu üst - Siyah,990.0,03,0312224
+Düğmeli dokulu üst - Ekru,990.0,03,0312224
+Düğmeli dokulu üst - Açık kahverengi,990.0,03,0312224
+Zımba detaylı halter yaka üst - Siyah,990.0,03,0312224
 Düğmeli kolsuz top - Krem rengi,990.0,03,0312224
 Vücudu saran denim top - Ekru,1590.0,03,0312224
 Parlak denim peplum top - Siyah,1590.0,03,0312224
@@ -1137,7 +1137,7 @@ Dar kesim uzun kollu bolero - Açık sarı,990.0,03,0312217
 Dantelli halter top - Siyah,790.0,03,0312224
 Bisiklet yaka çizgili keten karışımlı top - Mavi,790.0,03,0312224
 Büzgülü halter top - Kahverengi,790.0,03,0312224
-Halter dantel detaylı üst - Ekru,1090.0,03,0
+Halter dantel detaylı üst - Ekru,1090.0,03,0312224
 Pencere detaylı sırt dekolteli body - Kahverengi,990.0,03,0
 Balon büstiyer top - Altın rengi,1090.0,03,0312238
 Balon büstiyer top - Beyaz,1090.0,03,0312238
@@ -2252,7 +2252,7 @@ Boncuklu fular - Siyah,1090.0,03,0313110
 Uzun ekose desenli pareo - Kahverengi,990.0,03,0
 İki malzemeli denizci şapkası - Lacivert,790.0,03,0
 Kare pilot güneş gözlüğü - Pembe,790.0,03,0
-Düz üst metal güneş gözlüğü - Mavi,790.0,03,0
+Düz üst metal güneş gözlüğü - Mavi,790.0,03,0312224
 Dantelli çizgili pareo - Mavi,790.0,03,0
 NAL ŞAL - Mavi,590.0,03,0313110
 PAİSLEY ÇİÇEKLİ EŞARP - Kahverengi,490.0,03,0313110

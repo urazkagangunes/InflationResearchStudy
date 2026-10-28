@@ -1,25 +1,25 @@
-product_name,price
-"Gram Altın",6585.07
-"ONS Altın",4146.56
-"Çeyrek Altın",10836.52
-"Yarım Altın",21705.97
-"Tam Altın",43214.31
-"Cumhuriyet Altını",44268.32
-"Gremse Altın",107706.40
-"Has Altın",6552.15
-"Çeyrek Altın Eski",10685.00
-"Yarım Altın Eski",21277.78
-"Tam Altın Eski",42753.18
-"22 Ayar Bilezik",6192.29
-"Gremse Altın Eski",106718.27
-"Reşat Lira Altın",44465.94
-"Reşat İkibuçuk Altın",111988.31
-"Reşat Beşibiryerde",223976.61
-"Ata Altın",44268.32
-"Ziynet Altın",42422.73
-"14 Ayar Altın",3714.40
-"18 Ayar Altın",4749.78
-"Beşli Altın",223976.61
-"Hamit Altın",44795.32
-"İkibuçuk Altın",105666.42
-"Gümüş Gram",88.90
+﻿product_name,price,category_number,sub_category_number
+Gram Altın,6585.07,13,1321101
+ONS Altın,4146.56,13,1321101
+Çeyrek Altın,10836.52,13,1321101
+Yarım Altın,21705.97,13,1321101
+Tam Altın,43214.31,13,1321101
+Cumhuriyet Altını,44268.32,13,1321101
+Gremse Altın,107706.40,13,1321101
+Has Altın,6552.15,13,1321101
+Çeyrek Altın Eski,10685.00,13,1321101
+Yarım Altın Eski,21277.78,13,1321101
+Tam Altın Eski,42753.18,13,1321101
+22 Ayar Bilezik,6192.29,13,1321101
+Gremse Altın Eski,106718.27,13,1321101
+Reşat Lira Altın,44465.94,13,1321101
+Reşat İkibuçuk Altın,111988.31,13,1321101
+Reşat Beşibiryerde,223976.61,13,1321101
+Ata Altın,44268.32,13,1321101
+Ziynet Altın,42422.73,13,1321101
+14 Ayar Altın,3714.40,13,1321101
+18 Ayar Altın,4749.78,13,1321101
+Beşli Altın,223976.61,13,1321101
+Hamit Altın,44795.32,13,1321101
+İkibuçuk Altın,105666.42,13,1321101
+Gümüş Gram,88.90,13,1321101

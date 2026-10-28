@@ -582,10 +582,10 @@ Basic bandeau - Siyah,490.0,03,0
 Basic bandeau - Beyaz,490.0,03,0
 Basic bandeau - Açık sarı,490.0,03,0
 Askılı saten top - Altın rengi,1190.0,03,0312224
-Poliamid askılı üst - Kahverengi,490.0,03,0
-Poliamid askılı üst - Siyah,490.0,03,0
-Poliamid askılı üst - Ekru,490.0,03,0
-Poliamid askılı üst - Altın rengi,490.0,03,0
+Poliamid askılı üst - Kahverengi,490.0,03,0312224
+Poliamid askılı üst - Siyah,490.0,03,0312224
+Poliamid askılı üst - Ekru,490.0,03,0312224
+Poliamid askılı üst - Altın rengi,490.0,03,0312224
 Büzgülü açık omuzlu t-shirt - Kahverengi,920.0,03,0312224
 Poliamid tişört - Siyah,590.0,03,0312224
 Poliamid tişört - Ekru,590.0,03,0312224
@@ -915,8 +915,8 @@ Dökümlü kruvaze blazer - Mavi,2290.0,03,0312214
 Dökümlü kruvaze blazer - Ekru,2290.0,03,0312214
 Dökümlü kruvaze blazer - Kahverengi,2290.0,03,0312214
 Saten yüzeyli blazer - Kahverengi,2290.0,03,0312214
-Omuz pedli triko yelek - Koyu mavi,1190.0,03,0312219
-Omuz pedli triko yelek - Ekru,1190.0,03,0312219
+Omuz pedli triko yelek - Koyu mavi,1190.0,03,0
+Omuz pedli triko yelek - Ekru,1190.0,03,0
 Kısa blazer ceket - Beyaz,1790.0,03,0312214
 Açık blazer ceket - Siyah,2290.0,03,0312214
 Bisiklet yaka blazer ceket - Siyah,2290.0,03,0312214
@@ -1007,11 +1007,11 @@ Keten Karışımlı Geniş Yaka Triko Bluz - Pembe,1090.0,03,0312222
 Keten Karışımlı Geniş Yaka Triko Bluz - Açık sarı,1090.0,03,0312222
 Keten Karışımlı Geniş Yaka Triko Bluz - Kahverengi,1090.0,03,0312222
 İşlemeli halter top - Siyah,1790.0,03,0312224
-Bengalinden halter yaka üst - Kahverengi,1090.0,03,0
+Bengalinden halter yaka üst - Kahverengi,1090.0,03,0312224
 Halter bengalin top - Açık mavi,1090.0,03,0312224
 Halter bengalin top - Beyaz,1090.0,03,0312224
 Drape çift katlı yaka top - Ekru,790.0,03,0312224
-Halter dantel detaylı üst - Ekru,1090.0,03,0
+Halter dantel detaylı üst - Ekru,1090.0,03,0312224
 Pencere detaylı sırt dekolteli body - Kahverengi,990.0,03,0
 Dantel askılı body - Kahverengi,990.0,03,0
 Dantel askılı body - Siyah,990.0,03,0
@@ -1032,10 +1032,10 @@ Qipao tarzı dantel t-shirt - Siyah,990.0,03,0312224
 Qipao tarzı dantel t-shirt - Kahverengi,990.0,03,0312224
 Vücudu saran denim top - Ekru,1590.0,03,0312224
 Parlak denim peplum top - Siyah,1590.0,03,0312224
-Drapeli poliamid üst - Kahverengi,790.0,03,0
+Drapeli poliamid üst - Kahverengi,790.0,03,0312224
 Metal detaylı halter yaka top - Siyah,790.0,03,0312224
 Kare yaka tül body - Siyah,990.0,03,0
-Zımba detaylı halter yaka üst - Siyah,990.0,03,0
+Zımba detaylı halter yaka üst - Siyah,990.0,03,0312224
 Büzgülü halter top - Kahverengi,790.0,03,0312224
 İşlemeli askılı top - Kahverengi,1790.0,03,0312224
 Vücuda oturan denim üst - SOLUK EFEKTLİ ORTA MAVİ DENIM,1590.0,03,0312216
@@ -1043,12 +1043,12 @@ Vücuda oturan denim üst - SOLUK EFEKTLİ AÇIK ORTA MAVİ DENIM,1590.0,03,0312
 Payetli halter yaka t-shirt One Dilemma - Gri,1490.0,03,0312224
 Straplez denim bluz - SOLUK EFEKTLİ PARÇA BOYAMA DENIM,1190.0,03,0312222
 Saten askılı top - Lacivert,990.0,03,0312224
-Düğmeli dokulu üst - Ekru,990.0,03,0
-Düğmeli dokulu üst - Siyah,990.0,03,0
-Düğmeli dokulu üst - Krem rengi,990.0,03,0
-Düğmeli dokulu üst - Açık kahverengi,990.0,03,0
+Düğmeli dokulu üst - Ekru,990.0,03,0312224
+Düğmeli dokulu üst - Siyah,990.0,03,0312224
+Düğmeli dokulu üst - Krem rengi,990.0,03,0312224
+Düğmeli dokulu üst - Açık kahverengi,990.0,03,0312224
 Asimetrik tül Fularlı Top - Siyah,990.0,03,0312224
-Qipao üst - Siyah,990.0,03,0
+Qipao üst - Siyah,990.0,03,0312224
 Puantiye desenli halter top - Kahverengi,790.0,03,0312224
 Dantel detaylı askılı body - Açık sarı,990.0,03,0
 Dar kesim uzun kollu bolero - Açık sarı,990.0,03,0312217
@@ -1981,7 +1981,7 @@ Kare çizgili fular - Ekru,590.0,03,0313110
 Boncuklu fular - Siyah,1090.0,03,0313110
 Uzun ekose desenli pareo - Kahverengi,990.0,03,0
 Kare pilot güneş gözlüğü - Pembe,790.0,03,0
-Düz üst metal güneş gözlüğü - Mavi,790.0,03,0
+Düz üst metal güneş gözlüğü - Mavi,790.0,03,0312224
 METALİK MAVİ IŞIK FİLTRELİ GÖZLÜK - Altın rengi,790.0,03,0
 Altıgen Metal Gözlük - Kahverengi,590.0,03,0
 Metal saplı gözlük - Siyah,590.0,03,0

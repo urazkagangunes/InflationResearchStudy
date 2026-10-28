@@ -652,10 +652,10 @@ Basic bandeau - Açık sarı,490.0,03,0
 Askılı saten top - Altın rengi,1190.0,03,0312224
 Boxy uzun kollu t-shirt - Beyaz,790.0,03,0312224
 Dantelli halter top - Açık pembe,790.0,03,0312224
-Poliamid askılı üst - Ekru,490.0,03,0
-Poliamid askılı üst - Siyah,490.0,03,0
-Poliamid askılı üst - Altın rengi,490.0,03,0
-Poliamid askılı üst - Kahverengi,490.0,03,0
+Poliamid askılı üst - Ekru,490.0,03,0312224
+Poliamid askılı üst - Siyah,490.0,03,0312224
+Poliamid askılı üst - Altın rengi,490.0,03,0312224
+Poliamid askılı üst - Kahverengi,490.0,03,0312224
 Dantelli büzgülü top - Açık pembe,1190.0,03,0312224
 Dantelli askılı bluz - Açık pembe,790.0,03,0312222
 Büzgülü açık omuzlu t-shirt - Kahverengi,920.0,03,0312224
@@ -989,8 +989,8 @@ Dökümlü utility yelek - Kahverengi,2490.0,03,0
 Kemerli blazer - Haki,2290.0,03,0312214
 Asimetrik blazer - Haki,2290.0,03,0312214
 Regular fit blazer - Siyah,2290.0,03,0312214
-Omuz pedli triko yelek - Koyu mavi,1190.0,03,0312219
-Omuz pedli triko yelek - Ekru,1190.0,03,0312219
+Omuz pedli triko yelek - Koyu mavi,1190.0,03,0
+Omuz pedli triko yelek - Ekru,1190.0,03,0
 Dar kesim ceket - Ekru,1790.0,03,0312214
 Dar kesim ceket - Siyah,1790.0,03,0312214
 Dar kesim ceket - Açık gri,1790.0,03,0312214
@@ -1091,13 +1091,13 @@ Balon büstiyer top - Beyaz,1090.0,03,0312238
 Balon büstiyer top - Altın rengi,1090.0,03,0312238
 Metalik iplikli triko top - Kahverengi,990.0,03,0312224
 Parlak örgülü top - Turuncu,990.0,03,0312224
-Bengalinden halter yaka üst - Kahverengi,1090.0,03,0
+Bengalinden halter yaka üst - Kahverengi,1090.0,03,0312224
 Peplum kolsuz top - Siyah,1090.0,03,0312224
 Peplum kolsuz top - Kırmızı,1090.0,03,0312224
 Çizgili peplum kolsuz top - Lacivert,1090.0,03,0312224
 Asimetrik pelerin - Kahverengi,1190.0,03,0
 Asimetrik pelerin - Ekru,1190.0,03,0
-Qipao üst - Siyah,990.0,03,0
+Qipao üst - Siyah,990.0,03,0312224
 Büzgülü dokulu tişört - Siyah,790.0,03,0312224
 Büzgülü dokulu tişört - Ekru,790.0,03,0312224
 Büzgülü dokulu tişört - Kahverengi,790.0,03,0312224
@@ -1110,7 +1110,7 @@ Halter yaka büzgülü top - Pembe,790.0,03,0312224
 Halter yaka büzgülü top - Siyah,790.0,03,0312224
 Halter yaka büzgülü top - Ekru,790.0,03,0312224
 Halter yaka büzgülü top - Kahverengi,790.0,03,0312224
-Drapeli poliamid üst - Kahverengi,790.0,03,0
+Drapeli poliamid üst - Kahverengi,790.0,03,0312224
 Saten yüzeyli dantel askılı top - Kahverengi,1090.0,03,0312224
 Saten yüzeyli dantel askılı top - Ekru,1090.0,03,0312224
 Saten halter top - Altın rengi,1090.0,03,0312224
@@ -1146,10 +1146,10 @@ Kroşe straplez bluz - Beyaz,990.0,03,0312222
 Kroşe straplez bluz - Koyu lacivert,990.0,03,0312222
 Kroşe straplez bluz - Krem rengi,990.0,03,0312222
 Kroşe straplez bluz - Koyu yeşil,990.0,03,0312222
-Düğmeli dokulu üst - Krem rengi,990.0,03,0
-Düğmeli dokulu üst - Siyah,990.0,03,0
-Düğmeli dokulu üst - Ekru,990.0,03,0
-Düğmeli dokulu üst - Açık kahverengi,990.0,03,0
+Düğmeli dokulu üst - Krem rengi,990.0,03,0312224
+Düğmeli dokulu üst - Siyah,990.0,03,0312224
+Düğmeli dokulu üst - Ekru,990.0,03,0312224
+Düğmeli dokulu üst - Açık kahverengi,990.0,03,0312224
 V Yaka Büzgülü Crop Top - Siyah,990.0,03,0312224
 İşlemeli askılı top - Kahverengi,1790.0,03,0312224
 Payetli halter yaka t-shirt One Dilemma - Gri,1490.0,03,0312224
@@ -1161,7 +1161,7 @@ Kroşe askılı top - Beyaz,990.0,03,0312224
 Kroşe askılı top - Koyu lacivert,990.0,03,0312224
 Kroşe askılı top - Açık sarı,990.0,03,0312224
 Kare yaka tül body - Siyah,990.0,03,0
-Zımba detaylı halter yaka üst - Siyah,990.0,03,0
+Zımba detaylı halter yaka üst - Siyah,990.0,03,0312224
 Düğmeli kolsuz top - Kahverengi,990.0,03,0312224
 Düğmeli kolsuz top - Beyaz,990.0,03,0312224
 Düğmeli kolsuz top - Mor,990.0,03,0312224
@@ -1172,13 +1172,13 @@ Drape çift katlı yaka top - Ekru,790.0,03,0312224
 Büzgülü halter top - Kahverengi,790.0,03,0312224
 Metal detaylı halter yaka top - Siyah,790.0,03,0312224
 Peplum triko top - Altın rengi,1490.0,03,0312224
-Halter dantel detaylı üst - Ekru,1090.0,03,0
+Halter dantel detaylı üst - Ekru,1090.0,03,0312224
 Pencere detaylı sırt dekolteli body - Kahverengi,990.0,03,0
 Asimetrik saten top - Ekru,1190.0,03,0312224
 Saten askılı top - Lacivert,990.0,03,0312224
-Qipao halter yaka düğmeli üst - Açık pembe,1090.0,03,0
-Qipao halter yaka düğmeli üst - Beyaz,1090.0,03,0
-Qipao halter yaka düğmeli üst - Kahverengi,1090.0,03,0
+Qipao halter yaka düğmeli üst - Açık pembe,1090.0,03,0312224
+Qipao halter yaka düğmeli üst - Beyaz,1090.0,03,0312224
+Qipao halter yaka düğmeli üst - Kahverengi,1090.0,03,0312224
 Volanlı kroşe top - Lacivert,990.0,03,0312224
 Volanlı kroşe top - Beyaz,990.0,03,0312224
 İşlemeli halter top - Siyah,1790.0,03,0312224
@@ -2293,7 +2293,7 @@ Domates kürk tokası - Kırmızı,450.0,03,0312204
 Çizgili eşarp - Koyu mavi,590.0,03,0313110
 Boncuklu fular - Siyah,1090.0,03,0313110
 Kare pilot güneş gözlüğü - Pembe,790.0,03,0
-Düz üst metal güneş gözlüğü - Mavi,790.0,03,0
+Düz üst metal güneş gözlüğü - Mavi,790.0,03,0312224
 DİKDÖRTGEN GÖZLÜK - Siyah,590.0,03,0
 DİKDÖRTGEN MAVİ IŞIK GÖZLÜĞÜ - Siyah,590.0,03,0
 Dantelli çizgili pareo - Mavi,790.0,03,0

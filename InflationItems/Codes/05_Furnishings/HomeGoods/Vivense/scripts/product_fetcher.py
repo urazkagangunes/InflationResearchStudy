@@ -52,6 +52,7 @@ other scrapers in this repository::
 """
 
 import logging
+import math
 import random
 import re
 import time
@@ -87,7 +88,7 @@ def _fetch_page_html(
     session: requests.Session,
     url: str,
     page: int,
-) -> Optional[str]:
+) -> tuple[Optional[str], Optional[str]]:
     """GET a single category page with retries and 403-aware backoff.
 
     Builds the paginated URL ``"{url}?page={page}"`` and dispatches up to
@@ -110,15 +111,17 @@ def _fetch_page_html(
 
     Returns
     -------
-    str or None
+    tuple[str or None, str or None]
         The HTML response body on success, ``""`` for a 404 (retired
         category page).  ``None`` when every retry attempt fails (network
-        error or repeated 403/4xx/5xx).
+        error or repeated 403/4xx/5xx).  The second item is the final URL
+        when the request was redirected, otherwise ``None``.
     """
     target = f"{url}?page={page}&sort={config.SORT_ORDER}"
     for attempt in range(1, config.MAX_RETRIES + 1):
         try:
             resp = session.get(target, timeout=30)
+            moved_to = resp.url if resp.history else None
 
             if resp.status_code == 403:
                 logger.warning(
@@ -132,10 +135,10 @@ def _fetch_page_html(
             if resp.status_code == 404:
                 logger.warning("404 Not Found for %s; treated as empty.",
                                target)
-                return ""
+                return "", moved_to
 
             resp.raise_for_status()
-            return resp.text
+            return resp.text, moved_to
 
         except requests.RequestException as exc:
             if attempt == config.MAX_RETRIES:
@@ -143,7 +146,7 @@ def _fetch_page_html(
                     "All %d attempts failed for %s: %s",
                     config.MAX_RETRIES, target, exc,
                 )
-                return None
+                return None, None
             wait = config.RETRY_BACKOFF * attempt
             logger.warning(
                 "Attempt %d failed (%s). Retrying in %ds...",
@@ -151,19 +154,19 @@ def _fetch_page_html(
             )
             time.sleep(wait)
 
-    return None
+    return None, None
 
 
 def _fetch_page_cards(
     session: requests.Session,
     url: str,
     page: int,
-) -> tuple[BeautifulSoup, list]:
-    html = _fetch_page_html(session, url, page)
+) -> tuple[BeautifulSoup, list, Optional[str]]:
+    html, moved_to = _fetch_page_html(session, url, page)
     if html is None:
         raise RuntimeError(f"page {page} fetch failed")
     soup = BeautifulSoup(html, "lxml")
-    return soup, soup.select("div.product-card.product-content.parent")
+    return soup, soup.select("div.product-card.product-content.parent"), moved_to
 
 
 # ── Price parsing ────────────────────────────────────────────────────────────
@@ -409,6 +412,7 @@ def fetch_products_for_category(
     products: list[dict] = []
     last_page_skus: frozenset[str] = frozenset()
     expected: Optional[int] = None
+    page_size = 0
     bad_cards = 0
 
     page = 1
@@ -417,21 +421,32 @@ def fetch_products_for_category(
     logger.info("[%s] Starting scrape (url=%s)", cat_name, cat_url)
 
     while page <= hard_limit:
-        soup, cards = _fetch_page_cards(session, cat_url, page)
+        soup, cards, moved_to = _fetch_page_cards(session, cat_url, page)
 
         # Past the last page the site redirects to page 1 of the category.
         # Since 2026-10-24 it also serves page 1 for a real page now and then,
         # so while products are still missing the page is asked for again.
+        # On 2026-10-28 these answers were a 302 to the bare category URL
+        # for any IP or session, lasting from minutes to about an hour, while
+        # page 1 still reported the full count; main.py tries such categories
+        # later. The same redirect on page 1 keeps the page id but drops the
+        # sort, and the default order overlaps the sorted pages.
         for attempt in range(1, config.PAGE_MISMATCH_RETRIES + 1):
             page_id = cards[0].get("data-page-id") if cards else None
-            if page_id is None or page_id == str(page):
+            unsorted = moved_to is not None and "sort=" not in moved_to
+            if not unsorted and (page_id is None or page_id == str(page)):
                 break
             if expected is not None and len(products) >= expected:
                 break
-            logger.info("[%s] Page %d came back as page %s; asking again (%d/%d).",
-                        cat_name, page, page_id, attempt, config.PAGE_MISMATCH_RETRIES)
+            # Past the page the site's own count ends on, the redirect is real.
+            if expected and page_size and page > math.ceil(expected / page_size):
+                break
+            logger.info("[%s] Page %d came back as page %s (redirected to %s, "
+                        "site now reports %s); asking again (%d/%d).",
+                        cat_name, page, page_id, moved_to, _site_product_count(soup),
+                        attempt, config.PAGE_MISMATCH_RETRIES)
             time.sleep(config.RETRY_BACKOFF * attempt)
-            soup, cards = _fetch_page_cards(session, cat_url, page)
+            soup, cards, moved_to = _fetch_page_cards(session, cat_url, page)
 
         if not cards:
             logger.info("[%s] No product cards on page %d — end of catalogue.",
@@ -446,6 +461,7 @@ def fetch_products_for_category(
 
         if page == 1:
             expected = _site_product_count(soup)
+            page_size = len(cards)
 
         page_skus: set[str] = set()
         new_count = 0

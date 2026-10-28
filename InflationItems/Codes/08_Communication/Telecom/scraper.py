@@ -49,6 +49,10 @@ class Blocked(Exception):
     pass
 
 
+class Skipped(Exception):
+    """Operator unreachable from this host for a known external reason: logged, not counted as failed."""
+
+
 # ---------------------------------------------------------------- helpers
 
 def tr_lower(s):
@@ -388,7 +392,9 @@ def netgsm(limit):
 
 # ---------------------------------------------------------------- main
 
-OPERATORS = {"turkcell": turkcell, "vodafone": vodafone, "turktelekom": turktelekom, "netgsm": netgsm}
+# netgsm (one page) before turktelekom (~490 slow pages): a TT slowdown that hits the job timeout
+# must not cost NetGSM's CSV as well (2026-10-28)
+OPERATORS = {"turkcell": turkcell, "vodafone": vodafone, "netgsm": netgsm, "turktelekom": turktelekom}
 DIR_NAMES = {"turkcell": "Turkcell", "vodafone": "Vodafone", "turktelekom": "TurkTelekom", "netgsm": "NetGSM"}
 
 
@@ -424,6 +430,9 @@ def run(operators, dir_names, out_root, fields, log_name, doc, sub_category, kin
     for name in (operators if args.operator == "all" else [args.operator]):
         try:
             rows = operators[name](args.limit)
+        except Skipped as e:
+            log.warning("%s SKIPPED: %s", name, e)
+            continue
         except Exception as e:  # one operator failing must not stop the others
             log.error("%s FAILED: %s: %s", name, type(e).__name__, e)
             failed.append(name)

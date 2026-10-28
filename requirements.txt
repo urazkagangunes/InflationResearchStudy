@@ -11,6 +11,8 @@ beautifulsoup4>=4.12.0
 lxml>=5.0.0
 curl_cffi>=0.7.0
 soupsieve>=2.8.3
+pypdf>=5.0                  # 04_Housing: Başkentgaz, ASKİ and İSKİ tariff PDFs
+rapidocr-onnxruntime>=1.4   # 04_Housing: TKİ coal price image OCR
 
 # ── Browser Automation ──────────────────────────────────────────────────────
 selenium>=4.20.0

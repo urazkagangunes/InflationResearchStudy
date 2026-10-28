@@ -21,8 +21,8 @@ def scrape_all():
 
     all_results = {}
 
-    for idx, cat_id in enumerate(category_ids, 1):
-        print(f"[{idx}/{len(category_ids)}] Category {cat_id}...", end=" ", flush=True)
+    for idx, (cat_id, cat_path) in enumerate(category_ids, 1):
+        print(f"[{idx}/{len(category_ids)}] Category {cat_id} ({cat_path})...", end=" ", flush=True)
 
         product_ids = get_product_ids_for_category(cat_id)
         if not product_ids:
@@ -39,7 +39,7 @@ def scrape_all():
                 continue
             row = extract_name_price(product)
             if row and row["name"] and row["name"] not in all_results:
-                all_results[row["name"]] = row["price"]
+                all_results[row["name"]] = (row["price"], cat_path)
                 count += 1
 
         print(f"→ {count} new")
@@ -48,9 +48,10 @@ def scrape_all():
     print(f"\nWriting {len(all_results)} products to {OUTPUT_FILE}...")
     with open(OUTPUT_FILE, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["name", "shown_price"])
-        for name, price in all_results.items():
-            writer.writerow([name, f"{price:.2f}"])
+        # category carries the gender (Kadın / Erkek) for coicop_group03
+        writer.writerow(["name", "shown_price", "category"])
+        for name, (price, cat_path) in all_results.items():
+            writer.writerow([name, f"{price:.2f}", cat_path])
 
     print(f"Done! {len(all_results)} unique products saved.")
 

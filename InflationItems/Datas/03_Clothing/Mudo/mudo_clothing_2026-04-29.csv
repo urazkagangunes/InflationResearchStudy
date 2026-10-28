@@ -46,7 +46,7 @@ Kadın Sarı Dikiş Detaylı Kısa Kollu Bluz,1199,03,0312222
 Kadın Pembe Uzun Kollu Keten Gömlek,2599,03,0312222
 Kadın Siyah Dikiş Detaylı Straight Fit Keten Pantolon,4599,03,0312216
 Kadın Kırık Beyaz Fitted U Yaka T-Shirt,759.99,03,0312224
-Kadın Mürdüm Fitted V Yaka Triko Yelek,1599,03,0312219
+Kadın Mürdüm Fitted V Yaka Triko Yelek,1599,03,0
 Kadın Su Yeşili Kare Yaka Düz Kesim Keten Uzun Elbise,2999,03,0312213
 Kadın Bordo Kolsuz Kloş Midi Elbise,2999,03,0312213
 Kadın Lacivert Oversize Kısa Kollu Cepli Midi Elbise,1799,03,0312213
@@ -70,7 +70,7 @@ Kadın Ekru Fitted Çizgili Kısa Kollu Triko Kazak,1599,03,0312219
 Kadın Pembe Çizgili Fiyonk Detaylı Uzun Kollu Gömlek,1999,03,0312222
 Kadın Sarı Fitted Kolsuz Bisiklet Yaka Bluz,799.99,03,0312222
 Kadın Bej Yırtmaçlı Midi Etek,2999,03,0312215
-Kadın Ekru Fitted V Yaka Triko Yelek,1599,03,0312219
+Kadın Ekru Fitted V Yaka Triko Yelek,1599,03,0
 Kadın Kırık Beyaz Düğme Detaylı Örme Yelek,1399,03,0
 Kadın Kırık Beyaz Baskılı Loose Fit Bisiklet Yaka T-Shirt,759.99,03,0312224
 Kadın Mürdüm Çizgili Düğme Detaylı Mini Elbise,3599,03,0312213
@@ -795,7 +795,7 @@ BİSİKLET YAKA LOOSE FIT T-SHIRT,459.99,03,0
 V YAKA KISA KOLLU FİTİLLİ T-SHIRT,459.99,03,0
 Kadın İndigo Pile Detaylı Wide Leg Jean Pantolon,1699,03,0312216
 Kadın Lacivert Floral Baskılı Mini Kloş Elbise,1899,03,0312213
-Kadın Koyu İndigo Crop Jean Yelek,1599,03,0312216
+Kadın Koyu İndigo Crop Jean Yelek,1599,03,0
 Kadın Lacivert Çizgili V Yaka Oversize Bluz,1259,03,0312222
 Kadın Mavi Ekoseli Kısa Kollu Crop Ceket,1599,03,0312214
 Kadın Beyaz Cep Detaylı Cropped Flare Fit Pantolon,1699,03,0312216
@@ -1999,8 +1999,8 @@ REGULAR FIT ÇİZGİLİ KETEN KARIŞIMLI UZUN KOLLU GÖMLEK,1399,03,0
 REGULAR FIT ÇİZGİLİ KETEN KARIŞIMLI UZUN KOLLU GÖMLEK,1399,03,0
 FERMUARLI POLO YAKA T-SHIRT,899.99,03,0
 ÇİZGİLİ BİSİKLET YAKA T-SHIRT,499.99,03,0
-SLIM FIT PANTOLON,899.99,03,0
-SLIM FIT PANTOLON,899.99,03,0
+SLIM FIT PANTOLON,899.99,03,0312110
+SLIM FIT PANTOLON,899.99,03,0312110
 STRAIGHT FIT BELİ LASTİKLİ PANTOLON,1399,03,0
 PAMUK KARIŞIMLI SLIM FIT PANTOLON,1399,03,0
 TEKSTÜRLÜ SLIM FIT PANTOLON,1399,03,0
@@ -2033,11 +2033,11 @@ KAPÜŞONLU FERMUARLI CEKET,1599,03,0
 Erkek Gri Mavi Nakışlı Polo Yaka T-Shirt,699.99,03,0312117
 Erkek İndigo Çizgili Hakim Yaka Uzun Kollu Gömlek,1399,03,0312115
 Erkek Lacivert Loose Fit Kapüşonlu Örme Sweatshirt,659.99,03,0312116
-SLIM FIT PANTOLON,1299,03,0
+SLIM FIT PANTOLON,1299,03,0312110
 Erkek Yeşil Nakışlı Polo Yaka T-Shirt,699.99,03,0312117
 Erkek Yeşil Relax Fit Dikiş Detaylı Bisiklet Yaka T-Shirt,599.99,03,0312117
 REGULAR FIT UZUN KOLLU GÖMLEK,1199,03,0
-SLIM FIT PANTOLON,1299,03,0
+SLIM FIT PANTOLON,1299,03,0312110
 Erkek Hardal Comfort Fit Çizgili Uzun Kollu Gömlek,1099,03,0312115
 HENLEY YAKA KISA KOLLU T-SHIRT,599.99,03,0
 REGULAR FIT DOKULU ÇİZGİLİ UZUN KOLLU GÖMLEK,999.99,03,0
@@ -2100,8 +2100,8 @@ BASKILI RESORT YAKA KISA KOLLU GÖMLEK,999.99,03,0
 BASKILI RESORT YAKA KISA KOLLU GÖMLEK,999.99,03,0
 ÇİZGİLİ BİSİKLET YAKA T-SHIRT,699.99,03,0
 ÇİZGİLİ RESORT YAKA KISA KOLLU GÖMLEK,1099,03,0
-SLIM FIT PANTOLON,1299,03,0
-SLIM FIT PANTOLON,1299,03,0
+SLIM FIT PANTOLON,1299,03,0312110
+SLIM FIT PANTOLON,1299,03,0312110
 PAMUKLU SLIM FIT PANTOLON,1299,03,0
 REGULAR FIT DOKULU ÇİZGİLİ GÖMLEK,1099,03,0
 KARGO PANTOLON,1899,03,0
@@ -2220,7 +2220,7 @@ STRAIGHT FIT CHINO ŞORT,1699,03,0
 HAKİM YAKA REGULAR FIT KETEN GÖMLEK,1699,03,0
 ÇİZGİLİ KISA KOLLU GÖMLEK,1099,03,0
 REGULAR FIT KETEN GÖMLEK,1259,03,0
-SLIM FIT PANTOLON,1199,03,0
+SLIM FIT PANTOLON,1199,03,0312110
 Erkek Ekru Regular Fit Çizgili Uzun Kollu Gömlek,1299,03,0312115
 Erkek Ekru Çizgili Regular Fit Uzun Kollu Gömlek,1099,03,0312115
 Erkek Ekru Regular Fit Çizgili Uzun Kollu Gömlek,1099,03,0312115
