@@ -95,14 +95,16 @@ Every file is UTF-8 encoded (with BOM `utf-8-sig` where applicable) and must con
 
 ---
 
-## 🏷 COICOP Basket Codes
+## 🏷 COICOP Basket Codes & Standard 4 Columns
 
-Every data file carries two extra columns at the end, filled by `standardize_group03.py`:
+Every Category 03 data file is standardized to strictly 4 columns by `standardize_group03.py`:
 
-| Column | Value |
+| Column | Description |
 | :--- | :--- |
-| `category_number` | `03` |
-| `sub_category_number` | 7-digit TÜİK 2026 basket code with its leading zero (e.g. `0312152` boys' trousers), or `0` when the basket has no item for the product (shorts, girls' dresses, bags, ...) |
+| `product_name` | Cleaned product title / name |
+| `price` | Product selling price (e.g. `1499.99` or `"1.599,99 TL"`) |
+| `category_number` | `03` (Clothing & Footwear) |
+| `sub_category_number` | 7-digit TÜİK 2026 basket code with leading zero (e.g. `0312152` boys' trousers), or `0` when the basket has no item for the product |
 
 `coicop_group03.py` decides the code in two steps: who the product is for (baby, girls, boys, women, men) and what it is (trousers, sweatshirt, socks, ...). It reads the product name first and the store's own category columns (`Category`, `kategori`, `product_type`, ...) second, so `Pierre Cardin 6-9 Yaş Pantolon` listed under `Erkek Çocuk Pantolon` becomes `0312152`. When a name has more than one garment word, the last one decides (`Triko Bluz` is a blouse, `Kapüşonlu Hırka` a cardigan, `Oxford Gömlek` a shirt). Babies are under 2 years (`6-18 Ay`), as in the basket.
 
@@ -236,7 +238,11 @@ A centralized runner script is located in the `runs/` directory:
 
 ### 10. H&M
 - **Directory:** `InflationItems/Codes/03_Clothing/H&M/`
-- **Status:** Placeholder pending integration.
+- **Main Script:** `hm_scraper.py`
+- **Method:** Direct JSON Search API (`https://api.hm.com/search-services/v1/tr_tr/listing/resultpage`) using `curl_cffi` (`impersonate="chrome"`).
+- **Target Categories:** 26 clothing, footwear, and accessory categories across Baby (`Bebek`), Girls (`Kız Çocuk` 2-8Y & 9-14Y), Boys (`Erkek Çocuk` 2-8Y & 9-14Y), Women (`Kadın`), and Men (`Erkek`).
+- **Workflow:** Queries H&M's search-services REST endpoint (`page-size=72`), extracts product titles, article IDs, active and regular prices, colors, and category codes (`mainCatCode`), deduplicates across categories in segment-priority order, and assigns TÜİK 2026 COICOP basket codes (`category_number`, `sub_category_number`).
+- **Output:** `InflationItems/Datas/03_Clothing/H&M/hm_<YYYY-MM-DD>.csv`
 
 ### 11. Koton
 - **Directory:** `InflationItems/Codes/03_Clothing/Koton/`
@@ -252,8 +258,9 @@ A centralized runner script is located in the `runs/` directory:
 ### 12. LC Waikiki
 - **Directory:** `InflationItems/Codes/03_Clothing/LCWaikiki/`
 - **Main Script:** `lcwaikiki_scraper.py`
-- **Method:** Internal REST API with JSON response parsing.
-- **Workflow:** Queries category search endpoints, iterates page tokens/cursors, extracts titles, model codes, and prices, exporting to CSV.
+- **Method:** Internal REST API with JSON response parsing (`curl_cffi` impersonating Chrome).
+- **Target Categories:** 5 core demographic categories (`kadin`, `erkek`, `kiz-cocuk`, `erkek-cocuk`, `bebek`), 4,000 unique products each (~20,000 total).
+- **Workflow:** Queries the internal catalog JSON endpoint (`/tr/ajax/ProductList/ProductListPageData`), extracts brand, title, regular & cart discount prices, and full breadcrumb category taxonomy, exporting clean records with COICOP codes.
 - **Output:** `InflationItems/Datas/03_Clothing/LCWaikiki/LCWaikiki_<YYYY-MM-DD>.csv`
 
 ### 13. Loft

@@ -36,7 +36,7 @@ BASE_URL = "https://www.avva.com.tr"
 
 # 1. Configuration & paths
 CATEGORIES = [
-    "https://www.avva.com.tr/erkek-ev-ve-ic-giyim",
+    "https://www.avva.com.tr/erkek-ic-giyim",
     "https://www.avva.com.tr/erkek-canta-valiz",
     "https://www.avva.com.tr/erkek-saat",
     "https://www.avva.com.tr/erkek-aksesuar",
@@ -47,7 +47,6 @@ CATEGORIES = [
     "https://www.avva.com.tr/takim-elbise",
     "https://www.avva.com.tr/erkek-esofman-takimi",
     "https://www.avva.com.tr/erkek-kazak",
-    "https://www.avva.com.tr/polar",
     "https://www.avva.com.tr/erkek-sweatshirt",
     "https://www.avva.com.tr/erkek-pantolon",
     "https://www.avva.com.tr/erkek-triko-t-shirt",

@@ -45,12 +45,13 @@ SEGMENT_RULES = [
     # "boy" alone is Turkish for length ("uzun boy", "crop boy"), only the plural is a segment
     ("boys", re.compile(r"\b(erkek cocuk|boys|genc erkek)\b")),
     ("kids", re.compile(r"\b(cocuk|kids?|junior|\d+ \d+ yas|\d+ yas)\b")),
-    ("women", re.compile(r"\b(kadin|bayan|women|woman|ladies)\b")),
+    # Maternity wear ("Hamile Pijama Takımı") is women's wear
+    ("women", re.compile(r"\b(kadin|bayan|women|woman|ladies|hamile)\b")),
     ("men", re.compile(r"\b(erkek|men|man)\b")),
 ]
 
 # 0312401: Okul forması (wins wherever it appears: "Okul Polo Tişört")
-SCHOOL = re.compile(r"\bokul (formas|uniforma|pantolon|etek|eteg|gomle|tisort|polo|yelek|sweat|esofman|elbise|jile|hirka|kaza[kg])\w*")
+SCHOOL = re.compile(r"\bokul (formas|uniforma|pantolon|etek|eteg|gomle|tisort|polo|yele[kg]|sweat|esofman|elbise|jile|hirka|kaza[kg])\w*")
 # Gift sets ("Cüzdan Fular Set", "Hediye Kutulu 3'lü Boxer Parfüm Cüzdan Set") have no single basket item
 GIFT_SET = re.compile(r"\b(hediye kutu\w*|cuzdan\w*|kartlik|parfum\w*)")
 # Sets ("Tişört Pantolon 2'li Takım", "Kot ceket ve pantolon takımı") count only as packs of one garment
@@ -73,10 +74,10 @@ GARMENT_RULES = [
     ("boots", re.compile(r"\b(bot|botu|botlar\w*|cizme\w*|postal)\b")),
     ("sneakers", re.compile(r"\b(sneaker\w*|spor ayakkabi\w*|kosu ayakkabi\w*|tenis ayakkabi\w*)\b")),
     ("slippers", re.compile(r"\b(terlik\w*|panduf\w*|ev ayakkabi\w*)\b")),
-    ("shoes", re.compile(r"\b(loafer|babet|oxford|derby|mokasen|stiletto|topuklu|sandalet\w*|espadril|patik)\b")),
+    ("shoes", re.compile(r"\b(loafer|babet|oxford|derby|mokasen|makosen|stiletto|topuklu|sandalet\w*|espadril|patik)\b")),
     # Kemer, şal / eşarp (bare nouns: "kemerli elbise" and "fularlı triko" are not belts or scarves)
     ("belt", re.compile(r"\b(kemer|kemeri|kemerler\w*)\b")),
-    ("scarf", re.compile(r"\b(sal|sali|esarp|esarbi|esarplar\w*|fular|fulari|atki|atkisi|bandana|gavros)\b")),
+    ("scarf", re.compile(r"\b(sal|sali|esarp|esarbi|esarplar\w*|fular|fulari|atki|atkisi|kaskol\w*|bandana|gavros)\b")),
     # İç giyim ve pijama (before trousers: "pijama altı")
     ("pyjamas", re.compile(r"\b(pijama (alt|ust|pantolon|sort|takim)\w*|pijama\w*|gecelik\w*|sabahlik\w*)\b")),
     ("baby_underwear", re.compile(r"\b(badi|body|zibin\w*)\b")),
@@ -88,6 +89,9 @@ GARMENT_RULES = [
     (None, re.compile(r"\besofman (takim|alt ust)\w*")),
     # Şort, kapri, bermuda, mayo: no basket item
     (None, re.compile(r"\b(sort|sortu|sortlar\w*|shorts?|bermuda|kapri|mayo\w*|bikini)\b")),
+    # Yelek: no basket item, also as "Şişme Yelek" or "Triko Yelek" ("yelekli takım" is not a vest;
+    # "okul yeleği" is caught by SCHOOL first)
+    (None, re.compile(r"\b(yelek|yelegi|yelekler\w*)\b")),
     # Takım elbise (before dress), elbise (before skirt: "etekli elbise")
     ("suit", re.compile(r"\b(?<!esofman )takim elbise\w*")),
     ("dress", re.compile(r"\b(elbise\w*|dress|dresses|jile)\b")),
@@ -95,13 +99,14 @@ GARMENT_RULES = [
     # Tulum / salopet (baby overall; adult jumpsuits have no basket item)
     ("overall", re.compile(r"\b(tulum mont\w*|tulum|tulumu|salopet\w*|slopet)\b")),
     # Dış giyim
-    ("overcoat", re.compile(r"\b(palto\w*|kaban\w*|pardesu\w*|trenckot\w*|trench|kurk|kurku|coats?)\b")),
+    # "Pardösü" folds to "pardosu", "pardesü" to "pardesu"
+    ("overcoat", re.compile(r"\b(palto\w*|kaban\w*|manto\w*|pardesu\w*|pardosu\w*|trenckot\w*|trench|kurk|kurku|coats?)\b")),
     # "Bomber ceket" is tried first, so the match ends on "ceket" and wins the tie with blazer
     ("jacket", re.compile(r"\b(deri|kot|denim|jean|suni deri|polar|trucker|kolej|gomlek|bomber|sisme|puffer|kapitone|softshell) ceket\w*"
                           r"|\b(mont|montu|montlar\w*|sisme|puffer|parka\w*|yagmurluk\w*|bomber|anorak|ruzgarlik)\b")),
     ("blazer", re.compile(r"\b(blazer\w*|ceket\w*|jackets?)\b")),
     # Üst giyim
-    ("sweatshirt", re.compile(r"\b(sweat\w*|hoodie)\b")),
+    ("sweatshirt", re.compile(r"\b(sweat\w*|hoodie|esofman ust\w*)\b")),
     ("cardigan", re.compile(r"\b(hirka\w*|cardigans?|bolero)\b")),
     ("sweater", re.compile(r"\b(kaza[kg]\w*|suveter\w*|sueter\w*|sweaters?)\b")),
     ("tshirt", re.compile(r"\b(t shirts?|tshirts?|tisort\w*)\b")),
@@ -124,6 +129,11 @@ WEAK_GARMENT_RULES = [
     ("dress", re.compile(r"\babiye\b")),
     ("trousers", re.compile(r"\b(jean|jeans|kot|denim|jogger|kargo)\b")),
 ]
+
+# A bare "üst" is a top ("Basic halter üst"), but only when neither the name nor the store category
+# names a garment: "Kapüşonlu Üst" is a sweatshirt, "Askılı Dantel Üst" under lingerie is underwear,
+# "Alt Üst Takım" is a set
+TOP = re.compile(r"\b(?<!alt )(ust|ustu)\b")
 
 # Basket items of group 03 by (segment, garment)
 BASKET_CODES = {
@@ -263,6 +273,8 @@ def classify_clothing_product(product_name: str, category: str = "", store: str 
         garment, matched = _garment(name)
     if not matched:
         garment, matched = _garment(context)
+    if not matched and TOP.search(name) and not SET.search(name):
+        garment, matched = "tshirt", True
 
     if garment == "school" and segment not in ("women", "men"):
         # "Okul pantolonu" is children's wear even when the name does not say so

@@ -9,7 +9,15 @@ from pathlib import Path
 
 # Add current dir to import coicop_group13
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from coicop_group13 import classify_cosmetics_product
+import re
+
+from coicop_group13 import classify_cosmetics_product, normalize_text
+
+# KolayRandevu services: grooming (1313202, personal care services for women), women's hairdresser
+# (1313102); everything else (haircut, beard and groom shaves, children's cuts) is the barber (1313101).
+# "Kaş ve Bıyık Alma" is a men's service.
+KOLAYRANDEVU_GROOMING = re.compile(r"\b(agda|manikur|pedikur|kas alma|cilt bakimi|kirpik|tirnak)\b")
+KOLAYRANDEVU_WOMEN = re.compile(r"\b(kadin|bayan|fon|fonu|ombre|boyama|rofle|keratin|topuz)\b")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATAS_DIR = PROJECT_ROOT / "InflationItems" / "Datas" / "13_Personal_Care"
@@ -66,8 +74,13 @@ def process_csv_file(csv_path: Path) -> bool:
         if is_cosmetics:
             cat_no, sub_no = classify_cosmetics_product(pname)
         elif store_name == "KolayRandevu":
-            lower_name = pname.lower()
-            if any(k in lower_name for k in ["kadin", "bayan", "agda", "manikur", "pedikur", "fon"]):
+            # Names are "<Salon> - <Service>"; normalize so "Ağda", "Manikür", "Fön" match
+            service = normalize_text(pname.rsplit(" - ", 1)[-1])
+            if re.search(r"\b(barber|berber)", normalize_text(pname)):
+                cat_no, sub_no = "13", "1313101"
+            elif KOLAYRANDEVU_GROOMING.search(service):
+                cat_no, sub_no = "13", "1313202"
+            elif KOLAYRANDEVU_WOMEN.search(service):
                 cat_no, sub_no = "13", "1313102"
             else:
                 cat_no, sub_no = "13", "1313101"

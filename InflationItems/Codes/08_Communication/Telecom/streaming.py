@@ -6,17 +6,16 @@ One public page per service, plain HTTP (recon 2026-10-09, docs/site-analysis/te
   disney      disneyplus.com/tr-tr plan cards (monthly + yearly)
   hbomax      hbomax.com/tr/tr plan cards
   prime       amazon.com.tr/prime ("Prime sadece 69,90₺/ay", includes Prime Video)
-  appletv     tv.apple.com/tr?l=tr FAQ ("Aylık abonelik sadece ₺49,99/ay"); apple.com/tr/apple-tv-plus/ is gone
+  appletv     tv.apple.com/tr?l=tr FAQ ("Abonelikler ₺49,99 başlangıç fiyatıyla"; iCloud+ bundle since 2026-10-20); apple.com/tr/apple-tv-plus/ is gone
   youtube     youtube.com/premium ytInitialData optionItemRenderer entries
   spotify     spotify.com/tr-tr/premium plan texts
   mubi        api.mubi.com/v4/subscription_plans with Client-Country: TR (the page's plans follow the IP)
   tvplus      tvplus.com.tr/paketler RSC payload (stickyBarData + Turkcell x HBO Max packages)
   tivibu      tivibu.com.tr/paketler .item-container / .priceSelect cards
-  tod         todtv.com.tr/satinal .package-card cards
   gain        destek.gain.tv/sss.html FAQ ("Aylık abonelik 149 TL, yıllık abonelik ise 1.490 TL")
   tabii       tabii.com/tr rendered plan cards via one headless Chrome visit (price is filled client-side)
-Not collected: Exxen and Hepsiburada Premium (price only after sign-up / login), Paramount+ (not sold
-in Türkiye).
+Not collected: TOD (todtv.com.tr gives the server IP a CloudFront 403; removed 2026-10-28), Exxen and
+Hepsiburada Premium (price only after sign-up / login), Paramount+ (not sold in Türkiye).
 
 Output: InflationItems/Datas/08_Communication/<Service>/<service>_YYYY-MM-DD.csv
 Usage:  python streaming.py [--operator netflix|...|all] [--limit N]
@@ -79,7 +78,8 @@ def netflix(limit):
 def disney(limit):
     url = "https://www.disneyplus.com/tr-tr"
     t = text_of(page(url, url))
-    names = re.findall(r"DISNEY\+ (REKLAMLI|REKLAMSIZ)", t)[:2]
+    # plan names switched from "DISNEY+ REKLAMLI" to "Disney+ Reklamlı" on 2026-10-27 -> match either case
+    names = [n.upper() for n in re.findall(r"(?i)DISNEY\+ (REKLAML[Iı]|REKLAMS[Iı]Z)", t)][:2]
     monthly = re.findall(r"([\d.,]+) TL / ay", t)[:2]
     yearly = re.findall(r"([\d.,]+) TL / yıl", t)[:2]
     label = {"REKLAMLI": "Reklamlı", "REKLAMSIZ": "Reklamsız"}
@@ -108,10 +108,13 @@ def prime(limit):
 
 
 def appletv(limit):
-    # apple.com/tr/apple-tv-plus/ redirects to /tr/home/ since 2026-10; the price is in the tv.apple.com FAQ
+    # apple.com/tr/apple-tv-plus/ redirects to /tr/home/ since 2026-10; the price is in the tv.apple.com FAQ.
+    # Since 2026-10-20 Apple TV is not sold separately in TR, only inside iCloud+: the FAQ gives the
+    # cheapest iCloud+ plan ("Abonelikler ₺49,99 başlangıç fiyatıyla sunulur"). Same row id kept for continuity.
     url = "https://tv.apple.com/tr?l=tr"  # without l=tr the storefront answers in English
     t = text_of(page("https://tv.apple.com/tr", url))
-    m = re.search(r"Aylık abonelik sadece ₺([\d.,]+)/ay", t)
+    m = (re.search(r"Aylık abonelik sadece ₺([\d.,]+)/ay", t)
+         or re.search(r"Abonelikler ₺([\d.,]+) başlangıç fiyatıyla", t))
     return need([srow("appletv", "Apple TV+ aylık", m.group(1), "1_ay", url)] if m else [], "appletv")
 
 
@@ -211,34 +214,6 @@ def tivibu(limit):
     return need(rows, "tivibu")
 
 
-def tod(limit):
-    url = "https://www.todtv.com.tr/satinal"
-    # the homepage redirects to a small "/mac-basliyor/" splash on match days -> open the shop page directly
-    soup = BeautifulSoup(page(url, url), "html.parser")
-    rows, seen = [], set()
-    for card in soup.select(".package-card[data-item-name]"):
-        name = card["data-item-name"]
-        for pr in card.select(".subscribe-accordion-collapse-pricing"):
-            price = pr.select_one(".subscribe-accordion-collapse-price")
-            inst = (pr.select_one(".subscribe-accordion-collapse-installment") or pr).get_text(" ", strip=True)
-            if not price:
-                continue
-            # "/Ayda 12 TAKSİTLE" = yearly/seasonal plan paid in instalments, "/Aylık" = cancel-anytime monthly
-            kind = f"taksitli ({tr_lower(inst)})" if inst else "aylık"
-            key = (name, kind)
-            if key in seen:
-                continue
-            seen.add(key)
-            price_text = price.get_text(strip=True)
-            later = re.search(r"Sonraki Aylar\s*([\d.,]+)\s*₺", card.get_text(" ", strip=True))
-            if not inst and later:  # "İlk Ay 9₺ Sonraki Aylar 129₺": record the regular monthly price
-                kind, price_text = f"aylık (ilk ay {price_text})", later.group(1)
-            rows.append(srow("tod", f"TOD {name} {kind}", price_text, "1_ay", url,
-                             group=card.get("data-item-category", ""),
-                             pid=f"{card.get('data-item-id')}-{'taksit' if inst else 'aylik'}"))
-    return need(rows, "tod")
-
-
 def gain(limit):
     url = "https://destek.gain.tv/sss.html"
     t = text_of(page("https://destek.gain.tv/", url, min_len=1000))
@@ -263,10 +238,10 @@ def tabii(limit):
 
 SERVICES = {"netflix": netflix, "disney": disney, "hbomax": hbomax, "prime": prime, "appletv": appletv,
             "youtube": youtube, "spotify": spotify, "mubi": mubi, "tvplus": tvplus, "tivibu": tivibu,
-            "tod": tod, "gain": gain, "tabii": tabii}
+            "gain": gain, "tabii": tabii}
 DIR_NAMES = {"netflix": "Netflix", "disney": "DisneyPlus", "hbomax": "HBOMax", "prime": "AmazonPrime",
              "appletv": "AppleTVPlus", "youtube": "YouTubePremium", "spotify": "Spotify", "mubi": "MUBI",
-             "tvplus": "TVPlus", "tivibu": "Tivibu", "tod": "TOD", "gain": "GAIN", "tabii": "Tabii"}
+             "tvplus": "TVPlus", "tivibu": "Tivibu", "gain": "GAIN", "tabii": "Tabii"}
 
 if __name__ == "__main__":
     run(SERVICES, DIR_NAMES, OUT_ROOT, FIELDS, "telecom_streaming", __doc__, tuik08.DIGITAL_CONTENT)

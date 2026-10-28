@@ -62,7 +62,7 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
                 "id":                  "1010593678",
                 "product_category_id": "1010193216",
                 "name":                "Pantolon",
-                "parent_name":         "Giyim",
+                "parent_name":         "KADıN > YENI KOLEKSIYON",
             },
             ...
         ]
@@ -103,8 +103,10 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
             cat_name = item.get("name", "")
             sub = item.get("subcategories") or item.get("subCategories") or []
             if sub:
-                # Non-leaf node — recurse into subcategories
-                walk(sub, parent_name=cat_name)
+                # Non-leaf node — recurse into subcategories. The full path is
+                # kept because only the root ("KADıN", "ERKEK") says who the
+                # product is for, which coicop_group03 needs.
+                walk(sub, parent_name=f"{parent_name} > {cat_name}" if parent_name else cat_name)
             else:
                 # Leaf node — this category has products
                 cid = item.get("id") or item.get("categoryId")

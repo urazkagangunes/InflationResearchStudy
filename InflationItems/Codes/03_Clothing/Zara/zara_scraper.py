@@ -13,7 +13,7 @@ entries of type "Product" with `name` and `price` (in kuruş, e.g. 359000 ->
 
 Output:
     InflationItems/Datas/03_Clothing/Zara/zara_<YYYY-MM-DD>.csv
-    columns: Category, Product Name, Price
+    columns: Category ("Kadın > JACKET"), Product Name, Price
 """
 
 import os
@@ -44,7 +44,6 @@ WOMEN_URLS = [
     "https://www.zara.com/tr/tr/kadin-etekler-l1299.html?v1=2420454",
     "https://www.zara.com/tr/tr/kadin-body-l1057.html?v1=2420490",
     "https://www.zara.com/tr/tr/kadin-pantolonlar-shortlar-l1355.html?v1=2420480",
-    "https://www.zara.com/tr/tr/kadin-deri-l1174.html?v1=2418883",
     "https://www.zara.com/tr/tr/kadin-esh-desenli-takimlar-l1061.html?v1=2420285",
     "https://www.zara.com/tr/tr/kadin-sweatshirtler-l1320.html?v1=2467841",
     "https://www.zara.com/tr/tr/kadin-ic-camasiri-l4021.html?v1=2419807",
@@ -268,13 +267,17 @@ def main():
     filename = os.path.join(save_dir, f"zara_{today_date}.csv")
 
     all_rows = []
-    for url in MEN_URLS + WOMEN_URLS:
+    # The section is written in front of the category ("Erkek > JACKET"), since the
+    # product names do not say who they are for and coicop_group03 needs it
+    for section, url in [("Erkek", u) for u in MEN_URLS] + [("Kadın", u) for u in WOMEN_URLS]:
         category = slug_to_category(url)
-        print(f"Loading {category}: {url}")
+        print(f"Loading {section} {category}: {url}")
         data = fetch_products_json(url)
         rows = extract_products_from_json(data, category) if data else []
+        for row in rows:
+            row["Category"] = f"{section} > {row['Category']}"
         rows = limit_rows(dedupe_rows(rows), MAX_ITEMS_PER_CATEGORY)
-        print(f"{category} -> {len(rows)} products")
+        print(f"{section} {category} -> {len(rows)} products")
         all_rows.extend(rows)
         time.sleep(REQUEST_DELAY_SEC)
 
