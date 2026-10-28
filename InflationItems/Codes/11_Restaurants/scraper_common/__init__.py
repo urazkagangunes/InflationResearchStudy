@@ -1,1 +1,1 @@
-"""Utilities shared by the restaurant and accommodation scrapers."""
+"""Shared utilities for the provider scrapers under Codes/."""

@@ -1,4 +1,8 @@
-"""Result rows, per-category outcomes, run dates and validated CSV export."""
+"""Result rows, provider outcomes, run dates and validated CSV export.
+
+Every result CSV has exactly the README's four columns. ``category_number``
+is always 11; ``sub_category_number`` is set per row, for the item priced.
+"""
 from __future__ import annotations
 
 import csv
@@ -10,9 +14,8 @@ from pathlib import Path
 import tempfile
 from zoneinfo import ZoneInfo
 
-from .hierarchy import Category, safe_name
-
 FIELDNAMES = ("product_name", "price", "category_number", "sub_category_number")
+CATEGORY_NUMBER = "11"
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 _CENTS = Decimal("0.01")
 
@@ -23,20 +26,15 @@ SUCCESS, EMPTY, FAILED = "success", "empty", "failed"
 class ResultRow:
     product_name: str
     price: Decimal
-    category_number: str
     sub_category_number: str
-
-    @classmethod
-    def for_category(cls, category: Category, product_name: str, price: Decimal) -> "ResultRow":
-        """Category fields always come from CPI_category_11.csv, never from the source."""
-        return cls(product_name, price, category.category_number, category.code)
+    category_number: str = CATEGORY_NUMBER
 
 
 @dataclass
-class CategoryOutcome:
-    """What one scraper reports for one terminal category.
+class Outcome:
+    """What one provider scraper reports for one run.
 
-    ``success`` needs at least one row, ``empty`` means the sources were read
+    ``success`` needs at least one row, ``empty`` means the source was read
     completely and nothing matched, ``failed`` means the result is unknown.
     """
     status: str
@@ -44,8 +42,12 @@ class CategoryOutcome:
     message: str = ""
 
     @classmethod
-    def failed(cls, message: str) -> "CategoryOutcome":
+    def failed(cls, message: str) -> "Outcome":
         return cls(FAILED, [], message)
+
+    @classmethod
+    def from_rows(cls, rows: list[ResultRow], message: str, empty_message: str) -> "Outcome":
+        return cls(SUCCESS, rows, message) if rows else cls(EMPTY, [], empty_message)
 
 
 def capture_run_date(now: datetime | None = None) -> date:
@@ -56,16 +58,12 @@ def capture_run_date(now: datetime | None = None) -> date:
     return moment.astimezone(ISTANBUL).date()
 
 
-def result_path(category: Category, data_root: Path, run_date: date) -> Path:
-    return category.folder(data_root) / f"{safe_name(category.short_name)}-{run_date:%y-%m-%d}.csv"
-
-
 def format_price(price: Decimal) -> str:
     return format(price.quantize(_CENTS, rounding=ROUND_HALF_UP), ".2f")
 
 
-def validate_rows(rows: list[ResultRow], category: Category) -> list[str]:
-    """Return problems that make the rows unfit for this category's CSV."""
+def validate_rows(rows: list[ResultRow], allowed_codes: set[str]) -> list[str]:
+    """Return problems that make the rows unfit for the provider's CSV."""
     problems = []
     for index, row in enumerate(rows, 1):
         if not isinstance(row, ResultRow):
@@ -79,11 +77,13 @@ def validate_rows(rows: list[ResultRow], category: Category) -> list[str]:
                 problems.append(f"row {index}: price must be a positive decimal, got {row.price!r}")
         except InvalidOperation:
             problems.append(f"row {index}: unusable price {row.price!r}")
-        if row.category_number != category.category_number:
-            problems.append(f"row {index}: category_number {row.category_number!r} is not "
-                            f"{category.category_number!r}")
-        if row.sub_category_number != category.code:
-            problems.append(f"row {index}: sub_category_number {row.sub_category_number!r} is not {category.code!r}")
+        if row.category_number != CATEGORY_NUMBER:
+            problems.append(f"row {index}: category_number {row.category_number!r} is not {CATEGORY_NUMBER!r}")
+        if row.sub_category_number not in allowed_codes:
+            problems.append(f"row {index}: sub_category_number {row.sub_category_number!r} is not allowed here")
+    names = [row.product_name for row in rows if isinstance(row, ResultRow)]
+    if len(set(names)) != len(names):
+        problems.append("two rows share a product_name")
     return problems
 
 
@@ -96,8 +96,7 @@ def write_result_csv(path: Path, rows: list[ResultRow]) -> None:
     temporary = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=path.parent,
-                                         prefix="." + path.stem[:40] + ".", suffix=".tmp",
-                                         delete=False) as handle:
+                                         prefix=".result.", suffix=".tmp", delete=False) as handle:
             temporary = handle.name
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerow(FIELDNAMES)

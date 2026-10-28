@@ -1,14 +1,16 @@
-"""Run the whole CPI category 11 collection.
+"""Run every provider scraper under Codes/ and save one CSV per provider under Datas/.
 
-    python Code/run_all.py            # full run (restaurants take about 25 minutes)
-    python Code/run_all.py --quick    # small sample to check that everything works
-    python Code/run_all.py --audit audit.csv   # also list every item and its classification
+    python Codes/run_all.py                      # full run (about 10 minutes)
+    python Codes/run_all.py --quick              # a few Domino's pages, to check that everything works
+    python Codes/run_all.py --only "Domino's" Enuygun   # providers whose path contains one of these
+    python Codes/run_all.py --audit audit.csv    # also list every item read and what happened to it
 
 From Python: ``from run_all import run_all; report = run_all()``.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -17,17 +19,19 @@ import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from accommodation_scraper import AccommodationScraper  # noqa: E402
-from accommodation_scraper.config import AccommodationConfig  # noqa: E402
-from restaurant_scraper.config import RestaurantConfig  # noqa: E402
-from restaurant_scraper.scraper import RestaurantScraper  # noqa: E402
-from scraper_common.hierarchy import CATEGORY_CSV, DATA_ROOT, PROJECT_ROOT, Category, Hierarchy  # noqa: E402
-from scraper_common.output import (EMPTY, FAILED, SUCCESS, CategoryOutcome, capture_run_date,  # noqa: E402
-                                   result_path, validate_rows, write_result_csv)
+from scraper_common.http import PoliteClient  # noqa: E402
+from scraper_common.output import (EMPTY, FAILED, SUCCESS, Outcome, capture_run_date,  # noqa: E402
+                                   validate_rows, write_result_csv)
+from scraper_common.paths import CODES_ROOT, DATAS_ROOT, PROJECT_ROOT, result_filename  # noqa: E402
+from scraper_common.providers import Context, Provider, StoppingClient, discover  # noqa: E402
+
+REQUEST_DELAY = 5.0      # seconds between requests (all hosts share one queue)
+REQUEST_TIMEOUT = 90.0   # hotel searches query many suppliers and can be slow
+AUDIT_FIELDS = ("provider", "section", "item", "price", "code", "result", "published")
 
 
 def console_log(message: str) -> None:
-    """print() that survives consoles without UTF-8 (₺ or emoji in names)."""
+    """print() that survives consoles without UTF-8 (₺ or Turkish letters)."""
     try:
         print(message, flush=True)
     except UnicodeEncodeError:
@@ -37,8 +41,8 @@ def console_log(message: str) -> None:
 
 @dataclass
 class ReportEntry:
-    code: str
-    name: str
+    provider: str
+    kind: str
     status: str
     row_count: int
     message: str
@@ -58,31 +62,36 @@ class RunReport:
         return not self.with_status(FAILED)
 
 
-def _run_scraper(label: str, scraper, targets: list[Category], log) -> dict[str, CategoryOutcome]:
-    log(f"\n=== {label} scraper: {len(targets)} categories ===")
+def _collect(provider: Provider, context: Context) -> tuple[Outcome, set[str]]:
+    """The provider's outcome and the codes its rows may carry."""
+    allowed = provider.allowed_codes()
     try:
-        return scraper.run(targets)
-    except Exception as error:  # one scraper failing must not stop the other
-        log(traceback.format_exc())
-        return {category.code: CategoryOutcome.failed(f"{label} scraper crashed: {type(error).__name__}: {error}")
-                for category in targets}
+        module = provider.load()
+        allowed = provider.allowed_codes(module)
+        outcome = module.collect(context)
+    except Exception as error:  # one provider failing must not stop the others
+        context.log(traceback.format_exc())
+        return Outcome.failed(f"scraper crashed: {type(error).__name__}: {error}"), allowed
+    if not isinstance(outcome, Outcome):
+        return Outcome.failed(f"collect() returned {type(outcome).__name__}, not an Outcome"), allowed
+    return outcome, allowed
 
 
-def _finalise(category: Category, outcome: CategoryOutcome | None, data_root: Path, run_date: date) -> ReportEntry:
+def _finalise(provider: Provider, outcome: Outcome, allowed: set[str], datas_root: Path,
+              run_date: date) -> ReportEntry:
     def entry(status, message, path=None, rows=0):
-        return ReportEntry(category.code, category.name, status, rows, message, path)
+        return ReportEntry(provider.name, provider.kind, status, rows, message, path)
 
-    if outcome is None:
-        return entry(FAILED, "scraper returned no result for this category")
     if outcome.status == FAILED:
         return entry(FAILED, outcome.message or "failed")
     if outcome.status not in (SUCCESS, EMPTY) or (outcome.status == SUCCESS) != bool(outcome.rows):
         return entry(FAILED, f"inconsistent outcome {outcome.status!r} with {len(outcome.rows)} rows")
-    problems = validate_rows(outcome.rows, category)
+    problems = validate_rows(outcome.rows, allowed)
     if problems:
         shown = "; ".join(problems[:3]) + (f"; +{len(problems) - 3} more" if len(problems) > 3 else "")
         return entry(FAILED, f"validation failed, existing file kept: {shown}")
-    path = result_path(category, data_root, run_date)
+    # Only a completed, validated collection replaces a file of the same date.
+    path = provider.data_folder(datas_root) / result_filename(provider.name, run_date)
     try:
         write_result_csv(path, outcome.rows)
     except OSError as error:
@@ -90,40 +99,45 @@ def _finalise(category: Category, outcome: CategoryOutcome | None, data_root: Pa
     return entry(outcome.status, outcome.message, path, len(outcome.rows))
 
 
-def run_all(*, quick: bool = False, data_root: Path = DATA_ROOT, csv_path: Path = CATEGORY_CSV,
-            audit_path: Path | None = None, restaurant_scraper=None, accommodation_scraper=None,
+def _write_audit(path: Path, entries: list[dict], log) -> None:
+    """Every item read and what happened to it. UTF-8 with a BOM so
+    spreadsheet programs show Turkish letters; not a result file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, AUDIT_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(entries)
+    log(f"[audit] {len(entries)} items written to {path}")
+
+
+def run_all(*, quick: bool = False, only: list[str] | None = None, codes_root: Path = CODES_ROOT,
+            datas_root: Path = DATAS_ROOT, audit_path: Path | None = None, client=None,
             now: datetime | None = None, log=console_log) -> RunReport:
-    """Collect every terminal category of CPI class 11 and save one CSV each.
-
-    ``audit_path`` optionally receives a CSV of every collected menu item with
-    its assigned category or exclusion reason (keep it outside Data). Hotels
-    and dormitory fees go to a second file next to it, "<name>-accommodation.csv".
-    """
-    # 1. Category hierarchy (raises if the CSV no longer matches the README mapping).
-    hierarchy = Hierarchy.load(csv_path)
-    # 2. One run date for every file, then the matching output folders.
+    """Run the providers in turn and save each one's CSV; return the report."""
+    # 1. One run date for every file.
     run_date = capture_run_date(now)
-    for category in hierarchy.terminals:
-        category.folder(data_root).mkdir(parents=True, exist_ok=True)
-    log(f"CPI category 11 run {run_date:%y-%m-%d} (Europe/Istanbul): {len(hierarchy.terminals)} categories")
+    providers = discover(codes_root)
+    if only:
+        wanted = [text.casefold() for text in only]
+        # The path, so that a booking site ("Enuygun") selects all its cities.
+        providers = [p for p in providers if any(text in p.relative.as_posix().casefold() for text in wanted)]
+    log(f"Run {run_date:%Y-%m-%d} (Europe/Istanbul): {len(providers)} providers")
 
-    # 3-4. Both scrapers; each returns one outcome per category.
-    restaurant_scraper = restaurant_scraper or RestaurantScraper(
-        RestaurantConfig.quick() if quick else RestaurantConfig(), log=log, audit_path=audit_path)
-    accommodation_scraper = accommodation_scraper or AccommodationScraper(
-        AccommodationConfig.quick() if quick else AccommodationConfig(), run_date=run_date, log=log,
-        audit_path=audit_path and audit_path.with_name(f"{audit_path.stem}-accommodation{audit_path.suffix}"))
-    outcomes = {}
-    outcomes.update(_run_scraper("Restaurant", restaurant_scraper, hierarchy.restaurant_targets, log))
-    outcomes.update(_run_scraper("Accommodation", accommodation_scraper, hierarchy.accommodation_targets, log))
-
-    # 5-6. Validate and save; a failed category keeps any existing file.
+    # 2. Every provider, sharing one polite client; a host that refuses
+    #    access is not asked again in this run.
+    shared = StoppingClient(client or PoliteClient(REQUEST_DELAY, REQUEST_TIMEOUT))
     report = RunReport(run_date)
-    for category in hierarchy.terminals:
-        report.entries.append(_finalise(category, outcomes.get(category.code), data_root, run_date))
+    audit: list[dict] = []
+    for provider in providers:
+        provider.data_folder(datas_root).mkdir(parents=True, exist_ok=True)
+        log(f"\n=== {provider.relative.as_posix()} ===")
+        context = Context(shared, run_date, log=log, quick=quick, provider=provider.name, audit=audit)
+        report.entries.append(_finalise(provider, *_collect(provider, context), datas_root, run_date))
+        entry = report.entries[-1]
+        log(f"{entry.status.upper()}: {entry.message}")
 
-    # 7. Report.
-    log(f"\n=== Results for {run_date:%y-%m-%d} ===")
+    # 3. Report.
+    log(f"\n=== Results for {run_date:%Y-%m-%d} ===")
     for entry in report.entries:
         where = ""
         if entry.path is not None:
@@ -131,21 +145,24 @@ def run_all(*, quick: bool = False, data_root: Path = DATA_ROOT, csv_path: Path 
                 where = f" -> {entry.path.relative_to(PROJECT_ROOT)}"
             except ValueError:
                 where = f" -> {entry.path}"
-        log(f"{entry.status.upper():8} {entry.code}  {entry.name}: {entry.message}{where}")
+        log(f"{entry.status.upper():8} {entry.provider} ({entry.row_count} rows): {entry.message}{where}")
     log(f"{len(report.with_status(SUCCESS))} succeeded, {len(report.with_status(EMPTY))} empty, "
         f"{len(report.with_status(FAILED))} failed")
+    if audit_path is not None:
+        _write_audit(audit_path, audit, log)
     return report
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--quick", action="store_true", help="collect a small sample (about 3 minutes)")
+    parser.add_argument("--quick", action="store_true", help="read only a few Domino's product pages")
+    parser.add_argument("--only", nargs="+", metavar="NAME", help="run only providers whose path contains NAME")
     parser.add_argument("--audit", type=Path, metavar="CSV",
-                        help="also write every collected item and its classification to this CSV")
-    parser.add_argument("--data-root", type=Path, default=DATA_ROOT, metavar="DIR",
-                        help="write results under this folder instead of Data (for test runs)")
+                        help="also write every item read and its classification to this CSV")
+    parser.add_argument("--data-root", type=Path, default=DATAS_ROOT, metavar="DIR",
+                        help="write results under this folder instead of Datas (for test runs)")
     args = parser.parse_args(argv)
-    report = run_all(quick=args.quick, audit_path=args.audit, data_root=args.data_root)
+    report = run_all(quick=args.quick, only=args.only, audit_path=args.audit, datas_root=args.data_root)
     return 0 if report.ok else 1
 
 

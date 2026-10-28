@@ -1,220 +1,193 @@
-# Collection notes – CPI category 11
+# Collection notes
 
-These notes record the collection decisions that the project README leaves open. The data feeds an inflation calculation for Turkey, so every source is a Turkish website and every price is in Turkish lira (TRY).
+These notes record the choices that the project README (`README(3).md`) leaves open. The data feeds an inflation calculation for Turkey, so every source is Turkish, every price is in Turkish lira (TL), and every business is in Türkiye.
+
+The earlier category-based project (one folder per CPI category, Menüm.co and Menulux QR menus, Enuygun's ten-city hotel sample) is kept unchanged in `Archive/` with all its data. It is not run any more.
 
 ## Running
 
 ```powershell
-python Code/run_all.py                    # full run; restaurants take about 25 minutes, accommodation about 2
-python Code/run_all.py --quick            # about 30 menus and 2 hotel cities, to check that everything works
-python Code/run_all.py --audit audit.csv  # also list every collected item and why it was or was not used
-python Code/run_all.py --data-root C:\temp\test_data   # test run that leaves Data untouched
+python Codes/run_all.py                          # full run, about 10 minutes
+python Codes/run_all.py --quick                  # reads only 6 Domino's product pages
+python Codes/run_all.py --only "Domino's" Enuygun   # providers whose path contains one of these
+python Codes/run_all.py --audit audit.csv        # also list every item read and what happened to it
+python Codes/run_all.py --data-root C:\temp\test # test run that leaves Datas untouched
 ```
 
-From Python: `from run_all import run_all; report = run_all()`. The exit code is 0 only when no category failed. While canteens are deferred, the exit code is always 1.
+The exit code is 0 only when no provider failed.
 
-`--audit audit.csv` writes menu items to `audit.csv`, and hotels and dormitory fees to `audit-accommodation.csv` next to it.
+Tests (no network): `python -m unittest discover -s tests -t .` from inside `Codes`.
 
-Tests (no network): `python -m unittest discover -s tests -t .` from inside `Code`.
+## Layout
 
-## Status by category
-
-| Categories | Status |
+| Codes/ | Datas/ |
 | --- | --- |
-| 11 full-service restaurant categories (1111130–1111156) | Collected from Menüm.co and Menulux |
-| Çiğ köfte, Pizza, Hamburger (limited service) | Collected from Menüm.co |
-| Toast, Simit, Tea (canteens) | **Deferred.** Always reported as failed: no source is configured. Classification rules are ready in their `adapter.py` files. |
-| Hotel accommodation fee | Collected from Enuygun's hotel search, 10 cities |
-| Private and public dormitory fee (university) | Collected from fee tables published by 4 foundation and 2 state universities |
+| `Restaurants/<restaurant>/scraper.py` | `Restaurants/<restaurant>/<restaurant>_<yyyy-mm-dd>.csv` |
+| `Accommodations/Hotels/<booking site>/<city>/scraper.py` | `Accommodations/Hotels/<booking site>/<city>/<city>_<yyyy-mm-dd>.csv` |
+| `Accommodations/Dormitories/<dormitory>/scraper.py` | `Accommodations/Dormitories/<dormitory>/<dormitory>_<yyyy-mm-dd>.csv` |
 
-## Sources
+Shared code is in `Codes/scraper_common/`:
+* `classification.py`: codes and item rules
+* `yemeksepeti.py`, `dominos.py`, `hotels.py` with `enuygun.py`, `dormitories.py`: the sources
+* `output.py`: CSV writing and validation
+* `providers.py`: provider discovery
 
-* **Menüm.co** (`menum.co`): a Turkish QR-menu platform. Its public sitemap (`menum.co/sitemap.xml`, about 5,500 menus) is the list of menus to sample from. Each menu page embeds its products as JSON, which is read without executing JavaScript.
-* **Menulux** (`*.qr.menulux.com`): a Turkish QR-menu platform. Five reviewed public menus are read through the same guest API the menu page itself uses (`restaurant_scraper/sources/menulux.py`).
-
-Both parsers come from the earlier `PythonProject4/hizmet_fiyatlari` package and keep its 39 tests.
-
-**Yemeksepeti was not used.** In the earlier project it returned HTTP 403 "Access denied" after 15 restaurants.
-
-**Access policy:**
-* One transparent User-Agent and at least 5 seconds between requests.
-* No proxies, identity rotation or CAPTCHA solving.
-* HTTP 403 or 429, or an access-check page, stops that source for the rest of the run. The categories it serves are then reported as failed (see *Result statuses*).
-* The menu list (Menüm.co's sitemap) decides a whole source, so a connection failure there is tried 3 times, 90 seconds apart, before the source is given up: about 4.5 minutes in all. A refusal (403/429) is never retried.
-
-## Geographic scope
-
-The scope is Turkey-wide, as far as the two platforms cover it.
-* Neither platform lets you filter by city, so the sample is not geographically representative.
-* Menus not priced in TRY are excluded.
-* Menüm.co pages naming a Northern Cyprus location (KKTC, Lefkoşa, Girne, Gazimağusa, Güzelyurt) are excluded, because those businesses also price in TRY.
-
-## Price basis
-
-* **Value:** the price published on the menu at collection time, in TRY, VAT included as displayed. Turkish menus show consumer prices. Items explicitly marked "+KDV" or "KDV hariç" (VAT excluded) are excluded.
-* **Unit:** one menu item as listed: portion, glass, bottle or size. Size details stay in `product_name` (for example "ABSOLUT VODKA 35 CL", "V Margherita (Pizza / Orta Boy)").
-* **Excluded:**
-  * service charges and cover charges
-  * products whose price depends on chosen options or variants
-  * add-ons (ekstra, ilave, sos)
-  * set menus and combos (menü, kombo, "&", "+"). Breakfast is the exception, because a breakfast is itself a set.
-* **Discounts:** a Menüm.co price is used only when the displayed price and the page's data agree.
-
-## Service setting (full service, limited service, canteen)
-
-Each CPI subcategory fixes both the product and where it is bought. Menus have no service-model field, so the setting is inferred from the business name and menu address (`restaurant_scraper/venues.py`):
-
-* **canteen:** kantin, yemekhane, kafeterya, cafeteria, sosyal tesis, orduevi, lokal. These contribute nothing until a canteen source is chosen, because only educational canteens are a target.
-* **retail:** butchers, delicatessens, markets, greengrocers and nut shops (raw meat by the kilo, fruit). These are read but never classified, unless the name also says restaurant, café, burger and so on, as in "Kasap Burger".
-* **limited_service:** çiğ köfte, burger, pizza, döner, büfe, fast food, kokoreç, tantuni, tost and simit shops, express and take-away businesses.
-* **full_service:** every other restaurant, lokanta, café, bistro and pastane.
-
-So a pizza from a pizzeria counts as "Pizza (limited-service)". A pizza in a full-service restaurant is not collected, because no target exists for it.
-
-## Classification
-
-Each category folder under `Code/` has an `adapter.py` listing its matching rules: product-name patterns, menu-section patterns, exclusions and, for çiğ köfte, the venue's specialty. `restaurant_scraper/rules.py` applies them in three tiers, considering only categories of the venue's setting:
-
-1. **Product name:** "Mercimek Çorbası" is a soup.
-2. **Venue specialty:** "Normal dürüm" at a çiğ köfte shop is çiğ köfte.
-3. **Menu section:** "Kıymalı" listed under "PİDE" is a pide. Side dishes (fries, salads) never enter through this tier.
-
-Within a tier exactly one category must match. Two or more make the item **ambiguous**, and it is left out. "Döner ekmek arası" is an example: it could be a kebab or a sandwich. An item whose name identifies a product of another setting is not reassigned through its section; for example, a hamburger listed under "Ana Yemekler" on a full-service menu.
-
-`product_name` is `business | product | menu reference`, for example `Katre Kebap | Adana Kebap | menum.co/katre-kebap`. When the section did the classifying, it is added in brackets: `PİDEGAH | KIYMALI (PİDE) | menum.co/pidegah`. When one menu lists the same name at different prices, the platform's product ID is added (`Pizza V #48213`). `category_number` (`11`) and `sub_category_number` (for example `1111130`) always come from `CPI_category_11.csv`, never from the menu.
-
-To check or adjust the rules, run with `--audit`. Every item is then listed with the category it got or the reason it was left out:
-* `ambiguous`: two categories matched.
-* `other_setting`: the product belongs to a target in another service setting.
-* `addon`: a sauce, extra or other add-on.
-* `unmatched`: no category matched.
-
-Edit the category's `adapter.py`, then add a test in `tests/test_classify.py`.
-
-## Stale menus
-
-QR menus stay online after a business stops updating them, and neither platform says when a price last changed. Old prices would bias an inflation measure downwards.
-
-**How the check works** (`restaurant_scraper/staleness.py`):
-1. Each venue is compared with the other venues of the same run on standard items, matched by their whole plain name:
-   * **drinks:** tea, Turkish coffee, ayran, cola (incl. Pepsi), Fanta, Sprite, water, soda, americano, espresso, latte, cappuccino, lemonade, şalgam
-   * **dishes:** mercimek soup, menemen, sahanda and sucuklu yumurta, kahvaltı tabağı, fries, sigara böreği, çoban salata, lahmacun, kıymalı and kaşarlı pide, karışık and kaşarlı tost, Adana kebap, ızgara köfte, hamburger, cheeseburger, margarita pizza, sütlaç, künefe
-2. For each item sold by at least 8 venues, the run median is computed.
-3. A venue's ratio is the median of its own price divided by that run median, across its standard items.
-4. A venue below **0.35** is excluded entirely, as long as it has at least 2 such items.
-
-For example, a menu with tea at 2.50 TL against a 30 TL median scores 0.08 and is excluded, while a cheap tea house at 15 TL scores 0.5 and is kept. With yearly inflation around 30%, 0.35 corresponds roughly to prices 2–3 years old.
-
-In the full run of 16 October 2026 (300 Menüm.co menus), 101 of 208 venues could be assessed and 25 were excluded. Excluded examples: menemen at 13 TL against a 190 TL median, lahmacun at 20 TL against 120 TL, a hamburger at 60 TL against 370 TL.
-
-**Limits:**
-* Venues with fewer than 2 comparable items are kept unassessed, so stale menus among them can slip through.
-* Menus last updated only a year ago are not detected.
-
-## Sampling and run size
-
-The menus read on each run are chosen from the Menüm.co sitemap in three pools:
-* 120 menus whose names suggest a meal restaurant (lokanta, kebap, pide, ...)
-* 80 other full-service menus, mostly cafés
-* 100 çiğ köfte, pizza and burger businesses
-
-Each pool is ordered by a hash of the menu address. Repeated runs therefore revisit the same menus, which keeps prices comparable over time, while newly listed menus mix in. The pools are read in turn, so a run that stops early still covers all three.
-
-About 40% of listed menus turn out to be empty. The budgets and thresholds are in `restaurant_scraper/config.py`.
+Each `scraper.py` defines `collect(context)` and names its source. The folder name is the provider name. Windows-invalid characters would become `_`, but none of the current names has one. The run date is taken once, in Europe/Istanbul time, at the start of the run.
 
 ## Result statuses
 
-* **success:** at least one price, and every source for the category was read completely.
-* **empty:** every source finished normally and nothing matched. The CSV has only the header row.
-* **failed:** the result is unknown or incomplete. No file is written, and an existing file for the same date is kept. This happens when:
-  * a source stopped (refusal, or the network failed) or could not list its menus;
-  * a hotel city search or a university fee page failed;
-  * no source is configured, the scraper crashed, or validation failed.
+* **success:** at least one price, and the source was read completely.
+* **empty:** the source was read completely and nothing matched. A header-only CSV is saved. Examples: a hotel not offered for the stay date, a university fee table for an earlier academic year.
+* **failed:** the result is unknown. No file is written, and an existing file for the same date is kept. This happens when a page or search fails, a site refuses access, the menu is incomplete, the scraper crashes, or validation fails.
 
-A day is saved completely or not at all. A partial sample (only Menulux venues, or a missing university) would put a change of venues into the price series. The message still says how many prices were collected and why they were not saved, for example: `incomplete sources (menum: menu list unavailable: ...); 9 prices collected, not saved`.
+Validation checks that every row has `category_number` 11 and a `sub_category_number` that exists in `CPI_category_11.csv` and fits the provider:
+* restaurants: a code of class 111, but not the deferred canteen codes, except a provider's approved `EXTRA_CODES` (only Simit Sarayı: 1112113)
+* hotels: 1120101
+* dormitories: 1120301 or 1120398
 
-A source stopping fails only the categories it serves: Menüm.co serves full- and limited-service restaurants, Menulux only full-service ones (`settings` in `restaurant_scraper/scraper.py`).
+It also checks that every price is a positive number and that no two rows share a `product_name`.
+
+**Access policy (unchanged):**
+* One transparent User-Agent and at least 5 seconds between requests.
+* No proxies, identity rotation or CAPTCHA solving, and no calls to internal JavaScript services found by reading a site's code.
+* HTTP 403/429 or an access-check page stops that host for the rest of the run, for every provider that uses it.
+
+## Restaurants
+
+The README's ten suggested chains. **Simit Sarayı** is collected as a normal restaurant (decided 28 October 2026). Canteen codes stay deferred, with one approved exception: Simit Sarayı's plain simit (an item named exactly "Simit") gets Simit (canteens) 1112113, the README's default for the chain. This is set by `EXTRA_CODES` and `NAME_CODES` in its `scraper.py`, and validation accepts 1112113 for this provider only. Filled, sweet and packaged simits are not plain simit and are left out. Its sandwiches (including simit sandwiches), cakes and drinks get their own codes.
+
+| Restaurant | Source | Why this source |
+| --- | --- | --- |
+| Domino's | dominos.com.tr product pages | The site publishes prices (schema.org `Offer` and the page's product data) |
+| McDonald's | Yemeksepeti branch q65k (İstanbul, Acıbadem) | The site shows no prices, and robots.txt of siparis.mcdonalds.com.tr forbids crawling |
+| Burger King | Yemeksepeti branch r1m8 (İstanbul, Şişli) | burgerking.com.tr lists products without prices |
+| Komagene | Yemeksepeti branch sh4q (İstanbul, Maltepe) | komagene.com.tr loads prices from an internal service through JavaScript |
+| Oses Çiğ Köfte | Yemeksepeti branch rb37 (İstanbul, Gaziosmanpaşa) | oses.com.tr lists products without prices |
+| Köfteci Yusuf | Yemeksepeti branch u1kt (İstanbul, Sefaköy) | kofteciyusuf.com shows a Cloudflare access check |
+| Tavuk Dünyası | Yemeksepeti branch t4ng (İstanbul, Kurtköy) | Its ordering site loads the menu through JavaScript |
+| Starbucks | Yemeksepeti branch e9hs (İstanbul, Esentepe) | starbucks.com.tr lists its menu without prices |
+| Simit Sarayı | Yemeksepeti branch has6 (İstanbul, Fatih) | simitsarayi.com lists products without prices |
+| Little Caesars | Yemeksepeti branch jcjd (İstanbul, Kağıthane) | littlecaesars.com.tr redirects every page to /maintenance. Replaces **Pizza Hut** (28 October 2026), which has had no restaurants in Türkiye since Yum! Brands ended the franchise in early 2025; Pizza Hut's folders were removed from Codes/ and Datas/ (it never had data). |
+
+**Yemeksepeti:**
+* A public branch page (`/restaurant/<code>/<slug>`, allowed by robots.txt) contains the whole menu as the data the page renders from. One page is read per chain per run.
+* Prices are the branch's regular delivery menu prices, VAT included. Platform vouchers are not applied.
+* Sometimes the page arrives without its data, for the browser to load later (seen once on 28 October 2026). It is then asked for again, up to 3 times, 30 seconds apart, before the provider fails.
+* Chains price branches differently, so each chain always uses the same branch. If a branch disappears, the provider fails with "shows no restaurant" or "no longer active". Choose another branch, change `URL` in its `scraper.py`, and note the change here, because it is a break in that series.
+* Getir Yemek's robots.txt forbids `/restaurant/`. Trendyol Go only lists restaurants after an address is chosen. Both were therefore not used.
+
+**Domino's:** every pizza in `sitemap-pizzalar.xml`, plus the products from `sitemap-yanurunler.xml` whose names classify (drinks, ayran, coffee, desserts).
+* The price is used only when the schema.org `Offer` and the page's product data agree.
+* It is the default configuration (pizzas: the size the site preselects, usually small, medium for pan pizzas; named in `product_name`) at the national price list (store code 44444, before an address is chosen).
+* Larger sizes are shown only as surcharges and are not recorded.
+* A product page that cannot be read fails the provider, so a partial menu is never saved.
+
+### Classifying menu items
+
+Each item gets the code of what it is, not the provider's default category (README):
+* a McDonald's burger is 1111237
+* its cola is 1111153, its milkshake 1111153, its sundae 1111144
+* a Köfteci Yusuf soup is 1111130
+
+The rules are in `scraper_common/classification.py`. They are the patterns of the earlier category adapters, without the old full-service/limited-service split.
+
+1. **Product name:** exactly one code must match; two make the item ambiguous and it is left out.
+2. **Menu section** (`SECTION_CODES` in each restaurant's `scraper.py`): for items whose names do not say what they are. Examples: "Whopper" under "Burgerler", "Kendini Beğenmiş Tavuk" under "Beyaz Etler" (hot meals), "McFlurry" under "Tatlılar".
+3. **Section overrides** (`SECTION_OVERRIDES`): a section whose items all get one code, even when a name rule matches something else, or are all left out (code `None`). Little Caesars uses it so that every item under "Orta Boy Pizzalar" is a pizza ("Yanar Döner" is a pizza, not a kebab) and its "Ekstra Lezzetler" section (breads, fries, a döner snack) is left out. Set offers in such a section are still left out.
+
+Left out:
+* **set menus and combos:** "Menü", "Kombo", "Fırsat", "İkili", "2'li", "Happy Meal", or a section such as "Menüler" or "Fırsatlar". Yemeksepeti's own `isBundle` flag is not used, because it also marks single plates served with sides.
+* add-ons, sauces and spices
+* raw meat sold by weight
+* coffee beans and capsules
+* items with no target code: fries, nuggets, onion rings, salads, starters, toast
+
+Run with `--audit` to see every item and its result, then adjust a pattern and add a test in `tests/test_restaurants.py`.
+
+`product_name` is `<brand> | <product> | <menu section> | <source>`, for example `Burger King | Whopper® | Burgerler | yemeksepeti.com branch r1m8`. When one menu lists the same name at two prices, both are kept and numbered.
+
+## Hotels (1120101)
+
+**Changed 28 October 2026 at the professor's request.** Hotels are no longer a hand-picked list of properties. They are grouped by **booking site**, and each site's scrapers collect every hotel that site offers in a city: `Hotels/<booking site>/<city>/`. This replaces the README's `Hotels/<city>/<hotel>/` layout for hotels. The earlier 20 per-hotel scrapers and their data (including the Swissôtel and Ankara HiltonSA days carried over from the old archive) were moved unchanged to `Archive/Hotels by property (until 2026-10-28)/`.
+
+**Booking sites.** The professor asked for two or three. Only **Enuygun** can be read under the access policy (checked 28 October 2026), so it is the only site for now:
+
+| Site | Result |
+| --- | --- |
+| Enuygun | used: robots.txt allows `/otel/search-core/` |
+| Booking.com | robots.txt allows search pages, but every request gets a JavaScript bot-check page (HTTP 202). Getting past it would break the access policy. |
+| Etstur (Odamax redirects there) | robots.txt forbids dated searches (`*check_out=*`, `*?adult*`); its undated city pages show no hotel prices |
+| Hotels.com, Agoda, Trip.com, Expedia, Kayak, Otelz, Jolly, Setur | robots.txt forbids their hotel search |
+| Tatilbudur | HTTP 403 |
+| Trivago | prices only through an internal JavaScript service |
+
+A second site goes in `Codes/Accommodations/Hotels/<site>/<city>/scraper.py` next to Enuygun's, with the same cities and price basis.
+
+**Cities (10):** İstanbul, İzmir, Antalya, Ankara, Trabzon (the README's five regions), plus Bursa, Konya, Gaziantep, Diyarbakır and Erzurum. Each is one of Enuygun's province regions, set in its `scraper.py`.
+
+| City folder | Enuygun region id |
+| --- | --- |
+| Istanbul | 1531 |
+| Izmir | 1557 |
+| Antalya | 462 |
+| Ankara | 374 |
+| Trabzon | 3332 |
+| Bursa | 6079 |
+| Konya | 7981 |
+| Gaziantep | 1324 |
+| Diyarbakir | 959 |
+| Erzurum | 1090 |
+
+**Which hotels** (`scraper_common/hotels.py`):
+* The city's list is read in Enuygun's relevance order (sales, popularity, reviews), 100 hotels a page, until a page comes back short, which means the whole list was read.
+* At most 5 pages, so 500 hotels a city. On 28 October 2026 İstanbul, İzmir and Antalya reached the cap (they list thousands of properties). The other seven cities were read to the end. The run message says "whole list" or "first 500 by relevance".
+* A hotel that appears twice, because the ranking shifted between pages, is priced once.
+* Hotels, motels, pensions and apart-hotels count. Hostels, campsites, villas and bungalows do not (`PROPERTY_EXCLUDE`, `NAME_EXCLUDE`).
+* A city is saved completely or not at all: if any page fails, the city **fails** and no file is written.
+
+**Price basis (the same for every city):**
+* 2 adults, no children, 1 night
+* check-in 30 days after the run date
+* a private room (shared or dormitory rooms are excluded)
+* bookable and not a members-only price
+* total with taxes included as Enuygun displays it, in TRY
+
+**Rows:** one per hotel, its cheapest acceptable offer. Room, board and cancellation terms differ between hotels and runs, so `product_name` records them. Example:
+
+`Grand Mercure Ankara | Ankara | Standard Room With 1 Double Bed, City View | Sadece Oda, non-refundable | check-in 2026-11-27, 1 night, 2 adults | enuygun.com/otel/detay/grand-mercure-ankara-420486/ | taxes included`
+
+The check-in date is in `product_name`, so names change every day. To compare runs, match on the Enuygun address (it holds the hotel id).
+
+On 28 October 2026: 2,195 hotels priced. City medians were between 3,319 TL (Trabzon) and 5,829 TL (Diyarbakır) a night.
+
+## Dormitories (1120301 private, 1120398 public)
+
+One provider per university, from the fee tables on their own websites (unchanged from the earlier project):
+* **Public (state):** İstanbul Teknik Üniversitesi, Ankara Üniversitesi
+* **Private (foundation):** Bilkent, İstanbul Beykent, Özyeğin and Başkent Üniversitesi
+
+**Price:** TRY per person per month.
+* A semester counts as 4.5 months and an academic year as 9.
+* A whole-room price with a per-person breakdown uses the breakdown.
+* Deposits, guest rooms and daily or summer rates are left out.
+
+A fee table for an earlier academic year is not used: the provider is reported as **empty** until the university updates its page. KYK is still missing, because no official page publishes its tariff.
 
 ## Known limitations
 
-* The sample consists of businesses that publish a QR menu on these two platforms. It is not a statistically designed sample of Turkish restaurants.
-* The service setting is inferred from business names. A sit-down burger restaurant counts as limited service.
-* Only five Menulux menus are reviewed. Adding more means adding their public `https://<name>.qr.menulux.com/` addresses to `CURATED_URLS` in `restaurant_scraper/sources/menulux.py`. If one is a limited-service venue, also add `LIMITED_SERVICE` to `MenuluxSource.settings` in `restaurant_scraper/scraper.py`.
+* Each Yemeksepeti chain is one Istanbul branch. Chain prices differ between branches and cities.
+* Domino's is the national web price for the preselected size, so other sizes are not covered.
+* Hotels are one night a month ahead. The weekday of that night moves with the run date.
+* Hotels come from one booking site (Enuygun). İstanbul, İzmir and Antalya are capped at their first 500 hotels by relevance, and the set can shift a little between runs as the ranking changes.
 
-## Accommodation (CPI class 112)
+## Data carried over from the archive (28 October 2026)
 
-The accommodation scraper (`accommodation_scraper/`) reads each category's `adapter.py`:
-* `KIND = "hotel"`: a list of cities.
-* `KIND = "dormitory"`: a list of official fee pages.
+Rows from `Archive/Data` that match a current provider and the same price basis were copied into `Datas/`. The archive itself is unchanged.
+* **Dormitories, 17–27 October:** all six universities, split by university from the old public/private files. The fee basis and `product_name` are identical.
+* **Hotels:** only two of the five hotels were in the old 50-hotels-per-city sample (these files are now in `Archive/Hotels by property (until 2026-10-28)/`, see Hotels):
+  * Swissôtel Büyük Efes: 10 days, 17–27 October
+  * Ankara HiltonSA: 5 days (18, 23, 24, 26, 27 October)
+  The basis is the same (Enuygun, 2 adults, 1 night, check-in run date + 30, cheapest offer). The hotel name was changed to the official one and "taxes included" was added, as the current scraper writes it.
+* **Not carried over:** the restaurant data. It comes from about 200 small QR-menu venues on Menüm.co and Menulux, not the chains collected now. The one chain among them, an "OSES ÇİĞKÖFTE" Menüm.co menu, is a different branch and source from the Yemeksepeti branch used now.
 
-It uses the same access policy as the restaurant scraper: one transparent User-Agent and 5 seconds between requests. A refusal stops that site only.
-
-## Hotel accommodation fee (1120101)
-
-**Source:** [Enuygun](https://www.enuygun.com/otel/), a Turkish travel site.
-* Enuygun's search page sends the stay to `/otel/search-core/search` and shows the JSON answer. The scraper sends the same anonymous request, with no login, token or cookie. robots.txt allows this path.
-* Other Turkish sites were checked and not used:
-  * **Etstur:** robots.txt forbids dated searches. Odamax now redirects to Etstur.
-  * **Tatilbudur, Obilet:** robots.txt forbids their hotel pages.
-  * **Tatilsepeti:** robots.txt forbids its search links.
-  * **Coral:** access-check page.
-  * **Gezinomi:** prices only through an internal server call that changes with each deployment.
-  * **Otelz:** robots.txt forbids its search pages and API.
-  * **Jolly:** robots.txt forbids its hotel search (`/Hotel/Search`).
-
-**The stay priced** (`accommodation_scraper/config.py`): 2 adults and no children, 1 night, checking in 30 days after the run date. The run of 16 October 2026 prices the night of 15 November 2026. The check-in weekday therefore moves with the run date.
-
-**Cities** (`adapter.py`): İstanbul, Ankara, İzmir, Antalya, Bursa, Muğla, Trabzon, Gaziantep, Nevşehir and Konya. Each is one of Enuygun's province-level regions, given by its region ID.
-
-**Hotels per city:** 50, in Enuygun's relevance order (sales, popularity and reviews), so repeated runs mostly revisit the same well-known hotels. Sorting by price would favour the cheapest pensions.
-
-**Price:** Enuygun's search shows each hotel's cheapest offer for the room requested. That offer is used if it passes all of these checks:
-* a private room: not shared, dormitory or bunk bed
-* exactly 2 adults
-* bookable, and not a members-only price
-* priced in TRY
-* in a hotel, motel, pension or apart-hotel in Turkey: not a hostel, campsite, villa or bungalow
-
-The price is the total for the stay, taxes included ("vergiler dahil"), divided by the number of nights. Board ("Sadece Oda", "Kahvaltı Dahil", sometimes half board or all inclusive) and cancellation terms differ between hotels, so both are written into `product_name`:
-
-`Hilton Istanbul Kozyatagi | İstanbul | Standart İki Ayrı Yataklı Şehir Manzarası Oda | Sadece Oda, refundable | check-in 2026-11-15, 1 night, 2 adults | enuygun.com/otel/detay/hilton-istanbul-kozyatagi-427869/`
-
-On 16 October 2026: 495 hotels priced, with city medians between 2,900 and 4,600 TL a night. One hotel was left out because its cheapest offer was a shared room.
-
-## Dormitory fees (1120301 private, 1120398 public)
-
-**Sources:** fee tables published on the universities' own websites, listed in each category's `adapter.py`:
-
-| Category | Universities | Fee as published |
-| --- | --- | --- |
-| Public | İstanbul Teknik Üniversitesi | per month |
-| Public | Ankara Üniversitesi | per month |
-| Private | Bilkent Üniversitesi | per semester |
-| Private | Özyeğin Üniversitesi | per academic year (fall and spring) |
-| Private | Başkent Üniversitesi | per academic year |
-| Private | İstanbul Beykent Üniversitesi | per month, over a 10-month stay |
-
-**Private** means dormitories of foundation (non-state) universities. Başkent's page itself calls its dormitory a private student dormitory ("özel öğrenci yurdu"). Private dormitory businesses were not used: the listing sites checked (yurtlarfiyatlar.com, yurtkampus.com, kampusum.co) give prices only on request.
-
-**KYK (GSB) dormitories are not included.** The ministry announced the 2026–2027 fees in the news (1,000–1,590 TL a month by dormitory type), but no official page lists the tariff. Add it to the public adapter as a source once one exists.
-
-**Price:** TRY per person per month.
-* A fee published for a longer period is divided by the months it covers: a semester counts as 4.5 months and an academic year as 9. The divisor is fixed, so it does not affect price changes between runs.
-* A fee given for a whole room with a per-person breakdown, such as "13.680 TL (4.560+4.560+4.560)", uses the breakdown.
-* Deposits, guest rooms and daily or summer rates are left out.
-
-`product_name` keeps the published fee and the conversion:
-
-`Bilkent Üniversitesi | Merkez Kampüs Yurtları | Çift Kişilik Odalar 2K Karyolalı, standart | 102.800 TL per semester ÷ 4.5 months, per person | 2026-2027 | yurtlar.bilkent.edu.tr/tr/ucretler`
-
-**Outdated tables:** each page must name the academic year in progress or the next one. A page still showing an earlier year is not used, because its fees would understate the current price. The run reports it in the category's message, but the category is still saved from the other universities: this is a standing rule until the university updates its page, not a failed read.
-
-**Failed pages:** if any university's page cannot be read or has no fee table, the category fails and nothing is saved for that run (see *Result statuses*).
-
-**Changing a source:** a source names the fee column, the dormitory-name column (or a fixed name) and the columns to leave out of the room description (`accommodation_scraper/dormitories.py`). When a university changes its page layout, its source stops returning fees and the run reports "no fee table found". Trimmed copies of each table are kept in `tests/fixtures/dormitories/` for the tests.
-
-## Accommodation limitations
-
-* Hotels are a sample of what Enuygun lists, ranked by Enuygun, for one night a month ahead. Seasonal and weekday patterns of that night affect the level.
-* Each hotel's cheapest offer can switch between room types or board from run to run. `product_name` records which one was priced.
-* Dormitory fees change about once a year. Only six universities are covered, and KYK is missing until its tariff is published.
+Files dated 28 October come from the new scrapers; the archived files of that day were not used.
