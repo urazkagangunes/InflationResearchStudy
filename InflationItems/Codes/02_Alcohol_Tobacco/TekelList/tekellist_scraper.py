@@ -212,7 +212,7 @@ def discover_categories(html):
         slug = parsed.path.strip("/").removesuffix(".html")
         if parsed.netloc != urlsplit(BASE_URL).netloc or not slug or "/" in slug:
             continue
-        if slug in {"kokteyl", "index"} or SERVICE_RE.search(link.get_text(" ", strip=True)):
+        if slug in {"kokteyl", "index", "iletisim"} or SERVICE_RE.search(link.get_text(" ", strip=True)):
             continue
         category = CATEGORIES.get(slug, OPTIONAL_CATEGORIES.get(slug, normalize(link.get_text(" ", strip=True))))
         pages[slug] = (category, url)
