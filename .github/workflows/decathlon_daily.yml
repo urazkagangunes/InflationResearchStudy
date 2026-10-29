@@ -1,0 +1,68 @@
+name: Daily Decathlon Price Collection
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'  # 03:00 Türkiye time
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Decathlon branch
+        uses: actions/checkout@v4
+        with:
+          ref: decathlon-scraper-progress
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Scrape Decathlon
+        run: python InflationItems/Codes/09_Recreation/Sports/decathlon_scraper.py
+
+      - name: Validate CSV
+        run: |
+          python - <<'CHECK'
+          import csv
+          from datetime import datetime
+          from pathlib import Path
+
+          path = Path(
+              "InflationItems/Datas/09_Recreation/Decathlon"
+          ) / f"decathlon_{datetime.now():%Y-%m-%d}.csv"
+
+          if not path.exists():
+              raise SystemExit("CSV was not created.")
+
+          with path.open(encoding="utf-8-sig", newline="") as f:
+              rows = list(csv.DictReader(f))
+
+          required = {
+              "product_name", "price", "category_number",
+              "sub_category_number", "product_url"
+          }
+
+          if not rows or not required.issubset(rows[0]):
+              raise SystemExit("CSV is empty or missing columns.")
+
+          print(f"Validated {len(rows)} products.")
+          CHECK
+
+      - name: Commit and push CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add InflationItems/Datas/09_Recreation/Decathlon/
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update Decathlon daily prices"
+            git push origin HEAD:decathlon-scraper-progress
+          fi

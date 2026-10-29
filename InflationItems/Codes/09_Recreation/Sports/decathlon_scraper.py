@@ -371,8 +371,9 @@ def scrape():
             )
 
             if status != "success":
-                stop_reason = status
-                break
+                raise RuntimeError(
+                    f"Decathlon scraping failed on page {page_number}: {status}"
+                )
 
             if not products:
                 stop_reason = "empty_page"
