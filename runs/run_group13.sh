@@ -116,8 +116,33 @@ run_scraper "Watsons" \
     "$COSMETICS_DIR/Watsons"
 
 # =============================================
+# PERSONAL EFFECTS SCRAPERS (CivilBaby, Derimod, Bagmori, AtasunOptik)
+# =============================================
+PE_DIR="$BASE/InflationItems/Codes/13_Personal_Care/PersonalEffects"
+
+run_scraper "CivilBaby" \
+    "$PE_DIR/CivilBaby/civil_baby_scraper.py" \
+    "$PE_DIR/CivilBaby"
+
+run_scraper "Derimod" \
+    "$PE_DIR/Derimod/derimod_scraper.py" \
+    "$PE_DIR/Derimod"
+
+run_scraper "Bagmori" \
+    "$PE_DIR/Bagmori/bagmori_scraper.py" \
+    "$PE_DIR/Bagmori"
+
+run_scraper "AtasunOptik" \
+    "$PE_DIR/AtasunOptik/atasun_scraper.py" \
+    "$PE_DIR/AtasunOptik"
+
+# =============================================
 # GROUP 13 SERVICES, JEWELLERY & DAYCARE SCRAPERS
 # =============================================
+run_scraper "DiyanetHac" \
+    "$BASE/InflationItems/Codes/13_Personal_Care/Services/DiyanetHac/diyanet_hac_scraper.py" \
+    "$BASE/InflationItems/Codes/13_Personal_Care/Services/DiyanetHac"
+
 echo ""
 echo "--- Group 13 Services, Jewellery & Daycare Scrapers ---"
 python3 -u "$BASE/InflationItems/Codes/13_Personal_Care/PersonalCareServices/run_all_group13_scrapers.py" --services-only 2>&1 || true
@@ -146,6 +171,7 @@ python3 "$BASE/Inflations/Codes/13_Personal_Care/PersonalCareServices/group13_in
 echo ""
 echo "--- Git push ---"
 cd "$BASE"
+git pull --rebase origin master 2>&1 || true
 git add InflationItems/Datas/13_Personal_Care/ \
         Inflations/Datas/13_Personal_Care/ 2>/dev/null || true
 

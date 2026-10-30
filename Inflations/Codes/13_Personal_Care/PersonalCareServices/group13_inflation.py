@@ -1,16 +1,18 @@
 """
-group13_inflation.py — Unified TÜİK Group 13 CPI Inflation Calculator
+group13_inflation.py — Comprehensive TÜİK Group 13 CPI & Inflation Calculator
 
-Calculates inflation for TÜİK COICOP Group 13:
-"Kişisel bakım, sosyal koruma ve çeşitli mal ve hizmetler"
-(Personal care, social protection and miscellaneous goods and services — Basket Weight: 4.4935%)
+Calculates daily, 15-day, and 30-day inflation metrics for TÜİK COICOP Group 13
+(Personal Care, Social Protection and Miscellaneous Goods and Services)
+with official 2026 TÜİK basket weight: 4.4935%.
 
-Sub-categories covered and officially weighted:
-  1311/1312: Personal care products & appliances (14 Cosmetics retailers) [Weight: 1.2867%]
-  1313:      Hairdresser & personal grooming salons (Kolay Randevu, Chambers) [Weight: 0.5853%]
-  1321:      Jewellery & watches (Gold market, Saat & Saat) [Weight: 0.4489%]
-  1330:      Social protection & daycare services (Private nurseries) [Weight: 0.3517%]
-  1390:      Other services (Notary public, Legal/Attorneys, Auto expertise) [Weight: 0.7737%]
+Covers all 7 sub-categories:
+  1311: Electric appliances for personal care (Shavers, Hair dryers) [Weight: 0.0640%]
+  1312: Other products for personal care (Cosmetics, Skincare, Hygiene) [Weight: 1.2227%]
+  1313: Hairdressing salons & grooming (Barber, Hairdresser) [Weight: 0.5853%]
+  1321: Jewellery & watches (Gold jewellery, Wristwatches) [Weight: 0.4489%]
+  1329: Other personal effects (Bags, Luggage, Sunglasses, Baby diapers) [Weight: 0.6451%]
+  1330: Social protection & daycare (Private nurseries) [Weight: 0.3517%]
+  1390: Other services (Notary, Legal, Auto expertise, Hajj) [Weight: 1.1758%]
 
 Methodology adheres strictly to turkey_inflation.py:
   1. Stage 1 dedup  – duplicate rows within a store are averaged.
@@ -19,11 +21,6 @@ Methodology adheres strictly to turkey_inflation.py:
   4. Stage 2 dedup  – cross-store averaging per product.
   5. Metrics        – Dutot (basic_index), Carli (avg_inflation), Median,
                       and TÜİK official sub-weight weighted CPI.
-
-Usage:
-  python group13_inflation.py
-  python group13_inflation.py --date 2026-10-06
-  python group13_inflation.py --date 2026-10-06 --compare 2026-10-05
 """
 
 from __future__ import annotations
@@ -50,13 +47,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger("Group13Inflation")
 
-# Official TÜİK sub-category basket weights within Group 13
+# Official 2026 TÜİK sub-category basket weights within Group 13 (Total: 4.4935%)
 TUIK_SUB_WEIGHTS = {
-    "1312": ("Kişisel Bakım Ürünleri (Cosmetics)", 1.2867),
+    "1311": ("Kişisel Bakım Aletleri (Electric Appliances)", 0.0640),
+    "1312": ("Kişisel Bakım Ürünleri (Cosmetics & Toiletries)", 1.2227),
     "1313": ("Kuaför ve Berber Hizmetleri (Hairdresser)", 0.5853),
     "1321": ("Mücevherat ve Kol Saatleri (Jewelry & Watches)", 0.4489),
+    "1329": ("Diğer Kişisel Eşyalar (Bags, Luggage, Glasses, Diapers)", 0.6451),
     "1330": ("Sosyal Koruma ve Kreş (Daycare & Nursery)", 0.3517),
-    "1390": ("Diğer Hizmetler - Noter, Hukuk, Ekspertiz (Services)", 0.7737),
+    "1390": ("Diğer Hizmetler - Noter, Hukuk, Ekspertiz, Hac (Services)", 1.1758),
 }
 
 SECTOR_SOURCES = [
@@ -65,6 +64,7 @@ SECTOR_SOURCES = [
     ("Jewelry", _PROJECT_ROOT / "InflationItems/Datas/13_Personal_Care/Jewelry", "1321"),
     ("Daycare", _PROJECT_ROOT / "InflationItems/Datas/13_Personal_Care/Daycare", "1330"),
     ("Services", _PROJECT_ROOT / "InflationItems/Datas/13_Personal_Care/Services", "1390"),
+    ("PersonalEffects", _PROJECT_ROOT / "InflationItems/Datas/13_Personal_Care/PersonalEffects", "1329"),
 ]
 
 OUT_DIR = _PROJECT_ROOT / "Inflations/Datas/13_Personal_Care/Group13"
@@ -88,7 +88,6 @@ def _parse_price(val: any) -> float | None:
     s = str(val).strip().replace("₺", "").replace("TL", "").replace("TRY", "").strip()
     if not s or s.startswith("-"):
         return None
-    # Turkish format 1.234,56
     if "," in s and "." in s:
         s = s.replace(".", "").replace(",", ".")
     elif "," in s:
@@ -100,8 +99,8 @@ def _parse_price(val: any) -> float | None:
         return None
 
 
-def _read_csv_file(fpath: Path, store: str, subcat: str) -> list[dict]:
-    """Reads a CSV into list of standardized dicts."""
+def _read_csv_file(fpath: Path, store: str, default_subcat: str) -> list[dict]:
+    """Reads a CSV into list of standardized dicts with granular subcategory routing."""
     rows = []
     try:
         with fpath.open(encoding="utf-8-sig", errors="ignore") as fh:
@@ -113,20 +112,17 @@ def _read_csv_file(fpath: Path, store: str, subcat: str) -> list[dict]:
             first_lower = [c.strip().strip('"').lower() for c in first]
             has_header = bool(set(first_lower) & set(_NAME_ALIASES)) and bool(set(first_lower) & set(_PRICE_ALIASES))
 
+            subcat_idx = None
             if has_header:
                 name_idx = next(i for i, a in enumerate(first_lower) if a in _NAME_ALIASES)
                 price_idx = next(i for i, a in enumerate(first_lower) if a in _PRICE_ALIASES)
+                if "sub_category_number" in first_lower:
+                    subcat_idx = first_lower.index("sub_category_number")
             else:
                 name_idx = 0
                 price_idx = 1
-                # Treat first row as data
-                if len(first) >= 2:
-                    p = _parse_price(first[price_idx])
-                    if p:
-                        raw_name = first[name_idx].strip()
-                        c_key = _norm(raw_name)
-                        if c_key:
-                            rows.append({"product_name": raw_name, "canonical_key": c_key, "price": p, "store": store, "subcat": subcat})
+                if len(first) >= 4 and len(first[3].strip()) >= 4:
+                    subcat_idx = 3
 
             for line in reader:
                 if len(line) <= max(name_idx, price_idx):
@@ -136,8 +132,22 @@ def _read_csv_file(fpath: Path, store: str, subcat: str) -> list[dict]:
                     continue
                 raw_name = line[name_idx].strip()
                 c_key = _norm(raw_name)
-                if c_key:
-                    rows.append({"product_name": raw_name, "canonical_key": c_key, "price": p, "store": store, "subcat": subcat})
+                if not c_key:
+                    continue
+
+                actual_subcat = default_subcat
+                if subcat_idx is not None and len(line) > subcat_idx:
+                    raw_sc = line[subcat_idx].strip()
+                    if len(raw_sc) >= 4 and raw_sc[:4] in TUIK_SUB_WEIGHTS:
+                        actual_subcat = raw_sc[:4]
+
+                rows.append({
+                    "product_name": raw_name,
+                    "canonical_key": c_key,
+                    "price": p,
+                    "store": store,
+                    "subcat": actual_subcat
+                })
     except Exception as exc:
         logger.warning("[%s] Error reading %s: %s", store, fpath.name, exc)
     return rows
@@ -154,7 +164,7 @@ def load_all_group13_data(date_str: str) -> tuple[dict[tuple[str, str], float], 
     name_lookup: dict[tuple[str, str], str] = {}
     counts_by_subcat = {k: 0 for k in TUIK_SUB_WEIGHTS}
 
-    for sector_name, root_dir, subcat in SECTOR_SOURCES:
+    for sector_name, root_dir, def_subcat in SECTOR_SOURCES:
         if not root_dir.exists():
             continue
 
@@ -167,13 +177,14 @@ def load_all_group13_data(date_str: str) -> tuple[dict[tuple[str, str], float], 
             if not matches:
                 continue
             csv_path = matches[0]
-            items = _read_csv_file(csv_path, store_name, subcat)
-            counts_by_subcat[subcat] += len(items)
+            items = _read_csv_file(csv_path, store_name, def_subcat)
 
             for item in items:
                 ck = item["canonical_key"]
                 sc = item["subcat"]
                 st = item["store"]
+                if sc in counts_by_subcat:
+                    counts_by_subcat[sc] += 1
                 raw_by_store[(ck, sc, st)].append(item["price"])
                 if (ck, sc) not in name_lookup:
                     name_lookup[(ck, sc)] = item["product_name"]
