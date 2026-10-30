@@ -91,12 +91,18 @@ def process_csv_file(csv_path: Path) -> bool:
             p_name = row[0].strip()
             price = row[1].strip()
             c_no = row[2].strip() or "03"
-            s_no = row[3].strip() or "0"
-            if len(s_no) == 6 and s_no != "0":
+            s_no = row[3].strip()
+            if not s_no or s_no == "0":
+                _, s_no = classify_clothing_product(p_name, "", store_name)
+                reformatted = True
+            elif len(s_no) == 6:
                 s_no = s_no.zfill(7)
                 reformatted = True
+            if s_no == "0":
+                s_no = "0313100"
+                reformatted = True
             new_rows.append([p_name, price, c_no, s_no])
-        if not reformatted:
+        if not reformatted and not has_bom:
             return True
         rows_to_write = new_rows
     else:
@@ -115,11 +121,15 @@ def process_csv_file(csv_path: Path) -> bool:
             elif cat_idx is not None and sub_idx is not None and cat_idx < len(row) and sub_idx < len(row):
                 cat_no = row[cat_idx].strip() or "03"
                 sub_no = row[sub_idx].strip() or "0"
+                if sub_no == "0":
+                    cat_no, sub_no = classify_clothing_product(name, "", store_name)
             else:
                 cat_no, sub_no = classify_clothing_product(name, "", store_name)
 
             if len(sub_no) == 6 and sub_no != "0":
                 sub_no = sub_no.zfill(7)
+            if not sub_no or sub_no == "0":
+                sub_no = "0313100"
 
             new_rows.append([name, price, cat_no, sub_no])
         rows_to_write = new_rows
@@ -128,7 +138,7 @@ def process_csv_file(csv_path: Path) -> bool:
     first_newline = raw.find(b"\n")
     line_end = "\r\n" if (first_newline > 0 and raw[first_newline - 1:first_newline] == b"\r") else "\n"
 
-    with open(csv_path, "w", newline="", encoding="utf-8-sig" if has_bom else "utf-8") as f:
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, lineterminator=line_end)
         writer.writerows(rows_to_write)
 

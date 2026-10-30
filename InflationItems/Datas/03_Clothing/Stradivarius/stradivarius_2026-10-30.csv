@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Vücuda oturan puantiye desenli top - Mor,1190.0,03,0312224
 Vücuda oturan puantiye desenli top - Ekru,1190.0,03,0312224
 Vücuda oturan puantiye detaylı top - Ekru,1190.0,03,0312224
@@ -37,11 +37,11 @@ Keten etkili düz kesim kemerli pantolon - Ekru,1790.0,03,0312216
 Volanlı bambu şort etek - Ekru,1290.0,03,0312215
 Volanlı bambu şort etek - LACİVERT,1290.0,03,0312215
 Volanlı bambu şort etek - Haki,1290.0,03,0312215
-Düğmeli yelek - Haki,1090.0,03,0
-Düğmeli yelek - Ekru,1090.0,03,0
-Düğmeli yelek - Mavi,1090.0,03,0
-Düğmeli yelek - Altın,1090.0,03,0
-Düğmeli yelek - Kahverengi,1090.0,03,0
+Düğmeli yelek - Haki,1090.0,03,0313100
+Düğmeli yelek - Ekru,1090.0,03,0313100
+Düğmeli yelek - Mavi,1090.0,03,0313100
+Düğmeli yelek - Altın,1090.0,03,0313100
+Düğmeli yelek - Kahverengi,1090.0,03,0313100
 Düğmeli kolsuz top - Kahverengi,1090.0,03,0312224
 Düğmeli kolsuz top - Ekru,1090.0,03,0312224
 Düğmeli kolsuz top - Mavi,1090.0,03,0312224
@@ -111,8 +111,8 @@ Kırışık efektli dökümlü pantolon - Siyah,1290.0,03,0312216
 Kırışık efektli dökümlü pantolon - Kahverengi,1290.0,03,0312216
 Kırışık efektli dökümlü pantolon - Haki,1290.0,03,0312216
 Kırışık efektli dökümlü pantolon - Mor,1290.0,03,0312216
-Düğmeli yelek - Siyah,1090.0,03,0
-Düğmeli yelek - Mor,1090.0,03,0
+Düğmeli yelek - Siyah,1090.0,03,0313100
+Düğmeli yelek - Mor,1090.0,03,0313100
 "Keten karışımlı, ayarlanabilir düğmeli geniş paça pantolon - Siyah",1790.0,03,0312216
 "Keten karışımlı, ayarlanabilir düğmeli geniş paça pantolon - Ekru",1790.0,03,0312216
 "Keten karışımlı, ayarlanabilir düğmeli geniş paça pantolon - Mavi",1790.0,03,0312216
@@ -126,14 +126,14 @@ Dökümlü uzun sırt dekolteli elbise - Beyaz,2490.0,03,0312213
 Dökümlü uzun sırt dekolteli elbise - Haki,2490.0,03,0312213
 Dökümlü uzun sırt dekolteli elbise - Mor,2490.0,03,0312213
 Pullu dökümlü top - Siyah,1070.0,03,0312224
-Keten karışımlı kumaş şort - Mavi,1290.0,03,0
-Keten karışımlı kumaş şort - Ekru,1290.0,03,0
-Keten karışımlı kumaş şort - Kahverengi,1290.0,03,0
-Keten karışımlı kumaş şort - Haki,1290.0,03,0
-Keten karışımlı şık şort - Haki,1290.0,03,0
-Keten karışımlı şık şort - Ekru,1290.0,03,0
-Keten karışımlı şık şort - Mavi,1290.0,03,0
-Keten karışımlı şık şort - Kahverengi,1290.0,03,0
+Keten karışımlı kumaş şort - Mavi,1290.0,03,0313100
+Keten karışımlı kumaş şort - Ekru,1290.0,03,0313100
+Keten karışımlı kumaş şort - Kahverengi,1290.0,03,0313100
+Keten karışımlı kumaş şort - Haki,1290.0,03,0313100
+Keten karışımlı şık şort - Haki,1290.0,03,0313100
+Keten karışımlı şık şort - Ekru,1290.0,03,0313100
+Keten karışımlı şık şort - Mavi,1290.0,03,0313100
+Keten karışımlı şık şort - Kahverengi,1290.0,03,0313100
 Keten karışımlı askılı bluz - Koyu Lacivert,1090.0,03,0312222
 Keten karışımlı askılı bluz - Ekru,1090.0,03,0312222
 Sırtı bağcıklı midi elbise - Kahverengi,1990.0,03,0312213
@@ -142,9 +142,9 @@ Dökümlü eşarp detaylı pantolon - Taş,1790.0,03,0312216
 Dökümlü eşarp detaylı pantolon - Siyah,1790.0,03,0312216
 Dökümlü fularlı pantolon - Siyah,1790.0,03,0312216
 Dökümlü fularlı pantolon - Taş,1790.0,03,0312216
-Kemerli dökümlü şort - Ekru,1590.0,03,0
-Kemerli dökümlü şort - Kahverengi,1590.0,03,0
-Kemerli dökümlü şort - Haki,1590.0,03,0
+Kemerli dökümlü şort - Ekru,1590.0,03,0313100
+Kemerli dökümlü şort - Kahverengi,1590.0,03,0313100
+Kemerli dökümlü şort - Haki,1590.0,03,0313100
 "Sırt dekolteli, dökümlü uzun elbise - Mor",2490.0,03,0312213
 "Sırt dekolteli, dökümlü uzun elbise - Beyaz",2490.0,03,0312213
 "Sırt dekolteli, dökümlü uzun elbise - Haki",2490.0,03,0312213
@@ -176,39 +176,39 @@ Ayarlanabilir keten karışımlı super wide pantolon - Mor,1790.0,03,0312216
 Dökümlü şalvar pantolon - Kahverengi,1290.0,03,0312216
 Dökümlü şalvar pantolon - Ekru,1290.0,03,0312216
 Dökümlü şalvar pantolon - Haki,1290.0,03,0312216
-D76 mini denim şort - Beyaz,1590.0,03,0
-D76 mini denim şort - ORTA MAVİ,1590.0,03,0
-D76 mini denim şort - ÇOK KOYU MAVİ/SOLUK,1590.0,03,0
-D76 mini denim şort - YIKAMA SİYAH,1590.0,03,0
-Bengalin dar mini şort - Siyah,1090.0,03,0
-Kıvrık paçalı mini şort - Siyah,850.0,03,0
-Kıvrık paçalı mini şort - Haki,850.0,03,0
-Kıvrık paçalı mini şort - AÇIK GRI,850.0,03,0
-Puantiye detaylı mini şort - Siyah,850.0,03,0
-Yıldızlı mini denim şort - AÇIK MAVİ,1590.0,03,0
-Kıvrık belli mini şort - Haki,850.0,03,0
-Kıvrık belli mini şort - Siyah,850.0,03,0
-Kıvrık belli mini şort - AÇIK GRI,850.0,03,0
-Düşük bel denim şort - AÇIK MAVİ,1590.0,03,0
-Çizgili mini şort - Haki,850.0,03,0
-Çizgili mini şort - Açık pembe,850.0,03,0
-Mini havlu şort - Kırçıllı gri,850.0,03,0
-Mini şort - Antrasit,850.0,03,0
-Mini şort - Siyah,850.0,03,0
-Mini şort - Kahverengi,850.0,03,0
-Cepli regular mini şort - Kahverengi,1590.0,03,0
-Çift düğmeli mini şort - Haki,1290.0,03,0
-Kıvrık paçalı mini şort - Beyaz,1290.0,03,0
-Saten yüzeyli dantelli şort - Bej,1290.0,03,0
-Saten yüzeyli dantelli şort - Siyah,1290.0,03,0
+D76 mini denim şort - Beyaz,1590.0,03,0313100
+D76 mini denim şort - ORTA MAVİ,1590.0,03,0313100
+D76 mini denim şort - ÇOK KOYU MAVİ/SOLUK,1590.0,03,0313100
+D76 mini denim şort - YIKAMA SİYAH,1590.0,03,0313100
+Bengalin dar mini şort - Siyah,1090.0,03,0313100
+Kıvrık paçalı mini şort - Siyah,850.0,03,0313100
+Kıvrık paçalı mini şort - Haki,850.0,03,0313100
+Kıvrık paçalı mini şort - AÇIK GRI,850.0,03,0313100
+Puantiye detaylı mini şort - Siyah,850.0,03,0313100
+Yıldızlı mini denim şort - AÇIK MAVİ,1590.0,03,0313100
+Kıvrık belli mini şort - Haki,850.0,03,0313100
+Kıvrık belli mini şort - Siyah,850.0,03,0313100
+Kıvrık belli mini şort - AÇIK GRI,850.0,03,0313100
+Düşük bel denim şort - AÇIK MAVİ,1590.0,03,0313100
+Çizgili mini şort - Haki,850.0,03,0313100
+Çizgili mini şort - Açık pembe,850.0,03,0313100
+Mini havlu şort - Kırçıllı gri,850.0,03,0313100
+Mini şort - Antrasit,850.0,03,0313100
+Mini şort - Siyah,850.0,03,0313100
+Mini şort - Kahverengi,850.0,03,0313100
+Cepli regular mini şort - Kahverengi,1590.0,03,0313100
+Çift düğmeli mini şort - Haki,1290.0,03,0313100
+Kıvrık paçalı mini şort - Beyaz,1290.0,03,0313100
+Saten yüzeyli dantelli şort - Bej,1290.0,03,0313100
+Saten yüzeyli dantelli şort - Siyah,1290.0,03,0313100
 Desenli t-shirt - Kırmızı,850.0,03,0312224
 Desenli t-shirt - Yeşil,850.0,03,0312224
-D93 uzun şort - Beyaz,1590.0,03,0
-D93 uzun şort - ÇOK KOYU MAVİ/SOLUK,1590.0,03,0
-D93 uzun şort - YIKAMA SİYAH,1590.0,03,0
-D93 uzun şort - MAVİ OVERDYE,1590.0,03,0
-D93 uzun şort - AÇIK MAVİ,1590.0,03,0
-D93 uzun şort - KOYU SİYAH,1590.0,03,0
+D93 uzun şort - Beyaz,1590.0,03,0313100
+D93 uzun şort - ÇOK KOYU MAVİ/SOLUK,1590.0,03,0313100
+D93 uzun şort - YIKAMA SİYAH,1590.0,03,0313100
+D93 uzun şort - MAVİ OVERDYE,1590.0,03,0313100
+D93 uzun şort - AÇIK MAVİ,1590.0,03,0313100
+D93 uzun şort - KOYU SİYAH,1590.0,03,0313100
 V yaka kuşaklı t-shirt - Pastel sarı,850.0,03,0312224
 B02 Basic regular yumuşak dokulu t-shirt - Pastel sarı,650.0,03,0312224
 B02 Basic regular yumuşak dokulu t-shirt - Siyah,650.0,03,0312224
@@ -220,28 +220,28 @@ B02 Basic regular yumuşak dokulu t-shirt - Haki,650.0,03,0312224
 "Kısa kollu, bisiklet yaka basic t-shirt - Turkuaz",590.0,03,0312224
 "Kısa kollu, bisiklet yaka basic t-shirt - Kahverengi",590.0,03,0312224
 "Kısa kollu, bisiklet yaka basic t-shirt - Haki",590.0,03,0312224
-Basic halter üst - Beyaz,520.0,03,0
-Basic halter üst - Siyah,520.0,03,0
-Basic halter üst - Zeytin yeşili,520.0,03,0
+Basic halter üst - Beyaz,520.0,03,0312224
+Basic halter üst - Siyah,520.0,03,0312224
+Basic halter üst - Zeytin yeşili,520.0,03,0312224
 Uzun kollu basic t-shirt - Kırmızı,590.0,03,0312224
 Uzun kollu basic t-shirt - Siyah,590.0,03,0312224
 Uzun kollu basic t-shirt - Ekru,590.0,03,0312224
 Uzun kollu basic t-shirt - Kahverengi,590.0,03,0312224
 Uzun kollu basic t-shirt - Taş,590.0,03,0312224
-Halter yaka vücuda oturan üst - Pastel sarı,650.0,03,0
-Halter yaka vücuda oturan üst - Turkuaz,650.0,03,0
+Halter yaka vücuda oturan üst - Pastel sarı,650.0,03,0312224
+Halter yaka vücuda oturan üst - Turkuaz,650.0,03,0312224
 D91 düşük bel geniş paça jean - Beyaz,1890.0,03,0312216
 D91 düşük bel geniş paça jean - Vanilya,1890.0,03,0312216
 D91 düşük bel geniş paça jean - Taş,1890.0,03,0312216
 D91 düşük bel geniş paça jean - Haki,1890.0,03,0312216
-D75 distressed denim şort - Beyaz,1290.0,03,0
-D75 distressed denim şort - Mavi Denim,1290.0,03,0
-D75 distressed denim şort - AÇIK MAVİ,1290.0,03,0
-D75 distressed denim şort - ORTA MAVİ,1290.0,03,0
-D75 distressed denim şort - ÇOK KOYU MAVİ/SOLUK,1290.0,03,0
-D75 distressed denim şort - ORTA GRİ,1290.0,03,0
-D75 distressed denim şort - YIKAMA SİYAH,1290.0,03,0
-D75 distressed denim şort - MAVİ OVERDYE,1290.0,03,0
+D75 distressed denim şort - Beyaz,1290.0,03,0313100
+D75 distressed denim şort - Mavi Denim,1290.0,03,0313100
+D75 distressed denim şort - AÇIK MAVİ,1290.0,03,0313100
+D75 distressed denim şort - ORTA MAVİ,1290.0,03,0313100
+D75 distressed denim şort - ÇOK KOYU MAVİ/SOLUK,1290.0,03,0313100
+D75 distressed denim şort - ORTA GRİ,1290.0,03,0313100
+D75 distressed denim şort - YIKAMA SİYAH,1290.0,03,0313100
+D75 distressed denim şort - MAVİ OVERDYE,1290.0,03,0313100
 D92 straight geniş paça jean - Beyaz,1890.0,03,0312216
 D92 straight geniş paça jean - Siyah,1890.0,03,0312216
 D92 straight geniş paça jean - Vanilya,1890.0,03,0312216
@@ -260,7 +260,7 @@ B01 Basic regular fit ağır t-shirt - Koyu kırmızı,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Pastel pembe,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Antrasit,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Mor,520.0,03,0312224
-Çapraz belli jort - Beyaz,1890.0,03,0
+Çapraz belli jort - Beyaz,1890.0,03,0313100
 "B05 Basic, omuz vatkalı t-shirt - Koyu Lacivert",850.0,03,0312224
 "B05 Basic, omuz vatkalı t-shirt - Siyah",850.0,03,0312224
 "B05 Basic, omuz vatkalı t-shirt - Beyaz",850.0,03,0312224
@@ -294,7 +294,7 @@ Pamuklu ribana çapraz askılı t-shirt - Kırçıllı gri,390.0,03,0312224
 Pamuklu ribana çapraz askılı t-shirt - Pastel sarı,390.0,03,0312224
 Pamuklu ribana çapraz askılı t-shirt - Kahverengi,390.0,03,0312224
 Pamuklu ribana çapraz askılı t-shirt - Haki,390.0,03,0312224
-Çapraz belli bermuda şort - ÇOK KOYU MAVİ/SOLUK,1890.0,03,0
+Çapraz belli bermuda şort - ÇOK KOYU MAVİ/SOLUK,1890.0,03,0313100
 Baskılı t-shirt - Kırmızı,850.0,03,0312224
 Baskılı t-shirt - Yeşil,850.0,03,0312224
 D62 denim şort etek - Beyaz,1590.0,03,0312215
@@ -329,9 +329,9 @@ Halter yaka t-shirt - Kahverengi,650.0,03,0312224
 Halter yaka t-shirt - AÇIK GRI,650.0,03,0312224
 Pötikareli kısa sırt dekolteli elbise - AÇIK GRI,1790.0,03,0312213
 Büzgülü askılı top - Kiremit Rengi,1190.0,03,0312224
-Çiçekli pullu kasket - Ekru,650.0,03,0
-Çiçekli pullu kasket - Siyah,650.0,03,0
-Çiçekli pullu kasket - Kahverengi,650.0,03,0
+Çiçekli pullu kasket - Ekru,650.0,03,0313100
+Çiçekli pullu kasket - Siyah,650.0,03,0313100
+Çiçekli pullu kasket - Kahverengi,650.0,03,0313100
 Göğüs altı kesim kısa kollu gömlek - Gök mavisi,1190.0,03,0312222
 Göğüs altı kesim kısa kollu gömlek - Beyaz,1190.0,03,0312222
 Göğüs altı kesim kısa kollu gömlek - Ekru,1190.0,03,0312222
@@ -434,8 +434,8 @@ Fermuarlı kazak - Haki,1990.0,03,0312219
 Çizgili ve hacimli sweatshirt - Kırçıllı gri,1890.0,03,0312223
 Fular detaylı kazak - Zeytin yeşili,1890.0,03,0312219
 Çizgili crop triko kazak - Vanilya,1490.0,03,0312219
-Çizgili It bag - Kahverengi,390.0,03,0
-Çizgili It bag - Haki,390.0,03,0
+Çizgili It bag - Kahverengi,390.0,03,0313100
+Çizgili It bag - Haki,390.0,03,0313100
 Çok çizgili uzun kollu t-shirt - Gri,1190.0,03,0312224
 Uzun kollu t-shirt - Kahverengi,1190.0,03,0312224
 Uzun kollu t-shirt - Siyah,850.0,03,0312224
@@ -444,12 +444,12 @@ Basic balıkçı yaka kazak - Kahverengi,1290.0,03,0312219
 Basic balıkçı yaka kazak - Siyah,1290.0,03,0312219
 Basic balıkçı yaka kazak - Koyu Mor,1290.0,03,0312219
 Metalik iplik çizgili straight fit geniş paça jean - YIKAMA SİYAH,2490.0,03,0312216
-Çan tayt katlanır bel - Kırçıllı gri,1290.0,03,0
-Çan tayt katlanır bel - Siyah,1290.0,03,0
-Çan tayt katlanır bel - Ekru,1290.0,03,0
+Çan tayt katlanır bel - Kırçıllı gri,1290.0,03,0313100
+Çan tayt katlanır bel - Siyah,1290.0,03,0313100
+Çan tayt katlanır bel - Ekru,1290.0,03,0313100
 Çizgili reglan kollu t-shirt - Kırmızı,1190.0,03,0312224
 Asimetrik uzun kollu çizgili t-shirt - Pastel yeşil,1190.0,03,0312224
-Çizgili triko şort - Haki,1290.0,03,0
+Çizgili triko şort - Haki,1290.0,03,0313100
 Çizgili triko hırka - Haki,1790.0,03,0312217
 Uzun kollu göğüs altı kesim t-shirt - Haki,1090.0,03,0312224
 Uzun kollu göğüs altı kesim t-shirt - Siyah,1090.0,03,0312224
@@ -486,9 +486,9 @@ Hakim yaka triko top - Zeytin yeşili,1290.0,03,0312224
 "Yumuşak dokulu, asimetrik, büzgülü sweatshirt - Elektrik mavisi",1590.0,03,0312223
 "Yumuşak dokulu, asimetrik, büzgülü sweatshirt - Kahverengi",1590.0,03,0312223
 "Yumuşak dokulu, asimetrik, büzgülü sweatshirt - Haki",1590.0,03,0312223
-Kıvrık belli çan tayt - Siyah,1290.0,03,0
-Kıvrık belli çan tayt - Ekru,1290.0,03,0
-Kıvrık belli çan tayt - Kırçıllı gri,1290.0,03,0
+Kıvrık belli çan tayt - Siyah,1290.0,03,0313100
+Kıvrık belli çan tayt - Ekru,1290.0,03,0313100
+Kıvrık belli çan tayt - Kırçıllı gri,1290.0,03,0313100
 Yarasa kollu hakim yaka kazak - Sakız Pembesi,1590.0,03,0312219
 Yarasa kollu hakim yaka kazak - Siyah,1590.0,03,0312219
 Yarasa kollu hakim yaka kazak - Ekru,1590.0,03,0312219
@@ -501,18 +501,18 @@ Yarasa kollu hakim yaka kazak - Koyu Mor,1590.0,03,0312219
 Üçgen Atkı - Kahverengi,1090.0,03,0313110
 Üçgen Atkı - Kırçıllı gri,1090.0,03,0313110
 Üçgen Atkı - Taş,1090.0,03,0313110
-Dantelli balenli korse - Siyah,1590.0,03,0
-Dantelli balenli korse - Ekru,1590.0,03,0
-Dantelli balenli korse - Haki,1590.0,03,0
-Dantel balenli korse - Siyah,1590.0,03,0
-Dantel balenli korse - Ekru,1590.0,03,0
-Dantel balenli korse - Haki,1590.0,03,0
+Dantelli balenli korse - Siyah,1590.0,03,0313100
+Dantelli balenli korse - Ekru,1590.0,03,0313100
+Dantelli balenli korse - Haki,1590.0,03,0313100
+Dantel balenli korse - Siyah,1590.0,03,0313100
+Dantel balenli korse - Ekru,1590.0,03,0313100
+Dantel balenli korse - Haki,1590.0,03,0313100
 Straight fit suni deri pantolon - Siyah,1790.0,03,0312216
-Oval tokalı fajin kemer - Siyah,1090.0,03,0
+Oval tokalı fajin kemer - Siyah,1090.0,03,0313108
 XL geniş konçlu stiletto topuklu botlar - SİYAH,3690.0,03,0321202
-Timsah deseni görünümlü zincirli omuz çantası - Haki,1090.0,03,0
-Timsah deseni görünümlü zincirli omuz çantası - Siyah,1090.0,03,0
-Timsah deseni görünümlü zincirli omuz çantası - Kızıl kahverengi,1090.0,03,0
+Timsah deseni görünümlü zincirli omuz çantası - Haki,1090.0,03,0313100
+Timsah deseni görünümlü zincirli omuz çantası - Siyah,1090.0,03,0313100
+Timsah deseni görünümlü zincirli omuz çantası - Kızıl kahverengi,1090.0,03,0313100
 Işıltılı kısa elbise - Siyah,2490.0,03,0312213
 Işıltılı işlemeli mini etek - Siyah,1990.0,03,0312215
 Dik yaka içi kürklü biker ceket - Siyah,3990.0,03,0312214
@@ -537,7 +537,7 @@ Uzun kollu tül kısa elbise - Mor,1790.0,03,0312213
 "Flok baskılı, süslü düğmeli, uzun kollu t-shirt - Kahverengi",1190.0,03,0312224
 Dantelli asimetrik askılı elbise - Siyah,2690.0,03,0312213
 Suni deri kruvaze mini etek - Siyah,1590.0,03,0312215
-Çift sıra zımbalı kemer - Siyah,650.0,03,0
+Çift sıra zımbalı kemer - Siyah,650.0,03,0313108
 D80 barrel fit jean - YIKAMA SİYAH,2490.0,03,0312216
 Süslü düğmeli uzun kollu t-shirt - Siyah,1190.0,03,0312224
 Süslü düğmeli uzun kollu t-shirt - Kahverengi,1190.0,03,0312224
@@ -557,18 +557,18 @@ Floklu dik yaka kolsuz t-shirt - Mor,1090.0,03,0312224
 Hakim yaka kolsuz midi elbise - Haki,1790.0,03,0312213
 V yaka vücuda oturan kısa elbise - Kahverengi,1790.0,03,0312213
 V yaka vücuda oturan kısa elbise - Siyah,1790.0,03,0312213
-4'lü parıltılı yüzük seti - Altın,650.0,03,0
-Kare tokalı geniş kemer - Siyah,1090.0,03,0
+4'lü parıltılı yüzük seti - Altın,650.0,03,0313100
+Kare tokalı geniş kemer - Siyah,1090.0,03,0313108
 Suni deri midi elbise - Mor,1790.0,03,0312213
 Suni deri midi elbise - Siyah,1790.0,03,0312213
 Bandage top - Mor,1590.0,03,0312224
 Bandage top - Siyah,1590.0,03,0312224
-Yarım ay omuz çantası - Siyah,1090.0,03,0
-Yarım ay omuz çantası - Kızıl kahverengi,1090.0,03,0
-Işıltılı choker kolye - Gri,650.0,03,0
-Zımbalı mini çanta - Siyah,850.0,03,0
-Zımbalı mini çanta - Beyaz,850.0,03,0
-Zımbalı mini çanta - Kızıl kahverengi,850.0,03,0
+Yarım ay omuz çantası - Siyah,1090.0,03,0313100
+Yarım ay omuz çantası - Kızıl kahverengi,1090.0,03,0313100
+Işıltılı choker kolye - Gri,650.0,03,0313100
+Zımbalı mini çanta - Siyah,850.0,03,0313100
+Zımbalı mini çanta - Beyaz,850.0,03,0313100
+Zımbalı mini çanta - Kızıl kahverengi,850.0,03,0313100
 D91 düşük bel geniş paça jean - YIKAMA SİYAH,1890.0,03,0312216
 D91 düşük bel geniş paça jean - Mavi Denim,1890.0,03,0312216
 D91 düşük bel geniş paça jean - AÇIK MAVİ,1890.0,03,0312216
@@ -577,29 +577,29 @@ D91 düşük bel geniş paça jean - ÇOK KOYU MAVİ/SOLUK,1890.0,03,0312216
 D91 düşük bel geniş paça jean - AÇIK GRI,1890.0,03,0312216
 D91 düşük bel geniş paça jean - MAVİ OVERDYE,1890.0,03,0312216
 D91 düşük bel geniş paça jean - LACİVERT,1890.0,03,0312216
-Toparlayıcı body - Siyah,1290.0,03,0
-Dantelli body - Siyah,1290.0,03,0
-Suni deri şık şort - Siyah,1290.0,03,0
+Toparlayıcı body - Siyah,1290.0,03,0313100
+Dantelli body - Siyah,1290.0,03,0313100
+Suni deri şık şort - Siyah,1290.0,03,0313100
 Halter yaka suni deri kısa elbise - Mor,1790.0,03,0312213
 Halter yaka suni deri kısa elbise - Siyah,1790.0,03,0312213
 "Suni deri, martingal belli mini etek - Siyah",1590.0,03,0312215
 "Suni deri, martingal belli mini etek - Kahverengi",1590.0,03,0312215
 Suni deri A kesim midi etek - Siyah,1790.0,03,0312215
-Çift saplı şehir tarzı çapraz askılı çanta - Siyah,1290.0,03,0
+Çift saplı şehir tarzı çapraz askılı çanta - Siyah,1290.0,03,0313100
 Suni deri bandeau top - Siyah,1190.0,03,0312224
-Kare yaka uzun kollu body - Siyah,1090.0,03,0
-Kare yaka uzun kollu body - Ekru,1090.0,03,0
-Kare yaka uzun kollu body - Kahverengi,1090.0,03,0
-Kare yaka uzun kollu body - Koyu Mor,1090.0,03,0
-Yelpaze çiçekli maxi küpe - Altın,520.0,03,0
+Kare yaka uzun kollu body - Siyah,1090.0,03,0313100
+Kare yaka uzun kollu body - Ekru,1090.0,03,0313100
+Kare yaka uzun kollu body - Kahverengi,1090.0,03,0313100
+Kare yaka uzun kollu body - Koyu Mor,1090.0,03,0313100
+Yelpaze çiçekli maxi küpe - Altın,520.0,03,0313100
 Metal düğmeli blazer ceket - LACİVERT,2300.0,03,0312214
 Metal düğmeli blazer ceket - Haki,2300.0,03,0312214
 Slingback topuklu ayakkabı - SİYAH,1790.0,03,0321201
 Çiçek desenli vücuda oturan crop top - Kırmızı,1790.0,03,0312224
 Çiçek desenli vücuda oturan crop top - Taş,1790.0,03,0312224
 Çiçek desenli vücuda oturan crop top - Mor,1790.0,03,0312224
-Boncuklu ve püsküllü çapraz askılı çanta - Haki,1790.0,03,0
-Boncuklu ve püsküllü çapraz askılı çanta - Taş,1790.0,03,0
+Boncuklu ve püsküllü çapraz askılı çanta - Haki,1790.0,03,0313100
+Boncuklu ve püsküllü çapraz askılı çanta - Taş,1790.0,03,0313100
 "Yumuşak dokulu, kuşak detaylı kazak - PATLICAN RENGİ",1790.0,03,0312219
 "Yumuşak dokulu, kuşak detaylı kazak - Turkuaz",1790.0,03,0312219
 "Yumuşak dokulu, kuşak detaylı kazak - Pastel pembe",1790.0,03,0312219
@@ -612,33 +612,33 @@ Omuz vatkalı suni deri ceket - Siyah,2690.0,03,0312205
 Omuz detaylı kazak - Siyah,1790.0,03,0312219
 Omuz detaylı kazak - Ekru,1790.0,03,0312219
 Omuz detaylı kazak - Mor,1790.0,03,0312219
-Dantel askılı body - Siyah,1090.0,03,0
-Dantel askılı body - Vanilya,1090.0,03,0
-Dantel askılı body - Kahverengi,1090.0,03,0
-Dantel askılı body - Zeytin yeşili,1090.0,03,0
+Dantel askılı body - Siyah,1090.0,03,0313100
+Dantel askılı body - Vanilya,1090.0,03,0313100
+Dantel askılı body - Kahverengi,1090.0,03,0313100
+Dantel askılı body - Zeytin yeşili,1090.0,03,0313100
 Cut-out detaylı vücuda oturan elbise - Siyah,1590.0,03,0312213
 Düğme detaylı çizgili midi etek - Antrasit,1590.0,03,0312215
 Asimetrik tül etek - Mor,1290.0,03,0312215
 Pileli fitted bluz - Siyah,1290.0,03,0312222
 Pileli fitted bluz - TRANSPARAN,1290.0,03,0312222
 Suni deri düz kısa bot - SİYAH,2490.0,03,0321202
-Drapeli uzun kollu file body - Mor,1090.0,03,0
-Drapeli uzun kollu file body - Siyah,1090.0,03,0
-Drapeli uzun kollu file body - Kahverengi,1090.0,03,0
-Uzun kollu drapeli file body - Siyah,1090.0,03,0
-Uzun kollu drapeli file body - Kahverengi,1090.0,03,0
-Uzun kollu drapeli file body - Mor,1090.0,03,0
+Drapeli uzun kollu file body - Mor,1090.0,03,0313100
+Drapeli uzun kollu file body - Siyah,1090.0,03,0313100
+Drapeli uzun kollu file body - Kahverengi,1090.0,03,0313100
+Uzun kollu drapeli file body - Siyah,1090.0,03,0313100
+Uzun kollu drapeli file body - Kahverengi,1090.0,03,0313100
+Uzun kollu drapeli file body - Mor,1090.0,03,0313100
 Hakim yaka süet t-shirt - Mor,1090.0,03,0312224
 Hakim yaka süet t-shirt - Siyah,1090.0,03,0312224
 Hakim yaka süet t-shirt - Ekru,1090.0,03,0312224
 Asimetrik tül t-shirt - Siyah,1090.0,03,0312224
-Korse tarzı üst - Siyah,1290.0,03,0
-Korse tarzı üst - Ekru,1290.0,03,0
-Korse tarzı üst - Kırmızı,1290.0,03,0
-Korse tarzı üst - Kahverengi,1290.0,03,0
-Korse tarzı üst - Haki,1290.0,03,0
-Korse tarzı üst - Mor,1290.0,03,0
-Korse tarzı üst - Koyu Mor,1290.0,03,0
+Korse tarzı üst - Siyah,1290.0,03,0312224
+Korse tarzı üst - Ekru,1290.0,03,0312224
+Korse tarzı üst - Kırmızı,1290.0,03,0312224
+Korse tarzı üst - Kahverengi,1290.0,03,0312224
+Korse tarzı üst - Haki,1290.0,03,0312224
+Korse tarzı üst - Mor,1290.0,03,0312224
+Korse tarzı üst - Koyu Mor,1290.0,03,0312224
 Korse tarzı top - Kahverengi,1290.0,03,0312224
 Korse tarzı top - Siyah,1290.0,03,0312224
 Korse tarzı top - Ekru,1290.0,03,0312224
@@ -646,14 +646,14 @@ Korse tarzı top - Kırmızı,1290.0,03,0312224
 Korse tarzı top - Haki,1290.0,03,0312224
 Korse tarzı top - Mor,1290.0,03,0312224
 Korse tarzı top - Koyu Mor,1290.0,03,0312224
-Dantel body - Siyah,1290.0,03,0
-Zımbalı city çanta - Siyah,2490.0,03,0
-Zımbalı city çanta - Kahverengi,2490.0,03,0
+Dantel body - Siyah,1290.0,03,0313100
+Zımbalı city çanta - Siyah,2490.0,03,0313100
+Zımbalı city çanta - Kahverengi,2490.0,03,0313100
 Kombine pullu mini elbise - Siyah,1790.0,03,0312213
-Metal rozetli kemer - Altın,850.0,03,0
-Uzun zincir boncuklu küpe - Gri,650.0,03,0
-Abalorlu ve püsküllü çapraz askılı çanta - Taş,1790.0,03,0
-Abalorlu ve püsküllü çapraz askılı çanta - Haki,1790.0,03,0
+Metal rozetli kemer - Altın,850.0,03,0313108
+Uzun zincir boncuklu küpe - Gri,650.0,03,0313100
+Abalorlu ve püsküllü çapraz askılı çanta - Taş,1790.0,03,0313100
+Abalorlu ve püsküllü çapraz askılı çanta - Haki,1790.0,03,0313100
 Reglan kollu kazak - Siyah,1290.0,03,0312219
 Reglan kollu kazak - Kırmızı,1290.0,03,0312219
 Reglan kollu kazak - Antrasit,1290.0,03,0312219
@@ -663,35 +663,35 @@ Suni deri peplum kolsuz top - Siyah,1190.0,03,0312224
 Suni deri peplum kolsuz top - Kahverengi,1190.0,03,0312224
 Suni deri peplum kolsuz top - Haki,1190.0,03,0312224
 "Asimetrik tül top, boyun fularlı, puantiye - Kahverengi",1090.0,03,0312224
-Zincirli ay omuz çantası - Kızıl kahverengi,1090.0,03,0
-Zincirli ay omuz çantası - Siyah,1090.0,03,0
-Zincirli ay omuz çantası - Beyaz,1090.0,03,0
-Sert boncuklu choker kolye - Gri,850.0,03,0
-5'li kalp kolye seti - Altın,650.0,03,0
-Işıltılı sert taç - Ekru,520.0,03,0
-Işıltılı sert taç - Siyah,520.0,03,0
-Işıltılı sert taç - Gri,520.0,03,0
-Işıltılı sert taç - Kahverengi,520.0,03,0
-Retro çapraz askılı çanta - Siyah,1190.0,03,0
-Retro çapraz askılı çanta - Kahverengi,1190.0,03,0
-Çapraz askılı retro çanta - Kahverengi,1190.0,03,0
-Çapraz belli şık bermuda - Siyah,1590.0,03,0
-Çapraz belli şık bermuda - Antrasit,1590.0,03,0
-Çapraz belli şık bermuda - Kahverengi,1590.0,03,0
-Çapraz belli şık bermuda - Yeşil,1790.0,03,0
+Zincirli ay omuz çantası - Kızıl kahverengi,1090.0,03,0313100
+Zincirli ay omuz çantası - Siyah,1090.0,03,0313100
+Zincirli ay omuz çantası - Beyaz,1090.0,03,0313100
+Sert boncuklu choker kolye - Gri,850.0,03,0313100
+5'li kalp kolye seti - Altın,650.0,03,0313100
+Işıltılı sert taç - Ekru,520.0,03,0313100
+Işıltılı sert taç - Siyah,520.0,03,0313100
+Işıltılı sert taç - Gri,520.0,03,0313100
+Işıltılı sert taç - Kahverengi,520.0,03,0313100
+Retro çapraz askılı çanta - Siyah,1190.0,03,0313100
+Retro çapraz askılı çanta - Kahverengi,1190.0,03,0313100
+Çapraz askılı retro çanta - Kahverengi,1190.0,03,0313100
+Çapraz belli şık bermuda - Siyah,1590.0,03,0313100
+Çapraz belli şık bermuda - Antrasit,1590.0,03,0313100
+Çapraz belli şık bermuda - Kahverengi,1590.0,03,0313100
+Çapraz belli şık bermuda - Yeşil,1790.0,03,0313100
 Kısa sivri topuklu bağcıklı bot - SİYAH,3990.0,03,0321202
 Fırfırlı poplin gömlek - Beyaz,1790.0,03,0312222
 Oversize suni deri biker ceket - Siyah,3290.0,03,0312214
 Oversize suni deri biker ceket - Haki,1970.0,03,0312214
-Boncuklu lariat kolye - Gri,850.0,03,0
+Boncuklu lariat kolye - Gri,850.0,03,0313100
 Dantel detaylı flok bluz - Haki,1090.0,03,0312222
 Dantel detaylı flok bluz - Siyah,1090.0,03,0312222
 Dantel detaylı flok bluz - Antrasit,1090.0,03,0312222
-Tokalı omuz çantası - Siyah,1590.0,03,0
-Tokalı omuz çantası - Ekru,1590.0,03,0
+Tokalı omuz çantası - Siyah,1590.0,03,0313100
+Tokalı omuz çantası - Ekru,1590.0,03,0313100
 Kapalı topuklu ayakkabı - SİYAH,1790.0,03,0321201
-Şelale choker kolye - Gri,850.0,03,0
-Şelale choker kolye - Altın,850.0,03,0
+Şelale choker kolye - Gri,850.0,03,0313100
+Şelale choker kolye - Altın,850.0,03,0313100
 Slingback basic topuklu ayakkabı - SİYAH,1790.0,03,0321201
 Ayarlamalı barrel jean - YIKAMA SİYAH,2490.0,03,0312216
 Ayarlamalı barrel jean - Haki,2490.0,03,0312216
@@ -699,14 +699,14 @@ Ayarlamalı barrel jean - MAVİ OVERDYE,2490.0,03,0312216
 Puantiyeli kapri pantolon - Siyah,1290.0,03,0312216
 Basic suni deri kemerli ceket - Siyah,1990.0,03,0312214
 Düz tül mini etek - Siyah,1290.0,03,0312215
-Bağcıklı korse - Siyah,1790.0,03,0
-Bağcıklı korse - Haki,1790.0,03,0
-Bağcıklı korse - Mor,1790.0,03,0
+Bağcıklı korse - Siyah,1790.0,03,0313100
+Bağcıklı korse - Haki,1790.0,03,0313100
+Bağcıklı korse - Mor,1790.0,03,0313100
 "Çiçek desenli, vücuda oturan kısa tül elbise - Siyah",1590.0,03,0312213
 Kolsuz file midi elbise - Kahverengi,1790.0,03,0312213
 Dökümlü saten yüzeyli uzun elbise - Orta bej,1790.0,03,0312213
 Dökümlü saten yüzeyli uzun elbise - Fuşya,1790.0,03,0312213
-Suni deri kargo bermuda - Haki,1990.0,03,0
+Suni deri kargo bermuda - Haki,1990.0,03,0313100
 Flok dokulu dik yaka kolsuz t-shirt - Siyah,1090.0,03,0312224
 Flok dokulu dik yaka kolsuz t-shirt - Somon rengi,1090.0,03,0312224
 Flok dokulu dik yaka kolsuz t-shirt - Antrasit,1090.0,03,0312224
@@ -715,17 +715,17 @@ Bandage askılı elbise - Siyah,1890.0,03,0312213
 Suni deri halter kısa elbise - Siyah,1790.0,03,0312213
 Suni deri halter kısa elbise - Mor,1790.0,03,0312213
 Dar kesim kısa sivri topuklu botlar - SİYAH,3290.0,03,0321202
-Boncuklu bileklik - Gri,850.0,03,0
-Dantel detaylı floklu dar üst - Siyah,1090.0,03,0
-Dantel detaylı floklu dar üst - Antrasit,1090.0,03,0
-Dantel detaylı floklu dar üst - Haki,1090.0,03,0
+Boncuklu bileklik - Gri,850.0,03,0313100
+Dantel detaylı floklu dar üst - Siyah,1090.0,03,0312224
+Dantel detaylı floklu dar üst - Antrasit,1090.0,03,0312224
+Dantel detaylı floklu dar üst - Haki,1090.0,03,0312224
 D80 barrel jean - KOYU GRİ,1990.0,03,0312216
 Tül halter yaka fular top - Siyah,1190.0,03,0313110
 Tül halter yaka fular top - Orta bej,1190.0,03,0313110
 Tül halter yaka fular top - Haki,1190.0,03,0313110
-File halter body - Siyah,1090.0,03,0
-File halter body - Mor,1090.0,03,0
-2'li mini yelpaze çiçek küpe seti - Altın,650.0,03,0
+File halter body - Siyah,1090.0,03,0313100
+File halter body - Mor,1090.0,03,0313100
+2'li mini yelpaze çiçek küpe seti - Altın,650.0,03,0313100
 Dokulu halter yaka midi elbise - Siyah,1790.0,03,0312213
 Dokulu halter yaka midi elbise - Mor,1790.0,03,0312213
 Kısa bandeau elbise - Siyah,1590.0,03,0312213
@@ -736,40 +736,40 @@ Yan yırtmaçlı şort etek - Kahverengi,1290.0,03,0312215
 Yan yırtmaçlı şort etek - Bej,1290.0,03,0312215
 Yan yırtmaçlı şort etek - Haki,1290.0,03,0312215
 Yan yırtmaçlı şort etek - Mor,1290.0,03,0312215
-Uzun zincirli omuz çantası - Siyah,1090.0,03,0
-Uzun zincirli omuz çantası - Beyaz,1090.0,03,0
-Uzun zincirli omuz çantası - Kahverengi,1090.0,03,0
+Uzun zincirli omuz çantası - Siyah,1090.0,03,0313100
+Uzun zincirli omuz çantası - Beyaz,1090.0,03,0313100
+Uzun zincirli omuz çantası - Kahverengi,1090.0,03,0313100
 Işıltılı kısa elbise - Haki,1990.0,03,0312213
 Basic dik yaka suni kürk ceket - Taş,3990.0,03,0312214
 Basic dik yaka suni kürk ceket - Antrasit,3990.0,03,0312214
 Basic dik yaka suni kürk ceket - Siyah,3990.0,03,0312214
-Kapaklı ve metal kapamalı çapraz askılı çanta - Siyah,1190.0,03,0
+Kapaklı ve metal kapamalı çapraz askılı çanta - Siyah,1190.0,03,0313100
 Vatkalı fermuarlı triko yelek - Siyah,1590.0,03,0312219
 Vatkalı fermuarlı triko yelek - Buz,1590.0,03,0312219
 Vatkalı fermuarlı triko yelek - Antrasit,1590.0,03,0312219
-3'lü parıltılı kalpli kolye seti - Altın,650.0,03,0
-3'lü parıltılı kalpli kolye seti - Gri,650.0,03,0
-3'lü parıltılı kalp kolye seti - Gri,650.0,03,0
-3'lü parıltılı kalp kolye seti - Altın,650.0,03,0
-Çok zincirli kolye - Gri,850.0,03,0
-Metal örgü bileklik - Altın,850.0,03,0
-9'lu renkli karışık bileklik seti - Altın,850.0,03,0
-Çok zincirli parlak taşlı kolye - Gri,1090.0,03,0
-Çiçekli şelale küpe - Gri,650.0,03,0
-2'li parlak taşlı lariat kolye seti - Gri,850.0,03,0
-Şelale zincir kolye - Altın,850.0,03,0
-Karışık püsküllü boncuklu kolye - Gri,1090.0,03,0
-Çok katmanlı boncuklu choker kolye - Gri,850.0,03,0
+3'lü parıltılı kalpli kolye seti - Altın,650.0,03,0313100
+3'lü parıltılı kalpli kolye seti - Gri,650.0,03,0313100
+3'lü parıltılı kalp kolye seti - Gri,650.0,03,0313100
+3'lü parıltılı kalp kolye seti - Altın,650.0,03,0313100
+Çok zincirli kolye - Gri,850.0,03,0313100
+Metal örgü bileklik - Altın,850.0,03,0313100
+9'lu renkli karışık bileklik seti - Altın,850.0,03,0313100
+Çok zincirli parlak taşlı kolye - Gri,1090.0,03,0313100
+Çiçekli şelale küpe - Gri,650.0,03,0313100
+2'li parlak taşlı lariat kolye seti - Gri,850.0,03,0313100
+Şelale zincir kolye - Altın,850.0,03,0313100
+Karışık püsküllü boncuklu kolye - Gri,1090.0,03,0313100
+Çok katmanlı boncuklu choker kolye - Gri,850.0,03,0313100
 Orta boy içi kürklü çift taraflı kaban - Siyah,5290.0,03,0312204
 Parıltılı denim şort etek - ORTA MAVİ,1990.0,03,0312215
 Dantelli desenli tül midi elbise - Siyah,1790.0,03,0312213
-Uzun çok zincirli kolye - Altın,650.0,03,0
+Uzun çok zincirli kolye - Altın,650.0,03,0313100
 "Çizgili, toka detaylı straight fit pantolon - Siyah",1590.0,03,0312216
 Çıtçıtlı kolsuz top - Siyah,1290.0,03,0312224
-6'lı karma renkli küpe seti - Altın,650.0,03,0
+6'lı karma renkli küpe seti - Altın,650.0,03,0313100
 Askılı büzgülü midi elbise - Kahverengi,1590.0,03,0312213
 Dantel belli midi etek - Siyah,1590.0,03,0312215
-Boncuk ve püskül detaylı omuz çantası - Altın,2490.0,03,0
+Boncuk ve püskül detaylı omuz çantası - Altın,2490.0,03,0313100
 D80 barrel fit jean - Vanilya,1990.0,03,0312216
 D80 barrel fit jean - Kahverengi,1990.0,03,0312216
 D80 barrel fit jean - ORTA MAVİ,1990.0,03,0312216
@@ -783,15 +783,15 @@ Vücuda oturan kalın askılı top - Siyah,1090.0,03,0312224
 Vücuda oturan kalın askılı top - Buz,1090.0,03,0312224
 Vücuda oturan kalın askılı top - Haki,1090.0,03,0312224
 Vücuda oturan kalın askılı top - Mor,1090.0,03,0312224
-Kalın askılı dantel üst - Siyah,1190.0,03,0
-Kalın askılı dantel üst - Haki,1190.0,03,0
-Kalın askılı dantel üst - Mor,1190.0,03,0
-Geniş askılı dantel üst - Mor,1190.0,03,0
-Geniş askılı dantel üst - Siyah,1190.0,03,0
-Geniş askılı dantel üst - Haki,1190.0,03,0
+Kalın askılı dantel üst - Siyah,1190.0,03,0312224
+Kalın askılı dantel üst - Haki,1190.0,03,0312224
+Kalın askılı dantel üst - Mor,1190.0,03,0312224
+Geniş askılı dantel üst - Mor,1190.0,03,0312224
+Geniş askılı dantel üst - Siyah,1190.0,03,0312224
+Geniş askılı dantel üst - Haki,1190.0,03,0312224
 Poplin kargo pantolon - Haki,1990.0,03,0312216
 Poplin kargo pantolon - Siyah,1990.0,03,0312216
-Çizgili bengalin şort - Siyah,1290.0,03,0
+Çizgili bengalin şort - Siyah,1290.0,03,0313100
 V yaka uzun kollu Japon stil t-shirt - Siyah,850.0,03,0312224
 V yaka uzun kollu Japon stil t-shirt - Ekru,850.0,03,0312224
 V yaka uzun kollu Japon stil t-shirt - Turkuaz,850.0,03,0312224
@@ -815,8 +815,8 @@ Deri kovboy topuklu botlar - Bej,3290.0,03,0321202
 Topuklu uzun çizmeler - SİYAH,3290.0,03,0321202
 Topuklu uzun çizmeler - KAHVERENGİ,2300.0,03,0321202
 "Siyah, geniş konçlu, kısa sivri topuklu bot - SİYAH",3290.0,03,0321202
-Metal kapamalı omuz çantası - Ekru,1090.0,03,0
-Metal kapamalı omuz çantası - Siyah,1090.0,03,0
+Metal kapamalı omuz çantası - Ekru,1090.0,03,0313100
+Metal kapamalı omuz çantası - Siyah,1090.0,03,0313100
 Kısa sivri topuklu suni deri botin - SİYAH,2490.0,03,0321201
 Kısa sivri topuklu suni deri botin - BORDO,2490.0,03,0321201
 Dolgu topuk bot - SİYAH,2690.0,03,0321202
@@ -828,9 +828,9 @@ Kapüşonlu fermuarlı triko hırka - Ekru,1890.0,03,0312217
 Kapüşonlu fermuarlı triko hırka - Antrasit,1890.0,03,0312217
 Kapüşonlu fermuarlı triko hırka - Kahverengi,1890.0,03,0312217
 Çıtçıtlı kolsuz bluz - Siyah,1290.0,03,0312222
-V yaka askılı body - Siyah,850.0,03,0
-V yaka askılı body - Ekru,850.0,03,0
-V yaka askılı body - Kahverengi,850.0,03,0
+V yaka askılı body - Siyah,850.0,03,0313100
+V yaka askılı body - Ekru,850.0,03,0313100
+V yaka askılı body - Kahverengi,850.0,03,0313100
 Kısa dik yaka şişme ceket - Kahverengi,1990.0,03,0312205
 Kısa dik yaka şişme ceket - Siyah,1990.0,03,0312205
 Kısa dik yaka şişme ceket - Haki,1990.0,03,0312205
@@ -844,7 +844,7 @@ Kısa sivri topuklu deri çoraplı tayt çizme - KAHVERENGİ,5290.0,03,0321202
 Düşük bel barrel jean - AÇIK MAVİ,1990.0,03,0312216
 Düşük bel barrel jean - ORTA GRİ,1990.0,03,0312216
 Düşük bel barrel jean - ORTA MAVİ,1990.0,03,0312216
-Pensli uzun bermuda - Siyah,1790.0,03,0
+Pensli uzun bermuda - Siyah,1790.0,03,0313100
 B11 Uzun kollu beli oturan t-shirt - Turkuaz,850.0,03,0312224
 B11 Uzun kollu beli oturan t-shirt - Siyah,850.0,03,0312224
 B11 Uzun kollu beli oturan t-shirt - Ekru,850.0,03,0312224
@@ -862,23 +862,23 @@ Ayar detaylı barrel pantolon - YIKAMA SİYAH,2490.0,03,0312216
 Ayar detaylı barrel pantolon - MAVİ OVERDYE,2490.0,03,0312216
 Oversize ceket - Haki,2490.0,03,0312214
 Oversize ceket - Siyah,2490.0,03,0312214
-Desenli fitilli kumaş bermuda - Gri,1990.0,03,0
+Desenli fitilli kumaş bermuda - Gri,1990.0,03,0313100
 Teknik pantolon - Siyah,1990.0,03,0312216
 Çift bel detaylı geniş paça jean - ORTA MAVİ,1990.0,03,0312216
 Çift bel detaylı geniş paça jean - AÇIK MAVİ,1990.0,03,0312216
 Çift bel detaylı geniş paça jean - YIKAMA SİYAH,1990.0,03,0312216
-Bağcıklı korse - Beyaz,1790.0,03,0
+Bağcıklı korse - Beyaz,1790.0,03,0313100
 D62 suni deri şort etek - Haki,1790.0,03,0312215
-Yüksek bel fuseau detaylı tayt - Siyah,1190.0,03,0
+Yüksek bel fuseau detaylı tayt - Siyah,1190.0,03,0313100
 Kuşak etkili asimetrik t-shirt - Turkuaz,850.0,03,0312224
 Kuşak etkili asimetrik t-shirt - Siyah,850.0,03,0312224
 Kuşak etkili asimetrik t-shirt - Petrol,850.0,03,0312224
 Kuşak etkili asimetrik t-shirt - Kırmızı,850.0,03,0312224
 Kuşak etkili asimetrik t-shirt - Koyu kırmızı,850.0,03,0312224
-İşlemeli denizci şapkası - Haki,850.0,03,0
-İşlemeli denizci şapkası - Ekru,850.0,03,0
-Blonda detaylı askılı body - Siyah,1090.0,03,0
-Blonda detaylı askılı body - Ekru,1090.0,03,0
+İşlemeli denizci şapkası - Haki,850.0,03,0313100
+İşlemeli denizci şapkası - Ekru,850.0,03,0313100
+Blonda detaylı askılı body - Siyah,1090.0,03,0313100
+Blonda detaylı askılı body - Ekru,1090.0,03,0313100
 Poliamid askılı top - Siyah,520.0,03,0312224
 Poliamid askılı top - Ekru,520.0,03,0312224
 Poliamid askılı top - Altın,520.0,03,0312224
@@ -893,27 +893,27 @@ Uzun kollu düğmeli t-shirt - Siyah,1090.0,03,0312224
 Uzun kollu düğmeli t-shirt - Ekru,1090.0,03,0312224
 Uzun kollu düğmeli t-shirt - Koyu gri,1090.0,03,0312224
 Parıltılı grafikli t-shirt - Mor,1190.0,03,0312224
-Denizci şapkası - Haki,850.0,03,0
-Denizci şapkası - Antrasit,850.0,03,0
+Denizci şapkası - Haki,850.0,03,0313100
+Denizci şapkası - Antrasit,850.0,03,0313100
 Kargo kapri pantolon - Haki,1990.0,03,0312216
-Yan şeritli pamuklu bermuda şort - Antrasit,1790.0,03,0
+Yan şeritli pamuklu bermuda şort - Antrasit,1790.0,03,0313100
 Barrel kargo pantolon - Kırmızı,2690.0,03,0312216
-Şık bermuda - Siyah,1590.0,03,0
-Fitilli kumaş kargo bermuda - Haki,1990.0,03,0
+Şık bermuda - Siyah,1590.0,03,0313100
+Fitilli kumaş kargo bermuda - Haki,1990.0,03,0313100
 Kargo pantolon - Haki,2490.0,03,0312216
 Dar kesim kruvaze gömlek - Siyah,1590.0,03,0312222
 Grafik v yaka t-shirt - Kırmızı,850.0,03,0312224
-Desenli relaxed fit bermuda - Haki,1790.0,03,0
-Body halter file - Mor,1090.0,03,0
-Body halter file - Siyah,1090.0,03,0
+Desenli relaxed fit bermuda - Haki,1790.0,03,0313100
+Body halter file - Mor,1090.0,03,0313100
+Body halter file - Siyah,1090.0,03,0313100
 Kontrast sweatshirt - Kırçıllı gri,1990.0,03,0312223
 Kontrast sweatshirt - Kahverengi,1990.0,03,0312223
 Sırt detaylı düşük bel pantolon - Siyah,1990.0,03,0312216
 Sırt detaylı düşük bel pantolon - Gri,1990.0,03,0312216
 Düşük bel çizgili pantolon - Koyu gri,1990.0,03,0312216
-Şık bermuda - Koyu gri,1790.0,03,0
+Şık bermuda - Koyu gri,1790.0,03,0313100
 D62 denim şort etek - Siyah,1590.0,03,0312215
-Kemerli baggy bermuda şort - Haki,1990.0,03,0
+Kemerli baggy bermuda şort - Haki,1990.0,03,0313100
 "Süper geniş paça, düşük bel jean - ORTA MAVİ",2490.0,03,0312216
 Kargo pirata pantolon - Haki,1990.0,03,0312216
 Teknik rüzgarlık - Siyah,1990.0,03,0312205
@@ -926,11 +926,11 @@ Fitilli çapraz askılı t-shirt - Kırçıllı gri,390.0,03,0312224
 Fitilli çapraz askılı t-shirt - Pastel sarı,390.0,03,0312224
 Fitilli çapraz askılı t-shirt - Haki,390.0,03,0312224
 Teknik rüzgarlık ceket - Siyah,2490.0,03,0312205
-Dantelli korse tarzı üst - Haki,1290.0,03,0
+Dantelli korse tarzı üst - Haki,1290.0,03,0312224
 "Vücuda oturan, büzgülü top - Siyah",1090.0,03,0312224
 "Kısa kollu, kayık yaka, büzgülü t-shirt - Kahverengi",650.0,03,0312224
 "Kısa kollu, kayık yaka, büzgülü t-shirt - Beyaz",650.0,03,0312224
-Relaxed fit poplin bermuda - Haki,1790.0,03,0
+Relaxed fit poplin bermuda - Haki,1790.0,03,0313100
 Flok baskılı puantiye detaylı barrel jean - YIKAMA SİYAH,2690.0,03,0312216
 Puantiye desenli fular - Siyah,650.0,03,0313110
 Puantiye desenli fular - Ekru,650.0,03,0313110
@@ -961,19 +961,19 @@ Halter yaka triko top - Siyah,650.0,03,0312224
 Halter yaka triko top - Koyu Lacivert,650.0,03,0312224
 Halter yaka triko top - Kahverengi,650.0,03,0312224
 Puantiye desenli mini kollu t-shirt - Ekru,390.0,03,0312224
-Teknik puantiye şort - Ekru,1190.0,03,0
+Teknik puantiye şort - Ekru,1190.0,03,0313100
 Basic halter yaka top - Ekru,520.0,03,0312224
-Dantelli halter üst - AÇIK GRI,1090.0,03,0
-Dantelli halter üst - Siyah,1090.0,03,0
-Dantelli halter üst - Şişe yeşili,1090.0,03,0
-Dantelli halter üst - Mor,1090.0,03,0
+Dantelli halter üst - AÇIK GRI,1090.0,03,0312224
+Dantelli halter üst - Siyah,1090.0,03,0312224
+Dantelli halter üst - Şişe yeşili,1090.0,03,0312224
+Dantelli halter üst - Mor,1090.0,03,0312224
 Halter yaka sırt dekolteli midi elbise - Ekru,1790.0,03,0312213
 Halter yaka sırt dekolteli midi elbise - Mor,1790.0,03,0312213
 Asimetrik büzgülü t-shirt - AÇIK GRI,1090.0,03,0312224
 Asimetrik büzgülü t-shirt - Siyah,1090.0,03,0312224
 Asimetrik büzgülü t-shirt - Ekru,1090.0,03,0312224
-Puantiye desenli file halter üst - Mor,850.0,03,0
-Volanlı desenli üst - Ekru,1090.0,03,0
+Puantiye desenli file halter üst - Mor,850.0,03,0312224
+Volanlı desenli üst - Ekru,1090.0,03,0312224
 Basic kapüşonlu şişme mont - Siyah,2490.0,03,0312205
 Basic kapüşonlu şişme mont - Ekru,2490.0,03,0312205
 Basic kapüşonlu şişme mont - Antrasit,2490.0,03,0312205
@@ -985,9 +985,9 @@ Döndürülmüş belli barrel jogger pantolon - Kırçıllı gri,1790.0,03,03122
 Uzun kollu t-shirt - Beyaz,1090.0,03,0312224
 Uzun kollu t-shirt - Turkuaz,1090.0,03,0312224
 İçi kürklü suni deri biker ceket - Antrasit,3290.0,03,0312214
-Şekillendirici kaplı body - Siyah,1590.0,03,0
-Şekillendirici kaplı body - Ekru,1590.0,03,0
-Şekillendirici kaplı body - Kahverengi,1590.0,03,0
+Şekillendirici kaplı body - Siyah,1590.0,03,0313100
+Şekillendirici kaplı body - Ekru,1590.0,03,0313100
+Şekillendirici kaplı body - Kahverengi,1590.0,03,0313100
 İçi kürklü şal yaka suni deri ceket - Siyah,3990.0,03,0312205
 Straight fit kargo pantolon - Haki,2690.0,03,0312216
 Straight fit kargo pantolon - Kahverengi,2690.0,03,0312216
@@ -1010,8 +1010,8 @@ Kısa sivri topuklu çizmeler - EKRU,3690.0,03,0321202
 Ekstra esnek deri babet - SİYAH,2490.0,03,0321201
 Ekstra esnek deri babet - EKRU,2490.0,03,0321201
 Kapalı model topuklu ayakkabı - SİYAH,1790.0,03,0321201
-Ekstra esnek deri babetler - EKRU,2490.0,03,0
-Ekstra esnek deri babetler - SİYAH,2490.0,03,0
+Ekstra esnek deri babetler - EKRU,2490.0,03,0313100
+Ekstra esnek deri babetler - SİYAH,2490.0,03,0313100
 Rugan etkili topuklu ayakkabı - HAKİ,1790.0,03,0321201
 Su geçirmez düz botlar - DERİ,2690.0,03,0321202
 Suni deri kısa sivri topuklu bot - GRİLER,3690.0,03,0321202
@@ -1023,17 +1023,17 @@ Dik yaka suni deri trençkot - Siyah,2690.0,03,0312204
 Dik yaka suni deri trençkot - Ekru,2690.0,03,0312204
 Dik yaka suni deri trençkot - Kahverengi,1610.0,03,0312204
 Dik yaka suni deri trençkot - Mor,2690.0,03,0312204
-Retro çapraz askılı çanta - Karamel,1290.0,03,0
-Kapitone zincir detaylı çapraz askılı çanta - Siyah,1090.0,03,0
-Kapitone zincir detaylı çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0
-Suni deri bowling çapraz askılı çanta - Siyah,1290.0,03,0
-Suni deri bowling çapraz askılı çanta - Kahverengi,1290.0,03,0
-Maxi kemerli çanta - Siyah,1790.0,03,0
-Yarım ay omuz çantası - Kahverengi,1090.0,03,0
-Fermuarlı balaklava - Ekru,1190.0,03,0
-Fermuarlı balaklava - Kırçıllı gri,1190.0,03,0
-Boncuklu parmaksız eldiven - Antrasit,1190.0,03,0
-Boncuklu parmaksız eldiven - Haki,1190.0,03,0
+Retro çapraz askılı çanta - Karamel,1290.0,03,0313100
+Kapitone zincir detaylı çapraz askılı çanta - Siyah,1090.0,03,0313100
+Kapitone zincir detaylı çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0313100
+Suni deri bowling çapraz askılı çanta - Siyah,1290.0,03,0313100
+Suni deri bowling çapraz askılı çanta - Kahverengi,1290.0,03,0313100
+Maxi kemerli çanta - Siyah,1790.0,03,0313100
+Yarım ay omuz çantası - Kahverengi,1090.0,03,0313100
+Fermuarlı balaklava - Ekru,1190.0,03,0313100
+Fermuarlı balaklava - Kırçıllı gri,1190.0,03,0313100
+Boncuklu parmaksız eldiven - Antrasit,1190.0,03,0313100
+Boncuklu parmaksız eldiven - Haki,1190.0,03,0313100
 "Yumuşak dokulu, dik yaka uzun kaban - Kahverengi",3990.0,03,0312204
 "Yumuşak dokulu, dik yaka uzun kaban - Haki",3990.0,03,0312204
 "Yumuşak dokulu, dik yaka uzun kaban - Mor",3990.0,03,0312204
@@ -1055,11 +1055,11 @@ Stoper detaylı jogger pantolon - Siyah,1790.0,03,0312216
 Stoper detaylı jogger pantolon - Antrasit,1790.0,03,0312216
 Stoper detaylı jogger pantolon - Haki,1790.0,03,0312216
 Bağcıklı kısa sivri topuklu bot - SİYAH,3990.0,03,0321202
-Balaklava - Petrol,1090.0,03,0
-Balaklava - Siyah,1090.0,03,0
-Balaklava - Ekru,1090.0,03,0
-Balaklava - Antrasit,1090.0,03,0
-Balaklava - Kahverengi,1090.0,03,0
+Balaklava - Petrol,1090.0,03,0313100
+Balaklava - Siyah,1090.0,03,0313100
+Balaklava - Ekru,1090.0,03,0313100
+Balaklava - Antrasit,1090.0,03,0313100
+Balaklava - Kahverengi,1090.0,03,0313100
 Suni deri kemerli balon ceket - Kahverengi,2690.0,03,0312214
 Suni deri kemerli balon ceket - Siyah,2690.0,03,0312214
 Çapraz belli baggy jean - MAVİ OVERDYE,2490.0,03,0312216
@@ -1068,11 +1068,11 @@ Yumuşak dokulu balon kollu triko kazak - Kahverengi,1790.0,03,0312219
 Yumuşak dokulu balon kollu triko kazak - Kırçıllı gri,1790.0,03,0312219
 Yumuşak dokulu balon kollu triko kazak - Açık sarı,1790.0,03,0312219
 Yumuşak dokulu balon kollu triko kazak - Bej,1790.0,03,0312219
-Çapraz Bel Şık Bermuda - Siyah,1590.0,03,0
-Çapraz Bel Şık Bermuda - Antrasit,1590.0,03,0
-Çapraz Bel Şık Bermuda - Kahverengi,1590.0,03,0
-Çapraz Bel Şık Bermuda - Yeşil,1790.0,03,0
-Balaklava - Orta bej,1090.0,03,0
+Çapraz Bel Şık Bermuda - Siyah,1590.0,03,0313100
+Çapraz Bel Şık Bermuda - Antrasit,1590.0,03,0313100
+Çapraz Bel Şık Bermuda - Kahverengi,1590.0,03,0313100
+Çapraz Bel Şık Bermuda - Yeşil,1790.0,03,0313100
+Balaklava - Orta bej,1090.0,03,0313100
 Asimetrik modal t-shirt - Turkuaz,850.0,03,0312224
 Asimetrik modal t-shirt - Siyah,850.0,03,0312224
 Asimetrik modal t-shirt - Ekru,850.0,03,0312224
@@ -1086,12 +1086,12 @@ Yumuşak dokulu bandana fular - Taş,850.0,03,0313110
 Yumuşak dokulu bandana fular - Haki,850.0,03,0313110
 Jakarlı kumaş triko hırka - Turkuaz,2490.0,03,0312217
 Jakarlı kumaş peplum kazak - Kırçıllı gri,1990.0,03,0312219
-Işıltılı balaklava - Antrasit,1290.0,03,0
-Işıltılı balaklava - Haki,1290.0,03,0
-Simli balaklava - Haki,1290.0,03,0
-Simli balaklava - Antrasit,1290.0,03,0
-Parmaksız eldiven - Orta bej,1090.0,03,0
-Suni kürk omuz çantası - Antrasit,1990.0,03,0
+Işıltılı balaklava - Antrasit,1290.0,03,0313100
+Işıltılı balaklava - Haki,1290.0,03,0313100
+Simli balaklava - Haki,1290.0,03,0313100
+Simli balaklava - Antrasit,1290.0,03,0313100
+Parmaksız eldiven - Orta bej,1090.0,03,0313100
+Suni kürk omuz çantası - Antrasit,1990.0,03,0313100
 Suni kürk koruyucu kulaklık - Ekru,650.0,03,0312204
 Suni kürk koruyucu kulaklık - Siyah,650.0,03,0312204
 Suni kürk koruyucu kulaklık - Kahverengi,650.0,03,0312204
@@ -1102,9 +1102,9 @@ Suni kürk balaklava - Kahverengi,1190.0,03,0312204
 Saten yüzeyli topuklu ayakkabı - BORDO,1790.0,03,0321201
 Leopar desenli triko kazak - Bej,1990.0,03,0312219
 Pens detaylı suni deri pantolon - Haki,2490.0,03,0312216
-Kup detaylı şekillendirici body - Ekru,1590.0,03,0
-Kup detaylı şekillendirici body - Siyah,1590.0,03,0
-Kup detaylı şekillendirici body - Kahverengi,1590.0,03,0
+Kup detaylı şekillendirici body - Ekru,1590.0,03,0313100
+Kup detaylı şekillendirici body - Siyah,1590.0,03,0313100
+Kup detaylı şekillendirici body - Kahverengi,1590.0,03,0313100
 Suni deri balon etek - Kahverengi,1790.0,03,0312215
 Basic yumuşak dokulu kazak - Pastel pembe,1790.0,03,0312219
 Basic yumuşak dokulu kazak - Ekru,1790.0,03,0312219
@@ -1269,7 +1269,7 @@ Yumuşak dokulu uzun kollu t-shirt - Koyu gri,850.0,03,0312224
 Yumuşak dokulu uzun kollu t-shirt - Siyah,850.0,03,0312224
 Yumuşak dokulu uzun kollu t-shirt - Ekru,850.0,03,0312224
 Yumuşak dokulu uzun kollu t-shirt - Kahverengi,850.0,03,0312224
-Büzgülü ve fermuarlı dar kesim üst - Ekru,1790.0,03,0
+Büzgülü ve fermuarlı dar kesim üst - Ekru,1790.0,03,0312224
 Basic kayık yaka t-shirt - Ekru,650.0,03,0312224
 Basic kayık yaka t-shirt - Siyah,650.0,03,0312224
 Basic kayık yaka t-shirt - Kırmızı,650.0,03,0312224
@@ -1539,22 +1539,22 @@ Basic sweatshirt - Ekru,1090.0,03,0312223
 Basic sweatshirt - Kırmızı,1090.0,03,0312223
 Basic sweatshirt - Kırçıllı gri,1090.0,03,0312223
 Basic sweatshirt - Koyu Mor,1090.0,03,0312223
-Göğüs altı kesimli v yaka body - Haki,1190.0,03,0
-Göğüs altı kesimli v yaka body - Siyah,1190.0,03,0
-Göğüs altı kesimli v yaka body - Vanilya,1190.0,03,0
-Göğüs altı kesimli v yaka body - Antrasit,1190.0,03,0
-Kare yaka poliamid body - Siyah,850.0,03,0
-Kare yaka poliamid body - Ekru,850.0,03,0
-Kare yaka poliamid body - Kahverengi,850.0,03,0
-Kare yaka poliamid body - Haki,850.0,03,0
-Kare yaka poliamid body - Koyu Mor,850.0,03,0
+Göğüs altı kesimli v yaka body - Haki,1190.0,03,0313100
+Göğüs altı kesimli v yaka body - Siyah,1190.0,03,0313100
+Göğüs altı kesimli v yaka body - Vanilya,1190.0,03,0313100
+Göğüs altı kesimli v yaka body - Antrasit,1190.0,03,0313100
+Kare yaka poliamid body - Siyah,850.0,03,0313100
+Kare yaka poliamid body - Ekru,850.0,03,0313100
+Kare yaka poliamid body - Kahverengi,850.0,03,0313100
+Kare yaka poliamid body - Haki,850.0,03,0313100
+Kare yaka poliamid body - Koyu Mor,850.0,03,0313100
 2'li basic kolsuz t-shirt paketi - Siyah,1150.0,03,0312224
 2’li basic kolsuz t-shirt paketi - Siyah,1150.0,03,0312224
 Basic t-shirt askılı - Siyah,520.0,03,0312224
 Basic t-shirt askılı - Ekru,520.0,03,0312224
 Basic t-shirt askılı - Koyu Lacivert,520.0,03,0312224
 Basic t-shirt askılı - Pastel yeşil,520.0,03,0312224
-B04 Dar kesim kolsuz basic üst - Beyaz,590.0,03,0
+B04 Dar kesim kolsuz basic üst - Beyaz,590.0,03,0312224
 Poliamid t-shirt - Siyah,650.0,03,0312224
 Poliamid t-shirt - Ekru,650.0,03,0312224
 Poliamid t-shirt - Kahverengi,650.0,03,0312224
@@ -1562,64 +1562,64 @@ Kalın askılı poliamid t-shirt - Kahverengi,650.0,03,0312224
 Büzgülü kısa kollu gömlek - Beyaz,1290.0,03,0312222
 Büzgülü kısa kollu gömlek - Kahverengi,1290.0,03,0312222
 Büzgülü kısa kollu gömlek - Haki,1290.0,03,0312222
-Penye bermuda - Kırçıllı gri,1790.0,03,0
-Kareli kruvaze bel kumaş bermuda - Bej,1790.0,03,0
-Bol kesim denim bermuda - Beyaz,1790.0,03,0
-Bol kesim denim bermuda - AÇIK MAVİ,1790.0,03,0
-Yıldız detaylı denim şort - AÇIK MAVİ,1290.0,03,0
-Pensli uzun şık bermuda - Siyah,1790.0,03,0
-Maxi cepli geniş paça denim bermuda - MAVİ OVERDYE,1990.0,03,0
+Penye bermuda - Kırçıllı gri,1790.0,03,0313100
+Kareli kruvaze bel kumaş bermuda - Bej,1790.0,03,0313100
+Bol kesim denim bermuda - Beyaz,1790.0,03,0313100
+Bol kesim denim bermuda - AÇIK MAVİ,1790.0,03,0313100
+Yıldız detaylı denim şort - AÇIK MAVİ,1290.0,03,0313100
+Pensli uzun şık bermuda - Siyah,1790.0,03,0313100
+Maxi cepli geniş paça denim bermuda - MAVİ OVERDYE,1990.0,03,0313100
 Kare desenli kapri pantolon - Ekru,1290.0,03,0312216
-Yan şeritli kapri tayt - Gök mavisi,1290.0,03,0
-Yan şeritli kapri tayt - Siyah,1290.0,03,0
-"Kapri tayt, yan şeritli - Siyah",1290.0,03,0
-"Kapri tayt, yan şeritli - Gök mavisi",1290.0,03,0
-Kemer detaylı kumaş bermuda - Kahverengi,1790.0,03,0
-Kıvrık belli şort - Kırçıllı gri,1090.0,03,0
-Paçası kıvrık denim şort - ORTA MAVİ,1590.0,03,0
-Paçası kıvrık denim şort - AÇIK MAVİ,1590.0,03,0
-Kıvrık paçalı denim şort - AÇIK MAVİ,1590.0,03,0
-Kıvrık paçalı denim şort - ORTA MAVİ,1590.0,03,0
+Yan şeritli kapri tayt - Gök mavisi,1290.0,03,0313100
+Yan şeritli kapri tayt - Siyah,1290.0,03,0313100
+"Kapri tayt, yan şeritli - Siyah",1290.0,03,0313100
+"Kapri tayt, yan şeritli - Gök mavisi",1290.0,03,0313100
+Kemer detaylı kumaş bermuda - Kahverengi,1790.0,03,0313100
+Kıvrık belli şort - Kırçıllı gri,1090.0,03,0313100
+Paçası kıvrık denim şort - ORTA MAVİ,1590.0,03,0313100
+Paçası kıvrık denim şort - AÇIK MAVİ,1590.0,03,0313100
+Kıvrık paçalı denim şort - AÇIK MAVİ,1590.0,03,0313100
+Kıvrık paçalı denim şort - ORTA MAVİ,1590.0,03,0313100
 Kapri kumaş pantolon - Kahverengi,1790.0,03,0312216
-Çizgili kumaş şort - Siyah,1290.0,03,0
+Çizgili kumaş şort - Siyah,1290.0,03,0313100
 Kapri pantolon - Kahverengi,1190.0,03,0312216
 Kapri pantolon - Siyah,1190.0,03,0312216
 Bengal kapri pantolon - TRANSPARAN,1290.0,03,0312216
 Bengal kapri pantolon - Kahverengi,1290.0,03,0312216
-Kemer köprülü kumaş şort - Kahverengi,1290.0,03,0
-Kemer köprülü kumaş şort - Siyah,1290.0,03,0
+Kemer köprülü kumaş şort - Kahverengi,1290.0,03,0313100
+Kemer köprülü kumaş şort - Siyah,1290.0,03,0313100
 Çizgili kapri smart pantolon - Antrasit,1590.0,03,0312216
 Smart kapri pantolon - Siyah,1290.0,03,0312216
-Distressed denim şort - AÇIK MAVİ,1290.0,03,0
-Lastik detaylı kapri tayt - Siyah,1190.0,03,0
+Distressed denim şort - AÇIK MAVİ,1290.0,03,0313100
+Lastik detaylı kapri tayt - Siyah,1190.0,03,0313100
 Basic triko şort etek - Siyah,850.0,03,0312215
 Basic triko şort etek - Ekru,850.0,03,0312215
 Basic triko şort etek - Koyu Lacivert,850.0,03,0312215
 Basic triko şort etek - Kahverengi,850.0,03,0312215
-Düğmeli mikro şort - Antrasit,1290.0,03,0
-Biyeli kumaş şort - Antrasit,1290.0,03,0
-Bol kesim denim bermuda şort - AÇIK MAVİ,1790.0,03,0
-Bol kesim denim bermuda şort - Beyaz,1790.0,03,0
-Lastik belli akıllı şort - Pastel yeşil,1190.0,03,0
-Lastik belli akıllı şort - Siyah,1190.0,03,0
-Lastik belli akıllı şort - Kahverengi,1190.0,03,0
-Lastik belli şık şort - Siyah,1190.0,03,0
-Lastik belli şık şort - Kahverengi,1190.0,03,0
-Lastik belli şık şort - Pastel yeşil,1190.0,03,0
-Kemerli denim bermuda - ORTA MAVİ,1790.0,03,0
-Kemerli denim bermuda - Mavi Denim,1790.0,03,0
-Yumuşak dokulu pensli şort - Taş,1190.0,03,0
-Yumuşak dokulu pensli şort - Siyah,1190.0,03,0
-Kemerli denim bermuda şort - Beyaz,1790.0,03,0
-Geniş paça maxi cepli denim bermuda - MAVİ OVERDYE,1990.0,03,0
+Düğmeli mikro şort - Antrasit,1290.0,03,0313100
+Biyeli kumaş şort - Antrasit,1290.0,03,0313100
+Bol kesim denim bermuda şort - AÇIK MAVİ,1790.0,03,0313100
+Bol kesim denim bermuda şort - Beyaz,1790.0,03,0313100
+Lastik belli akıllı şort - Pastel yeşil,1190.0,03,0313100
+Lastik belli akıllı şort - Siyah,1190.0,03,0313100
+Lastik belli akıllı şort - Kahverengi,1190.0,03,0313100
+Lastik belli şık şort - Siyah,1190.0,03,0313100
+Lastik belli şık şort - Kahverengi,1190.0,03,0313100
+Lastik belli şık şort - Pastel yeşil,1190.0,03,0313100
+Kemerli denim bermuda - ORTA MAVİ,1790.0,03,0313100
+Kemerli denim bermuda - Mavi Denim,1790.0,03,0313100
+Yumuşak dokulu pensli şort - Taş,1190.0,03,0313100
+Yumuşak dokulu pensli şort - Siyah,1190.0,03,0313100
+Kemerli denim bermuda şort - Beyaz,1790.0,03,0313100
+Geniş paça maxi cepli denim bermuda - MAVİ OVERDYE,1990.0,03,0313100
 Bengalin kapri pantolon - Kahverengi,1290.0,03,0312216
 Bengalin kapri pantolon - TRANSPARAN,1290.0,03,0312216
-"Kareli, çapraz belli şık bermuda - Yeşil",1790.0,03,0
-"Kareli, çapraz belli şık bermuda - Siyah",1590.0,03,0
-"Kareli, çapraz belli şık bermuda - Antrasit",1590.0,03,0
-"Kareli, çapraz belli şık bermuda - Kahverengi",1590.0,03,0
-Pensli suni deri bermuda - Siyah,1790.0,03,0
-Kapri jean - ORTA MAVİ,1790.0,03,0
+"Kareli, çapraz belli şık bermuda - Yeşil",1790.0,03,0313100
+"Kareli, çapraz belli şık bermuda - Siyah",1590.0,03,0313100
+"Kareli, çapraz belli şık bermuda - Antrasit",1590.0,03,0313100
+"Kareli, çapraz belli şık bermuda - Kahverengi",1590.0,03,0313100
+Pensli suni deri bermuda - Siyah,1790.0,03,0313100
+Kapri jean - ORTA MAVİ,1790.0,03,0313100
 D62 denim şort etek - YIKAMA SİYAH,1590.0,03,0312215
 D62 denim şort etek - ORTA GRİ,1590.0,03,0312215
 Dantel şort etek - Siyah,1590.0,03,0312215
@@ -1643,7 +1643,7 @@ Mini martillo bel şort etek - ORTA MAVİ,1790.0,03,0312215
 Kruvaze denim şort etek - Vanilya,1790.0,03,0312215
 İşlemeli godet detaylı mini etek - Vanilya,1790.0,03,0312215
 Fırfırlı ve zımbalı şort etek - Siyah,1790.0,03,0312215
-Poplin relaxed fit bermuda şort - Haki,1790.0,03,0
+Poplin relaxed fit bermuda şort - Haki,1790.0,03,0313100
 D92 Yırtık detaylı straight geniş paça jean - ÇOK KOYU MAVİ/SOLUK,1890.0,03,0312216
 D92 Yırtık detaylı straight geniş paça jean - Koyu Lacivert,1890.0,03,0312216
 D92 Yırtık detaylı straight geniş paça jean - Mavi Denim,1890.0,03,0312216
@@ -1800,7 +1800,7 @@ Düşük bel çan paça jean - MAVİ OVERDYE,1790.0,03,0312216
 Düşük bel çan paça jean - ORTA MAVİ,1790.0,03,0312216
 Şalvar pantolon jean - MAVİ OVERDYE,1990.0,03,0312216
 Düşük bel yırtık detaylı straight jean - AÇIK MAVİ,1990.0,03,0312216
-Kapri jean - MAVİ OVERDYE,1790.0,03,0
+Kapri jean - MAVİ OVERDYE,1790.0,03,0313100
 Pileli geniş paça jean - KOYU GRİ,1990.0,03,0312216
 Çapraz belli çan jean - ORTA MAVİ,1990.0,03,0312216
 Çapraz bel detaylı geniş paça jean - ORTA MAVİ,1990.0,03,0312216
@@ -1859,7 +1859,7 @@ Geniş paça jogger pantolon - Koyu Mor,1290.0,03,0312216
 Kemerli dökümlü düz kesim pantolon - Kahverengi,1790.0,03,0312216
 Kemerli dökümlü düz kesim pantolon - Siyah,1790.0,03,0312216
 Kemerli dökümlü düz kesim pantolon - Yıkamalı Mavi,1790.0,03,0312216
-Bilek boy tayt - Siyah,1290.0,03,0
+Bilek boy tayt - Siyah,1290.0,03,0313100
 Pensli ve kemerli geniş paça pantolon - Siyah,1990.0,03,0312216
 Pensli ve kemerli geniş paça pantolon - Kırçıllı gri,1990.0,03,0312216
 Pensli ve kemerli geniş paça pantolon - Kahverengi,1990.0,03,0312216
@@ -1940,8 +1940,8 @@ Teknik pile detaylı desenli pantolon - Siyah,1990.0,03,0312216
 "Yumuşak dokulu, stoperli barrel jogger pantolon - Kırçıllı gri",1790.0,03,0312216
 Dar kesim düz pantolon - Koyu Mor,1590.0,03,0312216
 Dar kesim düz pantolon - Siyah,1590.0,03,0312216
-Basic tayt - Siyah,1290.0,03,0
-Basic tayt - Haki,1290.0,03,0
+Basic tayt - Siyah,1290.0,03,0313100
+Basic tayt - Haki,1290.0,03,0313100
 Yumuşak dokulu dikiş detaylı pantolon - Antrasit,1290.0,03,0312216
 Yumuşak dokulu dikiş detaylı pantolon - Ekru,1290.0,03,0312216
 Yumuşak dokulu dikiş detaylı pantolon - Kahverengi,1290.0,03,0312216
@@ -1966,7 +1966,7 @@ Lastik belli light tech jogger - Yeşil,1250.0,03,0312216
 "Yumuşak dokulu, yan şeritli geniş paça jogger pantolon - Siyah",1790.0,03,0312216
 Yumuşak dokulu stoperli barrel jogger pantolon - Kırçıllı gri,1790.0,03,0312216
 Yumuşak dokulu stoperli barrel jogger pantolon - Siyah,1790.0,03,0312216
-Yüksek bel biye detaylı tayt - Siyah,1290.0,03,0
+Yüksek bel biye detaylı tayt - Siyah,1290.0,03,0313100
 Elastik belli light tech jogger - Yeşil,1250.0,03,0312216
 Elastik belli light tech jogger - Siyah,1790.0,03,0312216
 Elastik belli light tech jogger - Kahverengi,1790.0,03,0312216
@@ -2019,10 +2019,10 @@ Stoper detaylı jogger pantolon - Kahverengi,1590.0,03,0312216
 Yumuşak dokulu culotte pantolon - Siyah,1590.0,03,0312216
 Yumuşak dokulu culotte pantolon - Koyu Lacivert,1590.0,03,0312216
 Yumuşak dokulu culotte pantolon - Bej,1590.0,03,0312216
-Dikiş detaylı çan tayt - Ekru,1590.0,03,0
-Dikiş detaylı çan tayt - Siyah,1590.0,03,0
+Dikiş detaylı çan tayt - Ekru,1590.0,03,0313100
+Dikiş detaylı çan tayt - Siyah,1590.0,03,0313100
 Kargo jogger pantolon - Haki,1320.0,03,0312216
-Triko tayt - Siyah,1290.0,03,0
+Triko tayt - Siyah,1290.0,03,0313100
 Döndürülmüş belli ekose kumaş pantolon - Kahverengi,2690.0,03,0312216
 acid wash stoperlı jogger pantolon - Siyah,1790.0,03,0312216
 acid wash stoperlı jogger pantolon - Kırçıllı gri,1790.0,03,0312216
@@ -2031,7 +2031,7 @@ acid wash stoperlı jogger pantolon - Haki,1790.0,03,0312216
 Balon kesim tokalı pantolon - Bej,1990.0,03,0312216
 "Yumuşak dokulu, stoperli, barrel jogger pantolon - Kırçıllı gri",1790.0,03,0312216
 "Yumuşak dokulu, stoperli, barrel jogger pantolon - Siyah",1790.0,03,0312216
-Yan şeritli tayt - Siyah,1290.0,03,0
+Yan şeritli tayt - Siyah,1290.0,03,0313100
 Kıvrık belli düz paça jogger pantolon - Kahverengi,1990.0,03,0312216
 Barrel fitilli kumaş pantolon - Siyah,1990.0,03,0312216
 Barrel fitilli kumaş pantolon - Beyaz,1990.0,03,0312216
@@ -2041,7 +2041,7 @@ Kareli desenli bol kesim pantolon - Haki,1790.0,03,0312216
 Bengalin bootcut pantolon - Mor,1590.0,03,0312216
 "Çan paça, kıvrık belli pantolon - Haki",1290.0,03,0312216
 Desenli kargo pantolon - Gri,2490.0,03,0312216
-Katlanmış belli tayt - Siyah,1290.0,03,0
+Katlanmış belli tayt - Siyah,1290.0,03,0313100
 Puantiye desenli kapri pantolon - Siyah,1290.0,03,0312216
 Ekose desenli straight fit geniş paça pantolon - Bej,2490.0,03,0312216
 Geniş paça pantolon - Haki,1290.0,03,0312216
@@ -2105,8 +2105,8 @@ Yumuşak dokunuşlu culotte pantolon - Koyu Lacivert,1590.0,03,0312216
 "Lastikli belli, light tech jogger pantolon - Pastel yeşil",1790.0,03,0312216
 "Lastikli belli, light tech jogger pantolon - Yeşil",1250.0,03,0312216
 Dokulu şalvar pantolon - Siyah,1790.0,03,0312216
-"Dikiş detaylı, pamuk karışımlı çan tayt - Siyah",1590.0,03,0
-"Dikiş detaylı, pamuk karışımlı çan tayt - Ekru",1590.0,03,0
+"Dikiş detaylı, pamuk karışımlı çan tayt - Siyah",1590.0,03,0313100
+"Dikiş detaylı, pamuk karışımlı çan tayt - Ekru",1590.0,03,0313100
 Liyosel barrel pantolon - Haki,1990.0,03,0312216
 Kareli desenli volümlü pantolon - Haki,1790.0,03,0312216
 Kareli desenli volümlü pantolon - Kiremit Rengi,1790.0,03,0312216
@@ -2182,34 +2182,34 @@ Vücuda oturan kalın askılı bluz - Haki,1090.0,03,0312222
 Vücuda oturan kalın askılı bluz - Siyah,1090.0,03,0312222
 Vücuda oturan kalın askılı bluz - Buz,1090.0,03,0312222
 Vücuda oturan kalın askılı bluz - Mor,1090.0,03,0312222
-Halter yaka ışıltılı işlemeli üst - Kahverengi,710.0,03,0
-Halter yaka ışıltılı işlemeli üst - Siyah,1190.0,03,0
-Halter yaka ışıltılı işlemeli üst - Somon rengi,1190.0,03,0
-Halter yaka ışıltılı işlemeli üst - Haki,1190.0,03,0
-Halter yaka ışıltılı işlemeli üst - Mor,1190.0,03,0
-Toparlayıcı body - Haki,1290.0,03,0
-Toparlayıcı body - Mor,1290.0,03,0
-Nakışlı halter üst - Ekru,1190.0,03,0
-Işıltı işlemeli halter üst - Haki,1190.0,03,0
-Işıltı işlemeli halter üst - Siyah,1190.0,03,0
-Işıltı işlemeli halter üst - Somon rengi,1190.0,03,0
-Işıltı işlemeli halter üst - Kahverengi,710.0,03,0
-Işıltı işlemeli halter üst - Mor,1190.0,03,0
-Pullu halter yaka üst - Somon rengi,1090.0,03,0
-Pullu halter yaka üst - Siyah,1090.0,03,0
-Pullu halter yaka üst - Vanilya,1090.0,03,0
-Pullu halter yaka üst - Kahverengi,1090.0,03,0
-Dantel detaylı korse - Haki,1590.0,03,0
-Dantel detaylı korse - Siyah,1590.0,03,0
-Dantel detaylı korse - Ekru,1590.0,03,0
+Halter yaka ışıltılı işlemeli üst - Kahverengi,710.0,03,0312224
+Halter yaka ışıltılı işlemeli üst - Siyah,1190.0,03,0312224
+Halter yaka ışıltılı işlemeli üst - Somon rengi,1190.0,03,0312224
+Halter yaka ışıltılı işlemeli üst - Haki,1190.0,03,0312224
+Halter yaka ışıltılı işlemeli üst - Mor,1190.0,03,0312224
+Toparlayıcı body - Haki,1290.0,03,0313100
+Toparlayıcı body - Mor,1290.0,03,0313100
+Nakışlı halter üst - Ekru,1190.0,03,0312224
+Işıltı işlemeli halter üst - Haki,1190.0,03,0312224
+Işıltı işlemeli halter üst - Siyah,1190.0,03,0312224
+Işıltı işlemeli halter üst - Somon rengi,1190.0,03,0312224
+Işıltı işlemeli halter üst - Kahverengi,710.0,03,0312224
+Işıltı işlemeli halter üst - Mor,1190.0,03,0312224
+Pullu halter yaka üst - Somon rengi,1090.0,03,0312224
+Pullu halter yaka üst - Siyah,1090.0,03,0312224
+Pullu halter yaka üst - Vanilya,1090.0,03,0312224
+Pullu halter yaka üst - Kahverengi,1090.0,03,0312224
+Dantel detaylı korse - Haki,1590.0,03,0313100
+Dantel detaylı korse - Siyah,1590.0,03,0313100
+Dantel detaylı korse - Ekru,1590.0,03,0313100
 Ekose desenli halter yaka bluz - Haki,1290.0,03,0312222
 "Desenli tül, fular yakalı halter top - Haki",1190.0,03,0313110
 "Desenli tül, fular yakalı halter top - Siyah",1190.0,03,0313110
 "Desenli tül, fular yakalı halter top - Orta bej",1190.0,03,0313110
 "Büzgülü, dar kesim t-shirt - Siyah",1290.0,03,0312224
-Çıtçıtlı kolsuz üst - Haki,1290.0,03,0
-Yazılı askılı üst - Ekru,650.0,03,0
-Yazılı askılı üst - Haki,650.0,03,0
+Çıtçıtlı kolsuz üst - Haki,1290.0,03,0312224
+Yazılı askılı üst - Ekru,650.0,03,0312224
+Yazılı askılı üst - Haki,650.0,03,0312224
 Boyundan bağlamalı büzgülü halter top - Kahverengi,850.0,03,0312224
 Boyundan bağlamalı büzgülü halter top - Siyah,850.0,03,0312224
 Boyundan bağlamalı büzgülü halter top - Ekru,850.0,03,0312224
@@ -2219,25 +2219,25 @@ Büzgülü halter yaka bluz - Kahverengi,850.0,03,0312222
 Büzgülü boyundan bağlamalı halter top - Siyah,850.0,03,0312224
 Büzgülü boyundan bağlamalı halter top - Ekru,850.0,03,0312224
 Büzgülü boyundan bağlamalı halter top - Kahverengi,850.0,03,0312224
-Korse detaylı üst - Ekru,1090.0,03,0
-Korse detaylı üst - Siyah,1090.0,03,0
+Korse detaylı üst - Ekru,1090.0,03,0312224
+Korse detaylı üst - Siyah,1090.0,03,0312224
 Korse detaylı top - Siyah,1090.0,03,0312224
 Korse detaylı top - Ekru,1090.0,03,0312224
 Pullu bandana bluz - Siyah,1290.0,03,0312222
 Dantel detaylı floklu dar kesim top - Antrasit,1090.0,03,0312224
 Dantel detaylı floklu dar kesim top - Siyah,1090.0,03,0312224
 Dantel detaylı floklu dar kesim top - Haki,1090.0,03,0312224
-Ribana korse detaylı body - Ekru,1090.0,03,0
-Ribana korse detaylı body - Siyah,1090.0,03,0
-Zımbalı halter üst - Siyah,1290.0,03,0
-Dantel detaylı halter üst - Ekru,1190.0,03,0
-Dantel detaylı halter üst - Kahverengi,1190.0,03,0
+Ribana korse detaylı body - Ekru,1090.0,03,0313100
+Ribana korse detaylı body - Siyah,1090.0,03,0313100
+Zımbalı halter üst - Siyah,1290.0,03,0312224
+Dantel detaylı halter üst - Ekru,1190.0,03,0312224
+Dantel detaylı halter üst - Kahverengi,1190.0,03,0312224
 Asimetrik drapeli bluz - Siyah,1290.0,03,0312222
 Drapeli halter yaka top - Ekru,850.0,03,0312224
 Drapeli halter yaka top - Siyah,850.0,03,0312224
 Halter yaka düğümlü büzgülü top - Beyaz,1190.0,03,0312224
-Dar kesim halter üst - Turkuaz,650.0,03,0
-Dar kesim halter üst - Pastel sarı,650.0,03,0
+Dar kesim halter üst - Turkuaz,650.0,03,0312224
+Dar kesim halter üst - Pastel sarı,650.0,03,0312224
 Dik yakalı peplum kolsuz bluz - Mor,1190.0,03,0312222
 Dik yakalı peplum kolsuz bluz - Siyah,1190.0,03,0312222
 Dik yakalı peplum kolsuz bluz - Kahverengi,1190.0,03,0312222
@@ -2248,15 +2248,15 @@ Sıfır kol peplum dik yaka top - Mor,1190.0,03,0312224
 Dik yakalı peplum kolsuz top - İnci grisi,1190.0,03,0312224
 Dantel detaylı askılı bluz - Ekru,850.0,03,0312222
 Dantel detaylı askılı bluz - Siyah,850.0,03,0312222
-V yaka askılı body - Beyaz,1090.0,03,0
+V yaka askılı body - Beyaz,1090.0,03,0313100
 Dantel peplum askılı top - Vanilya,1290.0,03,0312224
-Parıltılı işlemeli halter üst - Somon rengi,1190.0,03,0
-Parıltılı işlemeli halter üst - Siyah,1190.0,03,0
-Parıltılı işlemeli halter üst - Kahverengi,710.0,03,0
-Parıltılı işlemeli halter üst - Haki,1190.0,03,0
-Parıltılı işlemeli halter üst - Mor,1190.0,03,0
-Dar kesim halter üst - Siyah,850.0,03,0
-Dar kesim halter üst - Haki,850.0,03,0
+Parıltılı işlemeli halter üst - Somon rengi,1190.0,03,0312224
+Parıltılı işlemeli halter üst - Siyah,1190.0,03,0312224
+Parıltılı işlemeli halter üst - Kahverengi,710.0,03,0312224
+Parıltılı işlemeli halter üst - Haki,1190.0,03,0312224
+Parıltılı işlemeli halter üst - Mor,1190.0,03,0312224
+Dar kesim halter üst - Siyah,850.0,03,0312224
+Dar kesim halter üst - Haki,850.0,03,0312224
 "Desenli tül, fular yaka halter top - Orta bej",1190.0,03,0313110
 "Desenli tül, fular yaka halter top - Siyah",1190.0,03,0313110
 "Desenli tül, fular yaka halter top - Haki",1190.0,03,0313110
@@ -2266,12 +2266,12 @@ Poliamid ince askılı top - Ekru,520.0,03,0312224
 Poliamid ince askılı top - Altın,520.0,03,0312224
 Poliamid ince askılı top - Kahverengi,520.0,03,0312224
 Poliamid ince askılı top - AÇIK GRI,520.0,03,0312224
-Süslü düğmeli dantel üst - Beyaz,1290.0,03,0
-Süslü düğmeli dantel üst - Siyah,1290.0,03,0
-Kalp yaka bandeau - Ekru,850.0,03,0
-Kalp yaka bandeau - Siyah,850.0,03,0
-Kalp yaka bandeau - Zeytin yeşili,850.0,03,0
-Kalp yaka bandeau - Mor,850.0,03,0
+Süslü düğmeli dantel üst - Beyaz,1290.0,03,0312224
+Süslü düğmeli dantel üst - Siyah,1290.0,03,0312224
+Kalp yaka bandeau - Ekru,850.0,03,0313100
+Kalp yaka bandeau - Siyah,850.0,03,0313100
+Kalp yaka bandeau - Zeytin yeşili,850.0,03,0313100
+Kalp yaka bandeau - Mor,850.0,03,0313100
 Püsküllü işlemeli büstiyer üst - Beyaz,1290.0,03,0312238
 Püsküllü işlemeli büstiyer üst - Haki,1290.0,03,0312238
 Püsküllü işlemeli büstiyer - Haki,1290.0,03,0312238
@@ -2280,10 +2280,10 @@ Fırfırlı askılı top - Kahverengi,1090.0,03,0312224
 Fırfırlı askılı top - Siyah,1090.0,03,0312224
 Fırfırlı askılı top - Ekru,1090.0,03,0312224
 Fırfırlı askılı top - Mor,1090.0,03,0312224
-Fırfırlı askılı üst - Ekru,1090.0,03,0
-Fırfırlı askılı üst - Siyah,1090.0,03,0
-Fırfırlı askılı üst - Kahverengi,1090.0,03,0
-Fırfırlı askılı üst - Mor,1090.0,03,0
+Fırfırlı askılı üst - Ekru,1090.0,03,0312224
+Fırfırlı askılı üst - Siyah,1090.0,03,0312224
+Fırfırlı askılı üst - Kahverengi,1090.0,03,0312224
+Fırfırlı askılı üst - Mor,1090.0,03,0312224
 Drapeli crop top - Siyah,1090.0,03,0312224
 Drapeli crop top - Ekru,1090.0,03,0312224
 Beli dantel midi etek - Siyah,1590.0,03,0312215
@@ -2994,38 +2994,38 @@ Deri Detaylı Bağcıklı Sneaker - KAHVERENGİ,1390.0,03,0321204
 Kayık yaka uzun kollu pedli t-shirt - Haki,1590.0,03,0312224
 Deri topuklu kovboy bot - Bej,5290.0,03,0321202
 Thong tipi düz sandalet - SİYAH,1590.0,03,0321201
-3'lü çiçekli saç tokası seti - Ekru,520.0,03,0
+3'lü çiçekli saç tokası seti - Ekru,520.0,03,0313100
 Taş detaylı düz sandalet - KAHVERENGİ,1790.0,03,0321201
 Taş detaylı düz sandalet - EKRU,1790.0,03,0321201
-4'lü metal yıldız toka seti - Altın,450.0,03,0
-4'lü metal yıldız toka seti - Gri,450.0,03,0
-4'lü metal yıldız pens seti - Gri,450.0,03,0
-4'lü metal yıldız pens seti - Altın,450.0,03,0
-3'lü ışıltılı kalp toka seti - Koyu Mor,520.0,03,0
-2'li taşlı saç tokası seti - Ekru,520.0,03,0
-2'li taşlı saç tokası seti - Siyah,520.0,03,0
-2'li parlak taşlı saç tokası seti - Siyah,520.0,03,0
-2'li parlak taşlı saç tokası seti - Ekru,520.0,03,0
-2'li saten yüzeyli saç bandı seti - Kahverengi,520.0,03,0
-2'li saten yüzeyli saç bandı seti - Siyah,520.0,03,0
-2'li saten yüzeyli saç bandı seti - Kırmızı,520.0,03,0
+4'lü metal yıldız toka seti - Altın,450.0,03,0313100
+4'lü metal yıldız toka seti - Gri,450.0,03,0313100
+4'lü metal yıldız pens seti - Gri,450.0,03,0313100
+4'lü metal yıldız pens seti - Altın,450.0,03,0313100
+3'lü ışıltılı kalp toka seti - Koyu Mor,520.0,03,0313100
+2'li taşlı saç tokası seti - Ekru,520.0,03,0313100
+2'li taşlı saç tokası seti - Siyah,520.0,03,0313100
+2'li parlak taşlı saç tokası seti - Siyah,520.0,03,0313100
+2'li parlak taşlı saç tokası seti - Ekru,520.0,03,0313100
+2'li saten yüzeyli saç bandı seti - Kahverengi,520.0,03,0313100
+2'li saten yüzeyli saç bandı seti - Siyah,520.0,03,0313100
+2'li saten yüzeyli saç bandı seti - Kırmızı,520.0,03,0313100
 Zımbalı bandana - Açık deve tüyü,1290.0,03,0313110
 Nakışlı triko taç - Bej,650.0,03,0312219
 Nakışlı triko taç - Kırçıllı gri,650.0,03,0312219
-İşlemeli örgü taç - Kırçıllı gri,650.0,03,0
-İşlemeli örgü taç - Bej,650.0,03,0
+İşlemeli örgü taç - Kırçıllı gri,650.0,03,0313100
+İşlemeli örgü taç - Bej,650.0,03,0313100
 Triko taç - Ekru,520.0,03,0312219
 Triko taç - Siyah,520.0,03,0312219
-Pullu taç - Kahverengi,650.0,03,0
-Pullu taç - Siyah,650.0,03,0
-Taraklı sert taç - Siyah,520.0,03,0
-Taraklı sert taç - Kahverengi,520.0,03,0
-2'li muz toka seti - Ekru,450.0,03,0
-2'li muz toka seti - Kahverengi,450.0,03,0
+Pullu taç - Kahverengi,650.0,03,0313100
+Pullu taç - Siyah,650.0,03,0313100
+Taraklı sert taç - Siyah,520.0,03,0313100
+Taraklı sert taç - Kahverengi,520.0,03,0313100
+2'li muz toka seti - Ekru,450.0,03,0313100
+2'li muz toka seti - Kahverengi,450.0,03,0313100
 2'li dalgalı muz kürk tokası seti - Siyah,450.0,03,0312204
 2'li dalgalı muz kürk tokası seti - Haki,450.0,03,0312204
-Spiral bileklik - Altın,650.0,03,0
-N.122 sunset monoi saç ve vücut parfümü - Altın,850.0,03,0
+Spiral bileklik - Altın,650.0,03,0313100
+N.122 sunset monoi saç ve vücut parfümü - Altın,850.0,03,0313100
 Katlamalı belli barrel jogger pantolon - Kırçıllı gri,1790.0,03,0312216
 Hacimli şalvar pantolon - Siyah,1990.0,03,0312216
 Uzun suni süet trençkot - Karamel,3290.0,03,0312204
@@ -3092,7 +3092,7 @@ Ayna detaylı düz sandalet - ALTIN,1790.0,03,0321201
 Aynalı düz sandalet - ALTIN,1790.0,03,0321201
 File parmak arası düz sandalet - SİYAH,2490.0,03,0321201
 Deri bantlı düz sandalet - ALTIN,1390.0,03,0321201
-Bağlamalı jüt platform dolgu topuk - EKRU,2490.0,03,0
+Bağlamalı jüt platform dolgu topuk - EKRU,2490.0,03,0313100
 Kısa sivri topuklu ayakkabı - SİYAH,1790.0,03,0321201
 Kısa sivri topuklu ayakkabı - Bej,1790.0,03,0321201
 Fiyonklu arkası açık topuklu ayakkabı - SİYAH,1790.0,03,0321201
@@ -3149,7 +3149,7 @@ Düz tabanlı motorcu botu - SİYAH,2990.0,03,0321202
 Deri binici düz çizmeler - KAHVERENGİ,3210.0,03,0321202
 Kısa sivri topuklu slouchy kesim deri bot - KAHVERENGİ,3690.0,03,0321202
 Suni deri stretch düz bot - SİYAH,1990.0,03,0321202
-Düz tabanlı streç suni deri botin - SİYAH,1990.0,03,0
+Düz tabanlı streç suni deri botin - SİYAH,1990.0,03,0313100
 Kısa sivri topuklu suni deri bot - SİYAH,2490.0,03,0321202
 Kısa sivri topuklu suni deri bot - BORDO,2490.0,03,0321202
 Suni deri düz stretch bot - BORDO,1990.0,03,0321202
@@ -3188,341 +3188,341 @@ Deri çoraplı taytlı topuklu bot - DERİ,2790.0,03,0321202
 Deri gizli dolgu topuklu bot - Bej,2580.0,03,0321202
 Deri binici botu - KAHVERENGİ,3210.0,03,0321202
 İçten dolgulu deri bot - Bej,2580.0,03,0321202
-Mini çapraz askılı çanta - Siyah,650.0,03,0
-Mini çapraz askılı çanta - Ekru,650.0,03,0
-Mini çapraz askılı çanta - Kahverengi,650.0,03,0
-Çekme detaylı city çanta - Haki,1990.0,03,0
-Desenli kompakt omuz çantası - Taş,1090.0,03,0
-Desenli kompakt omuz çantası - Siyah,1090.0,03,0
-Orta boy kemerli çapraz askılı çanta - Siyah,950.0,03,0
-City çapraz askılı çanta - Siyah,950.0,03,0
-City çapraz askılı çanta - Taş,950.0,03,0
-Maxi kemer detaylı omuz çantası - Kahverengi,1790.0,03,0
-Suni süet omuz çantası - Bej,1790.0,03,0
-Suni süet omuz çantası - Kahverengi,1790.0,03,0
-Kapitone çapraz askılı çanta - Siyah,1090.0,03,0
-Kapitone çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0
-Orta boy kemerli çapraz askılı çanta - Ekru,950.0,03,0
-Charm detaylı tote çanta - Kahverengi,1290.0,03,0
-Charm detaylı tote çanta - Ekru,1290.0,03,0
-Zımbalı ve fermuar detaylı şehir çantası - Haki,1790.0,03,0
-Fiyonklu örgü shopper çanta - Siyah,1290.0,03,0
-Nakışlı portföy çanta - Haki,1590.0,03,0
-Kontrast omuz askılı shopper çanta - Kahverengi,1290.0,03,0
-Kontrast omuz askılı shopper çanta - Siyah,1290.0,03,0
-Kontrast omuz askılı shopper çanta - LACİVERT,1290.0,03,0
-Kontrast omuz askılı shopper çanta - Kızıl kahverengi,1290.0,03,0
-Kontrast omuz askılı shopper çanta - Antrasit,1290.0,03,0
-Kontrast omuz askılı shopper çanta - Taş,1290.0,03,0
-Kontrast omuz askılı shopper çanta - Haki,1290.0,03,0
-Fermuarlı bowling tipi çapraz askılı çanta - Kahverengi,1290.0,03,0
-Maxi bowling çapraz askılı çanta - Siyah,2490.0,03,0
-Çift saplı city çapraz askılı çanta - Siyah,1290.0,03,0
-Suni kürk detaylı city çanta - Kahverengi,1790.0,03,0
-Büyük elcikli city çanta - Siyah,1990.0,03,0
-Maksi cepli omuz çantası - Siyah,1790.0,03,0
-Suni kürk cepli omuz çantası - Kahverengi,1790.0,03,0
-Timsah deseni görünümlü tokalı city çanta - Siyah,1590.0,03,0
-Charm detaylı tote çanta - Siyah,1290.0,03,0
-Kilitli omuz çantası - Ekru,710.0,03,0
-Kilitli omuz çantası - Siyah,710.0,03,0
-Retro omuz çantası - Siyah,1590.0,03,0
-Zımbalı omuz çantası - Siyah,2490.0,03,0
-Fermuarlı çapraz askılı çanta - Siyah,1090.0,03,0
-Fermuarlı çapraz askılı çanta - Petrol,1090.0,03,0
-Fermuarlı çapraz askılı çanta - Antrasit,1090.0,03,0
-Fermuarlı çapraz askılı çanta - Haki,1090.0,03,0
-Kancalı toka detaylı omuz çantası - Haki,1790.0,03,0
-Kancalı toka detaylı omuz çantası - Siyah,1790.0,03,0
-Akoltmalı çapraz askılı çanta - Kahverengi,1590.0,03,0
-Akoltmalı çapraz askılı çanta - Ekru,1590.0,03,0
-Kapitone bowling çanta - Siyah,1190.0,03,0
-Kapitone bowling çanta - Ekru,1190.0,03,0
-Kapitone bowling çanta - Gök mavisi,1190.0,03,0
-Fermuarlı bowling tipi çapraz askılı çanta - Kızıl kahverengi,1290.0,03,0
-Kombine mini çanta - Mavi,850.0,03,0
-Kombine mini çanta - Siyah,850.0,03,0
-Kombine mini çanta - Taş,850.0,03,0
-Timsah deseni görünümlü omuz çantası - Kırmızı,1590.0,03,0
-Timsah deseni görünümlü omuz çantası - Siyah,1590.0,03,0
-Timsah deseni görünümlü omuz çantası - Antrasit,1590.0,03,0
-Yumuşak omuz çantası - Siyah,1790.0,03,0
-Fermuar uçlu city çanta - Haki,1990.0,03,0
-Mini çapraz askılı çanta - Haki,850.0,03,0
-Fermuarlı çapraz askılı bowling çanta - Haki,1290.0,03,0
-Fermuarlı çapraz askılı bowling çanta - Pastel pembe,1290.0,03,0
-Timsah deseni görünümlü kese çanta - Siyah,1190.0,03,0
-Timsah deseni görünümlü kese çanta - Kırmızı,1190.0,03,0
-Timsah deseni görünümlü kese çanta - Antrasit,1190.0,03,0
-Logo detaylı omuz çantası - Fıstık yeşili,1190.0,03,0
-Maksi timsah deseni görünümlü omuz çantası - Kırmızı,1590.0,03,0
-Maksi timsah deseni görünümlü omuz çantası - Siyah,1590.0,03,0
-Yuvarlak kroşe tote çanta - Ekru,1790.0,03,0
-Yuvarlak kroşe tote çanta - Kahverengi,1790.0,03,0
-Timsah deseni görünümlü city çapraz askılı çanta - Haki,1290.0,03,0
-Timsah deseni görünümlü city çapraz askılı çanta - Siyah,1290.0,03,0
-Örgülü saplı omuz çantası - Siyah,2490.0,03,0
-Zımba detaylı shopper çanta - Siyah,1990.0,03,0
-Zımba detaylı shopper çanta - Açık deve tüyü,1990.0,03,0
-Zımbalı saplı shopper çanta - Açık deve tüyü,1990.0,03,0
-Zımbalı saplı shopper çanta - Siyah,1990.0,03,0
-Büyük fermuar detaylı city çanta - Siyah,1990.0,03,0
-Çift saplı çapraz askılı çanta - Siyah,850.0,03,0
-Çift saplı çapraz askılı çanta - Beyaz,850.0,03,0
-Çift saplı çapraz askılı çanta - Ekru,850.0,03,0
-Suni süet kapitone omuz shopper çanta - Ekru,1990.0,03,0
-Zımbalı omuz çantası - Açık deve tüyü,1590.0,03,0
-Örgü saplı bowling çanta - Kahverengi,1590.0,03,0
-Örgü saplı bowling çanta - Siyah,1590.0,03,0
-Örgü saplı bowling çanta - Ekru,1590.0,03,0
-Metal kapamalı sert çapraz askılı çanta - Siyah,850.0,03,0
-Yuvarlak kapamalı çapraz askılı çanta - Beyaz,850.0,03,0
-Yuvarlak kapamalı çapraz askılı çanta - Siyah,850.0,03,0
-Küçük bowling çanta - Haki,1290.0,03,0
-Küçük bowling çanta - Siyah,1290.0,03,0
-Küçük bowling çanta - Gri,1290.0,03,0
-Hayvan desenli shopper omuz çantası - Taş,1290.0,03,0
-Küçük çapraz askılı çanta - Kahverengi,1290.0,03,0
-Fermuarlı bowling tipi çapraz askılı çanta - Pastel pembe,1290.0,03,0
-Fermuarlı bowling tipi çapraz askılı çanta - Haki,1290.0,03,0
-Fermuarlı bowling çanta - Haki,1590.0,03,0
-Tokalı omuz shopper çantası - Siyah,1990.0,03,0
-Tokalı mini tote çanta - Ekru,1190.0,03,0
-Tokalı mini tote çanta - Kahverengi,1190.0,03,0
-Tokalı mini tote çanta - Siyah,1190.0,03,0
-Zımbalı cepli çapraz askılı çanta - Ekru,1190.0,03,0
-Zımbalı cepli çapraz askılı çanta - Siyah,1190.0,03,0
-Zımbalı çapraz askılı çanta - Siyah,1190.0,03,0
-Zımbalı çapraz askılı çanta - Ekru,1190.0,03,0
-Orta boy bowling çanta - Siyah,1790.0,03,0
-Orta boy bowling çanta - Haki,1790.0,03,0
-Yılan desenli çapraz askılı çanta - Siyah,1090.0,03,0
-Örgü omuz çantası - Kahverengi,2690.0,03,0
-Zımbalı ve fermuar başlıklı city çanta - Siyah,1790.0,03,0
-Kombine timsah desenli ve suni kürk omuz çantası - Siyah,1290.0,03,0
-Kombine timsah desenli ve suni kürk omuz çantası - Kahverengi,1290.0,03,0
-Yuvarlak kapamalı çapraz askılı çanta - Kahverengi,850.0,03,0
-Kapaklı ve fermuarlı çapraz askılı çanta - Siyah,1590.0,03,0
-Büzgülü dokuma çapraz askılı çanta - Gök mavisi,1590.0,03,0
-Büzgülü dokuma çapraz askılı çanta - Siyah,1590.0,03,0
-Timsah deseni görünümlü mini tote çapraz askılı çanta - Siyah,1090.0,03,0
-Timsah deseni görünümlü zımbalı mini çanta - Haki,850.0,03,0
-Desenli zımbalı mini çanta - Kahverengi,850.0,03,0
-Kontrast mini çanta - Siyah,850.0,03,0
-Kontrast mini çanta - Mavi,850.0,03,0
-Kontrast mini çanta - Taş,850.0,03,0
-Kombine timsah deseni görünümlü kürk omuz çantası - Kahverengi,1290.0,03,0
-Kombine timsah deseni görünümlü kürk omuz çantası - Siyah,1290.0,03,0
-Fermuarlı suni deri çanta - Kahverengi,1290.0,03,0
-Örgü görünümlü yarım ay çanta - Antrasit,1290.0,03,0
-Kapaklı çapraz askılı çanta - Siyah,1190.0,03,0
-Timsah deseni görünümlü mini çapraz askılı çanta - Haki,1190.0,03,0
-Timsah deseni görünümlü mini çapraz askılı çanta - Siyah,1190.0,03,0
-Timsah deseni görünümlü mini çapraz askılı çanta - Kızıl kahverengi,1190.0,03,0
-Kombinli mini çanta - Kahverengi,850.0,03,0
-Kilit detaylı tote çapraz askılı çanta - Haki,1590.0,03,0
-Kilit detaylı tote çapraz askılı çanta - Siyah,1590.0,03,0
-Düğüm detaylı city çapraz askılı çanta - Siyah,1590.0,03,0
-Düğüm detaylı city çapraz askılı çanta - Haki,1590.0,03,0
-Nodüllü city çapraz askılı çanta - Haki,1590.0,03,0
-Nodüllü city çapraz askılı çanta - Siyah,1590.0,03,0
-Kapitone bombonera çapraz askılı çanta - Ekru,1590.0,03,0
-Kapitone bombonera çapraz askılı çanta - Kahverengi,1590.0,03,0
-Ön cepli omuz çantası - Siyah,1290.0,03,0
-Çift saplı city çanta - Beyaz,1290.0,03,0
-Fermuarlı bowling tipi çapraz askılı çanta - Ekru,1290.0,03,0
-Timsah deseni görünümlü dikdörtgen çapraz askılı çanta - Haki,1290.0,03,0
-Timsah deseni görünümlü dikdörtgen çapraz askılı çanta - Siyah,1290.0,03,0
-Kancalı toka detaylı omuz çantası - Pastel pembe,1190.0,03,0
-Zincirli kapitoneli omuz çantası - Siyah,1190.0,03,0
-Zincirli kapitoneli omuz çantası - Antrasit,1190.0,03,0
-Kompakt desenli kilitli omuz çantası - Siyah,1090.0,03,0
-Kompakt desenli kilitli omuz çantası - Taş,1090.0,03,0
-City model postacı çantası - Açık deve tüyü,1890.0,03,0
-City postacı çantası - Siyah,1890.0,03,0
-Maksi kapitone çanta - Gök mavisi,1790.0,03,0
-Maksi kapitone çanta - Siyah,1790.0,03,0
-Timsah deseni görünümlü mini çanta - Fuşya,850.0,03,0
-Zımbalı çapraz askılı çanta - Açık deve tüyü,1590.0,03,0
-Cepli uzun omuz çantası - Siyah,1590.0,03,0
-Cepli uzun omuz çantası - Antrasit,1590.0,03,0
-Zincirli ve fermuarlı omuz çantası - Siyah,1590.0,03,0
-Askılı omuz çantası - Siyah,1590.0,03,0
-Yarım küre kapamalı çapraz askılı çanta - Siyah,1290.0,03,0
-Yarım küre kapamalı çapraz askılı çanta - Kahverengi,1290.0,03,0
-Küçük büzgülü çapraz askılı çanta - Ekru,1190.0,03,0
-Küçük büzgülü çapraz askılı çanta - Siyah,1190.0,03,0
-Kapaklı bowling çanta - Gök mavisi,1190.0,03,0
-Kapaklı bowling çanta - Siyah,1190.0,03,0
-Kapaklı bowling çanta - Ekru,1190.0,03,0
-Cepli mini çapraz askılı çanta - Siyah,1090.0,03,0
-"Boncuklu, timsah deseni görünümlü mini çanta - Kahverengi",850.0,03,0
-Kırışık görünümlü mini omuz çantası - Fıstık yeşili,850.0,03,0
-Kırışık görünümlü mini omuz çantası - Gök mavisi,850.0,03,0
-City tipi çapraz askılı çanta - Açık deve tüyü,1890.0,03,0
-Kanvas çapraz askılı çanta - Haki,1990.0,03,0
-Suni kürk cepli omuz çantası - Haki,1790.0,03,0
-Maxi çapraz askılı bowling çanta - Ekru,2490.0,03,0
-Kroşe omuz çantası - Ekru,1990.0,03,0
-Kroşe omuz çantası - Kahverengi,1990.0,03,0
-Ay desenli kumaş çapraz askılı çanta - Pastel yeşil,1090.0,03,0
-Örgü saplı omuz çantası - Bej,2490.0,03,0
-Uzun cepli omuz çantası - Antrasit,1590.0,03,0
-Uzun cepli omuz çantası - Siyah,1590.0,03,0
-Zımbalı bowling çanta - Siyah,1590.0,03,0
-Zımbalı omuz çantası - Ekru,1790.0,03,0
-Küçük kemerli çapraz askılı çanta - Haki,1290.0,03,0
-Kapitone omuz çantası - Siyah,1990.0,03,0
-"Fermuarlı, kumaş, bowling tipi çapraz askılı çanta - Sarı",1290.0,03,0
-Buruşuk görünümlü mini omuz çantası - Gök mavisi,850.0,03,0
-Buruşuk görünümlü mini omuz çantası - Fıstık yeşili,850.0,03,0
-Maxi bowling çapraz askılı çanta - Ekru,2490.0,03,0
-Kapitone suni deri shopper çanta - Siyah,1990.0,03,0
-Zincirli omuz çantası - Gök mavisi,1190.0,03,0
-Zımbalı yarım ay omuz çantası - Kahverengi,1190.0,03,0
-Kontrast çanta - Kahverengi,1890.0,03,0
-Dikdörtgen timsah deseni görünümlü çapraz askılı çanta - Siyah,1290.0,03,0
-Dikdörtgen timsah deseni görünümlü çapraz askılı çanta - Haki,1290.0,03,0
-Zincirli kapitone omuz çantası - Antrasit,1190.0,03,0
-Zincirli kapitone omuz çantası - Siyah,1190.0,03,0
-Metal kapamalı shopper çanta - Siyah,1990.0,03,0
-Ay ve yıldız detaylı çoklu charm kolye - Gri,1090.0,03,0
-3'lü kuğu kolye seti - Gri,650.0,03,0
-4'lü taşlı çivi küpe seti - Altın,850.0,03,0
-Taşlı bileklik - Gri,1090.0,03,0
-Suni inci choker - Altın,650.0,03,0
-Parlak taşlı kolye - Gri,1090.0,03,0
-Güneş ve ay karma küpe - Altın,850.0,03,0
-2'li boncuklu kolye seti - Haki,850.0,03,0
-2'li boncuklu kolye seti - Pastel Pembe,850.0,03,0
-10'lu çoklu charm bileklik seti - Altın,850.0,03,0
-Taşlı çivi küpe - Haki,650.0,03,0
-Charm choker kolye - Altın,650.0,03,0
-5'li kalp yüzük seti - Altın,650.0,03,0
-5'li kalp yüzük seti - Gri,650.0,03,0
-2'li haç figürlü lariat kolye seti - Haki,1090.0,03,0
-3'lü mücevher broş seti - Gri,850.0,03,0
-8'li bileklik seti - Gri,850.0,03,0
-Halka küpe - Gri,520.0,03,0
-Halka küpe - Altın,520.0,03,0
-6'lı basic küpe seti - Altın,520.0,03,0
-3'lü çiçek ve yusufçuk kolye seti - Altın,650.0,03,0
-2'li mini yelpaze küpe seti - Altın,650.0,03,0
-2'li mini yelpaze küpe seti - Gri,650.0,03,0
-2'li mini yelpaze küpe seti - Sarı,650.0,03,0
-3'lü iğne broş seti - Altın,850.0,03,0
-9'lu kelebek ve halka küpe seti - Gri,650.0,03,0
-9'lu kelebek ve halka küpe seti - Altın,650.0,03,0
-2'li taşlı broş seti - Gri,1090.0,03,0
-9'lu kelebek küpe seti - Altın,520.0,03,0
-9'lu kelebek küpe seti - Gri,520.0,03,0
-4'lü ay ve güneş kolye seti - Altın,520.0,03,0
-Charm detaylı kordon kolye - Altın,520.0,03,0
-Zincirli taşlı broş - Altın,650.0,03,0
-Damla küpe - OKRA,650.0,03,0
-2'li emaye halka küpe seti - Altın,650.0,03,0
-3'lü charm küpe seti - Altın,650.0,03,0
-9'lu emaye zincir küpe seti - Altın,650.0,03,0
-Çiçek detaylı taşlı zincir kolye - Haki,850.0,03,0
-3'lü sert bileklik seti - Altın,850.0,03,0
-9'lu parlak taşlı ve suni inci halka küpe seti - Gri,520.0,03,0
-6'lı reçine küpe seti - Kahverengi,650.0,03,0
-6'lı reçine küpe seti - Altın,650.0,03,0
-Parlak taşlı kement kolye - Altın,650.0,03,0
-"Uzun çiçekli, parlak taşlı küpe - Altın",650.0,03,0
-2'li dokulu yelpaze küpe seti - Altın,650.0,03,0
-Yelpaze detaylı sallantılı küpe - Gri,650.0,03,0
-3'lü ay ve yıldız küpe seti - Altın,650.0,03,0
-Kalp aynalı cüzdan charm anahtarlık - Siyah,650.0,03,0
-Kalp aynalı cüzdan charm anahtarlık - Ekru,650.0,03,0
-Kalp aynalı cüzdan charm anahtarlık - Kahverengi,650.0,03,0
-Sert bileklik - Altın,650.0,03,0
-9'lu kelebekli halka küpe seti - Altın,650.0,03,0
-9'lu kelebekli halka küpe seti - Gri,650.0,03,0
-2'li charm'lı mücevher bileklik seti - Gri,1090.0,03,0
-Dantel efektli sert bileklik - Gri,1090.0,03,0
-Dantel efektli sert bileklik - Altın,1090.0,03,0
-Dalgalı ve aynalı choker kolye - Siyah,520.0,03,0
-Aynalı gerdanlık - Siyah,520.0,03,0
-Aynalı gerdanlık - Altın,520.0,03,0
-Mineli çiçek küpe - Pastel Pembe,520.0,03,0
-3'lü mini hacimli küpe seti - Altın,520.0,03,0
-9'lu mini damla küpe seti - Altın,520.0,03,0
-9'lu mini damla küpe seti - Gri,520.0,03,0
-Dokulu yelpaze çiçek küpe - Altın,520.0,03,0
-2'li boncuklu kolye seti - Ekru,850.0,03,0
-Uzun taşlı küpe - Gri,850.0,03,0
-3'lü taşlı broş seti - Gri,850.0,03,0
-Çok katlı suni incili kolye - Altın,850.0,03,0
-2'li boncuk ve kalp kolye seti - Ekru,850.0,03,0
-3'lü sert mine bileklik seti - Altın,850.0,03,0
-9'lu çiçekli ve parlak taşlı küpe seti - Gri,650.0,03,0
-Boncuklu kolye - Haki,650.0,03,0
-Ay ve yıldız detaylı çoklu charm kolye - Altın,650.0,03,0
-9'lu ay küpe seti - Gri,650.0,03,0
-9'lu ay temalı küpe seti - Altın,650.0,03,0
-6'lı yıldız detaylı küpe seti - Altın,650.0,03,0
-6'lı yıldız detaylı küpe seti - Gri,650.0,03,0
-6'lı yıldızlı küpe seti - Gri,650.0,03,0
-6'lı yıldızlı küpe seti - Altın,650.0,03,0
-2'li parlak taşlı yüzük seti - Haki,650.0,03,0
-Kalp zincirli kolye - Altın,650.0,03,0
-Kalp zincirli kolye - Gri,650.0,03,0
-Dantel detaylı kalp küpe - Gri,650.0,03,0
-2'li düz halka küpe seti - Altın,650.0,03,0
-5'li boncuklu yüzük seti - Altın,650.0,03,0
-3'lü enamel çiçekli kolye seti - Altın,650.0,03,0
-3'lü kalp lariat kolye seti - Altın,650.0,03,0
-9'lu gül ve taşlı yüzük seti - Gri,520.0,03,0
-Daireli sallantılı küpe - Altın,520.0,03,0
-9'lu çiçek küpe seti - Altın,520.0,03,0
-Yelpaze emaye küpe - Altın,520.0,03,0
-Dokulu bileklik - Altın,520.0,03,0
-5'li pembe taş uçlu kolye seti - Altın,520.0,03,0
-2'li aynalı bileklik seti - Altın,850.0,03,0
-2'li enamel bileklik seti - Ekru,1090.0,03,0
-Çift aynalı choker kolye - Altın,520.0,03,0
-Boncuklu choker kolye - Gri,1090.0,03,0
-Haç figürlü mücevher küpe - Gri,850.0,03,0
-Haç figürlü mücevher küpe - Haki,850.0,03,0
-Maksi metalik örgü küpeler - Gri,850.0,03,0
-Zincirli sallantılı küpe - Altın,650.0,03,0
-Metal örgü kolye - Gri,1190.0,03,0
-Taşlı küpe - Gri,650.0,03,0
-Madalyon detaylı choker kolye - Altın,850.0,03,0
-Püsküllü kolye - Altın,650.0,03,0
-Boncuklu taşlı kolye - Gri,650.0,03,0
-Kurdele broş - Haki,850.0,03,0
-Aynalı kalp cüzdan anahtarlık - Ekru,650.0,03,0
-Aynalı kalp cüzdan anahtarlık - Siyah,650.0,03,0
-Aynalı kalp cüzdan anahtarlık - Kahverengi,650.0,03,0
-Uzun çoklu uçlu kolye - Altın,850.0,03,0
-3'lü işlemeli yüzük seti - Altın,850.0,03,0
-2'li sallantılı küpe seti - Altın,520.0,03,0
-3'lü işlemeli broş seti - Altın,850.0,03,0
-Taşlı haç küpe - Altın,850.0,03,0
-2'li boncuklu kolye seti - Gri,650.0,03,0
-2'li dalgalı sert bileklik seti - Altın,850.0,03,0
-3'lü suni inci lariat kolye seti - Altın,650.0,03,0
-2'li kombin charm bileklik seti - Gri,1090.0,03,0
-Metalik örgü sert choker - Altın,850.0,03,0
-Tarak uçlu ikili kolye seti - Gri,650.0,03,0
-Dantelli oval sallantılı küpe - Gri,650.0,03,0
-Metalik örgü sert choker - Gri,850.0,03,0
-Esnek boncuklu bileklik - Ekru,650.0,03,0
-2'li zincir lariat kolye seti - Gri,650.0,03,0
-Dantel efektli çiçek tasarım küpe - Altın,650.0,03,0
-Mini charm detaylı choker kolye - Altın,650.0,03,0
-5'li suni inci detaylı küpe seti - Altın,650.0,03,0
-5'li suni inci detaylı küpe seti - Gri,650.0,03,0
-İçiçe geçmiş dairesel sert bileklik - Altın,520.0,03,0
-9'lu kalpli ve halka küpe seti - Altın,650.0,03,0
-9'lu kalpli ve halka küpe seti - Beyaz,650.0,03,0
-9'lu kalpli ve halka küpe seti - Gri,650.0,03,0
-Aynalı choker kolye - Altın,520.0,03,0
-Aynalı choker kolye - Siyah,520.0,03,0
-Mini çiçekli lariat kolye - Altın,650.0,03,0
-Örgü detaylı arkası açık babetler - ALTIN,1990.0,03,0
+Mini çapraz askılı çanta - Siyah,650.0,03,0313100
+Mini çapraz askılı çanta - Ekru,650.0,03,0313100
+Mini çapraz askılı çanta - Kahverengi,650.0,03,0313100
+Çekme detaylı city çanta - Haki,1990.0,03,0313100
+Desenli kompakt omuz çantası - Taş,1090.0,03,0313100
+Desenli kompakt omuz çantası - Siyah,1090.0,03,0313100
+Orta boy kemerli çapraz askılı çanta - Siyah,950.0,03,0313100
+City çapraz askılı çanta - Siyah,950.0,03,0313100
+City çapraz askılı çanta - Taş,950.0,03,0313100
+Maxi kemer detaylı omuz çantası - Kahverengi,1790.0,03,0313100
+Suni süet omuz çantası - Bej,1790.0,03,0313100
+Suni süet omuz çantası - Kahverengi,1790.0,03,0313100
+Kapitone çapraz askılı çanta - Siyah,1090.0,03,0313100
+Kapitone çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0313100
+Orta boy kemerli çapraz askılı çanta - Ekru,950.0,03,0313100
+Charm detaylı tote çanta - Kahverengi,1290.0,03,0313100
+Charm detaylı tote çanta - Ekru,1290.0,03,0313100
+Zımbalı ve fermuar detaylı şehir çantası - Haki,1790.0,03,0313100
+Fiyonklu örgü shopper çanta - Siyah,1290.0,03,0313100
+Nakışlı portföy çanta - Haki,1590.0,03,0313100
+Kontrast omuz askılı shopper çanta - Kahverengi,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - Siyah,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - LACİVERT,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - Kızıl kahverengi,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - Antrasit,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - Taş,1290.0,03,0313100
+Kontrast omuz askılı shopper çanta - Haki,1290.0,03,0313100
+Fermuarlı bowling tipi çapraz askılı çanta - Kahverengi,1290.0,03,0313100
+Maxi bowling çapraz askılı çanta - Siyah,2490.0,03,0313100
+Çift saplı city çapraz askılı çanta - Siyah,1290.0,03,0313100
+Suni kürk detaylı city çanta - Kahverengi,1790.0,03,0313100
+Büyük elcikli city çanta - Siyah,1990.0,03,0313100
+Maksi cepli omuz çantası - Siyah,1790.0,03,0313100
+Suni kürk cepli omuz çantası - Kahverengi,1790.0,03,0313100
+Timsah deseni görünümlü tokalı city çanta - Siyah,1590.0,03,0313100
+Charm detaylı tote çanta - Siyah,1290.0,03,0313100
+Kilitli omuz çantası - Ekru,710.0,03,0313100
+Kilitli omuz çantası - Siyah,710.0,03,0313100
+Retro omuz çantası - Siyah,1590.0,03,0313100
+Zımbalı omuz çantası - Siyah,2490.0,03,0313100
+Fermuarlı çapraz askılı çanta - Siyah,1090.0,03,0313100
+Fermuarlı çapraz askılı çanta - Petrol,1090.0,03,0313100
+Fermuarlı çapraz askılı çanta - Antrasit,1090.0,03,0313100
+Fermuarlı çapraz askılı çanta - Haki,1090.0,03,0313100
+Kancalı toka detaylı omuz çantası - Haki,1790.0,03,0313100
+Kancalı toka detaylı omuz çantası - Siyah,1790.0,03,0313100
+Akoltmalı çapraz askılı çanta - Kahverengi,1590.0,03,0313100
+Akoltmalı çapraz askılı çanta - Ekru,1590.0,03,0313100
+Kapitone bowling çanta - Siyah,1190.0,03,0313100
+Kapitone bowling çanta - Ekru,1190.0,03,0313100
+Kapitone bowling çanta - Gök mavisi,1190.0,03,0313100
+Fermuarlı bowling tipi çapraz askılı çanta - Kızıl kahverengi,1290.0,03,0313100
+Kombine mini çanta - Mavi,850.0,03,0313100
+Kombine mini çanta - Siyah,850.0,03,0313100
+Kombine mini çanta - Taş,850.0,03,0313100
+Timsah deseni görünümlü omuz çantası - Kırmızı,1590.0,03,0313100
+Timsah deseni görünümlü omuz çantası - Siyah,1590.0,03,0313100
+Timsah deseni görünümlü omuz çantası - Antrasit,1590.0,03,0313100
+Yumuşak omuz çantası - Siyah,1790.0,03,0313100
+Fermuar uçlu city çanta - Haki,1990.0,03,0313100
+Mini çapraz askılı çanta - Haki,850.0,03,0313100
+Fermuarlı çapraz askılı bowling çanta - Haki,1290.0,03,0313100
+Fermuarlı çapraz askılı bowling çanta - Pastel pembe,1290.0,03,0313100
+Timsah deseni görünümlü kese çanta - Siyah,1190.0,03,0313100
+Timsah deseni görünümlü kese çanta - Kırmızı,1190.0,03,0313100
+Timsah deseni görünümlü kese çanta - Antrasit,1190.0,03,0313100
+Logo detaylı omuz çantası - Fıstık yeşili,1190.0,03,0313100
+Maksi timsah deseni görünümlü omuz çantası - Kırmızı,1590.0,03,0313100
+Maksi timsah deseni görünümlü omuz çantası - Siyah,1590.0,03,0313100
+Yuvarlak kroşe tote çanta - Ekru,1790.0,03,0313100
+Yuvarlak kroşe tote çanta - Kahverengi,1790.0,03,0313100
+Timsah deseni görünümlü city çapraz askılı çanta - Haki,1290.0,03,0313100
+Timsah deseni görünümlü city çapraz askılı çanta - Siyah,1290.0,03,0313100
+Örgülü saplı omuz çantası - Siyah,2490.0,03,0313100
+Zımba detaylı shopper çanta - Siyah,1990.0,03,0313100
+Zımba detaylı shopper çanta - Açık deve tüyü,1990.0,03,0313100
+Zımbalı saplı shopper çanta - Açık deve tüyü,1990.0,03,0313100
+Zımbalı saplı shopper çanta - Siyah,1990.0,03,0313100
+Büyük fermuar detaylı city çanta - Siyah,1990.0,03,0313100
+Çift saplı çapraz askılı çanta - Siyah,850.0,03,0313100
+Çift saplı çapraz askılı çanta - Beyaz,850.0,03,0313100
+Çift saplı çapraz askılı çanta - Ekru,850.0,03,0313100
+Suni süet kapitone omuz shopper çanta - Ekru,1990.0,03,0313100
+Zımbalı omuz çantası - Açık deve tüyü,1590.0,03,0313100
+Örgü saplı bowling çanta - Kahverengi,1590.0,03,0313100
+Örgü saplı bowling çanta - Siyah,1590.0,03,0313100
+Örgü saplı bowling çanta - Ekru,1590.0,03,0313100
+Metal kapamalı sert çapraz askılı çanta - Siyah,850.0,03,0313100
+Yuvarlak kapamalı çapraz askılı çanta - Beyaz,850.0,03,0313100
+Yuvarlak kapamalı çapraz askılı çanta - Siyah,850.0,03,0313100
+Küçük bowling çanta - Haki,1290.0,03,0313100
+Küçük bowling çanta - Siyah,1290.0,03,0313100
+Küçük bowling çanta - Gri,1290.0,03,0313100
+Hayvan desenli shopper omuz çantası - Taş,1290.0,03,0313100
+Küçük çapraz askılı çanta - Kahverengi,1290.0,03,0313100
+Fermuarlı bowling tipi çapraz askılı çanta - Pastel pembe,1290.0,03,0313100
+Fermuarlı bowling tipi çapraz askılı çanta - Haki,1290.0,03,0313100
+Fermuarlı bowling çanta - Haki,1590.0,03,0313100
+Tokalı omuz shopper çantası - Siyah,1990.0,03,0313100
+Tokalı mini tote çanta - Ekru,1190.0,03,0313100
+Tokalı mini tote çanta - Kahverengi,1190.0,03,0313100
+Tokalı mini tote çanta - Siyah,1190.0,03,0313100
+Zımbalı cepli çapraz askılı çanta - Ekru,1190.0,03,0313100
+Zımbalı cepli çapraz askılı çanta - Siyah,1190.0,03,0313100
+Zımbalı çapraz askılı çanta - Siyah,1190.0,03,0313100
+Zımbalı çapraz askılı çanta - Ekru,1190.0,03,0313100
+Orta boy bowling çanta - Siyah,1790.0,03,0313100
+Orta boy bowling çanta - Haki,1790.0,03,0313100
+Yılan desenli çapraz askılı çanta - Siyah,1090.0,03,0313100
+Örgü omuz çantası - Kahverengi,2690.0,03,0313100
+Zımbalı ve fermuar başlıklı city çanta - Siyah,1790.0,03,0313100
+Kombine timsah desenli ve suni kürk omuz çantası - Siyah,1290.0,03,0313100
+Kombine timsah desenli ve suni kürk omuz çantası - Kahverengi,1290.0,03,0313100
+Yuvarlak kapamalı çapraz askılı çanta - Kahverengi,850.0,03,0313100
+Kapaklı ve fermuarlı çapraz askılı çanta - Siyah,1590.0,03,0313100
+Büzgülü dokuma çapraz askılı çanta - Gök mavisi,1590.0,03,0313100
+Büzgülü dokuma çapraz askılı çanta - Siyah,1590.0,03,0313100
+Timsah deseni görünümlü mini tote çapraz askılı çanta - Siyah,1090.0,03,0313100
+Timsah deseni görünümlü zımbalı mini çanta - Haki,850.0,03,0313100
+Desenli zımbalı mini çanta - Kahverengi,850.0,03,0313100
+Kontrast mini çanta - Siyah,850.0,03,0313100
+Kontrast mini çanta - Mavi,850.0,03,0313100
+Kontrast mini çanta - Taş,850.0,03,0313100
+Kombine timsah deseni görünümlü kürk omuz çantası - Kahverengi,1290.0,03,0313100
+Kombine timsah deseni görünümlü kürk omuz çantası - Siyah,1290.0,03,0313100
+Fermuarlı suni deri çanta - Kahverengi,1290.0,03,0313100
+Örgü görünümlü yarım ay çanta - Antrasit,1290.0,03,0313100
+Kapaklı çapraz askılı çanta - Siyah,1190.0,03,0313100
+Timsah deseni görünümlü mini çapraz askılı çanta - Haki,1190.0,03,0313100
+Timsah deseni görünümlü mini çapraz askılı çanta - Siyah,1190.0,03,0313100
+Timsah deseni görünümlü mini çapraz askılı çanta - Kızıl kahverengi,1190.0,03,0313100
+Kombinli mini çanta - Kahverengi,850.0,03,0313100
+Kilit detaylı tote çapraz askılı çanta - Haki,1590.0,03,0313100
+Kilit detaylı tote çapraz askılı çanta - Siyah,1590.0,03,0313100
+Düğüm detaylı city çapraz askılı çanta - Siyah,1590.0,03,0313100
+Düğüm detaylı city çapraz askılı çanta - Haki,1590.0,03,0313100
+Nodüllü city çapraz askılı çanta - Haki,1590.0,03,0313100
+Nodüllü city çapraz askılı çanta - Siyah,1590.0,03,0313100
+Kapitone bombonera çapraz askılı çanta - Ekru,1590.0,03,0313100
+Kapitone bombonera çapraz askılı çanta - Kahverengi,1590.0,03,0313100
+Ön cepli omuz çantası - Siyah,1290.0,03,0313100
+Çift saplı city çanta - Beyaz,1290.0,03,0313100
+Fermuarlı bowling tipi çapraz askılı çanta - Ekru,1290.0,03,0313100
+Timsah deseni görünümlü dikdörtgen çapraz askılı çanta - Haki,1290.0,03,0313100
+Timsah deseni görünümlü dikdörtgen çapraz askılı çanta - Siyah,1290.0,03,0313100
+Kancalı toka detaylı omuz çantası - Pastel pembe,1190.0,03,0313100
+Zincirli kapitoneli omuz çantası - Siyah,1190.0,03,0313100
+Zincirli kapitoneli omuz çantası - Antrasit,1190.0,03,0313100
+Kompakt desenli kilitli omuz çantası - Siyah,1090.0,03,0313100
+Kompakt desenli kilitli omuz çantası - Taş,1090.0,03,0313100
+City model postacı çantası - Açık deve tüyü,1890.0,03,0313100
+City postacı çantası - Siyah,1890.0,03,0313100
+Maksi kapitone çanta - Gök mavisi,1790.0,03,0313100
+Maksi kapitone çanta - Siyah,1790.0,03,0313100
+Timsah deseni görünümlü mini çanta - Fuşya,850.0,03,0313100
+Zımbalı çapraz askılı çanta - Açık deve tüyü,1590.0,03,0313100
+Cepli uzun omuz çantası - Siyah,1590.0,03,0313100
+Cepli uzun omuz çantası - Antrasit,1590.0,03,0313100
+Zincirli ve fermuarlı omuz çantası - Siyah,1590.0,03,0313100
+Askılı omuz çantası - Siyah,1590.0,03,0313100
+Yarım küre kapamalı çapraz askılı çanta - Siyah,1290.0,03,0313100
+Yarım küre kapamalı çapraz askılı çanta - Kahverengi,1290.0,03,0313100
+Küçük büzgülü çapraz askılı çanta - Ekru,1190.0,03,0313100
+Küçük büzgülü çapraz askılı çanta - Siyah,1190.0,03,0313100
+Kapaklı bowling çanta - Gök mavisi,1190.0,03,0313100
+Kapaklı bowling çanta - Siyah,1190.0,03,0313100
+Kapaklı bowling çanta - Ekru,1190.0,03,0313100
+Cepli mini çapraz askılı çanta - Siyah,1090.0,03,0313100
+"Boncuklu, timsah deseni görünümlü mini çanta - Kahverengi",850.0,03,0313100
+Kırışık görünümlü mini omuz çantası - Fıstık yeşili,850.0,03,0313100
+Kırışık görünümlü mini omuz çantası - Gök mavisi,850.0,03,0313100
+City tipi çapraz askılı çanta - Açık deve tüyü,1890.0,03,0313100
+Kanvas çapraz askılı çanta - Haki,1990.0,03,0313100
+Suni kürk cepli omuz çantası - Haki,1790.0,03,0313100
+Maxi çapraz askılı bowling çanta - Ekru,2490.0,03,0313100
+Kroşe omuz çantası - Ekru,1990.0,03,0313100
+Kroşe omuz çantası - Kahverengi,1990.0,03,0313100
+Ay desenli kumaş çapraz askılı çanta - Pastel yeşil,1090.0,03,0313100
+Örgü saplı omuz çantası - Bej,2490.0,03,0313100
+Uzun cepli omuz çantası - Antrasit,1590.0,03,0313100
+Uzun cepli omuz çantası - Siyah,1590.0,03,0313100
+Zımbalı bowling çanta - Siyah,1590.0,03,0313100
+Zımbalı omuz çantası - Ekru,1790.0,03,0313100
+Küçük kemerli çapraz askılı çanta - Haki,1290.0,03,0313100
+Kapitone omuz çantası - Siyah,1990.0,03,0313100
+"Fermuarlı, kumaş, bowling tipi çapraz askılı çanta - Sarı",1290.0,03,0313100
+Buruşuk görünümlü mini omuz çantası - Gök mavisi,850.0,03,0313100
+Buruşuk görünümlü mini omuz çantası - Fıstık yeşili,850.0,03,0313100
+Maxi bowling çapraz askılı çanta - Ekru,2490.0,03,0313100
+Kapitone suni deri shopper çanta - Siyah,1990.0,03,0313100
+Zincirli omuz çantası - Gök mavisi,1190.0,03,0313100
+Zımbalı yarım ay omuz çantası - Kahverengi,1190.0,03,0313100
+Kontrast çanta - Kahverengi,1890.0,03,0313100
+Dikdörtgen timsah deseni görünümlü çapraz askılı çanta - Siyah,1290.0,03,0313100
+Dikdörtgen timsah deseni görünümlü çapraz askılı çanta - Haki,1290.0,03,0313100
+Zincirli kapitone omuz çantası - Antrasit,1190.0,03,0313100
+Zincirli kapitone omuz çantası - Siyah,1190.0,03,0313100
+Metal kapamalı shopper çanta - Siyah,1990.0,03,0313100
+Ay ve yıldız detaylı çoklu charm kolye - Gri,1090.0,03,0313100
+3'lü kuğu kolye seti - Gri,650.0,03,0313100
+4'lü taşlı çivi küpe seti - Altın,850.0,03,0313100
+Taşlı bileklik - Gri,1090.0,03,0313100
+Suni inci choker - Altın,650.0,03,0313100
+Parlak taşlı kolye - Gri,1090.0,03,0313100
+Güneş ve ay karma küpe - Altın,850.0,03,0313100
+2'li boncuklu kolye seti - Haki,850.0,03,0313100
+2'li boncuklu kolye seti - Pastel Pembe,850.0,03,0313100
+10'lu çoklu charm bileklik seti - Altın,850.0,03,0313100
+Taşlı çivi küpe - Haki,650.0,03,0313100
+Charm choker kolye - Altın,650.0,03,0313100
+5'li kalp yüzük seti - Altın,650.0,03,0313100
+5'li kalp yüzük seti - Gri,650.0,03,0313100
+2'li haç figürlü lariat kolye seti - Haki,1090.0,03,0313100
+3'lü mücevher broş seti - Gri,850.0,03,0313100
+8'li bileklik seti - Gri,850.0,03,0313100
+Halka küpe - Gri,520.0,03,0313100
+Halka küpe - Altın,520.0,03,0313100
+6'lı basic küpe seti - Altın,520.0,03,0313100
+3'lü çiçek ve yusufçuk kolye seti - Altın,650.0,03,0313100
+2'li mini yelpaze küpe seti - Altın,650.0,03,0313100
+2'li mini yelpaze küpe seti - Gri,650.0,03,0313100
+2'li mini yelpaze küpe seti - Sarı,650.0,03,0313100
+3'lü iğne broş seti - Altın,850.0,03,0313100
+9'lu kelebek ve halka küpe seti - Gri,650.0,03,0313100
+9'lu kelebek ve halka küpe seti - Altın,650.0,03,0313100
+2'li taşlı broş seti - Gri,1090.0,03,0313100
+9'lu kelebek küpe seti - Altın,520.0,03,0313100
+9'lu kelebek küpe seti - Gri,520.0,03,0313100
+4'lü ay ve güneş kolye seti - Altın,520.0,03,0313100
+Charm detaylı kordon kolye - Altın,520.0,03,0313100
+Zincirli taşlı broş - Altın,650.0,03,0313100
+Damla küpe - OKRA,650.0,03,0313100
+2'li emaye halka küpe seti - Altın,650.0,03,0313100
+3'lü charm küpe seti - Altın,650.0,03,0313100
+9'lu emaye zincir küpe seti - Altın,650.0,03,0313100
+Çiçek detaylı taşlı zincir kolye - Haki,850.0,03,0313100
+3'lü sert bileklik seti - Altın,850.0,03,0313100
+9'lu parlak taşlı ve suni inci halka küpe seti - Gri,520.0,03,0313100
+6'lı reçine küpe seti - Kahverengi,650.0,03,0313100
+6'lı reçine küpe seti - Altın,650.0,03,0313100
+Parlak taşlı kement kolye - Altın,650.0,03,0313100
+"Uzun çiçekli, parlak taşlı küpe - Altın",650.0,03,0313100
+2'li dokulu yelpaze küpe seti - Altın,650.0,03,0313100
+Yelpaze detaylı sallantılı küpe - Gri,650.0,03,0313100
+3'lü ay ve yıldız küpe seti - Altın,650.0,03,0313100
+Kalp aynalı cüzdan charm anahtarlık - Siyah,650.0,03,0313100
+Kalp aynalı cüzdan charm anahtarlık - Ekru,650.0,03,0313100
+Kalp aynalı cüzdan charm anahtarlık - Kahverengi,650.0,03,0313100
+Sert bileklik - Altın,650.0,03,0313100
+9'lu kelebekli halka küpe seti - Altın,650.0,03,0313100
+9'lu kelebekli halka küpe seti - Gri,650.0,03,0313100
+2'li charm'lı mücevher bileklik seti - Gri,1090.0,03,0313100
+Dantel efektli sert bileklik - Gri,1090.0,03,0313100
+Dantel efektli sert bileklik - Altın,1090.0,03,0313100
+Dalgalı ve aynalı choker kolye - Siyah,520.0,03,0313100
+Aynalı gerdanlık - Siyah,520.0,03,0313100
+Aynalı gerdanlık - Altın,520.0,03,0313100
+Mineli çiçek küpe - Pastel Pembe,520.0,03,0313100
+3'lü mini hacimli küpe seti - Altın,520.0,03,0313100
+9'lu mini damla küpe seti - Altın,520.0,03,0313100
+9'lu mini damla küpe seti - Gri,520.0,03,0313100
+Dokulu yelpaze çiçek küpe - Altın,520.0,03,0313100
+2'li boncuklu kolye seti - Ekru,850.0,03,0313100
+Uzun taşlı küpe - Gri,850.0,03,0313100
+3'lü taşlı broş seti - Gri,850.0,03,0313100
+Çok katlı suni incili kolye - Altın,850.0,03,0313100
+2'li boncuk ve kalp kolye seti - Ekru,850.0,03,0313100
+3'lü sert mine bileklik seti - Altın,850.0,03,0313100
+9'lu çiçekli ve parlak taşlı küpe seti - Gri,650.0,03,0313100
+Boncuklu kolye - Haki,650.0,03,0313100
+Ay ve yıldız detaylı çoklu charm kolye - Altın,650.0,03,0313100
+9'lu ay küpe seti - Gri,650.0,03,0313100
+9'lu ay temalı küpe seti - Altın,650.0,03,0313100
+6'lı yıldız detaylı küpe seti - Altın,650.0,03,0313100
+6'lı yıldız detaylı küpe seti - Gri,650.0,03,0313100
+6'lı yıldızlı küpe seti - Gri,650.0,03,0313100
+6'lı yıldızlı küpe seti - Altın,650.0,03,0313100
+2'li parlak taşlı yüzük seti - Haki,650.0,03,0313100
+Kalp zincirli kolye - Altın,650.0,03,0313100
+Kalp zincirli kolye - Gri,650.0,03,0313100
+Dantel detaylı kalp küpe - Gri,650.0,03,0313100
+2'li düz halka küpe seti - Altın,650.0,03,0313100
+5'li boncuklu yüzük seti - Altın,650.0,03,0313100
+3'lü enamel çiçekli kolye seti - Altın,650.0,03,0313100
+3'lü kalp lariat kolye seti - Altın,650.0,03,0313100
+9'lu gül ve taşlı yüzük seti - Gri,520.0,03,0313100
+Daireli sallantılı küpe - Altın,520.0,03,0313100
+9'lu çiçek küpe seti - Altın,520.0,03,0313100
+Yelpaze emaye küpe - Altın,520.0,03,0313100
+Dokulu bileklik - Altın,520.0,03,0313100
+5'li pembe taş uçlu kolye seti - Altın,520.0,03,0313100
+2'li aynalı bileklik seti - Altın,850.0,03,0313100
+2'li enamel bileklik seti - Ekru,1090.0,03,0313100
+Çift aynalı choker kolye - Altın,520.0,03,0313100
+Boncuklu choker kolye - Gri,1090.0,03,0313100
+Haç figürlü mücevher küpe - Gri,850.0,03,0313100
+Haç figürlü mücevher küpe - Haki,850.0,03,0313100
+Maksi metalik örgü küpeler - Gri,850.0,03,0313100
+Zincirli sallantılı küpe - Altın,650.0,03,0313100
+Metal örgü kolye - Gri,1190.0,03,0313100
+Taşlı küpe - Gri,650.0,03,0313100
+Madalyon detaylı choker kolye - Altın,850.0,03,0313100
+Püsküllü kolye - Altın,650.0,03,0313100
+Boncuklu taşlı kolye - Gri,650.0,03,0313100
+Kurdele broş - Haki,850.0,03,0313100
+Aynalı kalp cüzdan anahtarlık - Ekru,650.0,03,0313100
+Aynalı kalp cüzdan anahtarlık - Siyah,650.0,03,0313100
+Aynalı kalp cüzdan anahtarlık - Kahverengi,650.0,03,0313100
+Uzun çoklu uçlu kolye - Altın,850.0,03,0313100
+3'lü işlemeli yüzük seti - Altın,850.0,03,0313100
+2'li sallantılı küpe seti - Altın,520.0,03,0313100
+3'lü işlemeli broş seti - Altın,850.0,03,0313100
+Taşlı haç küpe - Altın,850.0,03,0313100
+2'li boncuklu kolye seti - Gri,650.0,03,0313100
+2'li dalgalı sert bileklik seti - Altın,850.0,03,0313100
+3'lü suni inci lariat kolye seti - Altın,650.0,03,0313100
+2'li kombin charm bileklik seti - Gri,1090.0,03,0313100
+Metalik örgü sert choker - Altın,850.0,03,0313100
+Tarak uçlu ikili kolye seti - Gri,650.0,03,0313100
+Dantelli oval sallantılı küpe - Gri,650.0,03,0313100
+Metalik örgü sert choker - Gri,850.0,03,0313100
+Esnek boncuklu bileklik - Ekru,650.0,03,0313100
+2'li zincir lariat kolye seti - Gri,650.0,03,0313100
+Dantel efektli çiçek tasarım küpe - Altın,650.0,03,0313100
+Mini charm detaylı choker kolye - Altın,650.0,03,0313100
+5'li suni inci detaylı küpe seti - Altın,650.0,03,0313100
+5'li suni inci detaylı küpe seti - Gri,650.0,03,0313100
+İçiçe geçmiş dairesel sert bileklik - Altın,520.0,03,0313100
+9'lu kalpli ve halka küpe seti - Altın,650.0,03,0313100
+9'lu kalpli ve halka küpe seti - Beyaz,650.0,03,0313100
+9'lu kalpli ve halka küpe seti - Gri,650.0,03,0313100
+Aynalı choker kolye - Altın,520.0,03,0313100
+Aynalı choker kolye - Siyah,520.0,03,0313100
+Mini çiçekli lariat kolye - Altın,650.0,03,0313100
+Örgü detaylı arkası açık babetler - ALTIN,1990.0,03,0313100
 Arkası açık file babet - Haki,2490.0,03,0321201
 İşlemeli godeli mini etek - Vanilya,1790.0,03,0312215
 Kare çizgili fular - Mavi,650.0,03,0313110
@@ -3531,39 +3531,39 @@ Süslü düğmeli dantel bluz - Siyah,1290.0,03,0312222
 Süslü düğmeli dantel bluz - Beyaz,1290.0,03,0312222
 Çapraz askılı taşlı t-shirt - Beyaz,710.0,03,0312224
 Puantiye detaylı mini kollu t-shirt - Ekru,390.0,03,0312224
-Boncuk detaylı bere - Ekru,650.0,03,0
-Boncuk detaylı bere - Haki,650.0,03,0
+Boncuk detaylı bere - Ekru,650.0,03,0313100
+Boncuk detaylı bere - Haki,650.0,03,0313100
 File bantlı babet - SİYAH,1790.0,03,0321201
 Basic arkası açık ayakkabı - SİYAH,1790.0,03,0321201
 V yaka topuklu ayakkabı - SİYAH,1990.0,03,0321201
 Suni deri balon kemerli ceket - Kahverengi,2690.0,03,0312214
 Suni deri balon kemerli ceket - Siyah,2690.0,03,0312214
-Dantel pareo - Ekru,850.0,03,0
-Dantel pareo - Siyah,850.0,03,0
-Dantel pareo - Haki,850.0,03,0
+Dantel pareo - Ekru,850.0,03,0313100
+Dantel pareo - Siyah,850.0,03,0313100
+Dantel pareo - Haki,850.0,03,0313100
 Suni deri topuklu ayakkabı - EKRU,1990.0,03,0321201
 Leopar desenli fular - Pastel pembe,650.0,03,0313110
 Kroşe tokalı babet - EKRU,1990.0,03,0321201
 Pullu file şal - Siyah,850.0,03,0313110
 Pullu file şal - Kahverengi,850.0,03,0313110
 Zebra desenli pareo fular - Ekru,850.0,03,0313110
-Basic halter üst - Ekru,520.0,03,0
-Halter nakışlı üst - Ekru,1190.0,03,0
-Küçük oval epoksi güneş gözlüğü - Siyah,850.0,03,0
-Kahve ve kruvasan charm anahtarlık - Kahverengi,650.0,03,0
-2'li elastik saç bandı seti - Siyah,520.0,03,0
-2'li elastik saç bandı seti - Orta bej,520.0,03,0
-Köpek ve çiçek charm anahtarlık - Kahverengi,850.0,03,0
+Basic halter üst - Ekru,520.0,03,0312224
+Halter nakışlı üst - Ekru,1190.0,03,0312224
+Küçük oval epoksi güneş gözlüğü - Siyah,850.0,03,0313100
+Kahve ve kruvasan charm anahtarlık - Kahverengi,650.0,03,0313100
+2'li elastik saç bandı seti - Siyah,520.0,03,0313100
+2'li elastik saç bandı seti - Orta bej,520.0,03,0313100
+Köpek ve çiçek charm anahtarlık - Kahverengi,850.0,03,0313100
 Şerit detaylı geniş paça şardonlu pantolon - Kırçıllı gri,1290.0,03,0312216
 Üç renkli arkası açık topuklu ayakkabı - BORDO,1990.0,03,0321201
 Topuklu uzun çizme - KAHVERENGİ,2300.0,03,0321202
 Topuklu uzun çizme - SİYAH,3290.0,03,0321202
 Mary jane babet - EKRU,1590.0,03,0321201
 Mary jane babet - SİYAH,1590.0,03,0321201
-Arkası açık makosenler - SİYAH,1990.0,03,0
-Yılan desenli kemer - Antrasit,850.0,03,0
-Fuseau detaylı yüksek bel tayt - Siyah,1190.0,03,0
-Çiçekli şapka - Haki,850.0,03,0
+Arkası açık makosenler - SİYAH,1990.0,03,0313100
+Yılan desenli kemer - Antrasit,850.0,03,0313108
+Fuseau detaylı yüksek bel tayt - Siyah,1190.0,03,0313100
+Çiçekli şapka - Haki,850.0,03,0313100
 Yumuşak dokunuşlu paisley bandana - Ekru,850.0,03,0313110
 Yumuşak dokunuşlu paisley bandana - Siyah,850.0,03,0313110
 Yumuşak dokunuşlu paisley bandana - Kırmızı,850.0,03,0313110
@@ -3591,37 +3591,37 @@ Yumuşak dokulu desenli bandana fular - Mor,850.0,03,0313110
 Suni deri dolgu topuklu arkası açık ayakkabı - EKRU,1990.0,03,0321201
 Suni deri dolgu topuklu arkası açık ayakkabı - SİYAH,1990.0,03,0321201
 Babet tarzı topuklu ayakkabı - EKRU,1990.0,03,0321201
-N.15 our essence eau de parfum - Lila,850.0,03,0
-Boncuklu şapka - Haki,1090.0,03,0
-Boncuklu şapka - Gri,1090.0,03,0
-Boncuk detaylı şapka - Gri,1090.0,03,0
-Boncuk detaylı şapka - Haki,1090.0,03,0
+N.15 our essence eau de parfum - Lila,850.0,03,0313100
+Boncuklu şapka - Haki,1090.0,03,0313100
+Boncuklu şapka - Gri,1090.0,03,0313100
+Boncuk detaylı şapka - Gri,1090.0,03,0313100
+Boncuk detaylı şapka - Haki,1090.0,03,0313100
 Arkası açık topuklu ayakkabı - HAKİ,1990.0,03,0321201
 Arkası açık topuklu ayakkabı - EKRU,1990.0,03,0321201
-Dikdörtgen güneş gözlüğü - Siyah,650.0,03,0
-Dikdörtgen metal güneş gözlüğü - Altın,650.0,03,0
-Taşlı kroşe bere - Kahverengi,510.0,03,0
-Yuvarlak metal güneş gözlüğü - Altın,850.0,03,0
-Metal altıgen gözlük - Kahverengi,650.0,03,0
-Oval madeni paralı metal kemer - Altın,650.0,03,0
-İki renkli metal kemer - Altın,850.0,03,0
-Kuşgözü detaylı geniş kemer - Kahverengi,850.0,03,0
-Çiçekli püsküllü pareo - Siyah,1090.0,03,0
-Çiçekli püsküllü pareo - Ekru,1090.0,03,0
+Dikdörtgen güneş gözlüğü - Siyah,650.0,03,0313100
+Dikdörtgen metal güneş gözlüğü - Altın,650.0,03,0313100
+Taşlı kroşe bere - Kahverengi,510.0,03,0313100
+Yuvarlak metal güneş gözlüğü - Altın,850.0,03,0313100
+Metal altıgen gözlük - Kahverengi,650.0,03,0313100
+Oval madeni paralı metal kemer - Altın,650.0,03,0313108
+İki renkli metal kemer - Altın,850.0,03,0313108
+Kuşgözü detaylı geniş kemer - Kahverengi,850.0,03,0313108
+Çiçekli püsküllü pareo - Siyah,1090.0,03,0313100
+Çiçekli püsküllü pareo - Ekru,1090.0,03,0313100
 Teknik rüzgarlık ceket - Haki,1990.0,03,0312205
 Vücuda oturan dikiş detaylı kalın askılı top - Ekru,1090.0,03,0312224
 Vücuda oturan dikiş detaylı kalın askılı top - Siyah,1090.0,03,0312224
-Dikiş detaylı pamuk karışımlı çan tayt - Ekru,1590.0,03,0
-Dikiş detaylı pamuk karışımlı çan tayt - Siyah,1590.0,03,0
+Dikiş detaylı pamuk karışımlı çan tayt - Ekru,1590.0,03,0313100
+Dikiş detaylı pamuk karışımlı çan tayt - Siyah,1590.0,03,0313100
 Biye detaylı crop top - Siyah,1290.0,03,0312224
-Örgü tokalı kemer - Siyah,850.0,03,0
-Geniş örgü kemer - Siyah,850.0,03,0
+Örgü tokalı kemer - Siyah,850.0,03,0313108
+Geniş örgü kemer - Siyah,850.0,03,0313108
 Kıvrık belli çan pantolon - Haki,1290.0,03,0312216
-Kapitone saplı çapraz askılı çanta - Siyah,1090.0,03,0
-Kapitone saplı çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0
-Asimetrik bere - Ekru,1590.0,03,0
-Suni deri kapitone shopper çanta - Siyah,1990.0,03,0
-Suni kürk detaylı ekose şapka - Kahverengi,850.0,03,0
+Kapitone saplı çapraz askılı çanta - Siyah,1090.0,03,0313100
+Kapitone saplı çapraz askılı çanta - Kızıl kahverengi,1090.0,03,0313100
+Asimetrik bere - Ekru,1590.0,03,0313100
+Suni deri kapitone shopper çanta - Siyah,1990.0,03,0313100
+Suni kürk detaylı ekose şapka - Kahverengi,850.0,03,0313100
 Desenli topuklu ayakkabı - KOMBİN,1990.0,03,0321201
 Çizgili atkı - Pastel pembe,1090.0,03,0313110
 Balaklava atkı - Ekru,1290.0,03,0313110
@@ -3636,21 +3636,21 @@ Neon Detaylı Atkı - Sakız pembesi,1090.0,03,0313110
 2'li saten kürk bandı seti - Siyah,520.0,03,0312204
 2'li saten kürk bandı seti - Kırmızı,520.0,03,0312204
 2'li saten kürk bandı seti - Kahverengi,520.0,03,0312204
-N.034 Intense Vanilla Elixir Parfum 100 ml - Ekru,1090.0,03,0
-Balaklava - Kırçıllı gri,1190.0,03,0
+N.034 Intense Vanilla Elixir Parfum 100 ml - Ekru,1090.0,03,0313100
+Balaklava - Kırçıllı gri,1190.0,03,0313100
 S008 Track spor ayakkabı - EKRU,2490.0,03,0321204
-Desenli yuvarlak bere - Kahverengi,1090.0,03,0
+Desenli yuvarlak bere - Kahverengi,1090.0,03,0313100
 "Suni deri, suni kürk yakalı ceket - Siyah",3290.0,03,0312214
 Rugan görünümlü topuklu ayakkabı - HAKİ,1790.0,03,0321201
 Üçgen örgü atkı - Ekru,850.0,03,0313110
 Üçgen örgü atkı - Kahverengi,850.0,03,0313110
 Üçgen örgü fular - Kahverengi,850.0,03,0313110
 Üçgen örgü fular - Ekru,850.0,03,0313110
-Suni kürk desenli eldiven - Kahverengi,1090.0,03,0
+Suni kürk desenli eldiven - Kahverengi,1090.0,03,0313100
 Suni kürk atkı - Kahverengi,1190.0,03,0313110
-Kasket - Kahverengi,1090.0,03,0
+Kasket - Kahverengi,1090.0,03,0313100
 Desenli atkı - Açık deve tüyü,1190.0,03,0313110
-Kombine kalın triko eldiven - Siyah,1090.0,03,0
+Kombine kalın triko eldiven - Siyah,1090.0,03,0313100
 Mesaj detaylı atkı - Petrol,1090.0,03,0313110
 Mesaj detaylı atkı - Ekru,1090.0,03,0313110
 Mesaj detaylı atkı - Antrasit,1090.0,03,0313110
@@ -3660,14 +3660,14 @@ Mesajlı atkı - Petrol,1090.0,03,0313110
 Mesajlı atkı - Antrasit,1090.0,03,0313110
 Mesajlı atkı - Taş,1090.0,03,0313110
 Suni kürk detaylı bomber ceket - Siyah,3290.0,03,0312205
-Baskılı fitilli kumaş bermuda - Gri,1990.0,03,0
+Baskılı fitilli kumaş bermuda - Gri,1990.0,03,0313100
 Oversize çizgili kazak - Kahverengi,1890.0,03,0312219
 Yumuşak deri blucher sneaker - GRİLER,2690.0,03,0321204
-Korse kemer - Zeytin yeşili,850.0,03,0
-Dantel detaylı korse kemer - Siyah,1190.0,03,0
-Suni incili şapka - Siyah,1090.0,03,0
-Deri mary jane babetler - KAHVERENGİ,1990.0,03,0
-Deri mary jane babetler - Bej,1990.0,03,0
+Korse kemer - Zeytin yeşili,850.0,03,0313108
+Dantel detaylı korse kemer - Siyah,1190.0,03,0313108
+Suni incili şapka - Siyah,1090.0,03,0313100
+Deri mary jane babetler - KAHVERENGİ,1990.0,03,0313100
+Deri mary jane babetler - Bej,1990.0,03,0313100
 Deri mary jane babet - Bej,1990.0,03,0321201
 Deri mary jane babet - KAHVERENGİ,1990.0,03,0321201
 Detaylı spor ayakkabı - BEYAZ,1990.0,03,0321204

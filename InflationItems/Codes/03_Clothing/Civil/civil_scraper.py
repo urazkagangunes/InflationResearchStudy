@@ -45,20 +45,20 @@ HEADERS = {
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
 
-# Clothing keywords (matched on the normalised product_type / title).
+# Clothing & footwear keywords (matched on the normalised product_type / title).
 CLOTHING_KEYWORDS = [
     "sweatshirt", "esofman", "takim", "body", "badi", "hirka", "yelek", "kazak",
     "sueter", "suveter", "tulum", "salopet", "mont", "kaban", "yagmurluk",
     "elbise", "jile", "pantolon", "jean", "gomlek", "tayt", "zibin", "tisort",
     "t shirt", "sort", "kapri", "ic giyim", "pijama", "corap", "plaj", "mayo",
     "bikini", "etek", "bolero", "atlet", "kulot", "boxer", "hastane cikisi",
-    "ceket", "bluz", "polar", "bere", "eldiven",
+    "ceket", "bluz", "polar", "bere", "eldiven", "ayakkabi", "sneaker", "bot",
+    "cizme", "sandalet", "panduf", "babet", "terlik", "patik",
 ]
 
-# Non-clothing items that may still match a keyword above (shoes, toys, care...).
+# Non-clothing items that may still match a keyword above (toys, baby care...).
 EXCLUDE_KEYWORDS = [
-    "ayakkabi", "sneaker", "terlik", "sandalet", "panduf", "cizme", "babet",
-    "bot ", " bot", "patikli bot", "oyuncak", "araba", "pelus", "bebek arabasi",
+    "oyuncak", "araba", "pelus", "bebek arabasi",
     "mama sandalyesi", "oto koltugu", "ana kucagi", "park yatak", "mendil",
     " bez ", "bantli bez", "devam sut", "gogus pedi", "biberon", "emzik", "battaniye", "kundak",
     "bornoz", "havlu", "nevresim", "canta", "destek minderi", "manken",
@@ -95,8 +95,7 @@ def to_float(value) -> float | None:
         return None
 
 
-def fetch_page(page: int, retries: int = 5) -> list[dict] | None:
-    url = f"{BASE_URL}/products.json?limit={PAGE_LIMIT}&page={page}"
+def fetch_page(url: str, retries: int = 5) -> list[dict] | None:
     for attempt in range(1, retries + 1):
         try:
             resp = http.get(url, headers=HEADERS, timeout=40, **_IMPERSONATE)
@@ -104,12 +103,12 @@ def fetch_page(page: int, retries: int = 5) -> list[dict] | None:
                 return resp.json().get("products", [])
             if resp.status_code == 429:
                 wait = 20 * attempt
-                print(f"  [429] rate limited on page {page}, sleeping {wait}s")
+                print(f"  [429] rate limited on {url}, sleeping {wait}s")
                 time.sleep(wait)
                 continue
-            print(f"  [WARN] HTTP {resp.status_code} on page {page} (attempt {attempt})")
+            print(f"  [WARN] HTTP {resp.status_code} on {url} (attempt {attempt})")
         except Exception as exc:
-            print(f"  [WARN] {exc} on page {page} (attempt {attempt})")
+            print(f"  [WARN] {exc} on {url} (attempt {attempt})")
         time.sleep(5 * attempt)
     return None
 
@@ -117,41 +116,49 @@ def fetch_page(page: int, retries: int = 5) -> list[dict] | None:
 def scrape_clothing_products() -> list[dict]:
     rows, seen = [], set()
     total_seen = 0
-    for page in range(1, MAX_PAGES + 1):
-        products = fetch_page(page)
-        if products is None:
-            print(f"Page {page} could not be fetched, stopping.")
-            break
-        if not products:
-            break
-        total_seen += len(products)
 
-        for p in products:
-            if p.get("id") in seen or not is_clothing(p):
-                continue
-            seen.add(p.get("id"))
-            variants = p.get("variants") or []
-            # Use the cheapest available variant as the shelf price (fallback: first variant).
-            available = [v for v in variants if v.get("available")]
-            pool = available or variants
-            if not pool:
-                continue
-            v = min(pool, key=lambda x: to_float(x.get("price")) or float("inf"))
-            price = to_float(v.get("price"))
-            if price is None:
-                continue
-            rows.append({
-                "product_name": (p.get("title") or "").strip(),
-                "price": price,
-                "compare_at_price": to_float(v.get("compare_at_price")),
-                "product_type": p.get("product_type") or "",
-                "vendor": p.get("vendor") or "",
-                "available": bool(available),
-                "product_url": f"{BASE_URL}/products/{p.get('handle')}",
-            })
+    endpoints = [
+        f"{BASE_URL}/products.json?limit={PAGE_LIMIT}&page={{page}}",
+        f"{BASE_URL}/collections/ayakkabi/products.json?limit={PAGE_LIMIT}&page={{page}}",
+    ]
 
-        print(f"page {page}: {len(products)} products | clothing kept so far: {len(rows)}")
-        time.sleep(DELAY_SEC)
+    for ep_template in endpoints:
+        for page in range(1, MAX_PAGES + 1):
+            url = ep_template.format(page=page)
+            products = fetch_page(url)
+            if products is None:
+                print(f"URL {url} could not be fetched, skipping rest of this endpoint.")
+                break
+            if not products:
+                break
+            total_seen += len(products)
+
+            for p in products:
+                if p.get("id") in seen or not is_clothing(p):
+                    continue
+                seen.add(p.get("id"))
+                variants = p.get("variants") or []
+                # Use the cheapest available variant as the shelf price (fallback: first variant).
+                available = [v for v in variants if v.get("available")]
+                pool = available or variants
+                if not pool:
+                    continue
+                v = min(pool, key=lambda x: to_float(x.get("price")) or float("inf"))
+                price = to_float(v.get("price"))
+                if price is None:
+                    continue
+                rows.append({
+                    "product_name": (p.get("title") or "").strip(),
+                    "price": price,
+                    "compare_at_price": to_float(v.get("compare_at_price")),
+                    "product_type": p.get("product_type") or "",
+                    "vendor": p.get("vendor") or "",
+                    "available": bool(available),
+                    "product_url": f"{BASE_URL}/products/{p.get('handle')}",
+                })
+
+            print(f"page {page}: {len(products)} products | clothing kept so far: {len(rows)}")
+            time.sleep(DELAY_SEC)
 
     print(f"Catalogue size: {total_seen} | clothing products: {len(rows)}")
     return rows

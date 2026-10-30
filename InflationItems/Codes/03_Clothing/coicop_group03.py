@@ -61,13 +61,15 @@ SET = re.compile(r"\b(takim|takimi|takimlari|set|seti|setleri)\b(?! elbise)")
 # Garment rules. The garment named last wins, since a Turkish product name ends with its head noun
 # ("Triko Bluz" is a blouse, "Kapüşonlu Hırka" a cardigan); on a tie the earlier rule wins.
 GARMENT_RULES = [
-    # Not clothing (or no basket item): pets, bags, jewellery, perfume, home textile, toys, care, hats
-    # ("şapkalı", "aksesuarlı", "peluş" and "havlu" fabric describe clothes, so only the bare nouns count)
-    (None, re.compile(r"\b(kopek (kazag|sweat|mont|yagmurluk|yelek|tasma|elbise|kiyafet|tisort)\w*|evcil hayvan|canta|cantasi|"
-                      r"cantalar\w*|valiz\w*|cuzdan\w*|kartlik|kolye\w*|kupe\w*|bileklik|yuzuk\w*|parfum\w*|edp|edt|deodorant|"
+    # Clothing accessories: hats, beanies, gloves, neckwarmers, ties, bags, belts, scarves
+    ("accessory", re.compile(r"\b(sapka|sapkasi|sapkalar\w*|bere|beresi|bereler\w*|kasket\w*|kep|eldiven|eldiveni|boyunluk\w*|"
+                             r"kravat\w*|papyon\w*|kol dugmesi|pantolon askisi|toka|tac|sac bandi|salvar|"
+                             r"canta|cantasi|cantalar\w*|valiz\w*|cuzdan\w*|kartlik|gozluk\w*|aksesuar\w*)\b")),
+    # Not clothing (pets, perfume, home textile, toys, baby gear)
+    (None, re.compile(r"\b(kopek (kazag|sweat|mont|yagmurluk|yelek|tasma|elbise|kiyafet|tisort)\w*|evcil hayvan|"
+                      r"kolye\w*|kupe\w*|bileklik|yuzuk\w*|parfum\w*|edp|edt|deodorant|"
                       r"nevresim\w*|(banyo|plaj|el|yuz) havlu\w*|havlu (seti|takimi)|bornoz\w*|yastik\w*|battaniye\w*|kundak\w*|"
-                      r"oyuncak\w*|mendil\w*|sampuan\w*|biberon\w*|emzik\w*|bebek arabasi|sapka|sapkasi|bere|beresi|"
-                      r"eldiven|eldiveni|boyunluk\w*|gozluk\w*|aksesuar|aksesuari|aksesuarlar\w*|anahtarlik|semsiye\w*)\b")),
+                      r"oyuncak\w*|sampuan\w*|biberon\w*|emzik\w*|bebek arabasi|anahtarlik|semsiye\w*)\b")),
     # Çorap (before footwear: "babet çorap", "sneaker çorap", "patik çorap")
     ("socks", re.compile(r"\b(cora[pb]\w*|soket\w*|socks?)\b")),
     # Ayakkabı
@@ -276,9 +278,31 @@ def classify_clothing_product(product_name: str, category: str = "", store: str 
     if not matched and TOP.search(name) and not SET.search(name):
         garment, matched = "tshirt", True
 
+    if garment == "belt":
+        return "03", "0313108"
+    if garment == "scarf":
+        return "03", "0313110"
+    if garment == "accessory":
+        return "03", "0313100"
+
+    # Inherent gender inference for gender-specific garments when segment is omitted
+    if segment is None:
+        if garment in ("dress", "skirt"):
+            segment = "women"
+        elif garment == "suit":
+            segment = "men"
+        elif garment == "leggings":
+            segment = "girls"
+        elif garment == "baby_underwear":
+            segment = "baby"
+
     if garment == "school" and segment not in ("women", "men"):
         # "Okul pantolonu" is children's wear even when the name does not say so
         return "03", "0312401"
-    if segment is None or garment is None:
-        return "03", "0"
-    return "03", BASKET_CODES.get((segment, garment), "0")
+
+    code = BASKET_CODES.get((segment, garment)) if segment and garment else None
+    if code and code != "0":
+        return "03", code
+
+    # Fallback: Instead of writing "0", map to "Other articles of clothing and clothing accessories"
+    return "03", "0313100"

@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Kadın Siyah A Form Midi Elbise,1599,03,0312213
 Kadın Gri Melanj Polo Yaka Kazak,2199,03,0312219
 Kadın Gri Melanj Dar Kesim Kemer Detaylı Mini Elbise,1599,03,0312213
@@ -147,7 +147,7 @@ Kadın Siyah Polo Yaka A Form Mini Elbise,3599,03,0312213
 Kadın Kahverengi Oversize Dik Yaka Kazak,2599,03,0312219
 Kadın Siyah Flare Fit Pantolon,3299,03,0312216
 Kadın Ekru Çizgili Loose Fit Polo Yaka Sweatshirt,2199,03,0312223
-Kadın Kahverengi Düğme Detaylı V Yaka Yelek,1999,03,0
+Kadın Kahverengi Düğme Detaylı V Yaka Yelek,1999,03,0313100
 Kadın Ekru Çapraz Düğmeli V Yaka Hırka,2199,03,0312217
 Kadın İndigo Önden Düğmeli Midi Kalem Etek,1999,03,0312215
 Kadın Bej Rengi Nakışlı Loose Fit Ceket,4599,03,0312214
@@ -230,7 +230,7 @@ Kadın Mavi Fitted Dik Yaka Kazak,1799,03,0312219
 Kadın Kahverengi Düğme Detaylı Loose Fit Bisiklet Yaka Sweatshirt,1399,03,0312223
 Kadın Siyah Fitted Balıkçı Yaka Kolsuz Kazak,1299,03,0312219
 Kadın Kahverengi Kloş Mini Etek,1199,03,0312215
-Kadın Bej Rengi Oversize Yelek,2799,03,0
+Kadın Bej Rengi Oversize Yelek,2799,03,0313100
 Kadın İndigo Ön Cepli Wide Leg Pantolon,2599,03,0312216
 Kadın Kahverengi Jakarlı Bisiklet Yaka Kazak,2599,03,0312219
 Kadın Kahverengi Düğme Detaylı Şort Etek,1299,03,0312215
@@ -258,7 +258,7 @@ Kadın Ekru Bisiklet Yaka T-Shirt,799.99,03,0312224
 Kadın Siyah Loose Fit Fermuarlı Dik Yaka Kazak,1999,03,0312219
 Kadın Ekru Modal Karışımlı Fitted Dik Yaka Uzun Kollu T-Shirt,899.99,03,0312224
 Kadın Siyah Kolsuz Kloş Uzun Elbise,1999,03,0312213
-Kadın Kahverengi Jakarlı Fitted Kare Yaka Yelek,1799,03,0
+Kadın Kahverengi Jakarlı Fitted Kare Yaka Yelek,1799,03,0313100
 Kadın Kahverengi A Form Kolsuz Mini Elbise,1999,03,0312213
 Kadın Bordo Loose Fit Dik Yaka Kazak,1599,03,0312219
 Kadın Bej Fırfırlı Fitted V Yaka Desenli Bluz,1999,03,0312222
@@ -293,7 +293,7 @@ Kadın Siyah Modal Karışımlı V Yaka T-Shirt,699.99,03,0312224
 Kadın Kırık Beyaz Bisiklet Yaka T-Shirt,759.99,03,0312224
 Kadın Kahverengi Bisiklet Yaka T-Shirt,759.99,03,0312224
 Kadın Siyah Kapitoneli Kapüşonlu Çift Taraflı Yelek,5599,03,0312223
-Kadın Bej Rengi Kapitoneli Dik Yaka Kısa Yelek,4299,03,0
+Kadın Bej Rengi Kapitoneli Dik Yaka Kısa Yelek,4299,03,0313100
 Kadın Kırık Beyaz Fitted Bisiklet Yaka Kısa Kollu T-Shirt,759.99,03,0312224
 Kadın Lacivert Fitted Bisiklet Yaka Kısa Kollu T-Shirt,759.99,03,0312224
 Kadın Kahverengi Fitted Bisiklet Yaka Kısa Kollu T-Shirt,759.99,03,0312224
@@ -373,7 +373,7 @@ Kadın Kırık Beyaz Bisiklet Yaka T-Shirt,699.99,03,0312224
 Kadın Siyah Bisiklet Yaka T-Shirt,699.99,03,0312224
 Kadın Ekru Modal Karışımlı Bisiklet Yaka Uzun Kollu T-Shirt,1299,03,0312224
 Kadın Kahverengi Modal Karışımlı Bisiklet Yaka Uzun Kollu T-Shirt,1299,03,0312224
-Kadın Gri Ekoseli Yelek,1599,03,0
+Kadın Gri Ekoseli Yelek,1599,03,0313100
 Kadın Ekru Loose Fit Bisiklet Yaka Sweatshirt,1599,03,0312223
 Kadın Siyah Skinny Fit Pantolon,2799,03,0312216
 Kadın Siyah Loose Fit Dik Yaka Kazak,2399,03,0312219
@@ -517,7 +517,7 @@ Kadın Taş Rengi Modal Karışımlı Loose Fit Bisiklet Yaka Sweatshirt,1499,03
 Kadın Mavi Dar Mini Etek,1799,03,0312215
 Kadın Kırık Beyaz Bisiklet Yaka T-Shirt,699.99,03,0312224
 Kadın Ekru Çizgili Kazak,1399,03,0312219
-Kadın Gri Melanj Flare Fit Tayt,1399,03,0
+Kadın Gri Melanj Flare Fit Tayt,1399,03,0313100
 Kadın Kırık Beyaz Çizgili Oversize Kravat Detaylı Gömlek,1699,03,0312222
 Kadın Kahverengi Flare Fit Beli Lastikli Pantolon,1499,03,0312216
 Kadın Gri Melanj Çizgili Loose Fit Bisiklet Yaka Sweatshirt,1099,03,0312223
@@ -567,9 +567,9 @@ Kadın Kiremit Pamuklu Uzun Kollu Bisiklet Yaka T-Shirt,1399,03,0312224
 Kadın Antrasit Çizgili Mini Etek,1599,03,0312215
 Kadın Kahverengi V Yaka Triko Yelek,1599,03,0312219
 Kadın Leopar Jakarlı Polo Yaka Kısa Kollu Kazak,1999,03,0312219
-Kadın Ekru Jakarlı Bisiklet Yaka Yelek,1999,03,0
+Kadın Ekru Jakarlı Bisiklet Yaka Yelek,1999,03,0313100
 Kadın Turuncu Jakarlı V Yaka Kazak,2999,03,0312219
-Kadın Kahverengi Çizgi Detaylı Yelek,1999,03,0
+Kadın Kahverengi Çizgi Detaylı Yelek,1999,03,0313100
 Kadın Kırmızı Loose Fit Bisiklet Yaka Kazak,1999,03,0312219
 Kadın Haki Loose Fit Bisiklet Yaka Kazak,1999,03,0312219
 Kadın İndigo Wide Leg Nakışlı Jean Pantolon,3299,03,0312216
@@ -613,7 +613,7 @@ Kadın Kırık Beyaz Dökümlü Anvelop Bluz,1299,03,0312222
 Kadın Kırmızı Çizgili Loose Fit V Yaka Sweatshirt,799.99,03,0312223
 Kadın Siyah Fitilli Uzun Kollu Bluz,659.99,03,0312222
 Kadın Siyah Wide Leg Pileli Pantolon,2399,03,0312216
-Kadın Kahverengi Dik Yaka Çok Cepli Yelek,1999,03,0
+Kadın Kahverengi Dik Yaka Çok Cepli Yelek,1999,03,0313100
 Kadın Siyah Fitted Polo Yaka Kısa Kollu Triko Kazak,999.99,03,0312219
 Kadın Siyah Fitted Düğmeli Polo Yaka Kısa Kollu Triko Kazak,1599,03,0312219
 Kadın Koyu İndigo Korse Bağlamalı Cropped Flare Jean Pantolon,1699,03,0312216
@@ -654,7 +654,7 @@ Kadın Kahverengi Baskılı Dokulu Oversize Blazer Ceket,3299,03,0312214
 Kadın Koyu Petrol Yeşili Loose Fit Dik Yaka Kazak,1499,03,0312219
 Kadın Siyah Uzun Kaşe Kaban,4999,03,0312204
 Kadın Siyah Kapitoneli Puffer Mont,3299,03,0312205
-Kadın Ekru Fermuarlı Yünlü Panço,4399,03,0
+Kadın Ekru Fermuarlı Yünlü Panço,4399,03,0313100
 Kadın Siyah Çift Taraflı Kapüşonlu Şişme Mont,3999,03,0312205
 Kadın Kahverengi Kadife Yaka Oversize Mont Ceket,4199,03,0312205
 Kadın Siyah Ön Cep Detaylı Mini Etek,1599,03,0312215
@@ -670,7 +670,7 @@ Kadın Mürdüm Flare Fit Pantolon,1799,03,0312216
 Kadın Siyah Simli Düşük Omuzlu Kazak,1299,03,0312219
 Kadın Ekru Loose Fit Dik Yaka Kazak,1499,03,0312219
 Kadın Siyah Kapitoneli Çift Taraflı Puffer Mont,3999,03,0312205
-Kadın Siyah Oversize Uzun Kruvaze Yelek,1999,03,0
+Kadın Siyah Oversize Uzun Kruvaze Yelek,1999,03,0313100
 Kadın Mint Yeşil Jakarlı Desenli Kolsuz Yırtmaçlı Uzun Elbise,3399,03,0312213
 Kadın Siyah Fitted Yünlü Casual Ceket,3299,03,0312214
 Kadın Siyah Jakarlı Triko Kaban,3199,03,0312204
@@ -695,7 +695,7 @@ Kadın Siyah Çizgili Gömlek Yaka Anvelop Mini Elbise,1999,03,0312213
 Kadın Bordo Jakarlı Loose Fit Kazak,1999,03,0312219
 Kadın Kahverengi Jakarlı Ekoseli Bisiklet Yaka Hırka,1799,03,0312217
 Kadın Lacivert Regular Fit Dokulu Uzun Kollu Gömlek,1899,03,0312222
-Kadın Kahverengi Desenli Bisiklet Yaka Yelek,1899,03,0
+Kadın Kahverengi Desenli Bisiklet Yaka Yelek,1899,03,0313100
 Kadın Antrasit Taşlı Bisiklet Yaka Kazak,2199,03,0312219
 Kadın Antrasit Çizgili Pileli Havuç Pantolon,1399,03,0312216
 Kadın Ekru Loose Fit Bisiklet Yaka Kazak,1799,03,0312219
@@ -822,7 +822,7 @@ Kadın Siyah Dik Yaka Loose Fit Sweatshirt,999.99,03,0312223
 Kadın Bej Rengi Dik Yaka Loose Fit Sweatshirt,999.99,03,0312223
 Kadın Siyah Erkek Yaka Deri Görünümlü Ceket,2599,03,0312214
 Kadın Ekru Bağlamalı Uzun Oversize Trençkot,3599,03,0312204
-Kadın Bej Rengi Kapitoneli Kısa Yelek,1999,03,0
+Kadın Bej Rengi Kapitoneli Kısa Yelek,1999,03,0313100
 Kadın Bej Rengi Kadife Yaka Kapitoneli Mont Ceket,3099,03,0312205
 Kadın Haki Oversize Kemerli Uzun Trençkot,3999,03,0312204
 Kadın Siyah Anvelop Mini Şort Etek,1799,03,0312215
@@ -870,7 +870,7 @@ Kadın Siyah Kadife Yaka Deri Görünümlü Palto,3299,03,0312204
 Kadın Antrasit Pileli Mini Jean Etek,1599,03,0312215
 Kadın Ekru Loose Fit Bisiklet Yaka Taşlı Sweatshirt,1299,03,0312223
 Kadın Ekru Kadife Dokulu Pantolon,2199,03,0312216
-Kadın Siyah Deri Görünümlü Mini Şort,2199,03,0
+Kadın Siyah Deri Görünümlü Mini Şort,2199,03,0313100
 Kadın Lacivert Korse Bağlamalı Süet Dokulu Mini Elbise,2299,03,0312213
 Kadın Mürdüm Kemer Detaylı Kadife Dokulu Mini Etek,1999,03,0312215
 Kadın Lacivert Wide Leg Beli Lastikli Örme Pantolon,1099,03,0312216
@@ -973,7 +973,7 @@ Kadın Petrol Loose Fit Modal Karışımlı Kapüşonlu Sweatshirt,1599,03,03122
 Kadın Bordo Nervür Dikiş Detaylı Mini Etek,1199,03,0312215
 Kadın Kahverengi Dikiş Detaylı Oversize Dik Yaka Kazak,1699,03,0312219
 Kadın Siyah Wide Leg Beli Bağlamalı Eşofman Altı,1299,03,0312230
-Kadın Antrasit V Yaka Cep Detaylı Yelek,1299,03,0
+Kadın Antrasit V Yaka Cep Detaylı Yelek,1299,03,0313100
 Kadın Kahverengi Cep Detaylı Triko Hırka,1299,03,0312217
 Kadın Ekru Çizgili Düğme Detaylı Kayık Yaka Kazak,1599,03,0312219
 Kadın Mint Yeşil Fitted Dik Yaka 3/4 Kol Triko Kazak,1259,03,0312219
@@ -1046,7 +1046,7 @@ Kadın Kahverengi Çizgili Polo Yaka Triko Kazak,1599,03,0312219
 Kadın Mor Nakışlı Kapüşonlu Sweatshirt,1399,03,0312223
 Kadın Kahverengi Dikiş Detaylı Bisiklet Yaka Sweatshirt,1599,03,0312223
 Kadın Lacivert Loose Fit Bisiklet Yaka Sweatshirt,899.99,03,0312223
-Kadın Siyah Flare Fit Tayt,799.99,03,0
+Kadın Siyah Flare Fit Tayt,799.99,03,0313100
 Kadın Beyaz Oversize Casual Uzun Kollu Gömlek,1399,03,0312222
 Kadın Lacivert Jakarlı Loose Fit Bisiklet Yaka Kazak,1999,03,0312219
 Kadın Siyah Slim Fit Jean Pantolon,2399,03,0312216
@@ -1069,7 +1069,7 @@ Kadın Antrasit Bisiklet Yaka Sweatshirt,799.99,03,0312223
 Kadın Taş Rengi Modal Karışımlı Kargo Eşofman Altı,1499,03,0312230
 Kadın Gri Bisiklet Yaka Sweatshirt,1099,03,0312223
 Kadın Ekru Straight Fit Bel Detaylı Eşofman Altı,1259,03,0312230
-Kadın Antrasit Flare Fit Tayt,799.99,03,0
+Kadın Antrasit Flare Fit Tayt,799.99,03,0313100
 Kadın Ekru Baskılı Bisiklet Yaka Oversize Sweatshirt,1299,03,0312223
 Kadın Siyah Wide Leg Beli Bağlamalı Triko Pantolon,1799,03,0312216
 Kadın Mavi Kapüşonlu Triko Kazak,1999,03,0312219
@@ -1155,7 +1155,7 @@ Kadın Kahverengi Belden Bağlamalı Jogger Pantolon,799.99,03,0312216
 Kadın Kırmızı Ekoseli Beli Bağlamalı Eşofman Altı,699.99,03,0312230
 Kadın Kırmızı Ekoseli Beli Bağlamalı Eşofman Altı,899.99,03,0312230
 Kadın Kahverengi Kapitoneli Kapüşonlu Şişme Mont,1599,03,0312205
-Kadın Multi Renk Püskül Detaylı Kadife Dokulu Kaftan,1599,03,0
+Kadın Multi Renk Püskül Detaylı Kadife Dokulu Kaftan,1599,03,0313100
 Kadın Bej Rengi Dokulu A Form Mini Elbise,1399,03,0312213
 Kadın Siyah Kapitoneli Kapüşonlu Şişme Mont,2299,03,0312205
 Kadın Mavi Bağlama Detaylı A Form Baskılı Mini Elbise,1199,03,0312213

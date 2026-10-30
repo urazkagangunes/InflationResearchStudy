@@ -36,6 +36,7 @@ BASE_URLS = [
     ("Kadın", "https://www.defacto.com.tr/app/yeni-sezon-secim-kadin"),
     ("Erkek", "https://www.defacto.com.tr/app/yeni-sezon-secim-erkek"),
     ("Çocuk & Bebek", "https://www.defacto.com.tr/app/yeni-sezon-secim-cocuk-bebek"),
+    ("Ayakkabı", "https://www.defacto.com.tr/ayakkabi"),
 ]
 
 PAGE_SIZE = 24
