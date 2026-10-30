@@ -17,6 +17,7 @@ Konum:       Bu dosya repoda InflationItems/Codes/01_Food/HappyCenter/ klasörü
 import datetime
 import html
 import re
+import sys
 import time
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
@@ -24,6 +25,9 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
+import coicop_food  # noqa: E402
 
 BASE = "https://www.happycenter.com.tr"
 TODAY = datetime.datetime.now(ZoneInfo("Europe/Istanbul")).date().isoformat()
@@ -40,11 +44,6 @@ DETAIL_CSV = DATA_DIR / f"happycenter_detayli_{TODAY}.csv"
 CHOICE_CSV = DATA_DIR / "happycenter_kategori_secimi.csv"
 SLEEP = 0.5
 
-# Grup 01'in ortak CSV başlıkları (coicop_food.FIELDS ile aynı). Kodları kendi
-# kurallarımız verdiği için ortak modülü içe aktarmıyoruz: 0 verdiğimiz ürünler
-# bilinçli olarak 0 (sepette karşılığı yok); ortak kurallar bunları çoğunlukla
-# yanlış koda taşıyordu (ör. salamura asma yaprağı -> dana salam).
-FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
 MAX_PAGES = 150          # sadece güvenlik sınırı (en büyük reyon ~80 sayfa)
 MAX_DEPTH = 4
 # True: üst reyonun sitedeki ürün sayısı, alt reyonlardan gelen ürün sayısıyla birebir
@@ -661,12 +660,18 @@ def main():
 
     out = []
     for p in rows.values():
+        # Ortak 4 sütunlu format (coicop_food), Hakmar ve Şok ile aynı mantık:
+        # kendi 7 haneli kodumuz varsa o, yoksa ortak kurallar.
         code = assign_subcategory(p["leaf"], p["name"])
+        if code != "0":
+            cat_no, sub_no = code[:2], code
+        else:
+            cat_no, sub_no = coicop_food.codes(p["name"], p["leaf"], "HappyCenter")
         out.append({
             "product_name": p["name"],
             "price": f"{p['price']:.2f}",                     # 42.50 biçimi
-            "category_number": code[:2] if code != "0" else "0",  # 0114111 -> 01
-            "sub_category_number": code,
+            "category_number": cat_no,                       # 0114111 -> 01
+            "sub_category_number": sub_no,
             "ana_kategori": p["path"].split(" > ")[0],
             "grup": p["path"].split(" > ")[1] if " > " in p["path"] else "",
             "alt_kategori": p["leaf"],
@@ -677,7 +682,7 @@ def main():
             "tarih": TODAY,
         })
     df = pd.DataFrame(out)
-    df[FIELDS].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
+    df[coicop_food.FIELDS].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
     if SAVE_EXTRA_FILES:
         df.to_csv(DETAIL_CSV, index=False, encoding="utf-8-sig")
         pd.DataFrame(cat_log).astype({"sayfa": "Int64"}).to_csv(
