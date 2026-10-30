@@ -23,7 +23,8 @@ USER_AGENT = "InflationResearchStudy/1.0 (academic product-price research)"
 REQUEST_DELAY = 2.0
 REQUEST_TIMEOUT = 25
 RETRY_BASE_SECONDS = 5
-CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number"]
+CATEGORY_NUMBER = 9
+CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number", "category_number"]
 ISTANBUL_TIME = ZoneInfo("Europe/Istanbul")
 
 # Only these 24 site categories are visited. No unrelated store categories are crawled.
@@ -402,12 +403,14 @@ def main():
                     if not name or not price or not key or key in products:
                         continue
 
+                    cat_num = row.get("category_number") or CATEGORY_NUMBER
                     if stored_code in COICOP_LABELS and stored_category == COICOP_LABELS[stored_code]:
                         products[key] = {
                             "product_name": name,
                             "price": price,
                             "category_name": stored_category,
                             "sub_category_number": stored_code,
+                            "category_number": cat_num,
                         }
                     else:
                         # Legacy CSV stored the store category in the category column.
@@ -419,6 +422,7 @@ def main():
                                 "price": price,
                                 "category_name": label,
                                 "sub_category_number": code,
+                                "category_number": cat_num,
                             }
                         else:
                             removed_existing_rows += 1
@@ -438,7 +442,7 @@ def main():
     print("Temporary connection/server errors and HTTP 429 are retried with increasing waits.")
     print("HTTP 403 pages/categories are skipped; duplicate product names are not added.")
     print(f"Unique products loaded from the existing CSV: {len(products)}")
-    print("CSV columns: product_name, price, category_name (COICOP label), sub_category_number.\n")
+    print("CSV columns: product_name, price, category_name (COICOP label), sub_category_number, category_number.\n")
 
     robots = RobotFileParser()
     robots.set_url(f"{BASE_URL}/robots.txt")
@@ -492,6 +496,7 @@ def main():
                 "price": price,
                 "category_name": label,
                 "sub_category_number": code,
+                "category_number": CATEGORY_NUMBER,
             }
             added += 1
         return added

@@ -21,7 +21,7 @@ Output:
   InflationItems/Datas/09_Recreation/MACFit/macfit_YYYY-MM-DD.csv
 
 Columns:
-  product_name,price,category_name,sub_category_number,city,district,club_name,club_type,plan_name,membership_category,commitment_type,term_months,url
+  product_name,price,category_name,sub_category_number,city,district,club_name,club_type,plan_name,membership_category,commitment_type,term_months,url,category_number
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ except ImportError:
 import requests
 
 # ── Configuration & Constants ──────────────────────────────────────────────────
-CATEGORY_NUMBER = "09"
+CATEGORY_NUMBER = 9
 SUB_CATEGORY_NUMBER = "0946201"
 CATEGORY_NAME = "Payments for sports facilities (membership, rental, etc.)"
 CATEGORY_NAME_TR = "Sportif tesislere yapılan ödemeler (üyelik, kiralama vb.)"
@@ -80,6 +80,7 @@ CSV_COLUMNS = [
     "commitment_type",
     "term_months",
     "url",
+    "category_number",
 ]
 
 # ── Logging Setup ─────────────────────────────────────────────────────────────
@@ -235,6 +236,7 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "commitment_type": "12 Ay Taahhütlü",
                         "term_months": 12,
                         "url": google_maps_url,
+                        "category_number": CATEGORY_NUMBER,
                     })
 
                 # Record one-time enrollment fee if applicable
@@ -254,6 +256,7 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "commitment_type": "Tek Seferlik",
                         "term_months": 0,
                         "url": google_maps_url,
+                        "category_number": CATEGORY_NUMBER,
                     })
 
     # Scenario 2: Flexible Monthly (Taahhütsüz Aylık) and Upfront Annual (Peşin Yıllık)
@@ -298,6 +301,7 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "commitment_type": "Taahhütsüz Aylık",
                         "term_months": 1,
                         "url": google_maps_url,
+                        "category_number": CATEGORY_NUMBER,
                     })
                 elif term == 12:
                     # Monthly equivalent rate
@@ -316,6 +320,7 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "commitment_type": "Peşin Yıllık (Aylık)",
                         "term_months": 12,
                         "url": google_maps_url,
+                        "category_number": CATEGORY_NUMBER,
                     })
 
                     # Total annual sum (12 x monthly discounted rate)
@@ -335,6 +340,7 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "commitment_type": "Peşin Yıllık (Toplam)",
                         "term_months": 12,
                         "url": google_maps_url,
+                        "category_number": CATEGORY_NUMBER,
                     })
 
     return items_collected

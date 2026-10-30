@@ -57,7 +57,7 @@ InflationItems/Datas/09_Recreation/Zuhal_Muzik/zuhal_muzik_YYYY-MM-DD.csv
 
 Kolonlar:
 ```csv
-product_name,price,category_name,sub_category_number
+product_name,price,category_name,sub_category_number,category_number
 ```
 
 ---

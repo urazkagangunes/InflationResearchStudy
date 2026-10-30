@@ -46,20 +46,20 @@ InflationItems/Datas/09_Recreation/Milli_Piyango/milli_piyango_YYYY-MM-DD.csv
 
 Kolonlar:
 ```csv
-product_name,price,category_name,sub_category_number
+product_name,price,category_name,sub_category_number,category_number
 ```
 
 Örnek veri:
 ```csv
-product_name,price,category_name,sub_category_number
-Çılgın Sayısal Loto - 1 Kolon,25.00,Games of chance,0947001
-Süper Loto - 1 Kolon,25.00,Games of chance,0947001
-Şans Topu - 1 Kolon,15.00,Games of chance,0947001
-On Numara - 1 Kolon,15.00,Games of chance,0947001
-Milli Piyango - Çeyrek Bilet (Yılbaşı Özel),200.00,Games of chance,0947001
-Milli Piyango - Tam Bilet (Yılbaşı Özel),800.00,Games of chance,0947001
-Kazı Kazan - 100'e Katla (100 TL),100.00,Games of chance,0947001
-Kazı Kazan - Kral Tacı (500 TL),500.00,Games of chance,0947001
+product_name,price,category_name,sub_category_number,category_number
+Çılgın Sayısal Loto - 1 Kolon,25.00,Games of chance,0947001,9
+Süper Loto - 1 Kolon,25.00,Games of chance,0947001,9
+Şans Topu - 1 Kolon,15.00,Games of chance,0947001,9
+On Numara - 1 Kolon,15.00,Games of chance,0947001,9
+Milli Piyango - Çeyrek Bilet (Yılbaşı Özel),200.00,Games of chance,0947001,9
+Milli Piyango - Tam Bilet (Yılbaşı Özel),800.00,Games of chance,0947001,9
+Kazı Kazan - 100'e Katla (100 TL),100.00,Games of chance,0947001,9
+Kazı Kazan - Kral Tacı (500 TL),500.00,Games of chance,0947001,9
 ```
 
 ---

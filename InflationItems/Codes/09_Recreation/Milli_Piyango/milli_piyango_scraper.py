@@ -13,7 +13,7 @@ Output:
   InflationItems/Datas/09_Recreation/Milli_Piyango/milli_piyango_YYYY-MM-DD.csv
 
 Columns:
-  product_name,price,category_name,sub_category_number
+  product_name,price,category_name,sub_category_number,category_number
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ import requests
 from bs4 import BeautifulSoup
 
 # ── Configuration & Constants ──────────────────────────────────────────────────
-CATEGORY_NUMBER = "09"
+CATEGORY_NUMBER = 9
 SUB_CATEGORY_NUMBER = "0947001"
 CATEGORY_NAME = "Games of chance"
 CATEGORY_NAME_TR = "Şans oyunları"
@@ -66,6 +66,7 @@ CSV_COLUMNS = [
     "price",
     "category_name",
     "sub_category_number",
+    "category_number",
 ]
 
 # Baseline official pricing catalog according to Sisal Şans regulations
@@ -283,6 +284,7 @@ class MilliPiyangoScraper:
                 "price": f"{price:.2f}",
                 "category_name": CATEGORY_NAME,
                 "sub_category_number": SUB_CATEGORY_NUMBER,
+                "category_number": CATEGORY_NUMBER,
             })
 
         logger.info("Successfully assembled %d items for category %s (%s).", len(rows), CATEGORY_NUMBER, SUB_CATEGORY_NUMBER)
@@ -315,7 +317,7 @@ def main():
     if args.dry_run:
         print("\n--- DRY RUN RESULTS ---")
         for r in rows:
-            print(f"{r['product_name']}: {r['price']} TL (Cat: {r['category_name']}, SubCat: {r['sub_category_number']})")
+            print(f"{r['product_name']}: {r['price']} TL (Cat: {r['category_name']}, SubCat: {r['sub_category_number']}, CatNum: {r['category_number']})")
         print(f"Total: {len(rows)} products.")
         return
 
