@@ -21,8 +21,11 @@ HEADERS = {
 }
 MIN_PRICE, MAX_PRICE = 50_000, 5_000_000   # makul yıllık ilkokul ücreti sınırı (TL)
 MIN_ROWS = 10                              # bunun altında çıkarsak sayfa yapısı bozulmuştur
+CATEGORY_NUMBER = 10
+SUB_CATEGORY_NUMBER = 1010201  # 1010201 = Private primary school fee
 CSV_COLUMNS = [
-    "product_name", "price", "price_max", "yemek_ucreti", "kdv_dahil", "yemek_dahil",
+    "product_name", "price", "category_number", "sub_category_number",
+    "price_max", "yemek_ucreti", "kdv_dahil", "yemek_dahil",
     "okul", "kampus", "kademe", "donem", "kaynak_guncelleme", "url", "date",
 ]
  
@@ -506,6 +509,8 @@ def run_once(a):
         w = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
         w.writeheader()
         for r in rows:
+            r["category_number"] = CATEGORY_NUMBER
+            r["sub_category_number"] = SUB_CATEGORY_NUMBER
             r["date"] = today.isoformat()
             w.writerow({k: r.get(k, "") for k in CSV_COLUMNS})
     log.info("Yazıldı: %s (%d satır, %d okul)", out, len(rows), len({r['okul'] for r in rows}))

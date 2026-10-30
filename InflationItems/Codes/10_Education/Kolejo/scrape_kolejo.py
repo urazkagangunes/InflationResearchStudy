@@ -2,6 +2,8 @@
 import re
 import time
 from collections import deque
+from datetime import date
+from pathlib import Path
 from urllib.parse import urljoin, urlparse, urldefrag
 
 import requests
@@ -407,8 +409,18 @@ def crawl_directories():
 # SAVE THE TWO CSV FILES
 # ============================================================
 
+def find_output_dir() -> Path:
+    here = Path(__file__).resolve().parent
+    for folder in [here, *here.parents]:
+        if (folder / "InflationItems" / "Datas").is_dir():
+            return folder / "InflationItems" / "Datas" / "10_Education" / "Kolejo"
+        elif (folder / "Datas").is_dir():
+            return folder / "Datas" / "10_Education" / "Kolejo"
+    return here
+
+
 def save_csv(level, records):
-    """Save a CSV with exactly four columns."""
+    """Save a CSV with exactly four columns into the standard repository directory."""
     settings = OUTPUTS[level]
 
     df = pd.DataFrame(
@@ -443,14 +455,19 @@ def save_csv(level, records):
             errors="coerce",
         ).astype("Int64")
 
+    out_dir = find_output_dir()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    today = date.today().strftime("%Y-%m-%d")
+    out_file = out_dir / f"kolejo_{level}_{today}.csv"
+
     df.to_csv(
-        settings["filename"],
+        out_file,
         index=False,
         encoding="utf-8-sig",
     )
 
     print(
-        f"Saved {len(df)} rows to {settings['filename']}"
+        f"Saved {len(df)} rows to {out_file}"
     )
 
 
