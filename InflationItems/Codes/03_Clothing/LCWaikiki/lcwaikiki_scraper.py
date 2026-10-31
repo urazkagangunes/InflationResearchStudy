@@ -43,7 +43,7 @@ SEARCH_TARGETS = {
 }
 
 TARGET_COUNT  = 4000    # 4,000 unique products per category -> 20,000 total
-MAX_PAGES     = 100     # max pagination pages to try (100 items/page)
+MAX_PAGES     = 120     # max pagination pages to try (100 items/page)
 REQUEST_DELAY = 0.15    # polite delay between JSON requests
 OUTPUT_FILE   = f"LCWaikiki_{datetime.now().strftime('%Y-%m-%d')}.csv"
 
@@ -205,8 +205,8 @@ def scrape_category(session, category: str, query: str, seen_global: set[tuple])
 
         if new_count == 0:
             consecutive_empty += 1
-            if consecutive_empty >= 3:
-                print("    No new products on 3 consecutive pages — category exhausted")
+            if consecutive_empty >= 8:
+                print("    No new products on 8 consecutive pages — category exhausted")
                 break
         else:
             consecutive_empty = 0
