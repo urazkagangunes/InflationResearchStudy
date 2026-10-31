@@ -21,7 +21,7 @@ Output:
   InflationItems/Datas/09_Recreation/MACFit/macfit_YYYY-MM-DD.csv
 
 Columns:
-  product_name,price,category_name,sub_category_number,city,district,club_name,club_type,plan_name,membership_category,commitment_type,term_months,url,category_number
+  product_name,price,category_number,sub_category_number
 """
 
 from __future__ import annotations
@@ -66,22 +66,9 @@ COMMON_HEADERS = {
     "Referer": "https://portal.macfit.com/",
 }
 
-CSV_COLUMNS = [
-    "product_name",
-    "price",
-    "category_name",
-    "sub_category_number",
-    "city",
-    "district",
-    "club_name",
-    "club_type",
-    "plan_name",
-    "membership_category",
-    "commitment_type",
-    "term_months",
-    "url",
-    "category_number",
-]
+# Only the four shared columns are written. Other per-product fields are used inside the run
+# (deduplication, naming) but are not saved.
+CSV_COLUMNS = ["product_name", "price", "category_number", "sub_category_number"]
 
 # ── Logging Setup ─────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -101,7 +88,15 @@ def find_project_root() -> Path:
     return current.parents[3]
 
 
-def request_get_json(url: str, timeout: int = 15, retries: int = 3) -> Optional[Dict[str, Any]]:
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+
+
+def request_get_json(
+    url: str,
+    timeout: int = 15,
+    retries: int = 3,
+    retry_statuses: Tuple[int, ...] = RETRY_STATUSES,
+) -> Optional[Dict[str, Any]]:
     """Execute GET request with retry and JSON response parsing."""
     for attempt in range(1, retries + 1):
         try:
@@ -121,8 +116,8 @@ def request_get_json(url: str, timeout: int = 15, retries: int = 3) -> Optional[
 
             if resp.status_code == 200:
                 return resp.json()
-            elif resp.status_code in (429, 500, 502, 503, 504):
-                wait_sec = attempt * 2
+            elif resp.status_code in retry_statuses and attempt < retries:
+                wait_sec = attempt * 5
                 logger.warning("GET %s returned HTTP %d, retrying in %ds...", url, resp.status_code, wait_sec)
                 time.sleep(wait_sec)
             else:
@@ -175,7 +170,13 @@ def request_post_json(url: str, payload: Dict[str, Any], timeout: int = 15, retr
 
 def fetch_all_clubs() -> List[Dict[str, Any]]:
     """Retrieve full list of sports clubs from Mars Athletic gateway."""
-    data = request_get_json(CLUBS_ENDPOINT)
+    # The gateway occasionally answers this endpoint with a transient 404 (seen 2026-10-31,
+    # fine a few minutes later), so 404 is retried here as well.
+    data = request_get_json(
+        CLUBS_ENDPOINT,
+        retries=5,
+        retry_statuses=RETRY_STATUSES + (404,),
+    )
     if not data or not data.get("isValid"):
         logger.error("Failed to fetch clubs list from %s", CLUBS_ENDPOINT)
         return []
@@ -436,7 +437,7 @@ def scrape_macfit(
     # Write atomically via .tmp file
     tmp_path = output_path.with_suffix(".csv.tmp")
     with open(tmp_path, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(deduped)
 

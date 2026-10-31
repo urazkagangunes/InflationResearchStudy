@@ -1,8 +1,10 @@
-"""Collect the prices displayed in BirGun's source article into a daily CSV.
+"""Collect BirGun's drink price guides and its cigarette article into a daily CSV.
 
+The guides (raki, whisky, beer, vodka, wine, gin, tequila) are in birgun_guides;
+the cigarette list is the Philip Morris article read by birgun_pilot.
 The filename records the collection day, not the article's price-effective date.
 Package sizes are never assumed. Codes come from the group's coicop package;
-rolling tobacco gets 0.
+gin, tequila and rolling tobacco get 0.
 """
 import argparse
 from pathlib import Path
@@ -13,9 +15,11 @@ sys.path.insert(0,str(HERE.parent/'AlkolFiyatlari'))
 from coicop import daily  # noqa: E402
 from alkolfiyatlari_scraper import export  # noqa: E402
 from birgun_pilot import parse,URL  # noqa: E402
+import birgun_guides  # noqa: E402
 def collect(stamp,load_html=daily.fetch_html):
     rows,_=parse(load_html(URL),stamp)
-    return [dict(category='sigara' if r['product_type']=='cigarette' else 'tutun',**r) for r in rows]
+    cigarettes=[dict(category='sigara' if r['product_type']=='cigarette' else 'tutun',**r) for r in rows]
+    return birgun_guides.collect(load_html)+cigarettes
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,default=daily.data_dir(__file__))

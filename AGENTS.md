@@ -5,4 +5,4 @@ REPO RULES TO ABIDE TO:
 4. The header must contain a `product_name` , `price` , `category_number` and `sub_category_number` column  Files without them are not read and deleted every week by repo admins.
 5. Pull regularly, and always before you push.
 6. Do not put any file thats not in your category's codes folder (`InflationItems/Codes/<Category>/<Store>/`) or datas folder. those files will be deleted by repo admins.
-7. Do NOT force push or squash git history. You will be kicked from the repo PERMANENTLY ıf you do so.
+7. Do NOT force push or squash git history. You will be kicked from the repo PERMANENTLY if you do so.

@@ -24,7 +24,9 @@ REQUEST_DELAY = 2.0
 REQUEST_TIMEOUT = 25
 RETRY_BASE_SECONDS = 5
 CATEGORY_NUMBER = 9
-CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number", "category_number"]
+# Only the four shared columns are written. Other per-product fields are used inside the run
+# (deduplication, naming) but are not saved.
+CSV_COLUMNS = ["product_name", "price", "category_number", "sub_category_number"]
 ISTANBUL_TIME = ZoneInfo("Europe/Istanbul")
 
 # Only these 24 site categories are visited. No unrelated store categories are crawled.
@@ -57,9 +59,7 @@ TARGET_SITE_CATEGORIES = [
 
 # Output labels are COICOP labels, not the category names used by the store.
 COICOP_LABELS = {
-    "09212": "Games, toys and hobby-related goods",
     "0921204": "Other toys",
-    "0922": "Sporting, camping and open-air recreation equipment",
     "0922103": "Sports equipment",
     "0932204": "Other pet products",
     "0971901": "Children's books",
@@ -110,6 +110,8 @@ OUTSIDE_OFFICE_PATTERNS = (
     r"masaustu organizer", r"masa duzenleyici", r"masaustu duzenleyici", r"mug\b",
     r"kupa\b", r"gozluk kutusu", r"tarak", r"ayna\b", r"bileklik", r"kumbar",
 )
+# Camping-category items that are not recreation equipment (wallets, card holders).
+OUTSIDE_CAMPING_PATTERNS = (r"kartlik", r"kart kabi", r"cuzdan", r"wallet", r"rfid")
 PET_PRODUCT_PATTERNS = (r"tasma", r"collar", r"leash", r"harness", r"gezdirme")
 SKATEBOARD_PATTERNS = (r"kaykay", r"skateboard")
 SCHOOL_NOTEBOOK_PATTERNS = (r"okul defteri", r"school notebook", r"school exercise book")
@@ -153,12 +155,12 @@ def classify_coicop(category: str, product_name: str):
         code = "0971901"
     elif site_category in OTHER_BOOK_CATEGORIES:
         code = "0971902"
-    elif site_category in GAME_CATEGORIES or site_category == "figur":
-        code = "09212"
-    elif site_category == "oyuncak":
+    elif site_category in GAME_CATEGORIES or site_category in {"figur", "oyuncak"}:
+        # Games, puzzles and figures are item 0921204 (same as DR), not the 09212 parent.
         code = "0921204"
     elif site_category == "kampmalzemeleri":
-        code = "0922"
+        if not has_any(name, OUTSIDE_CAMPING_PATTERNS):
+            code = "0922103"
     elif site_category == "kaykayvescooter":
         if has_any(name, SKATEBOARD_PATTERNS):
             code = "0922103"
@@ -404,11 +406,14 @@ def main():
                         continue
 
                     cat_num = row.get("category_number") or CATEGORY_NUMBER
-                    if stored_code in COICOP_LABELS and stored_category == COICOP_LABELS[stored_code]:
+                    # The CSV has no label column any more (four shared columns only): a row with
+                    # an item code we use is kept as it is. An older CSV that does carry a label
+                    # keeps being checked against it.
+                    if stored_code in COICOP_LABELS and stored_category in ("", COICOP_LABELS[stored_code]):
                         products[key] = {
                             "product_name": name,
                             "price": price,
-                            "category_name": stored_category,
+                            "category_name": COICOP_LABELS[stored_code],
                             "sub_category_number": stored_code,
                             "category_number": cat_num,
                         }
@@ -442,7 +447,7 @@ def main():
     print("Temporary connection/server errors and HTTP 429 are retried with increasing waits.")
     print("HTTP 403 pages/categories are skipped; duplicate product names are not added.")
     print(f"Unique products loaded from the existing CSV: {len(products)}")
-    print("CSV columns: product_name, price, category_name (COICOP label), sub_category_number, category_number.\n")
+    print("CSV columns: product_name, price, category_number, sub_category_number.\n")
 
     robots = RobotFileParser()
     robots.set_url(f"{BASE_URL}/robots.txt")
@@ -468,7 +473,7 @@ def main():
     def save_products():
         temp_path = output_path.with_name(output_path.name + ".tmp")
         with temp_path.open("w", newline="", encoding="utf-8-sig") as file:
-            writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS)
+            writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(products.values())
         temp_path.replace(output_path)
