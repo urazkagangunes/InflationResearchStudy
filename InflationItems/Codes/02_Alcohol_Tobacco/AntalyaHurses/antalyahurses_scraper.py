@@ -5,45 +5,37 @@ Morris, Captain Black) with Ürün Adı / Güncel Fiyat columns. The page repeat
 the same prices in other lists and a loose-tobacco table, and an older TT group
 list, so only the company tables are read.
 
-Output: antalyahurses_sigara_YYYY-MM-DD.csv with product_name, price,
-category_number, sub_category_number (COICOP). Cigarettes get 0230101; the
-loose rolling tobacco lines have no code and get 0. Inside the repo it goes to
-the data folder that mirrors this code folder
-(InflationItems/Datas/02_Alcohol_Tobacco/AntalyaHurses); run anywhere else, it
-goes to the current folder.
+The site keeps one article at this link and republishes it under a new date
+(July 2025, February 2026 and October 2026 in the web archive), so the link
+itself does not go stale. A table with an old and a new price column is read from the
+new one; a cell with two prices is skipped.
+
+Output: antalyahurses_YYYY-MM-DD.csv with product_name, price,
+category_number, sub_category_number, in the data folder that mirrors this code
+folder (InflationItems/Datas/02_Alcohol_Tobacco/AntalyaHurses). The codes come
+from the group's coicop package: cigarettes get 0230101, the loose rolling
+tobacco lines 0. If the day's file exists, nothing is fetched or written.
 """
 
-import csv
-import os
 import re
 import sys
-from datetime import datetime
+from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 DEFAULT_URL = "https://www.antalyahurses.com/guncel-zamli-sigara-fiyatlari/530457"
-FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
-
-CATEGORY_NUMBER = "02"  # Alkollü içecekler ve tütün
-CIGARETTE_CODE = "0230101"
-NO_CODE = "0"
-
-
-def out_dir():
-    here = os.path.dirname(os.path.abspath(__file__))
-    parts = here.split(os.sep)
-    if "InflationItems" not in parts:
-        return os.getcwd()
-    root = parts.index("InflationItems")
-    return os.sep.join(parts[:root + 1] + ["Datas"] + parts[root + 2:])
+STORE = "AntalyaHurses"
 
 
 def parse_price(text):
-    # "120 ₺", "130 TL", "1.050" -> float
-    numbers = re.findall(r"\d[\d.]*(?:,\d+)?", text)
-    values = [float(n.replace(".", "").replace(",", ".")) for n in numbers]
-    return round(sum(values) / len(values), 2) if values else None
+    # "120 ₺", "130 TL", "1.050" -> float; a cell with two prices ("130 TL → 140 TL") -> None
+    values = {float(n.replace(".", "").replace(",", ".")) for n in re.findall(r"\d[\d.]*(?:,\d+)?", text)}
+    return values.pop() if len(values) == 1 else None
 
 
 def find_col(header, key):
@@ -53,12 +45,14 @@ def find_col(header, key):
     return None
 
 
-def sub_category(name):
-    # Loose rolling tobacco is not a cigarette pack, so it gets no cigarette code
-    lower = name.lower()
-    if "tütün" in lower or "sarmal" in lower:
-        return NO_CODE
-    return CIGARETTE_CODE
+def price_col(header):
+    # After a price rise the article may show the old and the new price side by side.
+    cols = [i for i, h in enumerate(header) if "fiyat" in h.lower()]
+    if len(cols) > 1:
+        cols = [i for i in cols if "güncel" in header[i].lower() or "yeni" in header[i].lower()]
+        if len(cols) != 1:
+            raise ValueError(f"Current price column unclear: {header}")
+    return cols[0] if cols else None
 
 
 def scrape(url):
@@ -73,7 +67,7 @@ def scrape(url):
             continue
         header = [c.get_text(strip=True) for c in trs[0].find_all(["th", "td"])]
         name_i = find_col(header, "ürün")
-        price_i = find_col(header, "fiyat")
+        price_i = price_col(header)
         # Only the company tables; the loose tobacco table is headed Marka / Gramaj
         if name_i is None or price_i is None:
             continue
@@ -89,6 +83,10 @@ def scrape(url):
 
 def main():
     url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_URL
+    day, folder = daily.today(), daily.data_dir(__file__)
+    if daily.existing(folder, day):
+        print(f"Today's file exists, left as it is: {daily.existing(folder, day)}")
+        return
     raw = scrape(url)
 
     rows, skipped = [], []
@@ -97,28 +95,22 @@ def main():
         if price is None:
             skipped.append(f"{name}: {price_text}")
             continue
-        rows.append((name, price, CATEGORY_NUMBER, sub_category(name)))
+        # The article lists only cigarettes and loose tobacco.
+        rows.append(coicop.row(name, price, "Sigara", STORE))
 
     if not rows:
         print("No prices found; CSV not written. Is the link a cigarette price article?")
         sys.exit(1)
 
     for r in rows:
-        if r[3] == NO_CODE:
+        if r[3] == "0":
             print(f"No COICOP code for '{r[0]}', written with 0")
 
-    date = datetime.now().strftime("%Y-%m-%d")
-    folder = out_dir()
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, f"antalyahurses_sigara_{date}.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    path, count = daily.save(rows, folder, STORE, day)
 
     for line in skipped:
         print(f"Skipped, price not readable: {line}")
-    print(f"Written: {len(rows)} products -> {path}")
+    print(f"Written: {count} products -> {path}")
 
 
 if __name__ == "__main__":

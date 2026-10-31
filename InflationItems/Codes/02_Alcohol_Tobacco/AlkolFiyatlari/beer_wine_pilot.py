@@ -11,7 +11,7 @@ import re
 from urllib.request import Request,urlopen
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
-from whisky_pilot import ROOT,FIELDS,clean,money
+from whisky_pilot import ROOT,FIELDS,clean,money,month_header,MONTH_PRICE
 
 EXTRA=['deposit_status','deposit_amount','price_period','source_table']
 BEER=('Ürün','Ambalaj','Güncel Fiyat')
@@ -19,7 +19,7 @@ SPECIAL=('Ürün','Hacim / Ambalaj','Güncel Fiyat')
 COMPARE=('Ürün','Hacim','Fiyat','Litre Fiyatı')
 WINE=('Şarap (75 cl)','Tür','Güncel Fiyat')
 RED=('Kırmızı Şarap','Güncel Fiyat')
-MONTHLY=('Ürün','Hacim','Önceki Fiyat','Ekim 2026 Fiyatı')
+MONTHLY=('Ürün','Hacim','Önceki Fiyat',MONTH_PRICE)
 
 def volume(text):
     hits=re.findall(r'(?<![\d.,])(\d+(?:[.,]\d+)?)\s*cl\b',text,flags=re.I)
@@ -42,7 +42,7 @@ def parse(html,stamp,kind):
     aliases={'Kırmızı Tuborg (Tuborg Special)':'Tuborg Special','Kırmızı Tuborg Shot Special':'Tuborg Shot Special'}
     for index,table in enumerate(soup.select('table')):
         trs=table.select('tr')
-        heads=tuple(clean(c.get_text(' ',strip=True)) for c in trs[0].find_all(['th','td'])) if trs else ()
+        heads,month=month_header(tuple(clean(c.get_text(' ',strip=True)) for c in trs[0].find_all(['th','td'])) if trs else ())
         found[heads]+=1
         if heads not in expected or found[heads]>expected[heads]:raise ValueError('Tablo basligi veya sayisi degisti.')
         if heads==COMPARE and kind=='bira':
@@ -78,7 +78,7 @@ def parse(html,stamp,kind):
                         if '/' in name:raise ValueError('Birden cok cesit.')
                         size=volume(cells[1])
                         raw=cells[3] if heads==MONTHLY else cells[2]
-                        period='2026-10' if heads==MONTHLY else ''
+                        period=month if heads==MONTHLY else ''
                         if period and period>now.strftime('%Y-%m'):raise ValueError('Gelecek donem fiyati.')
                     packaging='bottle';deposit='unspecified'
                 price=money(raw)

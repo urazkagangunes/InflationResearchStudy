@@ -3,42 +3,41 @@
 python InflationItems/Codes/02_Alcohol_Tobacco/KarekodMigros/karekod_migros_scraper.py
 Yalniz verilen sayfa okunur; Metro ve baglantili sayfalar taranmaz.
 CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir.
-Her gun ayri CSV yazilir; rapor veya yedek uretilmez.
+Kodlar 02'nin coicop paketinden, urun adi ve urunun turune gore.
+Her gun ayri CSV yazilir; fiyati bos urun yazilmaz, gunun dosyasi varsa hicbir sey
+cekilmez ya da yazilmaz. Rapor veya yedek uretilmez.
 """
 
 import argparse
-import csv
 import logging
 import re
-import tempfile
+import sys
 import unicodedata
 from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 
 URL = "https://www.karekod.org/blog/alkol-fiyatlari/"
-ROOT = Path(__file__).resolve().parents[4]
-OUTPUT_DIR = ROOT / "InflationItems/Datas/02_Alcohol_Tobacco/KarekodMigros"
-FIELDS = ("product_name", "price", "category_number", "sub_category_number")
+STORE = "KarekodMigros"
+OUTPUT_DIR = daily.data_dir(__file__)
+FIELDS = coicop.FIELDS
 # Internal observation fields used during parsing and conflict resolution.
 ROW_FIELDS = (
     "product_name", "price", "category_number", "sub_category_number",
     "volume_ml", "packaging_type", "package_count", "deposit_status", "category",
     "source_url", "collected_at", "price_date",
 )
-SUBCATEGORIES = {
-    "Rakı": "0211001", "Votka": "0211002", "Viski": "0211006",
-    "Şarap": "0212101", "Bira": "0213001", "Sigara": "0230101",
-}
-TIMEZONE = ZoneInfo("Europe/Istanbul")
 LOGGER = logging.getLogger("karekod_migros")
 NUMBER = r"(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?"
 PRICE_RE = re.compile(rf"(?:TL|₺)?\s*({NUMBER})\s*(?:TL|₺)?", re.I)
@@ -160,8 +159,8 @@ def enrich_observation(row):
     """Onceki cekimin ham gozlemlerinden de yeni sutunlari olusturabilir."""
     attributes = product_attributes(row["product_name"], row.get("raw_price", ""))
     _, volume_ml = extract_volume(row["product_name"])
-    return {**row, "category_number": "02",
-            "sub_category_number": SUBCATEGORIES.get(row["category"], "0"),
+    category_number, sub_category_number = coicop.codes(row["product_name"], row["category"], STORE)
+    return {**row, "category_number": category_number, "sub_category_number": sub_category_number,
             "volume_ml": row.get("volume_ml", volume_ml), **attributes}
 
 
@@ -270,9 +269,10 @@ def parse_page(html, collected_at):
             if not product_name:
                 raise ValueError(f"Tablo {table_number}: urun adi bos")
             actual_category = category
+            category_number, sub_category_number = coicop.codes(product_name, actual_category, STORE)
             observations.append({
                 "product_name": product_name, "price": parse_price(raw_price),
-                "category_number": "02", "sub_category_number": SUBCATEGORIES.get(actual_category, "0"),
+                "category_number": category_number, "sub_category_number": sub_category_number,
                 "category": actual_category, "volume_ml": volume_ml,
                 **product_attributes(product_name, raw_price),
                 "source_url": URL, "section": section, "table_number": table_number,
@@ -384,20 +384,6 @@ def deduplicate(observations):
     return sorted(rows, key=lambda r: (r["sub_category_number"], key(r["product_name"]))), conflicts, selected
 
 
-def atomic_write(path, write):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8-sig" if path.suffix == ".csv" else "utf-8",
-                                         newline="", dir=path.parent, suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            write(handle)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
-
-
 def fetch():
     with requests.Session() as session:
         session.headers.update({"User-Agent": "Mozilla/5.0", "Accept-Language": "tr-TR,tr;q=0.9"})
@@ -415,22 +401,18 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    now = datetime.now(TIMEZONE)
+    now = daily.now()
+    date = now.strftime("%Y-%m-%d")
+    if existing := daily.existing(args.output_dir, date):
+        LOGGER.info("Bugunun dosyasi var, korundu: %s", existing)
+        return 0
     try:
         html = args.html.read_text(encoding="utf-8") if args.html else fetch()
         observations, exclusions, table_count = parse_page(html, now.isoformat(timespec="seconds"))
         rows, conflicts, selected = deduplicate(observations)
         if not any(row["price"] for row in rows):
             raise ValueError("Hic kesin fiyat bulunamadi; CSV yazilmadi")
-        date = now.strftime("%Y-%m-%d")
-        path = args.output_dir / f"karekod_migros_{date}.csv"
-
-        def write_csv(handle):
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
-
-        atomic_write(path, write_csv)
+        path, _ = daily.save(([row[field] for field in FIELDS] for row in rows), args.output_dir, STORE, date)
     except (requests.RequestException, ValueError, OSError) as error:
         LOGGER.error("Veri cekimi tamamlanamadi: %s", error)
         return 1

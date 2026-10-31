@@ -2,40 +2,40 @@
 
 Çıktı: product_name,price,category_number,sub_category_number.
 Ürün adı yalnız kaynak başlığı ve açık hacim bilgisidir; rekolte ve teknik kimlik eklenmez.
-Tekil şaraplar 2/212101, şarap paketleri 2/0 kodunu kullanır. Paket fiyatı
-şişe fiyatına bölünmez. Stokta olmayanlar, aksesuar ve hediye kartları alınmaz.
-Rapor/JSON dosyası üretilmez. Python 3.9+, yalnız standart kütüphane gerekir.
+Kodlar 02'nin coicop paketinden, ürün adı ve ürün türüne göre: tekil şaraplar
+02/0212101, şarap paketleri 0/0. Paket fiyatı şişe fiyatına bölünmez. Stokta
+olmayanlar, aksesuar ve hediye kartları alınmaz. Günün dosyası varsa hiçbir şey
+çekilmez ya da yazılmaz. Rapor/JSON dosyası üretilmez. Python 3.9+, yalnız
+standart kütüphane gerekir.
 """
 import argparse
 from collections import Counter
-import csv
-from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 import json
-import os
 from pathlib import Path
 import re
 import sys
-import tempfile
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'coicop').is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
 
 BASE_URL = 'https://iyisarap.plus'
-FIELDS = ('product_name', 'price', 'category_number', 'sub_category_number')
-TIMEZONE = ZoneInfo('Europe/Istanbul')
+STORE = 'IyiSarap'
+FIELDS = coicop.FIELDS
 MAX_RESPONSE_BYTES = 20_000_000
 WINE_TYPES = {
     'kirmizi sarap', 'beyaz sarap', 'rose sarap', 'roze sarap', 'kopuklu sarap',
     'dogal kopuklu', 'prosecco', 'sampanya', 'natural wine', 'tatli sarap',
     'yari tatli sarap', 'meyve sarabi', 'suni kopuklu', 'likor sarabi',
 }
-OTHER_DRINK_TYPES = {'raki': 211001, 'votka': 211002, 'viski': 211006,
-                     'bira': 213001, 'cin': 0, 'tekila': 0, 'likor': 0, 'rom': 0}
+OTHER_DRINK_TYPES = {'raki', 'votka', 'viski', 'bira', 'cin', 'tekila', 'likor', 'rom'}
 
 
 def normalize(value):
@@ -87,13 +87,9 @@ def details(body_html):
     return result
 
 
-def subcategory(product_type):
+def is_drink(product_type):
     kind = normalize(clean(product_type))
-    if kind in WINE_TYPES:
-        return 212101
-    if kind == 'bundle':
-        return 0
-    return OTHER_DRINK_TYPES.get(kind)
+    return kind in WINE_TYPES or kind == 'bundle' or kind in OTHER_DRINK_TYPES
 
 
 def request_bytes(url):
@@ -169,8 +165,7 @@ def collect(fetch=fetch_page, page_size=250, max_pages=100):
             title = clean(product.get('title', ''))
             if not title:
                 raise ValueError('Boş ürün adı')
-            code = subcategory(product.get('product_type', ''))
-            if code is None:
+            if not is_drink(product.get('product_type', '')):
                 excluded_types[clean(product.get('product_type', '')) or '(boş tür)'] += 1
                 stats['excluded_non_drinks_or_unknown_types'] += 1
                 continue
@@ -207,8 +202,7 @@ def collect(fetch=fetch_page, page_size=250, max_pages=100):
                 if name in names:
                     raise ValueError(f'Tekrarlanan ürün adı: {name}')
                 names.add(name)
-                rows.append({'product_name': name, 'price': f'{price:.2f}',
-                             'category_number': 2, 'sub_category_number': code})
+                rows.append(dict(zip(FIELDS, coicop.row(name, f'{price:.2f}', product['product_type'], STORE))))
                 stats['accepted_variants'] += 1
                 if normalize(product['product_type']) == 'bundle':
                     stats['wine_packages'] += 1
@@ -222,57 +216,30 @@ def collect(fetch=fetch_page, page_size=250, max_pages=100):
     return sorted(rows, key=lambda row: row['product_name'].casefold()), dict(stats)
 
 
-def default_output_dir():
-    for parent in Path(__file__).resolve().parents:
-        if parent.name == 'InflationItems':
-            return parent / 'Datas/02_Alcohol_Tobacco/IyiSarap'
-    return Path.cwd() / 'InflationItems/Datas/02_Alcohol_Tobacco/IyiSarap'
-
-
-def save_csv(rows, output_dir, day, replace=False):
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    target = output_dir / f'iyisarap_{day}.csv'
-    temporary = None
-    lock = output_dir / '.iyisarap-write.lock'
-    with lock.open('x'):
-        pass
-    try:
-        if target.exists() and not replace:
-            raise FileExistsError(f'Bugünün dosyası korunuyor: {target}')
-        with tempfile.NamedTemporaryFile('w', encoding='utf-8-sig', newline='',
-                                         dir=output_dir, delete=False) as stream:
-            temporary = Path(stream.name)
-            writer = csv.DictWriter(stream, FIELDS, lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
-        os.replace(temporary, target)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
-        lock.unlink(missing_ok=True)
-    return target
+def save_csv(rows, output_dir, day):
+    """Bugünün dosyası varsa FileExistsError; var olan dosya değişmez."""
+    path, _ = daily.save(([row[f] for f in FIELDS] for row in rows), output_dir, STORE, day)
+    return path
 
 
 def main(argv=None):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output-dir', type=Path, default=default_output_dir())
-    parser.add_argument('--replace-day', action='store_true', help='Aynı günün CSV dosyasını yenile')
+    parser.add_argument('--output-dir', type=Path, default=daily.data_dir(__file__))
     args = parser.parse_args(argv)
-    now = datetime.now(TIMEZONE)
-    target = args.output_dir / f'iyisarap_{now.date().isoformat()}.csv'
-    if target.exists() and not args.replace_day:
+    now = daily.now()
+    target = daily.existing(args.output_dir, now.date().isoformat())
+    if target:
         print(f'Bugünün dosyası var, korundu: {target}')
         return 0
     try:
         verify_currency()
         rows, stats = collect()
-        day = datetime.now(TIMEZONE).date().isoformat()
+        day = daily.today()
         if day != now.date().isoformat():
             raise ValueError('Toplama sırasında gün değişti; tekrar çalıştırın')
-        path = save_csv(rows, args.output_dir, day, args.replace_day)
+        path = save_csv(rows, args.output_dir, day)
     except (OSError, ValueError, ArithmeticError) as error:
         print(f'HATA: {error}')
         return 1

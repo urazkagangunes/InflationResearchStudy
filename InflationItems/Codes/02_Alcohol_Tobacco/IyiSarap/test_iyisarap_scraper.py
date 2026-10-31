@@ -51,7 +51,7 @@ class CollectorTests(unittest.TestCase):
         products = [product(1, kind='Bundle', price='3500.00'),
                     product(2, kind='Şarap Kadehi'), product(3)]
         rows, stats = scraper.collect(lambda page, size: products if page == 1 else [])
-        package = next(r for r in rows if r['sub_category_number'] == 0)
+        package = next(r for r in rows if r['sub_category_number'] == '0')
         self.assertEqual(package['price'], '3500.00')
         self.assertEqual(stats['wine_packages'], 1)
         self.assertEqual(stats['excluded_types'], {'Şarap Kadehi': 1})
@@ -85,7 +85,7 @@ class CollectorTests(unittest.TestCase):
             parsed = list(csv.reader(io.StringIO(original.decode('utf-8-sig'))))
             self.assertEqual(parsed[0], list(scraper.FIELDS))
             self.assertEqual(len(parsed[1]), 4)
-            self.assertEqual(parsed[1][2:], ['2', '212101'])
+            self.assertEqual(parsed[1][2:], ['02', '0212101'])
             with self.assertRaises(FileExistsError):
                 scraper.save_csv(rows, folder, '2026-10-22')
             self.assertEqual(path.read_bytes(), original)

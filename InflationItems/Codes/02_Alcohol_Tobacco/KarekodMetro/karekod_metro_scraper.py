@@ -4,52 +4,35 @@ One table per category (beer, whisky, vodka, gin, raki, tequila). The quick
 summary table at the top repeats products from the category tables, so it
 is skipped.
 
-Output: karekod_metro_YYYY-MM-DD.csv with product_name, price,
-category_number, sub_category_number (COICOP). Categories without a COICOP
-code get 0. Inside the repo it goes to the data folder that mirrors this code
-folder (InflationItems/Datas/02_Alcohol_Tobacco/KarekodMetro); run anywhere
-else, it goes to the current folder.
+Output: karekodmetro_YYYY-MM-DD.csv with product_name, price,
+category_number, sub_category_number, in the data folder that mirrors this
+code folder (InflationItems/Datas/02_Alcohol_Tobacco/KarekodMetro). The codes
+come from the group's coicop package, which reads the product name and the
+table's category; gin and tequila get 0. If the day's file exists, nothing is
+fetched or written.
 """
 
-import csv
-import os
 import re
 import sys
-from datetime import datetime
+from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 URL = "https://www.karekod.org/blog/metro-alkol-fiyatlari/"
-FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
-
-CATEGORY_NUMBER = "02"  # Alkollü içecekler ve tütün
-# (words in the category name, COICOP code)
-SUB_CATEGORIES = [
-    (("rakı", "raki"), "0211001"),
-    (("votka",), "0211002"),
-    (("viski", "whisky"), "0211006"),
-    (("şarap", "sarap"), "0212101"),
-    (("bira",), "0213001"),
-]
-
-
-def out_dir():
-    here = os.path.dirname(os.path.abspath(__file__))
-    parts = here.split(os.sep)
-    if "InflationItems" not in parts:
-        return os.getcwd()
-    root = parts.index("InflationItems")
-    return os.sep.join(parts[:root + 1] + ["Datas"] + parts[root + 2:])
+STORE = "KarekodMetro"
 
 
 def parse_price(text):
     # "1.375 TL", "132,50 TL" and "123 TL + 2 TL depozito" (the deposit is
-    # refunded, so it is not counted)
+    # refunded, so it is not counted); a cell with two prices ("1.195 TL → 1.375 TL") -> None
     text = text.split("+")[0]
-    numbers = re.findall(r"\d[\d.]*(?:,\d+)?", text)
-    values = [float(n.replace(".", "").replace(",", ".")) for n in numbers]
-    return round(sum(values) / len(values), 2) if values else None
+    values = {float(n.replace(".", "").replace(",", ".")) for n in re.findall(r"\d[\d.]*(?:,\d+)?", text)}
+    return values.pop() if len(values) == 1 else None
 
 
 def find_col(header, key):
@@ -59,16 +42,14 @@ def find_col(header, key):
     return None
 
 
-def to_coicop(rows):
-    out, unmapped = [], {}
-    for product_name, price, volume, category in rows:
-        code = next((c for keys, c in SUB_CATEGORIES
-                     if any(k in category.lower() for k in keys)), None)
-        if code is None:
-            code = "0"  # no COICOP code for this category yet
-            unmapped[category] = unmapped.get(category, 0) + 1
-        out.append((product_name, price, CATEGORY_NUMBER, code))
-    return out, unmapped
+def price_col(header):
+    # After a price rise the page may show the old and the new price side by side.
+    cols = [i for i, h in enumerate(header) if "fiyat" in h.lower()]
+    if len(cols) > 1:
+        cols = [i for i in cols if "güncel" in header[i].lower() or "yeni" in header[i].lower()]
+        if len(cols) != 1:
+            raise ValueError(f"Current price column unclear: {header}")
+    return cols[0] if cols else None
 
 
 def scrape():
@@ -82,7 +63,7 @@ def scrape():
         if len(trs) < 2:
             continue
         header = [c.get_text(strip=True) for c in trs[0].find_all(["th", "td"])]
-        price_i = find_col(header, "fiyat")
+        price_i = price_col(header)
         volume_i = find_col(header, "hacim")  # the beer table has no volume column
         # The summary table starts with "Ürün"; category tables start with the category
         if price_i is None or header[0].lower() == "ürün":
@@ -99,8 +80,12 @@ def scrape():
 
 
 def main():
+    day, folder = daily.today(), daily.data_dir(__file__)
+    if daily.existing(folder, day):
+        print(f"Today's file exists, left as it is: {daily.existing(folder, day)}")
+        return
     raw = scrape()
-    rows, skipped = [], []
+    rows, skipped, unmapped = [], [], {}
     for name, volume, price_text, category in raw:
         price = parse_price(price_text)
         if price is None:
@@ -108,9 +93,10 @@ def main():
             continue
         # The same product comes in several volumes, so the volume is part of the name
         product_name = " ".join(f"{name} {volume}".split())
-        rows.append((product_name, price, volume, category))
+        rows.append(coicop.row(product_name, price, category, STORE))
+        if rows[-1][3] == "0":
+            unmapped[category] = unmapped.get(category, 0) + 1
 
-    rows, unmapped = to_coicop(rows)
     for category, count in unmapped.items():
         print(f"No COICOP code for '{category}', {count} rows written with 0")
 
@@ -118,18 +104,11 @@ def main():
         print("No prices found; CSV not written.")
         sys.exit(1)
 
-    date = datetime.now().strftime("%Y-%m-%d")
-    folder = out_dir()
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, f"karekod_metro_{date}.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    path, count = daily.save(rows, folder, STORE, day)
 
     for line in skipped:
         print(f"Skipped, price not readable: {line}")
-    print(f"Written: {len(rows)} products -> {path}")
+    print(f"Written: {count} products -> {path}")
 
 
 if __name__ == "__main__":

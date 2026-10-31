@@ -2,32 +2,35 @@
 
 Çalıştırma: python InflationItems/Codes/02_Alcohol_Tobacco/Butikicki/butikicki_scraper.py
 Kurulum: pip install requests beautifulsoup4
+Kodlar 02'nin coicop paketinden; hazırlama ve servis ürünlerinin sepette
+karşılığı yok, hepsi 0,0. Günün dosyası varsa hiçbir şey çekilmez ya da yazılmaz.
 """
 
 import argparse
-import csv
 import logging
 import re
-import tempfile
+import sys
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 
 BASE_URL = "https://www.butikicki.com"
 API_URL = BASE_URL + "/wp-json/wc/store/v1/products"
-OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/Butikicki"
-TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = ("product_name", "price", "category_number", "sub_category_number")
+STORE = "Butikicki"
+OUTPUT_DIR = daily.data_dir(__file__)
+FIELDS = coicop.FIELDS
 SCOPE_ROOTS = {"kitler", "anason", "aromalar", "baslarken", "setler", "5-al-az-ode"}
 VOLUME_RE = re.compile(r"(?<![\d.,])\b(\d+(?:[.,]\d+)?)\s*(ml|cl|lt|litre|l)\b", re.I)
 WEIGHT_RE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(kg|gram|gr|g)\b", re.I)
@@ -202,12 +205,14 @@ def build_row(parent, product, collected_at):
     source_url = product.get("permalink", "")
     if urlsplit(source_url).netloc != urlsplit(BASE_URL).netloc:
         raise ValueError(f"Ürün bağlantısı geçersiz: {product['id']}")
+    category = " | ".join(plain(c["name"]) for c in parent.get("categories", []))
+    category_number, sub_category_number = coicop.codes(name, category, STORE)
     return {
         "product_name": name, "price": price_value(product, "price"),
-        "category_number": "02", "sub_category_number": "0",
+        "category_number": category_number, "sub_category_number": sub_category_number,
         "volume_ml": volume, "weight_g": weight,
         "package_count": pack_match[1] if pack_match else "",
-        "category": " | ".join(plain(c["name"]) for c in parent.get("categories", [])),
+        "category": category,
         "stock_status": "in_stock" if stock else "out_of_stock",
         "regular_price": price_value(product, "regular_price"),
         "product_id": str(parent["id"]),
@@ -259,21 +264,8 @@ def scrape(session, collected_at):
 
 
 def save_csv(rows, output_dir, date):
-    """Atomically replace today's file after the entire scrape succeeds."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"butikicki_{date}.csv"
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8-sig", newline="",
-                                         dir=output_dir, suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    """Write the day's file after the entire scrape succeeds; rows without a price are left out."""
+    path, _ = daily.save(([row[field] for field in FIELDS] for row in rows), output_dir, STORE, date)
     return path
 
 
@@ -282,7 +274,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    now = datetime.now(TIMEZONE)
+    now = daily.now()
+    if existing := daily.existing(args.output_dir, now.strftime("%Y-%m-%d")):
+        LOGGER.info("Bugünün dosyası var, korundu: %s", existing)
+        return 0
     try:
         with make_session() as session:
             rows = scrape(session, now.isoformat(timespec="seconds"))

@@ -4,21 +4,25 @@ The site has one page per category (whisky, raki, vodka, beer, wine, tequila,
 gin, liqueur, rum), each with a Marka / Urun / Hacim / Guncel fiyat table.
 
 Output: piyasadetay_YYYY-MM-DD.csv with product_name, price, category_number,
-sub_category_number (COICOP). Categories without a COICOP code get 0. Inside
-the repo it goes to the data folder that mirrors this code folder
-(InflationItems/Datas/02_Alcohol_Tobacco/PiyasaDetay); run anywhere else, it
-goes to the current folder.
+sub_category_number, in the data folder that mirrors this code folder
+(InflationItems/Datas/02_Alcohol_Tobacco/PiyasaDetay). The codes come from the
+group's coicop package, which reads the product name and the page's category;
+tequila, gin, liqueur and rum get 0. If the day's file exists, nothing is
+fetched or written; if a category page fails or has no price table, nothing is
+written either, so the next run tries the whole day again.
 """
 
-import csv
-import os
 import re
 import sys
 import time
-from datetime import datetime
+from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
 
 BASE = "https://piyasadetay.com/alkol-fiyatlari/"
 CATEGORIES = {
@@ -32,26 +36,7 @@ CATEGORIES = {
     "likor-fiyatlari": "Likör",
     "rom-fiyatlari": "Rom",
 }
-FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
-
-CATEGORY_NUMBER = "02"  # Alkollü içecekler ve tütün
-# (words in the category name, COICOP code)
-SUB_CATEGORIES = [
-    (("rakı", "raki"), "0211001"),
-    (("votka",), "0211002"),
-    (("viski", "whisky"), "0211006"),
-    (("şarap", "sarap"), "0212101"),
-    (("bira",), "0213001"),
-]
-
-
-def out_dir():
-    here = os.path.dirname(os.path.abspath(__file__))
-    parts = here.split(os.sep)
-    if "InflationItems" not in parts:
-        return os.getcwd()
-    root = parts.index("InflationItems")
-    return os.sep.join(parts[:root + 1] + ["Datas"] + parts[root + 2:])
+STORE = "PiyasaDetay"
 
 
 def parse_price(text):
@@ -66,18 +51,6 @@ def find_col(header, *keys):
         if any(k in h.lower() for k in keys):
             return i
     return None
-
-
-def to_coicop(rows):
-    out, unmapped = [], {}
-    for product_name, price, volume, category in rows:
-        code = next((c for keys, c in SUB_CATEGORIES
-                     if any(k in category.lower() for k in keys)), None)
-        if code is None:
-            code = "0"  # no COICOP code for this category yet
-            unmapped[category] = unmapped.get(category, 0) + 1
-        out.append((product_name, price, CATEGORY_NUMBER, code))
-    return out, unmapped
 
 
 def scrape_category(slug, category):
@@ -111,18 +84,26 @@ def scrape_category(slug, category):
 
 
 def main():
+    day, folder = daily.today(), daily.data_dir(__file__)
+    if daily.existing(folder, day):
+        print(f"Today's file exists, left as it is: {daily.existing(folder, day)}")
+        return
     raw = []
     for slug, category in CATEGORIES.items():
         try:
             found = scrape_category(slug, category)
         except requests.RequestException as e:
-            print(f"Skipped category {category}: {e}")
-            continue
+            # A partial file would stand for the whole day and stop the afternoon retry.
+            print(f"Category {category} failed: {e}; CSV not written.")
+            sys.exit(1)
+        if not found:
+            print(f"Category {category}: no price table, the page may have changed; CSV not written.")
+            sys.exit(1)
         print(f"{category}: {len(found)} rows")
         raw.extend(found)
         time.sleep(1)  # be polite to the site
 
-    rows, skipped = [], []
+    rows, skipped, unmapped = [], [], {}
     for brand, product, volume, price_text, category in raw:
         price = parse_price(price_text)
         if price is None:
@@ -130,9 +111,10 @@ def main():
             continue
         # The same product comes in several volumes, so the volume is part of the name
         product_name = " ".join(f"{brand} {product} {volume}".split())
-        rows.append((product_name, price, volume, category))
+        rows.append(coicop.row(product_name, price, category, STORE))
+        if rows[-1][3] == "0":
+            unmapped[category] = unmapped.get(category, 0) + 1
 
-    rows, unmapped = to_coicop(rows)
     for category, count in unmapped.items():
         print(f"No COICOP code for '{category}', {count} rows written with 0")
 
@@ -140,18 +122,11 @@ def main():
         print("No prices found; CSV not written.")
         sys.exit(1)
 
-    date = datetime.now().strftime("%Y-%m-%d")
-    folder = out_dir()
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, f"piyasadetay_{date}.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    path, count = daily.save(rows, folder, STORE, day)
 
     for line in skipped:
         print(f"Skipped, price not readable: {line}")
-    print(f"Written: {len(rows)} products -> {path}")
+    print(f"Written: {count} products -> {path}")
 
 
 if __name__ == "__main__":

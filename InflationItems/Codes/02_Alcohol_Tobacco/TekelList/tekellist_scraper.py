@@ -8,16 +8,18 @@ Kokteyl tarifleri ve bar/restoran fiyatlari alinmaz. Hacim ml cinsindedir;
 ambalaj turleri can, bottle, keg olarak yazilir. Kaynakta olmayan bilgiler
 bos kalir. Fiyat paket toplamidir; ayrica belirtilen depozito fiyata eklenmez.
 CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir.
-Ana kategori 02; eslesmeyen alt kategori 0. Her gun ayri CSV yazilir.
+Kodlar 02'nin coicop paketinden, urun adi ve sayfanin kategorisine gore; sepette
+karsiligi olmayan urun 0,0. Her gun ayri CSV yazilir; gunun dosyasi varsa hicbir
+sey cekilmez ya da yazilmaz.
 Sarap cesitleri ayri urunlerdir: iki cesit ve iki fiyat sirayla eslestirilir,
 tek fiyat varsa her ceside ayni fiyat yazilir. Cesit/fiyat sayisi uyusmazsa
-veya guncelligi belirlenemeyen fiyat celiskisi varsa price bos birakilir.
+veya guncelligi belirlenemeyen fiyat celiskisi varsa fiyat bos kalir ve urun
+CSV'ye yazilmaz.
 """
 
-import csv
 import logging
 import re
-import tempfile
+import sys
 import time
 import unicodedata
 from collections import Counter, defaultdict
@@ -25,22 +27,21 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 
 BASE_URL = "https://tekellist.com.tr/"
-OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/TekelList"
-TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = ("product_name", "price", "category_number", "sub_category_number")
-SUBCATEGORIES = {
-    "Rakı": "0211001", "Votka": "0211002", "Viski": "0211006",
-    "Şarap": "0212101", "Bira": "0213001", "Sigara": "0230101",
-}
+STORE = "TekelList"
+OUTPUT_DIR = daily.data_dir(__file__)
+FIELDS = coicop.FIELDS
 CATEGORIES = {
     "bira": "Bira", "sarap": "Şarap", "viski": "Viski", "votka": "Votka",
     "cin": "Cin", "tekila": "Tekila", "raki": "Rakı",
@@ -335,9 +336,10 @@ def csv_row(row):
     name = re.sub(r"\s+\|\s+(?:\d+(?:[.,]\d+)?\s*ml|(?:packaging_type|package_count)=).*$",
                   "", row["product_name"])
     attributes = product_attributes(name, row["category"], row.get("_raw_price", ""))
+    category_number, sub_category_number = coicop.codes(name, row["category"], STORE)
     return {
         "product_name": name, "price": row["price"],
-        "category_number": "02", "sub_category_number": SUBCATEGORIES.get(row["category"], "0"),
+        "category_number": category_number, "sub_category_number": sub_category_number,
         **{field: row.get(field, value) for field, value in attributes.items()},
         "category": row["category"], "source_url": row.get("source_url", ""),
         "collected_at": row.get("collected_at", ""),
@@ -346,28 +348,17 @@ def csv_row(row):
 
 
 def save_csv(rows, output_dir, date):
-    """Cekim tamamlandiktan sonra yaz; yazma hatasinda onceki CSV'yi koru."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"tekellist_{date}.csv"
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8-sig", newline="",
-                                         dir=output_dir, suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows({field: value for field, value in csv_row(row).items()
-                              if field in FIELDS} for row in rows)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    """Cekim tamamlandiktan sonra yaz; gunun dosyasi varsa ona dokunma."""
+    path, _ = daily.save(([csv_row(row)[field] for field in FIELDS] for row in rows), output_dir, STORE, date)
     return path
 
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    now = datetime.now(TIMEZONE)
+    now = daily.now()
+    if existing := daily.existing(OUTPUT_DIR, now.strftime("%Y-%m-%d")):
+        LOGGER.info("Bugunun dosyasi var, korundu: %s", existing)
+        return 0
     try:
         with make_session() as session:
             rows = scrape(session, now.isoformat(timespec="seconds"))

@@ -1,17 +1,25 @@
-"""Read the source afresh and export a four-column daily CSV.
-The filename is the observation day, not the source price-effective date.
+"""Read WOWTURKEY's cigarette price thread afresh and save one daily four-column CSV.
+
+The filename is the observation day (Europe/Istanbul), not the source
+price-effective date. The list is the first post of one thread that a
+moderator edits and renames ("Şubat 2026", later "Ağustos 2026"); a new title
+gives the thread a new link, so it is read by its number and the site's
+redirect to the current title is followed. If the forum section's first three
+pages show a newer "güncel zamlı sigara fiyatları" thread, that one is read
+instead. Codes come from the group's coicop package: cigarettes 0230101,
+rolling tobacco 0.
 """
 import argparse
-from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 import re
 import sys
-from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parents[1]))
-from daily_csv import fetch_html,save
+sys.path.insert(0,str(next(p for p in HERE.parents if (p/'coicop').is_dir())))
+sys.path.insert(0,str(HERE.parent/'AlkolFiyatlari'))
+from coicop import daily  # noqa: E402
+from alkolfiyatlari_scraper import export  # noqa: E402
 
 def clean(text):
     return re.sub(r'\s+', ' ', text).strip()
@@ -24,7 +32,9 @@ def money(text):
     if result<=0:raise ValueError('Pozitif fiyat gerekli.')
     return format(result,'.2f')
 
-URL='https://www.wowturkey.com/konu/guncel-zamli-sigara-fiyatlari-agustos-2026.13949/'
+THREAD=13949
+FORUM='https://www.wowturkey.com/forumlar/sicak-firsatlar.417/'
+PRICE_THREAD=re.compile(r'/konu/guncel-zamli-sigara-fiyatlari-[^/"]*\.(\d+)/')
 
 def parse(html):
     body=BeautifulSoup(html,'html.parser').select_one('article.message--post .bbWrapper');records={}
@@ -48,20 +58,28 @@ def parse(html):
     if not records:raise ValueError('Kaynakta fiyat bulunamadi')
     return list(records.values())
 
+def latest_thread(load_html=daily.fetch_html):
+    found={THREAD}
+    for page in ('','sayfa-2','sayfa-3'):
+        found.update(int(n) for n in PRICE_THREAD.findall(load_html(FORUM+page)))
+    return max(found)
 
-def collect(load_html=fetch_html):
-    return parse(load_html(URL))
+def collect(load_html=daily.fetch_html):
+    thread=latest_thread(load_html)
+    print(f'Konu: {thread}')
+    return parse(load_html(f'https://www.wowturkey.com/konu/{thread}/',
+                           final=rf'https://www\.wowturkey\.com/konu/[^/]*\.{thread}/'))
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output-dir',type=Path,default=HERE.parents[2]/'Datas/02_Alcohol_Tobacco/WOWTURKEY')
-    parser.add_argument('--replace-day',action='store_true')
-    args=parser.parse_args(argv)
-    now=datetime.now(ZoneInfo('Europe/Istanbul'))
+    parser.add_argument('--output-dir',type=Path,default=daily.data_dir(__file__))
+    args=parser.parse_args(argv);now=daily.now();day=now.date().isoformat()
+    if daily.existing(args.output_dir,day):
+        print(f'Bugunun dosyasi var, korundu: {daily.existing(args.output_dir,day)}');return 0
     rows=collect()
-    if datetime.now(ZoneInfo('Europe/Istanbul')).date()!=now.date():
+    if daily.today()!=day:
         raise RuntimeError('Toplama sirasinda gun degisti; yeniden calistirin')
-    target=save(rows,'WOWTURKEY',now.date().isoformat(),args.output_dir,args.replace_day)
-    print(f'{len(rows)} urun -> {target}')
+    path,count=daily.save(export(rows,'WOWTURKEY'),args.output_dir,'WOWTURKEY',day)
+    print(f'{count} urun -> {path}')
     return 0
 if __name__=='__main__':raise SystemExit(main())

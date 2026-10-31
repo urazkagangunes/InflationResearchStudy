@@ -31,6 +31,16 @@ def money(text):
         raise ValueError('Pozitif fiyat gerekli.')
     return format(result, '.2f')
 
+MONTH_PRICE = '<ay> Fiyatı'
+
+def month_header(headers):
+    """The site renames its 'Ekim 2026 Fiyatı' column every month: ('…', 'Kasım 2026 Fiyatı')
+    -> (('…', MONTH_PRICE), '2026-11'). Other headers come back unchanged with period ''."""
+    match = re.fullmatch(r'(\w+) (\d{4}) Fiyatı', headers[-1]) if headers else None
+    if not match or match[1].lower() not in MONTHS:
+        return headers, ''
+    return headers[:-1] + (MONTH_PRICE,), f'{match[2]}-{MONTHS[match[1].lower()]:02d}'
+
 def parse(html, stamp):
     now = datetime.fromisoformat(stamp)
     soup = BeautifulSoup(html, 'html.parser')

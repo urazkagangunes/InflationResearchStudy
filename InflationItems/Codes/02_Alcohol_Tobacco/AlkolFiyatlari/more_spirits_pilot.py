@@ -10,11 +10,11 @@ import re
 from urllib.request import Request,urlopen
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
-from whisky_pilot import ROOT,FIELDS,clean,money
+from whisky_pilot import ROOT,FIELDS,clean,money,month_header,MONTH_PRICE
 from beer_wine_pilot import volume
 
 SIZES=('35 cl','50 cl','70 cl','100 cl')
-OLD=('Önceki Fiyat','Ekim 2026 Fiyatı')
+OLD=('Önceki Fiyat',MONTH_PRICE)
 CONFIG={
  'cin':dict(title='Cin Fiyatları',tables={
   ('Cin Markası',*SIZES):('matrix',1),('Cin (70 cl)','Güncel Fiyat'):('fixed70',1),
@@ -43,7 +43,7 @@ def parse(html,stamp,kind):
     expected=Counter({h:v[1] for h,v in cfg['tables'].items()});found=Counter()
     items={};review=[];skipped=[];duplicates=0
     for index,table in enumerate(soup.select('table')):
-        trs=table.select('tr');headers=tuple(clean(c.get_text(' ',strip=True)) for c in trs[0].find_all(['th','td'])) if trs else ()
+        trs=table.select('tr');headers,month=month_header(tuple(clean(c.get_text(' ',strip=True)) for c in trs[0].find_all(['th','td'])) if trs else ())
         found[headers]+=1
         if headers not in expected or found[headers]>expected[headers]:raise ValueError('Tablo basliklari degisti.')
         mode=cfg['tables'][headers][0]
@@ -61,7 +61,7 @@ def parse(html,stamp,kind):
                 if mode=='unidentified':raise ValueError('Uretici/seri belirsiz veya satir hacmi tabloyla celisiyor.')
                 if kind=='likor' and name in ('Captain Morgan Gold','Captain Morgan White','Zacapa'):
                     raise ValueError('Rom; likor kategorisine otomatik dahil edilmedi.')
-                period='2026-10' if mode in ('monthly','fixed35month','fixed70month','namevolume') else ''
+                period=month if mode in ('monthly','fixed35month','fixed70month','namevolume') else ''
                 if period and period>now.strftime('%Y-%m'):raise ValueError('Gelecek donem fiyati.')
                 if mode=='matrix':values=[(volume(headers[i]),cells[i]) for i in range(1,len(headers))]
                 elif mode in ('fixed70','fixed70month','fixed35month'):

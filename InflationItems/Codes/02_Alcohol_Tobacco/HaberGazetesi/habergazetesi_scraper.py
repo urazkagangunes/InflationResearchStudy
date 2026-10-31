@@ -10,34 +10,33 @@ ayrılır. Özet tablosu ve yazı içindeki fiyat tekrarları alınmaz. Hacimler
 ml, fiyatlar TRY cinsindedir; depozito ürün fiyatına eklenmez.
 price_date, satırda fiyatın yürürlük günü belirtilmediği için boş kalır;
 makalenin güncelleme tarihi fiyatın yürürlük tarihi olarak kullanılmaz.
+Kodlar 02'nin coicop paketinden, ürün adı ve tablonun kategorisine göre.
+Günün dosyası varsa hiçbir şey çekilmez ya da yazılmaz.
 """
 
 import argparse
-import csv
 import logging
 import re
-import tempfile
+import sys
 import unicodedata
 from collections import Counter
-from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
+
 
 SOURCE_URL = "https://www.habergazetesi.com.tr/metro-alkol-fiyatlari"
-OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/HaberGazetesi"
-TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = ("product_name", "price", "category_number", "sub_category_number")
-SUBCATEGORIES = {
-    "Rakı": "0211001", "Votka": "0211002", "Viski": "0211006",
-    "Şarap": "0212101", "Bira": "0213001", "Sigara": "0230101",
-}
+STORE = "HaberGazetesi"
+OUTPUT_DIR = daily.data_dir(__file__)
+FIELDS = coicop.FIELDS
 TABLE_CATEGORIES = {
     "rakı": "Rakı", "bira": "Bira", "viski": "Viski", "votka": "Votka",
     "tekila": "Tekila", "cin": "Cin", "likör / aperitif": "Likör",
@@ -159,9 +158,10 @@ def parse_page(html, collected_at):
             price, volume = parse_price(raw_price), parse_volume(raw_volume)
             for name in split_products(raw_name):
                 full_name = normalize(f"{name} {raw_volume}")
+                category_number, sub_category_number = coicop.codes(full_name, category, STORE)
                 row = {
                     "product_name": full_name, "price": price,
-                    "category_number": "02", "sub_category_number": SUBCATEGORIES.get(category, "0"),
+                    "category_number": category_number, "sub_category_number": sub_category_number,
                     "volume_ml": volume, **packaging_attributes(name, raw_price),
                     "category": category, "source_url": SOURCE_URL,
                     "collected_at": collected_at, "price_date": "",
@@ -197,20 +197,7 @@ def scrape(session, collected_at):
 
 
 def save_csv(rows, output_dir, date):
-    output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"habergazetesi_{date}.csv"
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8-sig", newline="",
-                                         dir=output_dir, suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    path, _ = daily.save(([row[field] for field in FIELDS] for row in rows), output_dir, STORE, date)
     return path
 
 
@@ -219,7 +206,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    now = datetime.now(TIMEZONE)
+    now = daily.now()
+    if existing := daily.existing(args.output_dir, now.strftime("%Y-%m-%d")):
+        LOGGER.info("Bugünün dosyası var, korundu: %s", existing)
+        return 0
     try:
         with make_session() as session:
             rows = scrape(session, now.isoformat(timespec="seconds"))

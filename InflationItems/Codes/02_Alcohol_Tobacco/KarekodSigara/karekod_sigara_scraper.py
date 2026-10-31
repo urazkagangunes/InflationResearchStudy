@@ -4,30 +4,35 @@ python InflationItems/Codes/02_Alcohol_Tobacco/KarekodSigara/karekod_sigara_scra
 CSV yalniz product_name, price, category_number, sub_category_number sutunlarini icerir. Her gun ayri dosya yazilir.
 Ayrintili listeler esas alinir; genel ozet ve fiyat araliklari alinmaz.
 HD renk/boy satiri kullanici karariyla alti urune ayrilir. Rapor/yedek uretilmez.
+Kodlar 02'nin coicop paketinden: sigara 0230101, sarmalik tutun 0. Fiyati bos urun
+yazilmaz; gunun dosyasi varsa hicbir sey cekilmez ya da yazilmaz.
 """
 
 import argparse
-import csv
 import logging
 import re
-import tempfile
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
 
-URL = "https://www.karekod.org/blog/sigara-fiyatlari-2026/"
-OUTPUT_DIR = Path(__file__).resolve().parents[3] / "Datas/02_Alcohol_Tobacco/KarekodSigara"
-TIMEZONE = ZoneInfo("Europe/Istanbul")
-FIELDS = ("product_name", "price", "category_number", "sub_category_number")
+
+# The page carries the year; the 2025 page now redirects to the 2026 one.
+URL = "https://www.karekod.org/blog/sigara-fiyatlari-{}/"
+STORE = "KarekodSigara"
+OUTPUT_DIR = daily.data_dir(__file__)
+FIELDS = coicop.FIELDS
 # Internal observation fields used during parsing and conflict resolution.
 ROW_FIELDS = (
     "product_name", "price", "category_number", "sub_category_number",
@@ -177,11 +182,13 @@ def parse_page(html, collected_at):
             full_name = variant
             if weight and key(variant) != "marlboro roll " + weight:
                 full_name = f"{variant} {weight} g"
+            category = "Sarmalık Tütün" if tobacco else "Sigara"
+            category_number, sub_category_number = coicop.codes(full_name, category, STORE)
             observations.append({
                 "product_name": full_name, "price": parse_price(raw_price),
-                "category_number": "02", "sub_category_number": "0" if tobacco else "0230101",
+                "category_number": category_number, "sub_category_number": sub_category_number,
                 "volume_ml": "", "packaging_type": "", "package_count": "", "deposit_status": "",
-                "category": "Sarmalık Tütün" if tobacco else "Sigara", "source_url": URL,
+                "category": category, "source_url": URL.format(collected_at[:4]),
                 "collected_at": collected_at, "price_date": date, "weight_g": weight,
                 "brand": brand, "producer_group": group or BRAND_GROUPS.get(brand, ""),
                 "_priority": 2, "_raw_price": raw_price,
@@ -287,27 +294,20 @@ def fetch():
         session.headers.update({"User-Agent": "Mozilla/5.0", "Accept-Language": "tr-TR,tr;q=0.9"})
         session.mount("https://", HTTPAdapter(max_retries=Retry(
             total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",))))
-        response = session.get(URL, timeout=(10, 40))
-        response.raise_for_status()
-        response.encoding = "utf-8"
-        return response.text
+        year = daily.now().year
+        for url in (URL.format(year), URL.format(year - 1)):
+            response = session.get(url, timeout=(10, 40))
+            if response.status_code == 404:
+                continue
+            response.raise_for_status()
+            response.encoding = "utf-8"
+            LOGGER.info("Sayfa: %s", response.url)
+            return response.text
+        raise ValueError(f"Karekod sigara sayfasi {year} ve {year - 1} icin bulunamadi")
 
 
 def save_csv(rows, output_dir, date):
-    output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"karekod_sigara_{date}.csv"
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8-sig", newline="", dir=output_dir,
-                                         suffix=".tmp", delete=False) as handle:
-            temporary = Path(handle.name)
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows({field: row[field] for field in FIELDS} for row in rows)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    path, _ = daily.save(([row[field] for field in FIELDS] for row in rows), output_dir, STORE, date)
     return path
 
 
@@ -317,7 +317,10 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    now = datetime.now(TIMEZONE)
+    now = daily.now()
+    if existing := daily.existing(args.output_dir, now.strftime("%Y-%m-%d")):
+        LOGGER.info("Bugunun dosyasi var, korundu: %s", existing)
+        return 0
     try:
         html = args.html.read_text(encoding="utf-8") if args.html else fetch()
         observations, table_count = parse_page(html, now.isoformat(timespec="seconds"))

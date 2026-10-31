@@ -1,44 +1,38 @@
 """Cigarette prices from a Rize Takip daily "güncel sigara fiyatları" article.
 
 The article is plain text, one product per line ("MARLBORO EDGE: 123 TL"),
-grouped under company headings. It is a new article with a new link every day,
-so pass the link as an argument or change DEFAULT_URL.
+grouped under company headings. Each list is a new article with a new link
+(14 and 22 October 2026, for instance), so the newest one is taken from the
+site's news sitemap, which reaches back about four weeks. If it lists none,
+nothing is written rather than an old list being filed as today's. A link can
+still be passed as an argument.
 
-Output: rizetakip_sigara_YYYY-MM-DD.csv with product_name, price,
-category_number, sub_category_number (COICOP). Cigarettes get 0230101; the
-loose rolling tobacco lines have no code and get 0. Inside the repo it goes to
-the data folder that mirrors this code folder
-(InflationItems/Datas/02_Alcohol_Tobacco/RizeTakip); run anywhere else, it
-goes to the current folder.
+A line with two prices ("130 TL'den 140 TL'ye") is left out, so that the old
+price of a price rise is never read as the current one.
+
+Output: rizetakip_YYYY-MM-DD.csv with product_name, price, category_number,
+sub_category_number, in the data folder that mirrors this code folder
+(InflationItems/Datas/02_Alcohol_Tobacco/RizeTakip). The codes come from the
+group's coicop package: cigarettes get 0230101, the loose rolling tobacco
+lines 0. If the day's file exists, nothing is fetched or written.
 """
 
-import csv
-import os
 import re
 import sys
-from datetime import datetime
+from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 
-DEFAULT_URL = ("https://rizetakip.com/Haber/guncel-zamli-sigara-fiyatlari-"
-               "14-ekim-2026-carsamba-parliament-marlboro-camel-winston-54323")
-FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
+import coicop  # noqa: E402
+from coicop import daily  # noqa: E402
 
-CATEGORY_NUMBER = "02"  # Alkollü içecekler ve tütün
-CIGARETTE_CODE = "0230101"
-NO_CODE = "0"
+NEWS_SITEMAP = "https://www.rizetakip.com/news-sitemap.xml"
+ARTICLE = r"/Haber/guncel-zamli-sigara-fiyatlari-\d"
+STORE = "RizeTakip"
 # "PARLIAMENT MIDNIGHT: 140 TL" -> name, price
-LINE = re.compile(r"^(.+?):\s*(\d[\d.,]*)\s*TL\b", re.IGNORECASE)
-
-
-def out_dir():
-    here = os.path.dirname(os.path.abspath(__file__))
-    parts = here.split(os.sep)
-    if "InflationItems" not in parts:
-        return os.getcwd()
-    root = parts.index("InflationItems")
-    return os.sep.join(parts[:root + 1] + ["Datas"] + parts[root + 2:])
+LINE = re.compile(r"^(.+?):\s*(\d[\d.,]*)\s*TL\.?$", re.IGNORECASE)
 
 
 def parse_price(text):
@@ -46,14 +40,6 @@ def parse_price(text):
     numbers = re.findall(r"\d[\d.]*(?:,\d+)?", text)
     values = [float(n.replace(".", "").replace(",", ".")) for n in numbers]
     return round(sum(values) / len(values), 2) if values else None
-
-
-def sub_category(name):
-    # Loose rolling tobacco is not a cigarette pack, so it gets no cigarette code
-    lower = name.lower()
-    if "tütün" in lower or "sarmal" in lower:
-        return NO_CODE
-    return CIGARETTE_CODE
 
 
 def scrape(url):
@@ -71,7 +57,19 @@ def scrape(url):
 
 
 def main():
-    url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_URL
+    day, folder = daily.today(), daily.data_dir(__file__)
+    if daily.existing(folder, day):
+        print(f"Today's file exists, left as it is: {daily.existing(folder, day)}")
+        return
+    if len(sys.argv) > 1:
+        url = sys.argv[1]
+    else:
+        links = daily.sitemap_links(NEWS_SITEMAP, ARTICLE)
+        if not links:
+            print("No cigarette price article in the news sitemap; CSV not written.")
+            sys.exit(1)
+        url = links[0]
+    print(f"Article: {url}")
     raw = scrape(url)
 
     rows, skipped = [], []
@@ -80,28 +78,22 @@ def main():
         if price is None:
             skipped.append(f"{name}: {price_text}")
             continue
-        rows.append((name, price, CATEGORY_NUMBER, sub_category(name)))
+        # The article lists only cigarettes and loose tobacco.
+        rows.append(coicop.row(name, price, "Sigara", STORE))
 
     if not rows:
         print("No prices found; CSV not written. Is the link a cigarette price article?")
         sys.exit(1)
 
-    no_code = [r[0] for r in rows if r[3] == NO_CODE]
+    no_code = [r[0] for r in rows if r[3] == "0"]
     for name in no_code:
         print(f"No COICOP code for '{name}', written with 0")
 
-    date = datetime.now().strftime("%Y-%m-%d")
-    folder = out_dir()
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, f"rizetakip_sigara_{date}.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    path, count = daily.save(rows, folder, STORE, day)
 
     for line in skipped:
         print(f"Skipped, price not readable: {line}")
-    print(f"Written: {len(rows)} products -> {path}")
+    print(f"Written: {count} products -> {path}")
 
 
 if __name__ == "__main__":

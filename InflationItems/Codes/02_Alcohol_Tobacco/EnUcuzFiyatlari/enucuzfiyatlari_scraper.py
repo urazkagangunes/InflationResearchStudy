@@ -1,17 +1,23 @@
-"""Read the source afresh and export a four-column daily CSV.
-The filename is the observation day, not the source price-effective date.
+"""Read EnUcuzFiyatlari's beer price list afresh and save one daily four-column CSV.
+
+The filename is the observation day (Europe/Istanbul), not the source
+price-effective date. The list has stayed on one page since 2024 (titled
+"2024-2025", last changed 31 January 2026); if the site's post sitemap lists a
+newer en-ucuz-bira page, that one is read, and if its tables cannot be read
+nothing is written rather than the old list. Codes come from the group's
+coicop package: beer 0213001.
 """
 import argparse
-from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 import re
 import sys
-from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parents[1]))
-from daily_csv import fetch_html,save
+sys.path.insert(0,str(next(p for p in HERE.parents if (p/'coicop').is_dir())))
+sys.path.insert(0,str(HERE.parent/'AlkolFiyatlari'))
+from coicop import daily  # noqa: E402
+from alkolfiyatlari_scraper import export  # noqa: E402
 
 def clean(text):
     return re.sub(r'\s+', ' ', text).strip()
@@ -25,6 +31,8 @@ def money(text):
     return format(result,'.2f')
 
 URL='https://enucuzfiyatlari.com/en-ucuz-bira/'
+POSTS='https://enucuzfiyatlari.com/post-sitemap.xml'
+BEER_LIST=r'enucuzfiyatlari\.com/en-ucuz-bira[^/]*/$'
 
 def parse(html):
     article=BeautifulSoup(html,'html.parser').find('article');seen={};raw_count=0
@@ -40,20 +48,25 @@ def parse(html):
     assert raw_count and seen
     return list(seen.values())
 
+def latest_url():
+    links=daily.sitemap_links(POSTS,BEER_LIST)
+    return links[0] if links else URL
 
-def collect(load_html=fetch_html):
-    return parse(load_html(URL))
+def collect(load_html=daily.fetch_html):
+    url=latest_url()
+    print(f'Sayfa: {url}')
+    return parse(load_html(url))
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output-dir',type=Path,default=HERE.parents[2]/'Datas/02_Alcohol_Tobacco/EnUcuzFiyatlari')
-    parser.add_argument('--replace-day',action='store_true')
-    args=parser.parse_args(argv)
-    now=datetime.now(ZoneInfo('Europe/Istanbul'))
+    parser.add_argument('--output-dir',type=Path,default=daily.data_dir(__file__))
+    args=parser.parse_args(argv);now=daily.now();day=now.date().isoformat()
+    if daily.existing(args.output_dir,day):
+        print(f'Bugunun dosyasi var, korundu: {daily.existing(args.output_dir,day)}');return 0
     rows=collect()
-    if datetime.now(ZoneInfo('Europe/Istanbul')).date()!=now.date():
+    if daily.today()!=day:
         raise RuntimeError('Toplama sirasinda gun degisti; yeniden calistirin')
-    target=save(rows,'EnUcuzFiyatlari',now.date().isoformat(),args.output_dir,args.replace_day)
-    print(f'{len(rows)} urun -> {target}')
+    path,count=daily.save(export(rows,'EnUcuzFiyatlari'),args.output_dir,'EnUcuzFiyatlari',day)
+    print(f'{count} urun -> {path}')
     return 0
 if __name__=='__main__':raise SystemExit(main())

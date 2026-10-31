@@ -9,15 +9,14 @@ python -m pip install -r InflationItems/Codes/02_Alcohol_Tobacco/EnUcuzFiyatlari
 python InflationItems/Codes/02_Alcohol_Tobacco/EnUcuzFiyatlari/enucuzfiyatlari_scraper.py
 ```
 
-Ortak `InflationItems/Codes/daily_csv.py` ve `price_csv.py` repoda bulunmalidir.
+Kodlar ve gunluk dosya grubun ortak paketinden (`02_Alcohol_Tobacco/coicop`); koktaki `daily_csv.py` ve `price_csv.py` kullanilmaz.
 
 Cikti: `InflationItems/Datas/02_Alcohol_Tobacco/EnUcuzFiyatlari/enucuzfiyatlari_YYYY-MM-DD.csv`.
 Baslik tam olarak `product_name,price,category_number,sub_category_number`.
-Ana kategori 2. Bira tablolarindaki urun ve ambalaj bilgisi korunur; bira alt kategori kodu 213001.
+Kodlar metin: ana kategori 02, bira 0213001. Bira tablolarindaki urun ve ambalaj bilgisi korunur.
 
-Sayfa her calistirmada yeniden indirilir. Dosya tarihi Europe/Istanbul gozlem gunudur;
-kaynak fiyatinin o gun degistigi anlamina gelmez. Fiyat veya gramaj uydurulmaz.
+Sayfa her calistirmada yeniden indirilir. Sitenin yazi haritasinda daha yeni bir `en-ucuz-bira...` sayfasi varsa o okunur; tablolari okunamazsa dosya yazilmaz, eski liste bugunun diye yazilmaz.
+Dosya tarihi Europe/Istanbul gozlem gunudur; kaynak fiyatinin o gun degistigi anlamina gelmez. Fiyat veya gramaj uydurulmaz.
 Beklenmeyen tablo, celisen fiyat veya erisim hatasinda islem durur; eski veri kopyalanmaz.
-Mevcut gunluk dosya varsayilan olarak korunur. `--output-dir` ile hedef secilebilir;
-`--replace-day` yalniz acikca istenen yeniden toplamada kullanilir.
+Gunun dosyasi varsa hicbir sey cekilmez ya da yazilmaz; bir gunu yeniden toplamak icin once dosyasi silinir. `--output-dir` ile hedef secilebilir.
 Yalniz CSV yazar; reports/JSON cikarmadan calisir. GitHub'a kendisi push yapmaz.
