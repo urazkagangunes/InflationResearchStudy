@@ -70,23 +70,46 @@ INCLUDED_STORES = {
 EXCLUDED_STORES = {
     "01_Food": {"onur", "sozsanal", "sözsanal"},
     "03_Clothing": {"inflationdata"},
-    "05_Furnishings": {"koctas", "koçtaş", "nalburdayim", "nalburdayım"},
+    "05_Furnishings": {"nalburdayim", "nalburdayım"},
+    "06_Health": {
+        "dentist",
+        "physical_therapy",
+        "medicine&glasses&lenses",
+        "medicine_glasses_lenses",
+        "doctor",
+    },
     "08_Communication": {"vatancomputer", "vatan computer", "teknoraks", "egemek", "tod"},
     "13_Personal_Care": {"boyner"},
+}
+
+# Subpaths or path patterns that should be excluded (e.g. decommissioned nested subdirectories)
+EXCLUDED_STORE_PATHS = {
+    "06_Health": {"0613102_contact_lenses", "0613102"},
 }
 
 
 def is_store_excluded(category: str, store_name: str) -> bool:
     """Checks whether a store in a given category is excluded from audit tracking."""
+    s = store_name.strip().replace("\\", "/")
+    parts = [p.strip() for p in s.split("/") if p.strip()]
+    if not parts:
+        return False
+
     cat = category.strip()
-    s = store_name.strip()
-    if "/" in s:
-        s = s.split("/")[-1]
-    s_clean = s.strip().lower()
+    if not cat or cat not in ALL_13_CATEGORIES:
+        if parts[0] in ALL_13_CATEGORIES:
+            cat = parts[0]
+
+    parts_lower = [p.lower() for p in parts]
+    excluded_paths = EXCLUDED_STORE_PATHS.get(cat, set())
+    if any(p in excluded_paths for p in parts_lower):
+        return True
+
+    base_name = parts_lower[-1]
     if cat in INCLUDED_STORES:
-        if s_clean not in INCLUDED_STORES[cat]:
+        if base_name not in INCLUDED_STORES[cat]:
             return True
-    if s_clean in EXCLUDED_STORES.get(cat, set()):
+    if base_name in EXCLUDED_STORES.get(cat, set()):
         return True
     return False
 
@@ -121,7 +144,8 @@ def get_all_store_dirs(category_filter: str | None = None) -> list[Path]:
             store_dir = csv_file.parent
             if store_dir == cat_dir or store_dir.name in ALL_13_CATEGORIES:
                 continue
-            if is_store_excluded(cat, store_dir.name):
+            rel_store_str = store_dir.relative_to(cat_dir).as_posix()
+            if is_store_excluded(cat, rel_store_str) or is_store_excluded(cat, store_dir.name):
                 continue
             stores.add(store_dir)
         all_stores.extend(sorted(list(stores)))
@@ -223,7 +247,7 @@ def update_matrix_file(matrix_path: Path, target_date: str, scraper_status_map: 
             continue
         cat = category_from_path if category_from_path in ALL_13_CATEGORIES else item_name.split("/")[0]
         store = item_name.split("/")[-1]
-        if is_store_excluded(cat, store):
+        if is_store_excluded(cat, item_name) or is_store_excluded(cat, store):
             data.pop(item_name, None)
             continue
 
@@ -392,7 +416,8 @@ def record_audit_results(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if not is_store_excluded(r["category"], r["store"])
+        if not is_store_excluded(r["category"], r["relative_dir"])
+        and not is_store_excluded(r["category"], r["store"])
         and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
@@ -410,7 +435,11 @@ def record_audit_results(
                 reader = csv.DictReader(f)
                 for r in reader:
                     if r.get("date") != target_date:
-                        if is_store_excluded(r.get("category", ""), r.get("store", "")):
+                        cat = r.get("category", "")
+                        store = r.get("store", "")
+                        subcat = r.get("subcategory", "")
+                        store_ident = f"{subcat}/{store}".strip("/") if subcat else store
+                        if is_store_excluded(cat, store_ident) or is_store_excluded(cat, store):
                             continue
                         existing_rows.append(r)
         except Exception:
@@ -496,7 +525,7 @@ def render_csv_matrix_as_markdown(csv_path: Path, max_days: int = 7) -> str:
                     continue
                 cat = category_from_path if category_from_path in ALL_13_CATEGORIES else val.split("/")[0]
                 store = val.split("/")[-1]
-                if is_store_excluded(cat, store):
+                if is_store_excluded(cat, val) or is_store_excluded(cat, store):
                     continue
                 rows.append(r)
 
@@ -540,7 +569,8 @@ def generate_report_markdown(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if not is_store_excluded(r["category"], r["store"])
+        if not is_store_excluded(r["category"], r["relative_dir"])
+        and not is_store_excluded(r["category"], r["store"])
         and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
@@ -654,7 +684,8 @@ def generate_report_text(
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
     results = [
         r for r in results
-        if not is_store_excluded(r["category"], r["store"])
+        if not is_store_excluded(r["category"], r["relative_dir"])
+        and not is_store_excluded(r["category"], r["store"])
         and r["store"] not in category_names_set
         and r["relative_dir"] not in category_names_set
     ]
