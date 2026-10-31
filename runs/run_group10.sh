@@ -38,19 +38,9 @@ export PYTHONIOENCODING=utf-8
 echo "[runner] Starting Category 10 execution..."
 python3 -u "$BASE/runs/run_group10.py" "$@" || true
 
-# Git commit and push new data
+# Data saved locally in InflationItems/Datas/10_Education/ (Manual push by user)
 echo ""
-echo "--- Git push ---"
-cd "$BASE"
-git add InflationItems/Datas/10_Education/ 2>/dev/null || true
-
-if git diff --cached --quiet; then
-    echo "No new Category 10 data to commit. Skipping push."
-else
-    git commit -m "daily group 10 education scrape $DATE"
-    git push origin master 2>&1 || git push
-    echo "Git push: ✓ SUCCESS"
-fi
+echo "[data] Scraped CSVs saved in $BASE/InflationItems/Datas/10_Education/"
 
 # Rotate old execution logs (keep last 7 days)
 if [ -d "$LOG_DIR" ]; then
