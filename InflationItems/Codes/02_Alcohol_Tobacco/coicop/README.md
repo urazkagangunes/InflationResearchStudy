@@ -16,7 +16,7 @@ Beefeater London Dry 70 cl,1425.00,0,0
 
 ## How a code is chosen
 
-`coicop.codes(name, category, store)` returns the pair; `coicop.row(name, price, category, store)` returns a CSV row in `coicop.FIELDS` order. The engine is the one in `05_Furnishings/coicop` (same normalisation, rule format and audit), with its own `rules.py` and `basket_2026.csv` copy. The scraper passes the drink type the product was listed under: the page (AlkolFiyatlari, EnUcuzFiyatlari, PiyasaDetay, TekelList), the table heading (AydinHavadisleri, HaberGazetesi, KarekodMetro), the product type (IyiSarap), the scraper's own brand classification (KarekodMigros) or "Sigara" for cigarette articles and the WOWTURKEY thread. A drink type in the name decides first, then the category.
+`coicop.codes(name, category, store)` returns the pair; `coicop.row(name, price, category, store)` returns a CSV row in `coicop.FIELDS` order. The engine is the one in `05_Furnishings/coicop` (same normalisation, rule format and audit), with its own `rules.py` and `basket_2026.csv` copy. The scraper passes the drink type the product was listed under: the page (AlkolFiyatlari, BirGun's guides, EnUcuzFiyatlari, PiyasaDetay, TekelList), the table heading (AydinHavadisleri, HaberGazetesi, KarekodMetro), the product type (IyiSarap), the scraper's own brand classification (KarekodMigros) or "Sigara" for cigarette articles and the WOWTURKEY thread. A drink type in the name decides first, then the category.
 
 ## Daily files
 
