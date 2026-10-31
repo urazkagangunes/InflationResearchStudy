@@ -7,6 +7,10 @@ Scope:
 - reads Nezih's embedded `PRODUCT_DATA` payloads instead of scraping visual text
 - paginates through `?pg=N` listing pages
 - writes daily CSVs to `InflationItems/Datas/09_Recreation/Nezih/`
+- since 2026-10-31 the CSV starts with the four required columns `product_name, price,
+  category_number, sub_category_number`, followed by the original Nezih columns. The TÜİK item code
+  comes from the site category path (`_coicop_code`); bags, bottles, calculators and musical
+  instruments are dropped as outside group 09. The mapping is `_coicop_code` in `nezih_scraper.py`.
 
 Run:
 

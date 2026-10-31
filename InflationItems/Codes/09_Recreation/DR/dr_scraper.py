@@ -1,7 +1,7 @@
 """D&R scraper for TÜİK group 09 (stationery, toys, hobby, sport, games, books).
 
 Output: InflationItems/Datas/09_Recreation/DR/dr_YYYY-MM-DD.csv
-Columns: product_name, price, category_name, sub_category_number, category_number
+Columns: product_name, price, category_number, sub_category_number, category_name
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from bs4 import BeautifulSoup
 
 CATEGORY_NUMBER = 9
 BASE_URL = "https://www.dr.com.tr"
-CSV_COLUMNS = ["product_name", "price", "category_name", "sub_category_number", "category_number"]
+CSV_COLUMNS = ["product_name", "price", "category_number", "sub_category_number", "category_name"]
 
 # TÜİK 2026 CPI (COICOP 2018) kod -> ad eşlemesi (belgedeki İngilizce adlar)
 CATEGORY_NAMES = {

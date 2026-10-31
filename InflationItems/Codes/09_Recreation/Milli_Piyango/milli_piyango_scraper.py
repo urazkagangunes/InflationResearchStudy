@@ -13,7 +13,7 @@ Output:
   InflationItems/Datas/09_Recreation/Milli_Piyango/milli_piyango_YYYY-MM-DD.csv
 
 Columns:
-  product_name,price,category_name,sub_category_number,category_number
+  product_name,price,category_number,sub_category_number,category_name
 """
 
 from __future__ import annotations
@@ -27,10 +27,10 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
-import requests
 from bs4 import BeautifulSoup
+from curl_cffi import requests
 
 # ── Configuration & Constants ──────────────────────────────────────────────────
 CATEGORY_NUMBER = 9
@@ -51,12 +51,8 @@ RULES_URLS = {
     "mp_kurallar": f"{BASE_URL}/milli-piyango/milli_piyango_kurallar",
 }
 
+# The site drops plain python-requests TLS handshakes (read timeouts); curl_cffi Chrome works.
 COMMON_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
@@ -64,60 +60,9 @@ COMMON_HEADERS = {
 CSV_COLUMNS = [
     "product_name",
     "price",
-    "category_name",
-    "sub_category_number",
     "category_number",
-]
-
-# Baseline official pricing catalog according to Sisal Şans regulations
-FALLBACK_CATALOG: List[Tuple[str, float]] = [
-    # Sayısal Oyunlar (Kolon Ücretleri)
-    ("Çılgın Sayısal Loto - 1 Kolon", 25.00),
-    ("Süper Loto - 1 Kolon", 25.00),
-    ("Şans Topu - 1 Kolon", 15.00),
-    ("On Numara - 1 Kolon", 15.00),
-    ("Hızlı On Numara - 1 Kolon", 15.00),
-    # Milli Piyango Biletleri
-    ("Milli Piyango - Çeyrek Bilet (Yılbaşı Özel)", 200.00),
-    ("Milli Piyango - Yarım Bilet (Yılbaşı Özel)", 400.00),
-    ("Milli Piyango - Tam Bilet (Yılbaşı Özel)", 800.00),
-    ("Milli Piyango - Çeyrek Bilet (Standart Çekiliş)", 50.00),
-    ("Milli Piyango - Yarım Bilet (Standart Çekiliş)", 100.00),
-    ("Milli Piyango - Tam Bilet (Standart Çekiliş)", 200.00),
-    # Kazı Kazan Kartları
-    ("Kazı Kazan - Altın (5 TL)", 5.00),
-    ("Kazı Kazan - 10'a Katla (10 TL)", 10.00),
-    ("Kazı Kazan - 500 Matik (10 TL)", 10.00),
-    ("Kazı Kazan - Altın Yumurta (10 TL)", 10.00),
-    ("Kazı Kazan - Şans Dağı (10 TL)", 10.00),
-    ("Kazı Kazan - 12 Ay Şans (20 TL)", 20.00),
-    ("Kazı Kazan - Altın Yumurta (20 TL)", 20.00),
-    ("Kazı Kazan - Şans Yıldızı (20 TL)", 20.00),
-    ("Kazı Kazan - 12 Ay Şans (30 TL)", 30.00),
-    ("Kazı Kazan - 30'a Katla (30 TL)", 30.00),
-    ("Kazı Kazan - Para Yağmuru (30 TL)", 30.00),
-    ("Kazı Kazan - 50'ye Katla (50 TL)", 50.00),
-    ("Kazı Kazan - Altın Gol (50 TL)", 50.00),
-    ("Kazı Kazan - Elmas 7 (50 TL)", 50.00),
-    ("Kazı Kazan - 100'e Katla (100 TL)", 100.00),
-    ("Kazı Kazan - Altın Gol (100 TL)", 100.00),
-    ("Kazı Kazan - Her Yönde Kazan (100 TL)", 100.00),
-    ("Kazı Kazan - Şans Yıldızı (100 TL)", 100.00),
-    ("Kazı Kazan - Şanslı Kasa (100 TL)", 100.00),
-    ("Kazı Kazan - Her Yönde Kazan (150 TL)", 150.00),
-    ("Kazı Kazan - Ödül Yağmuru (150 TL)", 150.00),
-    ("Kazı Kazan - Altın Gol (200 TL)", 200.00),
-    ("Kazı Kazan - Bovling (200 TL)", 200.00),
-    ("Kazı Kazan - Çifte Şans (200 TL)", 200.00),
-    ("Kazı Kazan - Elmas (200 TL)", 200.00),
-    ("Kazı Kazan - Ödül Yağmuru (200 TL)", 200.00),
-    ("Kazı Kazan - Altın Gol (250 TL)", 250.00),
-    ("Kazı Kazan - Çok Oyun Çok Şans (250 TL)", 250.00),
-    ("Kazı Kazan - Elmas (250 TL)", 250.00),
-    ("Kazı Kazan - Mücevher Kulesi (300 TL)", 300.00),
-    ("Kazı Kazan - Ödül Yağmuru (300 TL)", 300.00),
-    ("Kazı Kazan - 500'e Katla (500 TL)", 500.00),
-    ("Kazı Kazan - Kral Tacı (500 TL)", 500.00),
+    "sub_category_number",
+    "category_name",
 ]
 
 # ── Logging Setup ─────────────────────────────────────────────────────────────
@@ -138,16 +83,28 @@ def find_project_root() -> Path:
     return current.parents[3]
 
 
+def turkish_title(value: str) -> str:
+    """Title-case Turkish card names: "ALTIN GOL!" -> "Altın Gol!", "10' A KATLA" -> "10'a Katla"."""
+    value = re.sub(r"['’]\s+", "'", " ".join(value.split()))
+    value = value.replace("I", "ı").replace("İ", "i").lower()
+    words = []
+    for word in value.split(" "):
+        first = word[:1]
+        first = {"i": "İ", "ı": "I"}.get(first, first.upper())
+        words.append(first + word[1:])
+    return " ".join(words)
+
+
 class MilliPiyangoScraper:
     """Scrapes official prices for all Milli Piyango games."""
 
     def __init__(self, target_date: Optional[str] = None):
         self.target_date = target_date or datetime.now().strftime("%Y-%m-%d")
-        self.session = requests.Session()
+        self.session = requests.Session(impersonate="chrome")
         self.session.headers.update(COMMON_HEADERS)
         self.items: Dict[str, float] = {}
 
-    def fetch_page(self, url: str, timeout: int = 15) -> Optional[str]:
+    def fetch_page(self, url: str, timeout: int = 30) -> Optional[str]:
         """Fetch HTML content with timeout and gentle handling."""
         try:
             logger.info("Fetching %s...", url)
@@ -162,15 +119,15 @@ class MilliPiyangoScraper:
     def scrape_sayisal_games(self) -> None:
         """Scrape single-column prices for Sayısal Loto, Süper Loto, Şans Topu, On Numara."""
         game_configs = [
-            ("Çılgın Sayısal Loto - 1 Kolon", RULES_URLS["sayisal_loto"], 25.00),
-            ("Süper Loto - 1 Kolon", RULES_URLS["super_loto"], 25.00),
-            ("Şans Topu - 1 Kolon", RULES_URLS["sans_topu"], 15.00),
-            ("On Numara - 1 Kolon", RULES_URLS["on_numara"], 15.00),
-            ("Hızlı On Numara - 1 Kolon", RULES_URLS["on_numara"], 15.00),
+            ("Çılgın Sayısal Loto - 1 Kolon", RULES_URLS["sayisal_loto"]),
+            ("Süper Loto - 1 Kolon", RULES_URLS["super_loto"]),
+            ("Şans Topu - 1 Kolon", RULES_URLS["sans_topu"]),
+            ("On Numara - 1 Kolon", RULES_URLS["on_numara"]),
+            ("Hızlı On Numara - 1 Kolon", RULES_URLS["on_numara"]),
         ]
 
-        for product_name, url, default_price in game_configs:
-            price = default_price
+        for product_name, url in game_configs:
+            price = None
             html = self.fetch_page(url)
             if html:
                 m = re.search(
@@ -188,38 +145,30 @@ class MilliPiyangoScraper:
                         logger.info("Live scraped price for %s: %.2f TL", product_name, price)
                     except ValueError:
                         pass
-            self.items[product_name] = price
+            if price is None:
+                logger.warning("No live price found for %s; row skipped", product_name)
+            else:
+                self.items[product_name] = price
             time.sleep(0.5)
 
     def scrape_milli_piyango_tickets(self) -> None:
         """Scrape Milli Piyango ticket prices for standard and New Year draws."""
         # Yılbaşı Çekilişi
-        html_mp = self.fetch_page(RULES_URLS["mp_yilbasi"])
-        tam_yilbasi = 800.00
-        yarim_yilbasi = 400.00
-        ceyrek_yilbasi = 200.00
-
-        if html_mp:
-            m_tam = re.search(r"tam\s+(\d+)\s*TL", html_mp, re.I)
-            m_yarim = re.search(r"yarım\s+(\d+)\s*TL", html_mp, re.I)
-            m_ceyrek = re.search(r"çeyrek\s+(?:bilet\s+)?(\d+)\s*TL", html_mp, re.I)
-
-            if m_tam:
-                tam_yilbasi = float(m_tam.group(1))
-            if m_yarim:
-                yarim_yilbasi = float(m_yarim.group(1))
-            if m_ceyrek:
-                ceyrek_yilbasi = float(m_ceyrek.group(1))
-
-        self.items["Milli Piyango - Tam Bilet (Yılbaşı Özel)"] = tam_yilbasi
-        self.items["Milli Piyango - Yarım Bilet (Yılbaşı Özel)"] = yarim_yilbasi
-        self.items["Milli Piyango - Çeyrek Bilet (Yılbaşı Özel)"] = ceyrek_yilbasi
-
-        # Standart Çekilişler
-        # In official regular draws, standard pricing is 200 TL Tam, 100 TL Yarım, 50 TL Çeyrek
-        self.items["Milli Piyango - Tam Bilet (Standart Çekiliş)"] = 200.00
-        self.items["Milli Piyango - Yarım Bilet (Standart Çekiliş)"] = 100.00
-        self.items["Milli Piyango - Çeyrek Bilet (Standart Çekiliş)"] = 50.00
+        # Standard-draw prices are not published anywhere current on the site (the rules
+        # page still lists old 24/12/6 TL prices), so only the New Year draw is collected.
+        html_mp = self.fetch_page(RULES_URLS["mp_yilbasi"]) or ""
+        patterns = {
+            "Milli Piyango - Tam Bilet (Yılbaşı Özel)": r"tam\s+(\d+)\s*TL",
+            "Milli Piyango - Yarım Bilet (Yılbaşı Özel)": r"yarım\s+(\d+)\s*TL",
+            "Milli Piyango - Çeyrek Bilet (Yılbaşı Özel)": r"çeyrek\s+(?:bilet\s+)?(\d+)\s*TL",
+        }
+        for product_name, pattern in patterns.items():
+            match = re.search(pattern, html_mp, re.I)
+            if match:
+                self.items[product_name] = float(match.group(1))
+                logger.info("Live scraped price for %s: %s TL", product_name, match.group(1))
+            else:
+                logger.warning("No live price found for %s; row skipped", product_name)
 
     def scrape_kazi_kazan(self) -> None:
         """Scrape Kazı Kazan scratch cards from official rules and catalog."""
@@ -236,8 +185,7 @@ class MilliPiyangoScraper:
                     raw_name = m.group(1).strip()
                     price = float(m.group(2))
                     if len(raw_name) >= 3 and "KART" not in raw_name and "CIRO" not in raw_name:
-                        # Clean up title
-                        clean_name = " ".join(raw_name.split()).title()
+                        clean_name = turkish_title(raw_name)
                         prod_name = f"Kazı Kazan - {clean_name} ({int(price)} TL)"
                         scraped_cards[prod_name] = price
 
@@ -245,16 +193,7 @@ class MilliPiyangoScraper:
             logger.info("Found %d Kazı Kazan cards via live scrape.", len(scraped_cards))
             self.items.update(scraped_cards)
         else:
-            logger.info("Using official baseline catalog for Kazı Kazan cards.")
-            for name, pr in FALLBACK_CATALOG:
-                if name.startswith("Kazı Kazan") and name not in self.items:
-                    self.items[name] = pr
-
-    def populate_fallback(self) -> None:
-        """Ensure all official items are covered."""
-        for name, price in FALLBACK_CATALOG:
-            if name not in self.items:
-                self.items[name] = price
+            logger.warning("No Kazı Kazan cards found on the live rules page.")
 
     def run(self) -> List[Dict[str, Any]]:
         """Execute full scraping process."""
@@ -274,8 +213,6 @@ class MilliPiyangoScraper:
             self.scrape_kazi_kazan()
         except Exception as exc:
             logger.warning("Error during Kazı Kazan scraping: %s", exc)
-
-        self.populate_fallback()
 
         rows = []
         for name, price in sorted(self.items.items()):
@@ -313,6 +250,10 @@ def main():
 
     scraper = MilliPiyangoScraper(target_date=target_date)
     rows = scraper.run()
+
+    if not rows:
+        logger.error("No live prices scraped; not writing a CSV.")
+        sys.exit(1)
 
     if args.dry_run:
         print("\n--- DRY RUN RESULTS ---")

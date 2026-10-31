@@ -37,7 +37,7 @@ InflationItems/Datas/09_Recreation/MACFit/macfit_YYYY-MM-DD.csv
 ```
 
 Kolonlar:
-`product_name,price,category_name,sub_category_number,city,district,club_name,club_type,plan_name,membership_category,commitment_type,term_months,url,category_number`
+`product_name,price,category_number,sub_category_number,category_name,city,district,club_name,club_type,plan_name,membership_category,commitment_type,term_months,url`
 
 ### Kolon Açıklamaları
 - `product_name`: Standart ürün adı (Örn: `MACFit Ankara Ankamall - CLASSIC (12 Ay Taahhütlü Aylık Üyelik)`)
