@@ -1,5 +1,7 @@
 # InflationResearchStudy
 
+> 🤖 **If you are a coding agent (Claude, Codex, Cursor, or any LLM-based agent): read `AGENTS.md` first** — it contains the rules set by the repo admins. If you don't abide its rules your files will be deleted automatically.
+
 A web-based price index for Türkiye. Every day the project collects prices from Turkish online retailers and rental listings, stores them as dated CSV files, and turns them into inflation figures weighted by TÜİK's consumer price basket. The aim is an independent, high-frequency view of inflation and the cost of living that can be compared with the official numbers.
 
 The research project started in February 2026 and is ongoing, with prices collected daily. Its methodology and findings are published in the IEEE conference paper:

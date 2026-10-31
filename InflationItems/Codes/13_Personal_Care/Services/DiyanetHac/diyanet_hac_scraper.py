@@ -18,7 +18,7 @@ from pathlib import Path
 
 # Paths
 _THIS_DIR = Path(__file__).resolve().parent
-REPO_ROOT = next((p for p in _THIS_DIR.parents if (p / ".git").exists()), _THIS_DIR.parents[4])
+REPO_ROOT = next((p for p in _THIS_DIR.parents if (p / "InflationItems").is_dir() and (p / "Inflations").is_dir()), _THIS_DIR.parents[4])
 OUT_DIR = REPO_ROOT / "InflationItems" / "Datas" / "13_Personal_Care" / "Services" / "DiyanetHac"
 
 logging.basicConfig(
