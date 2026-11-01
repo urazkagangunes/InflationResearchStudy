@@ -175,6 +175,13 @@ def main():
     if STANDARDIZE_SCRIPT.exists():
         subprocess.run([PYTHON, str(STANDARDIZE_SCRIPT), today_str], cwd=str(REPO_ROOT))
 
+    # Inflation Calculation pass
+    INFLATION_SCRIPT = REPO_ROOT / "Inflations" / "Codes" / "10_Education" / "group10_inflation.py"
+    if INFLATION_SCRIPT.exists():
+        print("\n" + "-" * 70)
+        print("Running Category 10 Inflation Calculation...")
+        subprocess.run([PYTHON, str(INFLATION_SCRIPT), "--date", today_str], cwd=str(REPO_ROOT))
+
     print("\n" + "=" * 70)
     print("  Execution Summary:")
     print("=" * 70)

@@ -1,0 +1,399 @@
+product_name,subcat,price_past,price_current,price_diff,pct_change
+Özel Beyoğlu Alman Lisesi,1020002,2007650.0,2158800.0,151150.0,7.5287
+Özel Amerikan Robert Koleji Lisesi,1020002,2488200.0,2619000.0,130800.0,5.2568
+Özel Beyoğlu Sainte Pulcherie Fransız Lisesi,1020002,1553750.0,1553750.0,0.0,0.0
+Hisar Okulları Lisesi,1020002,1995000.0,1995000.0,0.0,0.0
+Tuzla Açı Koleji Anadolu Lisesi,1020002,1562478.0,1562478.0,0.0,0.0
+Tekden Kartal Anadolu Lisesi,1020002,863520.0,863520.0,0.0,0.0
+Özel Kartal Yesevi Mesleki ve Teknik Anadolu Lisesi,1020002,822950.0,997950.0,175000.0,21.265
+Özel Kayra Mesleki ve Teknik Anadolu Lisesi Sancaktepe,1020002,345000.0,600000.0,255000.0,73.913
+Özel Bebek Anadolu Lisesi,1020002,1745019.0,1810419.0,65400.0,3.7478
+Birey Beşiktaş Anadolu Lisesi,1020002,1745019.0,1810419.0,65400.0,3.7478
+Pera Güzel Sanatlar Lisesi,1020002,1745019.0,1810419.0,65400.0,3.7478
+Özel Etiler Elev Eğitim Vakfı TED AD Okulları Lisesi,1020002,1745019.0,1810419.0,65400.0,3.7478
+Etiler Açı Koleji Anadolu Lisesi,1020002,1745019.0,1810419.0,65400.0,3.7478
+Kumburgaz Mesleki Ve Teknik Anadolu Lisesi,1020002,1408000.0,1408000.0,0.0,0.0
+Özel Akyaka Mesleki ve Teknik Anadolu Lisesi,1020002,1408000.0,1408000.0,0.0,0.0
+Mimaroba Sınav Anadolu Lisesi,1020002,1408000.0,1408000.0,0.0,0.0
+Özel Meridyen Anadolu Lisesi,1020002,1281750.0,1075250.0,-206500.0,-16.1108
+Özel Sarıyer Tümevarım Anadolu Lisesi,1020002,1281750.0,726000.0,-555750.0,-43.3587
+Özel Çekmeköy Modafen Koleji Anadolu Lisesi,1020002,947981.0,1166295.0,218314.0,23.0294
+Özel Boğaziçi İlgi Okulları Çekmeköy Lisesi,1020002,947981.0,1166295.0,218314.0,23.0294
+SEV Amerikan Koleji Lisesi,1020002,1645961.0,1732590.0,86629.0,5.2631
+Özel Bahçeşehir Artı Anadolu Lisesi,1020002,796550.0,971550.0,175000.0,21.9697
+Bahçeşehir Koleji Başakşehir Bahçeşehir Anadolu Lisesi,1020002,796550.0,971550.0,175000.0,21.9697
+Özel Tarhan Koleji Anadolu Lisesi,1020002,1603971.0,1679546.0,75575.0,4.7117
+Özel Beyoğlu Galileo Galilei İtalyan Lisesi,1020002,1200292.0,1200292.0,0.0,0.0
+Özel Beyoğlu İtalyan Lisesi,1020002,1603971.0,1679546.0,75575.0,4.7117
+Özel Sankt Georg Avusturya Lisesi Ve Ticaret Okulu,1020002,1500000.0,1500000.0,0.0,0.0
+Özel Beyoğlu Saint Benoit Fransız Lisesi,1020002,1600000.0,1600000.0,0.0,0.0
+Özel Beyoğlu Getronagan Ermeni Anadolu Lisesi,1020002,1603971.0,1679546.0,75575.0,4.7117
+Yavuzlar İncirli Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Özel Florya Koleji Fen Lisesi,1020002,720000.0,720000.0,0.0,0.0
+Empati Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Kültür Koleji Fen Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+BİL Florya Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Özel Florya Koleji Anadolu Lisesi,1020002,720000.0,720000.0,0.0,0.0
+Özel Bakırköy Kadro Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Bakırköy Sınav Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Bakırköy Uğur Anadolu Lisesi,1020002,1141000.0,1141000.0,0.0,0.0
+Özel Kozmos Yazılım Anadolu Lisesi,1020002,1208900.0,1208900.0,0.0,0.0
+Fen Bilimleri Avcılar Anadolu Lisesi,1020002,1208900.0,1208900.0,0.0,0.0
+Özel Avcılar Çizgi Yazılım Anadolu Lisesi,1020002,1208900.0,1208900.0,0.0,0.0
+Özel Eşref Aydın Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Özel Doğru Netice Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Özel Pangaltı Ermeni Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Özel Şişli Saint Michel Fransız Lisesi,1020002,1506700.0,1525000.0,18300.0,1.2146
+Özel Şişli Notre Dame De Sion Fransız Lisesi,1020002,1575000.0,1575000.0,0.0,0.0
+Özel Şişli Kıraç Fen Bilimleri Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Beşiktaş Sınav Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Özel Nilgün Doğay Koleji Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+CERN Koleji Zincirlikuyu Anadolu Lisesi,1020002,912500.0,1087500.0,175000.0,19.1781
+Özel Bahçelievler İncirli Birey Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Fen Bilimleri Bahçelievler Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Diriliş Koleji Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Özel Bahçelievler Elit Gençler Koleji Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Özel Bilim Kültür Koleji Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Özel Bahçelievler Çalışlar Boğaziçi Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Birey Yenibosna Anadolu Lisesi,1020002,500168.0,675168.0,175000.0,34.9882
+Fen Bilimleri Kartal Anadolu Lisesi,1020002,822950.0,997950.0,175000.0,21.265
+Bahçeşehir Koleji Kartal Anadolu Lisesi,1020002,822950.0,997950.0,175000.0,21.265
+Özel Ata Merkez Anadolu Lisesi,1020002,822950.0,997950.0,175000.0,21.265
+Özel Kartal Oran Okulları Anadolu Lisesi,1020002,822950.0,997950.0,175000.0,21.265
+Özel Seyit Ateş Spor Lisesi,1020002,1224300.0,1224300.0,0.0,0.0
+Özel Alibeyköy Fen Bilimleri Anadolu Lisesi,1020002,1122500.0,1297500.0,175000.0,15.5902
+Bahçeşehir Koleji Kemerburgaz Anadolu Lisesi,1020002,1122500.0,1297500.0,175000.0,15.5902
+Kemerburgaz Uğur Anadolu Lisesi,1020002,1122500.0,1297500.0,175000.0,15.5902
+Bahçeşehir Koleji Kemerburgaz Fen ve Teknoloji Lisesi,1020002,1122500.0,1297500.0,175000.0,15.5902
+Sultangazi Fen Bilimleri Özel Anadolu Lisesi,1020002,1122500.0,1297500.0,175000.0,15.5902
+Bahçeşehir Koleji Nakkaştepe 50. Yıl Fen ve Teknoloji Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Acıbadem Sınav Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Özel Havva Ekşi Anadolu Lisesi,1020002,1140000.0,932500.0,-207500.0,-18.2018
+Üsküdar Amerikan Lisesi,1020002,1645961.0,1732590.0,86629.0,5.2631
+Bahçeşehir Koleji Nakkaştepe 50. Yıl Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Özel Altunizade Fen Bilimleri Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Birey Üsküdar Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Özel Fen Bilimleri Anadolu Lisesi,1020002,1562478.0,1281239.0,-281239.0,-17.9995
+Özel Saint Joseph Fransız Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Kadıköy Eğitmen Fen Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Bahariye Koleji Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Acıbadem Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Eğitmen Okulları - Fen ve Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Koşuyolu Final Akademi Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Kadıköy BİL Güzel Sanatlar Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Bilimsel Analiz Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Birey Kadıköy Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Koşuyolu Caddem Anadolu Lisesi,1020002,1637570.0,1637570.0,0.0,0.0
+Özel Tuzla Marmara Kale Mesleki ve Teknik Anadolu Lisesi,1020002,1562478.0,1562478.0,0.0,0.0
+Birey Tuzla Anadolu Lisesi,1020002,1562478.0,1562478.0,0.0,0.0
+Özel Tuzla Edukent Anadolu Lisesi,1020002,1562478.0,1562478.0,0.0,0.0
+Bahçeşehir Uğur Anadolu Lisesi,1020002,796550.0,971550.0,175000.0,21.9697
+Fen Bilimleri Bahçeşehir Anadolu Lisesi,1020002,796550.0,971550.0,175000.0,21.9697
+Mimar Sinan Güzel Sanatlar Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+CERN Koleji Çamlıca Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Özel Çamlıca Oğuz Fen Bilimleri Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Özel Çamlıca Yenilikçi Öğrenme Anadolu Lisesi,1020002,1347373.0,1139295.0,-208078.0,-15.4432
+Kurtköy İsabet Ortaokulu,1020001,306005.0,428000.0,121995.0,39.867
+Doğa Koleji Çekmeköy Ortaokulu,1020001,418223.0,600000.0,181777.0,43.4641
+Bilnet Beylikdüzü Ortaokulu,1020001,275000.0,450000.0,175000.0,63.6364
+ERA Koleji Gaziosmanpaşa Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Maltepe İsabet Ortaokulu,1020001,417750.0,417750.0,0.0,0.0
+Özel Alev Okulları Ortaokulu,1020001,948865.0,1171500.0,222635.0,23.4633
+Dudullu İsabet Ortaokulu,1020001,355000.0,355000.0,0.0,0.0
+Çekmeköy İsabet Ortaokulu,1020001,401500.0,401500.0,0.0,0.0
+Nasuhbey Koleji Ortaokulu,1020001,710313.0,710313.0,0.0,0.0
+Burçak Eyüboğlu Batı Ataşehir Ortaokulu,1020001,880000.0,880000.0,0.0,0.0
+Özel Yeşilköy 2001 Koleji Ortaokulu,1020001,1047250.0,477500.0,-569750.0,-54.4044
+Özel Aramyan Uncuyan Ermeni Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Birey Ümraniye Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Çamlıca İsabet Ortaokulu,1020001,460000.0,460000.0,0.0,0.0
+FMV Ispartakule Işık Ortaokulu,1020001,966900.0,966900.0,0.0,0.0
+FMV Florya Işık Ortaokulu,1020001,1142900.0,1142900.0,0.0,0.0
+Bilfen Ataşehir Ortaokulu,1020001,1116500.0,1116500.0,0.0,0.0
+Kent Eğitim Bakırköy Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Feriköy Ermeni Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Koray Varol Okulları Ortaokulu Kolejo Doğrulandı,1020001,499000.0,600000.0,101000.0,20.2405
+Özel Ümraniye Birey Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Hisar Okulları Ortaokulu,1020001,1770000.0,1770000.0,0.0,0.0
+Bilnet Büyükçekmece Ortaokulu,1020001,240000.0,240000.0,0.0,0.0
+Doğa Koleji Beykent Ortaokulu,1020001,375000.0,500000.0,125000.0,33.3333
+Kilittaşı Çekmeköy Ortaokulu,1020001,1215500.0,1215500.0,0.0,0.0
+Özel Küçük Prens Ortaokulu,1020001,770962.0,465000.0,-305962.0,-39.6857
+Sancaktepe Okyanus Koleji Ortaokulu,1020001,770962.0,673000.5,-97961.5,-12.7064
+Özel Sancaktepe Yeni Türkiye Eğitim Vakfı (YETEV) Ortaokulu,1020001,770962.0,465000.0,-305962.0,-39.6857
+Sancaktepe Uğur Ortaokulu,1020001,770962.0,550000.0,-220962.0,-28.6606
+Sancaktepe Sınav Ortaokulu,1020001,770962.0,380000.0,-390962.0,-50.7109
+BİKEV Sancaktepe Ortaokulu,1020001,415145.0,415145.0,0.0,0.0
+Bilfen Sancaktepe Ortaokulu,1020001,1001924.0,1001924.0,0.0,0.0
+Yönder Sancaktepe Ortaokulu,1020001,770962.0,380000.0,-390962.0,-50.7109
+Safa Sancaktepe Ortaokulu,1020001,770962.0,380000.0,-390962.0,-50.7109
+Özel Sancaktepe Selcan İlboğa Ortaokulu,1020001,770962.0,550000.0,-220962.0,-28.6606
+Safa Samandıra Ortaokulu,1020001,770962.0,344077.0,-426885.0,-55.3704
+Fen Bilimleri Sancaktepe Ortaokulu,1020001,770962.0,550000.0,-220962.0,-28.6606
+Doğa Koleji Sancaktepe Ortaokulu,1020001,383204.0,550000.0,166796.0,43.5267
+Sancaktepe Final Akademi Ortaokulu,1020001,770962.0,380000.0,-390962.0,-50.7109
+Bahçeşehir Koleji Sancaktepe Ortaokulu,1020001,770962.0,550000.0,-220962.0,-28.6606
+Sultanbeyli Uğur Ortaokulu,1020001,344077.0,344077.0,0.0,0.0
+Doğa Koleji Acarkent Ortaokulu,1020001,1127973.0,1127973.0,0.0,0.0
+TED İstanbul Koleji Ortaokulu,1020001,1127973.0,684432.0,-443541.0,-39.322
+Bilfen Maslak Ortaokulu,1020001,1116500.0,1116500.0,0.0,0.0
+Özel Boğazhisar Koleji Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+MEÇ Bahçeköy Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Özel Enka Okulları Ortaokulu,1020001,1375040.0,1375040.0,0.0,0.0
+Özel Erol Altaca Koleji Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Tarabya İngiliz Okulları Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+İTÜ GVO Dr. Natuk Birkan Ortaokulu,1020001,1029600.0,1029600.0,0.0,0.0
+FMV Ayazağa Işık Ortaokulu,1020001,1065900.0,1065900.0,0.0,0.0
+Sarıyer Açı Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Özel Meridyen Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Özel Darüşşafaka Eğitim Kurumları Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Özel Yeni Nesil 2000 Okulları Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+Özel Doğru Odak Ortaokulu,1020001,1202320.0,1202320.0,0.0,0.0
+İSTEK Kemal Atatürk Ortaokulu,1020001,1362900.0,1362900.0,0.0,0.0
+Doğa Koleji Sarıyer Ortaokulu,1020001,418223.0,600000.0,181777.0,43.4641
+Özel Cent Koleji Ortaokulu,1020001,1108000.0,1108000.0,0.0,0.0
+Biltes Sadabad Ortaokulu,1020001,748000.0,600000.0,-148000.0,-19.7861
+Yönder Vadi Ortaokulu,1020001,499000.0,600000.0,101000.0,20.2405
+Özel Ata GEN Ortaokulu,1020001,499000.0,600000.0,101000.0,20.2405
+Fen Bilimleri Kağıthane Ortaokulu,1020001,499000.0,600000.0,101000.0,20.2405
+ERA Koleji Kağıthane Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Bayramlar Koleji Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Bahçeşehir Koleji Kurtköy Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Bahçeşehir Koleji Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Kurtköy Uğur Ortaokulu,1020001,362009.0,362009.0,0.0,0.0
+Yönder Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Özel Elma Koleji Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+BİKEV Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Vega Kurtköy Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+BİL Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Cebir Okulları Kurtköy Kampüsü Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Doğa Koleji Kurtköy Ortaokulu,1020001,362009.0,600000.0,237991.0,65.7417
+ERA Koleji Pendik Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Kurtköy MBA Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Pendik Final Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+İkbal Koleji Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Balkanlar Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Çözüm Akademi Pendik Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+Özel Pendik Yeni Yorum Ortaokulu,1020001,306005.0,481004.5,174999.5,57.1884
+GEN Koleji Bakırköy Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Yeşilköy Rum Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Bahçeşehir Koleji Bakırköy Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Dadyan Ermeni Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Taş Koleji Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Yeşilköy Ermeni Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Florya Okyanus Koleji Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Oğuzkaan Koleji Bakırköy Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Yavuzlar İncirli Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+İSTEK Bilge Kağan Ortaokulu,1020001,1424500.0,1424500.0,0.0,0.0
+Özel Yeşilyurt Geleceğim Koleji Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Bahçeşehir Koleji Florya Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Bilgi Koleji Florya Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Özel Florya Koleji Ortaokulu,1020001,670000.0,670000.0,0.0,0.0
+Florya Final Ortaokulu,1020001,1047250.0,951000.0,-96250.0,-9.1907
+Eyüp Özel Haliç Etap Okulları Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+ERA Koleji Haliç Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Bahçeşehir Koleji Göktürk Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Eyüp Özel Zinde Okulları Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Kemerburgaz Okyanus Koleji Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Özel Göktürk Okulları Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Biltes Göktürk Ortaokulu,1020001,836000.0,1185000.0,349000.0,41.7464
+Doğa Koleji Göktürk Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Özel Lider Sancak Koleji Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Tarih Koleji Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Göktürk Final Akademi Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+Özel Beril Ortaokulu,1020001,1010000.0,1185000.0,175000.0,17.3267
+ERA Koleji Edirnekapı Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Doğa Koleji Avcılar Ortaokulu,1020001,393223.0,550000.0,156777.0,39.8697
+Özel Ataşehir Bilgi Koleji Ortaokulu,1020001,450000.0,675000.0,225000.0,50.0
+Ataşehir BİL Okulları Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Bahçeşehir Koleji Ataşehir Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+GEN Koleji Ataşehir Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Ataşehir MBA Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Özel Ardıç Eğitim Kurumları Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Bostancı Final Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Özel BİL Koleji Ataşehir - 2 Kampüsü Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Özel Pakkan Okulları Ortaokulu,1020001,920000.0,920000.0,0.0,0.0
+Ataşehir Açı Koleji Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Doğa Koleji Ataşehir 1 Ortaokulu,1020001,431247.0,600000.0,168753.0,39.1314
+Ataşehir Okyanus Koleji Ortaokulu,1020001,783250.0,783250.0,0.0,0.0
+Doğa Koleji Ataşehir 2 Ortaokulu,1020001,431247.0,600000.0,168753.0,39.1314
+Doğa Koleji Bostancı Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+ERA Koleji Şişli-Bomonti Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Özel YeniOkul Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel İleri Toplum Aşaması Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Karagözyan Ermeni Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Evrim Okulları Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Şişli Sınav Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Bomonti Ermeni Katolik Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Lider Şişli Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+Özel Pangaltı Ermeni Ortaokulu,1020001,657950.0,832950.0,175000.0,26.5978
+FMV Nişantaşı Işık Ortaokulu,1020001,1065900.0,1065900.0,0.0,0.0
+Dudullu OSB Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Çözüm Akademi Şerifali Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Anabilim Eğitim Kurumları Ortaokulu,1020001,645000.0,678462.0,33462.0,5.1879
+Kavram Soyak Yenişehir Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+GEN Koleji Ümraniye Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Doğa Koleji Atakent Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+Bilfen Yenişehir Ortaokulu,1020001,1001924.0,1001924.0,0.0,0.0
+Özel Akil Okulları Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Bilfen Esenşehir Ortaokulu,1020001,1001924.0,1001924.0,0.0,0.0
+BİKEV Ümraniye Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Eyüboğlu Çamlıca Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Bahçeşehir Koleji Çamlıca 2 Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Düşünür Şerifali Ortaokulu,1020001,678462.0,678462.0,0.0,0.0
+Özel Beykent ERA Koleji Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Doğa Koleji Topkapı Ortaokulu,1020001,393223.0,550000.0,156777.0,39.8697
+ERA Koleji Kartal Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Doğa Koleji Kartal Ortaokulu,1020001,756950.0,600000.0,-156950.0,-20.7345
+Kartal Okyanus Koleji Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Özel Kartal Oran Okulları Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+İSTEK Uluğbey Ortaokulu,1020001,1263900.0,600000.0,-663900.0,-52.5279
+Bahçeşehir Koleji Dragos Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Özel Yeni Kazanım Okulları Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Özel Ege Bilim Okulları Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Yönder Kartal Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Kartal Yakacık Final Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Yıldızlar Kartal Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Kartal Uğur Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Özel Hakkı Yalçın Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+Bilnet Kartal Ortaokulu,1020001,756950.0,931950.0,175000.0,23.1191
+TED Rönesans Koleji Ortaokulu,1020001,1098132.0,1098132.0,0.0,0.0
+Oğuzkaan Koleji Maltepe Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Yönder Maltepe Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+ERA Koleji Maltepe Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Bahçeşehir Koleji Maltepe Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Özel Maltepe Gökyüzü Koleji Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Özel Maltepe FBA Koleji Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Maltepe Dragos Uğur Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Tekden Küçükyalı Ortaokulu,1020001,643500.0,643500.0,0.0,0.0
+Özel Maltepe Tarhan Koleji Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Artı Sonsuz Maltepe Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Özel İstanbul Mahir Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Fide Okulları Ortaokulu,1020001,775000.0,757941.0,-17059.0,-2.2012
+Özel Günhan Koleji Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+Özel Maltepe Anabilim Eğitim Kurumları Ortaokulu,1020001,700000.0,757941.0,57941.0,8.2773
+Özel Göktürk Ortaokulu,1020001,674066.0,757941.0,83875.0,12.4431
+İTÜ GVO Beylerbeyi Ortaokulu,1020001,986700.0,986700.0,0.0,0.0
+Birikim Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Özel Çamlıca Palet Okulları Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Doğa Koleji Üsküdar Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+Bilfen Çamlıca Ortaokulu,1020001,1116500.0,1116500.0,0.0,0.0
+Özel Oğuz Fen Bilimleri Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Özel Altunizade ALKO Okulları Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Acıbadem Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Acıbadem Acıbadem Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Bilfen Koşuyolu Ortaokulu,1020001,1001924.0,1001924.0,0.0,0.0
+Doğa Koleji Acıbadem Ortaokulu,1020001,431247.0,550000.0,118753.0,27.5371
+Doğa Koleji Çamlıca Ortaokulu,1020001,431247.0,550000.0,118753.0,27.5371
+Özel Asfa Eğitim Kurumları Halil Necati Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Özel Aydil Koleji Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Tuzla Açı Koleji Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Doğa Koleji Tuzla Ortaokulu,1020001,418223.0,600000.0,181777.0,43.4641
+Özel Eğitmen Koleji Tuzla Merkez Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Eğitmen Koleji Merkez Kampüs Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Özel Can Ada Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Özel Tuzla Kale Okulları Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Özel Tuzla Form Okulları Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Tuzla Uğur Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Koç Okulu Tuzla Ortaokulu,1020001,1787500.0,1001881.0,-785619.0,-43.9507
+Özel Fen Koleji Ortaokulu,1020001,1394669.0,1001881.0,-392788.0,-28.1635
+Özel Tepeören Terakki Vakfı Ortaokulu,1020001,1001838.0,1001924.0,86.0,0.0086
+Bilfen Kurtköy Ortaokulu,1020001,1001924.0,1001924.0,0.0,0.0
+Doğa Koleji Cevizlibağ Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+SEV Okulları Çekmeköy Ortaokulu,1020001,1647730.0,1734453.0,86723.0,5.2632
+Bahçeşehir Koleji Çekmeköy Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Erdem Koleji Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Özel Çekmeköy Derya Öncü Koleji Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Çözüm Akademi Çekmeköy Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Özel Çekmeköy Yediiklim Okulları Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Özel Sezin Okulu Ortaokulu,1020001,1346600.0,1346600.0,0.0,0.0
+Özel Çekmeköy Modafen Koleji Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Özel Okutgen Koleji Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Özel Boğaziçi İlgi Okulları Çekmeköy Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+Çekmeköy Okyanus Koleji Ortaokulu,1020001,948865.0,1067976.5,119111.5,12.5531
+ERA Koleji Çekmeköy Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Eyüp Özel Cezeri Bilim ve Teknoloji Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+ERA Koleji Halkalı Atakent Ortaokulu,1020001,514125.0,729125.0,215000.0,41.8186
+Özel Gökbora Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Bilnet Sahil Ortaokulu,1020001,272448.0,272448.0,0.0,0.0
+Halkalı İsabet Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Halkalı Okyanus Koleji Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Halkalı Uğur Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Bahçeşehir Koleji Halkalı Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Halkalı Atakent MBA Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+ERA Koleji Florya Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Bilfen Halkalı Ortaokulu,1020001,1116500.0,1116500.0,0.0,0.0
+Doğa Koleji Halkalı Ortaokulu,1020001,418223.0,600000.0,181777.0,43.4641
+Doğa Koleji Florya Ortaokulu,1020001,433223.0,630000.0,196777.0,45.4216
+Oğuzkaan Koleji Atakent Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Özel Çağdaş Bilimler Koleji Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Halkalı Final Akademi Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+İSTEK Atanur Oğuz Ortaokulu,1020001,1424500.0,1424500.0,0.0,0.0
+Terakki Vakfı Okulları Ortaokulu,1020001,1001838.0,1001838.0,0.0,0.0
+Özel Yıldız Koleji Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Özel Etiler Elev Eğitim Vakfı TED AD Okulları Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Özel Tarkmancas Ermeni Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+MEF Okulları Ulus Kampüsü Ortaokulu,1020001,946211.0,946211.0,0.0,0.0
+Armada Okulları Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Bahçeşehir Koleji Etiler Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Özel Ulu Nadir Koleji Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Özel Erkan Ulu Ortaokulu,1020001,1185356.0,1185355.5,-0.5,-0.0
+Doğa Koleji Gaziosmanpaşa Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+Özel Bahçelievler Cevher Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+BİL Bahçelievler Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Özel AREL Koleji Ortaokulu,1020001,451162.0,451162.0,0.0,0.0
+Özel Başarılı Okulları Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Özel Bahçelievler ERA Koleji Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Özel Murat Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Özel Bahçelievler Elit Gençler Koleji Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Diriliş Koleji Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Bahçelievler Okyanus Koleji Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Doğa Koleji Bahçelievler Ortaokulu,1020001,418223.0,600000.0,181777.0,43.4641
+Şafak Bahçelievler Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Özel Mahmut Ön Koleji Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Gökkuşağı Koleji Bahçelievler Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+İhlas Bahçelievler Ortaokulu,1020001,350581.0,525581.0,175000.0,49.9171
+Doğa Koleji Beyoğlu Ortaokulu,1020001,368223.0,500000.0,131777.0,35.7873
+Doğa Koleji Başakşehir Ortaokulu,1020001,683250.0,600000.0,-83250.0,-12.1844
+ERA Koleji Bahçeşehir Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Asil Başakşehir Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Özveri Koleji Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Başakşehir Final Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+ERA Koleji Başakşehir Ortaokulu,1020001,345000.0,600000.0,255000.0,73.913
+Doğa Koleji Bahçeşehir Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Bahçeşehir Final Akademi Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Özel Bahçeşehir Neslin Değişen Sesi Okulları Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Çınar Koleji Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Bilfen Bahçeşehir Ortaokulu,1020001,1116500.0,1116500.0,0.0,0.0
+BIS Bahçeşehir Ortaokulu,1020001,1338843.0,1338843.0,0.0,0.0
+Başakşehir Okyanus Koleji Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Özel Fikir Dolu Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+İSTEK Barış Ortaokulu,1020001,1453100.0,1453100.0,0.0,0.0
+Özel Kadıköy Dil Koleji (DİLKO) Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Özel Erenköy Koleji Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Koşuyolu Koleji Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Özel Kadıköy Irmak Okulları Ortaokulu,1020001,1890240.0,1890240.0,0.0,0.0
+Özel Küresel Eğitim Yaklaşımı (KEY) Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+İSTEK Acıbadem Ortaokulu,1020001,1424500.0,1424500.0,0.0,0.0
+Efdal Göztepe Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Özel Bilim Adası Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+FMV Erenköy Işık Ortaokulu,1020001,1175900.0,1175900.0,0.0,0.0
+Artı Sonsuz Kozyatağı Ortaokulu,1020001,1533070.0,1533070.0,0.0,0.0
+Büyükçekmece Final Akademi Ortaokulu,1020001,1137400.0,1137400.0,0.0,0.0
+Koçak Koleji Ortaokulu,1020001,1137400.0,1137400.0,0.0,0.0
+Alman Liseler Kültür Ve Eğitim Vakfı Özel Ortaokulu,1020001,1137400.0,1137400.0,0.0,0.0
+Özel Eriş Okulları Ortaokulu,1020001,1137400.0,1137400.0,0.0,0.0
+Özel Çamlıca Kalem Vakfı Okulları Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Özel Çamlıca Çağlar Koleji Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Özel Deha Bilim Sanat Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Cemre Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Bilnet Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Çamlıca MBA Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+BIS Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Bahçeşehir Koleji Çamlıca Ortaokulu,1020001,683250.0,774250.0,91000.0,13.3187
+Yönder Atakent Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Ihsan Okulları Atakent Kampüsü (Ihsan Schools) Ortaokulu,1020001,683250.0,858250.0,175000.0,25.6129
+Özel Başakşehir Hüda Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Sinerji Kız Koleji Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Özel İhsan Kayaşehir Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285
+Vega Bahçeşehir Ortaokulu,1020001,794422.0,969421.5,174999.5,22.0285

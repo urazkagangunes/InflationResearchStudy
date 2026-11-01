@@ -34,9 +34,16 @@ fi
 export PYTHONUNBUFFERED=1
 export PYTHONIOENCODING=utf-8
 
-# Run parallel scrapers and standardization
+# Run parallel scrapers, standardization and inflation calculation
 echo "[runner] Starting Category 10 execution..."
 python3 -u "$BASE/runs/run_group10.py" "$@" || true
+
+# Run Category 10 inflation calculation explicitly if not already run
+INFLATION_SCRIPT="$BASE/Inflations/Codes/10_Education/group10_inflation.py"
+if [ -f "$INFLATION_SCRIPT" ]; then
+    echo "[inflation] Running Category 10 Inflation Calculation..."
+    python3 -u "$INFLATION_SCRIPT" --date "$DATE" || true
+fi
 
 # Data saved locally in InflationItems/Datas/10_Education/ (Manual push by user)
 echo ""
