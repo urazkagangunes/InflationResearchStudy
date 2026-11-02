@@ -48,38 +48,52 @@ def get_save_path():
     return os.path.join(datas_dir, f"eveshop_{today}.csv")
 
 
-async def fetch_page(session, page, max_retries=3):
+async def fetch_page(session, page, max_retries=7):
     params = {"limit": PAGE_LIMIT, "page": page}
     for attempt in range(1, max_retries + 1):
         try:
             if AsyncSession is not None and isinstance(session, AsyncSession):
-                resp = await session.get(PRODUCTS_ENDPOINT, params=params, timeout=30)
-                if resp.status_code != 200:
-                    print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
-                    if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                        await asyncio.sleep(2 * attempt)
-                        continue
-                    return None
-                data = resp.json()
-                return data.get("products", [])
+                resp = await session.get(PRODUCTS_ENDPOINT, params=params, timeout=35)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    return data.get("products", [])
+                
+                print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
+                if resp.status_code == 429:
+                    retry_after = resp.headers.get("Retry-After")
+                    wait_sec = float(retry_after) if retry_after else min(60, (2 ** attempt) + random.uniform(3, 7))
+                    print(f"  Rate limited (HTTP 429). Backing off for {wait_sec:.1f}s...")
+                    await asyncio.sleep(wait_sec)
+                    continue
+                elif resp.status_code in (500, 502, 503, 504) and attempt < max_retries:
+                    await asyncio.sleep(min(30, 2 ** attempt))
+                    continue
+                return None
             else:
                 async with session.get(
                     PRODUCTS_ENDPOINT,
                     params=params,
-                    timeout=aiohttp.ClientTimeout(total=30)
+                    timeout=aiohttp.ClientTimeout(total=35)
                 ) as resp:
-                    if resp.status != 200:
-                        print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status}")
-                        if resp.status in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                            await asyncio.sleep(2 * attempt)
-                            continue
-                        return None
-                    data = await resp.json(content_type=None)
-                    return data.get("products", [])
+                    if resp.status == 200:
+                        data = await resp.json(content_type=None)
+                        return data.get("products", [])
+                    
+                    print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status}")
+                    if resp.status == 429:
+                        retry_after = resp.headers.get("Retry-After")
+                        wait_sec = float(retry_after) if retry_after else min(60, (2 ** attempt) + random.uniform(3, 7))
+                        print(f"  Rate limited (HTTP 429). Backing off for {wait_sec:.1f}s...")
+                        await asyncio.sleep(wait_sec)
+                        continue
+                    elif resp.status in (500, 502, 503, 504) and attempt < max_retries:
+                        await asyncio.sleep(min(30, 2 ** attempt))
+                        continue
+                    return None
         except Exception as e:
             print(f"  Page {page} (attempt {attempt}/{max_retries}) error: {type(e).__name__}: {e}")
             if attempt < max_retries:
-                await asyncio.sleep(2 * attempt)
+                await asyncio.sleep(min(30, (2 ** attempt) + random.uniform(1, 3)))
             else:
                 return None
     return None
@@ -109,6 +123,9 @@ async def run():
             products = await fetch_page(session, page)
 
             if products is None:
+                if len(all_items) < 6000:
+                    print(f"❌ ERROR: Scraper aborted prematurely on page {page} with only {len(all_items)} products (expected ~8000+). Not saving truncated file.")
+                    sys.exit(1)
                 print(f"  Could not load page {page}, stopping.")
                 break
 
