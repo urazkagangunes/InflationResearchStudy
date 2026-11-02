@@ -9593,3 +9593,327 @@
 2026-10-31,13_Personal_Care,Services,NotaryRealEstate,SUCCESS,8,0.6,notary_realestate_2026-10-31.csv,2026-10-31 23:39:57
 2026-10-31,13_Personal_Care,Services,NotaryVehicle,SUCCESS,9,0.7,notary_vehicle_2026-10-31.csv,2026-10-31 23:39:57
 2026-10-31,13_Personal_Care,Services,Tuvturk,SUCCESS,7,0.6,tuvturk_2026-10-31.csv,2026-10-31 23:39:57
+2026-11-01,01_Food,,A101,SUCCESS,8569,484.8,a101_kapida_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Arden,SUCCESS,6773,379.5,arden_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Basdas,SUCCESS,2727,130.6,basdas_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Baskent,SUCCESS,97,5.6,baskent_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,BizimMarket,SUCCESS,1656,90.1,bizimtoptan_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Cagri,SUCCESS,7086,387.4,cagri_products_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,CarrefourSA,SUCCESS,4811,243.5,carrefourSA_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Gurmar,SUCCESS,3473,171.3,gurmar_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Hakmar,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,01_Food,,Hapeloglu,SUCCESS,5015,278.8,hapeloglu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,HappyCenter,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,01_Food,,Ideal,SUCCESS,2715,134.6,ideal_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Kale,SUCCESS,2851,139.7,kalemarketleri_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Kim,SUCCESS,2106,100.6,kim_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Macrocenter,SUCCESS,7355,443.0,macrocenter_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Marketzade,SUCCESS,2807,159.1,marketzade_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Migros,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,01_Food,,Mopas,SUCCESS,5632,331.6,mopas_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Sariyer,SUCCESS,6208,348.4,sariyermarket_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,Tarım Kredi Kooperatif,SUCCESS,2731,126.0,tkkoop_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,sehzade,SUCCESS,9297,491.0,sehzade_products_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,01_Food,,sok_market,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,AlkolFiyatlari,SUCCESS,333,19.8,alkolfiyatlari_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,AntalyaHurses,SUCCESS,55,2.2,antalyahurses_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,AydinHavadisleri,SUCCESS,322,12.6,aydinhavadisleri_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,BirGun,SUCCESS,624,29.1,birgun_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,Butikicki,SUCCESS,95,4.2,butikicki_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,EnUcuzFiyatlari,SUCCESS,20,0.8,enucuzfiyatlari_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,HaberGazetesi,SUCCESS,87,3.4,habergazetesi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,IyiSarap,SUCCESS,498,34.4,iyisarap_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,KarekodMetro,SUCCESS,80,2.8,karekodmetro_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,KarekodMigros,SUCCESS,689,27.8,karekodmigros_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,KarekodSigara,SUCCESS,142,4.7,karekodsigara_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,MilliGazete,SUCCESS,104,3.5,milligazete_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,PiyasaDetay,SUCCESS,118,4.9,piyasadetay_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,RizeTakip,SUCCESS,57,2.3,rizetakip_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,TekelList,SUCCESS,864,37.0,tekellist_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,02_Alcohol_Tobacco,,WOWTURKEY,SUCCESS,52,2.2,wowturkey_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Altınyıldız,SUCCESS,3682,344.5,altinyildiz_tum_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Avva,SUCCESS,1498,116.1,avva_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,Bershka,ProductData,SUCCESS,5114,240.8,bershka_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Civil,SUCCESS,9736,817.5,civilim_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Colins,SUCCESS,6009,403.7,colins_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Defacto,SUCCESS,7599,425.7,defacto_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,DryCenter,SUCCESS,22,1.4,drycenter_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,DryCleanExpress,SUCCESS,15,1.1,drycleanexpress_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,H&M,SUCCESS,18975,872.5,hm_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Koton,SUCCESS,21514,1552.2,koton_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,LCWaikiki,SUCCESS,20000,1542.9,LCWaikiki_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Loft,SUCCESS,4717,332.7,loft_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Lufian,SUCCESS,2471,145.3,lufian_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Mudo,SUCCESS,2347,144.8,mudo_clothing_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,PullandBear,SUCCESS,2011,93.2,pullandbear_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Stradivarius,SUCCESS,3666,214.8,stradivarius_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Temiz,SUCCESS,22,1.3,temiz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,TerzilerOdasi,SUCCESS,15,1.2,terziler_odasi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Vakko,SUCCESS,6617,288.9,vakko_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,Zara,SUCCESS,6364,303.1,zara_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,adL,SUCCESS,2454,125.4,adL_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,addax,SUCCESS,1652,93.8,addax_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,03_Clothing,,beymenclub,SUCCESS,1709,92.6,2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,ASKI,SUCCESS,7,1.6,aski_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Armut,SUCCESS,69,17.0,armut_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Aygaz,SUCCESS,82,12.8,aygaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Baskentgaz,SUCCESS,2,0.8,baskentgaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,EPDK,SUCCESS,16,4.2,epdk_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Emlakjet,SUCCESS,48452,10607.5,emlakjet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Hepsiemlak,SUCCESS,16903,3522.6,2026-11-01_neslihan.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,IGDAS,SUCCESS,2,0.7,igdas_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,ISKI,SUCCESS,3,0.9,iski_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,IZSU,SUCCESS,4,0.9,izsu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Ipragaz,SUCCESS,84,15.8,ipragaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Izmirgaz,SUCCESS,11,3.1,izmirgaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Komurdeposu,SUCCESS,4,1.1,komurdeposu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Milangaz,SUCCESS,164,26.8,milangaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Mogaz,SUCCESS,81,12.4,mogaz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Odunal,SUCCESS,14,4.4,odunal_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Odunmarket,SUCCESS,5,1.3,odunmarket_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,TKI,SUCCESS,14,4.9,tki_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Tetik,SUCCESS,1,0.5,tetik_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Ulusoy,SUCCESS,2,0.6,ulusoy_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,04_Housing,,Yakgelsin,SUCCESS,11,2.7,yakgelsin_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,AfeksYapiMarket,SUCCESS,12531,928.5,afeks_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Bauhaus,SUCCESS,30795,1721.3,bauhaus_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Ereyon,SUCCESS,1660,180.1,2026-11-01_Ereyonprices.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,FiltasYapi,SUCCESS,299,16.8,FiltaşYapı_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,HanCivata,SUCCESS,1357,76.8,han_civata_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Hausmart,SUCCESS,252,15.2,hausmart_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Koctas,SUCCESS,6206,437.9,koctas_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,LoyaMakina,SUCCESS,1614,98.6,loya_urunler_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Nalburadam,SUCCESS,2322,125.5,nalburadam_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Nalburcuk,SUCCESS,19070,1279.9,nalburcuk_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Nalburtek,SUCCESS,5140,271.3,Nalburtek_Products_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,SanatYapiOnline,SUCCESS,1362,90.6,sanatyapionline_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,TasciYapiMarket,SUCCESS,1502,76.3,tasciyapi_products_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,Yapıyoz,SUCCESS,656,42.2,yapiyoz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,ConstructionSuppliesMarkets,yapimaks,SUCCESS,8279,436.7,2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Armut,SUCCESS,15,1.1,armut_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Bellona,SUCCESS,1433,64.5,Bellona_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Chakra,SUCCESS,1082,60.3,chakra_all_categories_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,EnglishHome,SUCCESS,4219,290.8,englishhome_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Ikea,SUCCESS,20006,1118.9,ikea_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Istikbal,SUCCESS,1276,60.8,istikbal_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Karaca,SUCCESS,20647,1515.9,karaca_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,LCW Home,SUCCESS,2112,135.2,lcw_home - 2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,MadameCoco,SUCCESS,3789,253.9,madamecoco_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,MediaMarkt,SUCCESS,518,44.8,mediamarkt_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,OnlineKombi,SUCCESS,85,7.5,onlinekombi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Tchibo,SUCCESS,501,21.3,tchibo_ev_yasam_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Vestel,SUCCESS,254,18.3,vestel_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,Vivense,SUCCESS,24272,1582.0,vivense_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,05_Furnishings,HomeGoods,jysk,SUCCESS,3560,243.7,jysk_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,AduHastanesi,SUCCESS,69,3.0,adu_hospital_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,AntalyaDisKlinik,SUCCESS,27,1.3,antalyadisklinik_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Armut,SUCCESS,16,1.3,armut_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Baymedikal,SUCCESS,560,70.3,baymedikal_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Diagnostic&Surgical Services,SUCCESS,8046,795.0,kshft_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Fizyoterapistimiz,SUCCESS,11,0.7,fizyoterapistimiz_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,GozumOptik,SUCCESS,32,1.6,gozumoptik_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,IstanbulLaboratuvarlari,SUCCESS,35,1.6,istanbullaboratuvarlari_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,KSHFT,SUCCESS,8046,505.7,kshft_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,KasTipMerkezi,SUCCESS,16,0.7,kastipmerkezi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Kav_Ttb,SUCCESS,7762,478.8,kav_ttb_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,LensMarket,SUCCESS,135,7.1,lensmarket_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,LensOptik,SUCCESS,176,8.0,lensoptik_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,LensOptikal,SUCCESS,102,4.7,lensoptikal_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Lensci,SUCCESS,60,2.9,lensci_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Medikalcim,SUCCESS,645,41.6,medikalcim_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Poylin,SUCCESS,151,9.9,poylin_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,Selcukecza,SUCCESS,5705,240.4,selcuk_ecza_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,SgkKatilimPayi,SUCCESS,11,1.0,sgk_katilim_payi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,06_Health,,ido_org,SUCCESS,294,14.8,ido_org_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,EGO,SUCCESS,616,72.9,ego_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,EPDKLPG,SUCCESS,1877,237.7,epdklpg_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,ESHOT,SUCCESS,120,19.9,eshot_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,IETT,SUCCESS,72,6.2,iett_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,KGM,SUCCESS,11886,2051.2,kgm_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,TUHIM,SUCCESS,59,8.6,tuhim_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,Trugo,SUCCESS,3,0.3,trugo_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,FuelAndTariffs,ZES,SUCCESS,3,0.3,zes_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation,Boat,SUCCESS,131,9.5,sehirhatlari_fares_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation,Ferry,SUCCESS,18,1.0,ido_fares_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation/Ferry,Datas,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation,Minibus,SUCCESS,5665,557.6,minibus_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation/Minibus,Datas,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation,Taxi,SUCCESS,19,3.8,taxi_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation/Taxi,Datas,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,PublicTransportation/Train,Datas,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Decathlon,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Euromaster,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Honda,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Hyundai,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Lastikcim,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Mondial,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Renault,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Salcano,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,Toyota,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,07_Transport,motor_bicyle_car,akakce_scraper,SUCCESS,64,4.3,akakce_guncel_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,AmazonPrime,SUCCESS,1,0.3,prime_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Apple,SUCCESS,545,87.4,apple_repair_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,AppleTVPlus,SUCCESS,1,0.2,appletv_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Beymen,SUCCESS,11177,979.0,beymen_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,DR,SUCCESS,1538,774.6,dr_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,DisneyPlus,SUCCESS,4,0.6,disney_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,GAIN,SUCCESS,2,0.3,gain_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,GIBIRNet,SUCCESS,15,3.0,gibirnet_internet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,GSMIletisim,SUCCESS,4479,907.9,gsmiletisim_repair_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,HBOMax,SUCCESS,2,0.3,hbomax_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Huawei,SUCCESS,602,98.1,huawei_repair_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Kablonet,SUCCESS,27,4.7,kablonet_internet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,MUBI,SUCCESS,3,0.4,mubi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Milleni,SUCCESS,7,1.6,milleni_internet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,NetGSM,SUCCESS,8,1.4,netgsm_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Netflix,SUCCESS,3,0.4,netflix_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,PozitifTeknoloji,SUCCESS,1330,364.4,pozitifTeknoloji_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Samsung,SUCCESS,351,29.2,samsung_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Spotify,SUCCESS,4,0.6,spotify_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Superonline,SUCCESS,144,33.6,superonline_internet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,TVPlus,SUCCESS,4,0.7,tvplus_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Tabii,SUCCESS,1,0.2,tabii_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Tivibu,SUCCESS,4,0.6,tivibu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,TurkNet,SUCCESS,14,2.2,turknet_internet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,TurkTelekom,SUCCESS,429,142.7,turktelekom_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Turkcell,SUCCESS,225,49.3,turkcell_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Vodafone,SUCCESS,108,21.8,vodafone_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,08_Communication,,Xiaomi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,08_Communication,,YouTubePremium,SUCCESS,5,0.7,youtube_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,AnkaraVHO,SUCCESS,155,15.9,ankara_vho_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,ArnavutkoyBelediyesi,SUCCESS,27,4.0,arnavutkoy_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Avansas,SUCCESS,506,33.9,avansas_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Biletinial,SUCCESS,1011,115.7,biletinial_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,DR,SUCCESS,78669,4138.8,dr_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Decathlon,SUCCESS,2913,205.3,decathlon_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Diyanet,SUCCESS,104,11.6,diyanet_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,DugunBuketi,SUCCESS,1707,153.7,dugunbuketi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,DugunCom,SUCCESS,195,13.8,dugun_com_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Grupanya,SUCCESS,71,7.5,grupanya_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,HisarTurizm,SUCCESS,1256,127.4,hisar_turizm_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,IVHO,SUCCESS,695,69.4,ivho_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,IstanbulAkvaryum,SUCCESS,26,2.4,istanbulakvaryum_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Jolly,SUCCESS,842,84.5,jolly_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,KidZania,SUCCESS,6,0.5,kidzania_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Kitapyurdu,SUCCESS,1173,67.5,kitapyurdu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,Kitapyurdu,Kitapyurdu,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Korayspor,SUCCESS,8,0.5,korayspor_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,MACFit,SUCCESS,1973,182.9,macfit_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Milli_Piyango,SUCCESS,59,3.1,milli_piyango_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Nezih,SUCCESS,11828,603.2,nezih_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Petchef,SUCCESS,344,28.0,petchef_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Petlebi,SUCCESS,6750,563.6,petlebi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Petzzshop,SUCCESS,3456,289.9,petzzshop_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,SPX,SUCCESS,1047,69.5,spx_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,SporIstanbul,SUCCESS,82,9.5,sporistanbul_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,TemizMama,SUCCESS,234,19.1,temizmama_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,ToyzzShop,SUCCESS,10065,770.9,toyzzshop_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,VetArt,SUCCESS,21,2.8,vetart_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,09_Recreation,,Zuhal_Muzik,SUCCESS,4686,257.9,zuhal_muzik_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Kolejo,SUCCESS,610,38.9,kolejo_ortaokul_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,MajorChains_Primary,SUCCESS,40,2.6,major_chains_primary_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,OkulComTr_Lise,SUCCESS,182,12.0,okul_lise_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,OkulComTr_Ortaokul,SUCCESS,112,6.7,okul_ortaokul_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,OkulComTr_Preschool,SUCCESS,73,4.3,okul_preschool_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Open_Education,SUCCESS,116,10.8,open_education_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Preschool_Education,SUCCESS,2,0.2,preschool_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Prestigious_HighSchools,SUCCESS,25,1.7,prestigious_highschools_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Primary_Education,SUCCESS,44,3.1,primary_school_prices_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Private_Primary_School,SUCCESS,133,31.0,private_primary_school_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Private_University,SUCCESS,2306,191.0,private_university_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,10_Education,,Top_Foundation_Universities,SUCCESS,40,2.9,top_universities_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,Ankara Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,Başkent Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,Bilkent Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,Özyeğin Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,İstanbul Beykent Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Dormitories,İstanbul Teknik Üniversitesi,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Ankara,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Antalya,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Bursa,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Diyarbakir,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Erzurum,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Gaziantep,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Istanbul,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Izmir,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Konya,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Accommodations/Hotels/Enuygun,Trabzon,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Accommodation/Accommodation/Dormitories,Private dormitory,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Accommodation/Accommodation/Dormitories,Public dormitory,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Accommodation/Accommodation/Hotels,Hotel,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Alcoholic beverages,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Ayran,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Breakfast,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Cold beverages,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Desserts,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Hot beverages,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Hot meals,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Kebabs,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Pide,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Sandwiches,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Full service,Soups,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Limited service,Hamburger,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Limited service,Pizza,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/Food and beverage/Restaurants and cafés/Limited service,Çiğ köfte,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive,RestaurantMealPricesVenueHallRentalFees,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/TravelTourism,HajjUmrah,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/TravelTourism,HolidayPackages,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Archive/TravelTourism,Hotels,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Burger King,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Domino's,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Komagene,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Köfteci Yusuf,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Little Caesars,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,McDonald's,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Oses Çiğ Köfte,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Simit Sarayı,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Starbucks,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,11_Restaurants,Restaurants,Tavuk Dünyası,MISSING,0,0.0,,2026-11-01 23:52:37
+2026-11-01,12_Insurance,AnnualCreditCardFees,Akbank,SUCCESS,20,4.2,akbank_annual_credit_card_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,AnnualCreditCardFees,DenizBank,SUCCESS,324,36.2,denizbank_annual_credit_card_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,AnnualCreditCardFees,GarantiBBVA,SUCCESS,133,12.2,garanti_bbva_annual_credit_card_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,MoneyTransferFees,Akbank,SUCCESS,52,5.8,akbank_eft_havale_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,MoneyTransferFees,DenizBank,SUCCESS,39,5.4,denizbank_eft_havale_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,MoneyTransferFees,GarantiBBVA,SUCCESS,12,1.0,garanti_bbva_eft_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,MoneyTransferFees,IsBank,SUCCESS,18,2.1,isbank_eft_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,MoneyTransferFees,YapiKredi,SUCCESS,27,1.8,yapikredi_eft_havale_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,OtherBankingFees,Akbank,SUCCESS,29,11.8,akbank_other_banking_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,OtherBankingFees,DenizBank,SUCCESS,245,59.1,denizbank_other_banking_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,12_Insurance,OtherBankingFees,GarantiBBVA,SUCCESS,118,14.3,garanti_bbva_other_banking_fees_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Avon,SUCCESS,491,30.5,avon_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,BeymenBeauty,SUCCESS,19106,1450.4,beymen_beauty_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Dermoeczanem,SUCCESS,11056,778.0,dermoeczanem_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Dermomarket,SUCCESS,12387,853.7,dermomarket_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Eveshop,SUCCESS,5045,264.7,eveshop_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Flormar,SUCCESS,354,27.1,flormar_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,GoldenRose,SUCCESS,1925,132.5,goldenrose_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Gratis,SUCCESS,12476,883.3,gratis_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Kozmela,SUCCESS,8018,690.9,kozmela_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,LOccitane,SUCCESS,417,22.0,LOccitane_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,M&S,SUCCESS,96,5.3,ms_cosmetics_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Pazarium,SUCCESS,389,24.3,pazarium_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Rossmann,SUCCESS,9018,601.3,rossmann_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Cosmetics,Watsons,SUCCESS,9553,630.4,watsons_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Daycare,ChildcareServices,SUCCESS,8,0.6,childcare_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Daycare,Daycare,SUCCESS,12,1.0,daycare_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Daycare,KreslerCom,SUCCESS,10,0.8,kresler_com_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Hairdresser,BerberlerOdasi,SUCCESS,18,1.3,berberler_odasi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Hairdresser,KolayRandevu,SUCCESS,67,4.0,kolayrandevu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Hairdresser,KuaforlerOdasi,SUCCESS,21,1.5,kuaforler_odasi_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Jewelry,Altinbas,SUCCESS,32,2.3,altinbas_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Jewelry,Gold,SUCCESS,24,0.9,gold_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Jewelry,SaatVeSaat,SUCCESS,300,14.3,saatvesaat_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,PersonalEffects,AtasunOptik,SUCCESS,167,7.2,atasun_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,PersonalEffects,Bagmori,SUCCESS,2898,175.5,bagmori_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,PersonalEffects,CivilBaby,SUCCESS,211,14.8,civil_baby_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,PersonalEffects,Derimod,SUCCESS,541,34.9,derimod_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,AutoExpertise,SUCCESS,11,0.8,pilotgarage_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,DiyanetHac,SUCCESS,4,0.4,diyanet_hac_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,Dynobil,SUCCESS,10,0.6,dynobil_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,IstanbulBarosu,SUCCESS,15,1.2,istanbul_barosu_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,Legal,SUCCESS,15,1.2,legal_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,Mediation,SUCCESS,8,0.7,mediation_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,Notary,SUCCESS,12,0.8,notary_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,NotaryRealEstate,SUCCESS,8,0.6,notary_realestate_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,NotaryVehicle,SUCCESS,9,0.7,notary_vehicle_2026-11-01.csv,2026-11-01 23:52:37
+2026-11-01,13_Personal_Care,Services,Tuvturk,SUCCESS,7,0.6,tuvturk_2026-11-01.csv,2026-11-01 23:52:37
