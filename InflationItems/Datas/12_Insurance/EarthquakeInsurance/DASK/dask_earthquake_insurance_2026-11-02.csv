@@ -1,0 +1,15 @@
+﻿product_name,price,category_number,sub_category_number,provider,risk_group,building_type,area_m2,unit_cost_tl,tariff_rate_permille,source_url,source_update_date,collection_date
+DASK Risk Grubu 1 Betonarme 100 m2 Yillik Prim,3465.22,12,1213002,DASK,1,Betonarme,100,12288.00,2.82,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 1 Diger Yapi 100 m2 Yillik Prim,4063.23,12,1213002,DASK,1,Diger Yapi,100,8192.00,4.96,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 2 Betonarme 100 m2 Yillik Prim,3084.29,12,1213002,DASK,2,Betonarme,100,12288.00,2.51,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 2 Diger Yapi 100 m2 Yillik Prim,3481.60,12,1213002,DASK,2,Diger Yapi,100,8192.00,4.25,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 3 Betonarme 100 m2 Yillik Prim,2617.34,12,1213002,DASK,3,Betonarme,100,12288.00,2.13,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 3 Diger Yapi 100 m2 Yillik Prim,3055.62,12,1213002,DASK,3,Diger Yapi,100,8192.00,3.73,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 4 Betonarme 100 m2 Yillik Prim,2457.60,12,1213002,DASK,4,Betonarme,100,12288.00,2.00,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 4 Diger Yapi 100 m2 Yillik Prim,2859.01,12,1213002,DASK,4,Diger Yapi,100,8192.00,3.49,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 5 Betonarme 100 m2 Yillik Prim,1843.20,12,1213002,DASK,5,Betonarme,100,12288.00,1.50,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 5 Diger Yapi 100 m2 Yillik Prim,2285.57,12,1213002,DASK,5,Diger Yapi,100,8192.00,2.79,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 6 Betonarme 100 m2 Yillik Prim,1314.82,12,1213002,DASK,6,Betonarme,100,12288.00,1.07,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 6 Diger Yapi 100 m2 Yillik Prim,1523.71,12,1213002,DASK,6,Diger Yapi,100,8192.00,1.86,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 7 Betonarme 100 m2 Yillik Prim,897.02,12,1213002,DASK,7,Betonarme,100,12288.00,0.73,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
+DASK Risk Grubu 7 Diger Yapi 100 m2 Yillik Prim,892.93,12,1213002,DASK,7,Diger Yapi,100,8192.00,1.09,https://www.dask.gov.tr/tr/tarife-ve-primler,01.11.2026,2026-11-02
