@@ -179,9 +179,9 @@ def scrape_all_products(delay_s: float = 0.35) -> None:
 
     if not all_products:
         sys.exit("Hiç ürün bulunamadı.")
-    # CSV yaz: Datas/01_Food/sehzade/sehzade_products_YYYY-MM-DD.csv (coicop_food formatı)
+    # CSV yaz: Datas/01_Food/sehzade/sehzade_YYYY-MM-DD.csv (coicop_food formatı)
     rows = ((prod.name, prod.price, category_of.get(key, "")) for key, prod in all_products.items())
-    output_csv, count = coicop_food.write_csv("sehzade", rows, prefix="sehzade_products")
+    output_csv, count = coicop_food.write_csv("sehzade", rows, prefix="sehzade")
 
     print(f"\nBitti. CSV: {output_csv} | Ürün sayısı: {count}")
 

@@ -124,11 +124,11 @@ def main():
 
     driver.quit()
 
-    # ── CSV'ye kaydet: Datas/01_Food/Gurmar/gurmar_prices_YYYY-MM-DD.csv (coicop_food formatı) ──
+    # ── CSV'ye kaydet: Datas/01_Food/Gurmar/gurmar_YYYY-MM-DD.csv (coicop_food formatı) ──
     if not tum_urunler:
         sys.exit("Hiç ürün çekilemedi.")
     satirlar = ((u["product_name"], u["product_price"], u["kategori"]) for u in tum_urunler)
-    csv_dosyasi, sayi = coicop_food.write_csv("Gurmar", satirlar, prefix="gurmar_prices")
+    csv_dosyasi, sayi = coicop_food.write_csv("Gurmar", satirlar, prefix="gurmar")
 
     print(f"\n🎉 İşlem tamam! Toplam {sayi} ürün '{csv_dosyasi}' dosyasına kaydedildi.")
 

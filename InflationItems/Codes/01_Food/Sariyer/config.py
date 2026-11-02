@@ -37,6 +37,6 @@ CHECKPOINT_DIR = str(_SCRIPTS_DIR / "checkpoints")
 
 _TODAY = _dt.date.today().strftime("%Y-%m-%d")
 
-CSV_OUTPUT_FILE  = str(_Path(OUTPUT_DIR)     / f"sariyermarket_{_TODAY}.csv")
-JSON_OUTPUT_FILE = str(_Path(OUTPUT_DIR)     / f"sariyermarket_{_TODAY}.json")
-CHECKPOINT_FILE  = str(_Path(CHECKPOINT_DIR) / f"sariyermarket_checkpoint_{_TODAY}.json")
+CSV_OUTPUT_FILE  = str(_Path(OUTPUT_DIR)     / f"sariyer_{_TODAY}.csv")
+JSON_OUTPUT_FILE = str(_Path(OUTPUT_DIR)     / f"sariyer_{_TODAY}.json")
+CHECKPOINT_FILE  = str(_Path(CHECKPOINT_DIR) / f"sariyer_checkpoint_{_TODAY}.json")

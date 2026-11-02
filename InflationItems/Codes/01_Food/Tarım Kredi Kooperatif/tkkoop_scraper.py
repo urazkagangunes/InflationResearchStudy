@@ -61,8 +61,8 @@ async def main():
 
     if not all_products:
         sys.exit("Hiç ürün çekilemedi.")
-    # Ortak 4 sütunlu format: Datas/01_Food/Tarım Kredi Kooperatif/tkkoop_YYYY-MM-DD.csv
-    filename, count = coicop_food.write_csv("Tarım Kredi Kooperatif", all_products, prefix="tkkoop")
+    # Ortak 4 sütunlu format: Datas/01_Food/Tarım Kredi Kooperatif/tarimkredi_YYYY-MM-DD.csv
+    filename, count = coicop_food.write_csv("Tarım Kredi Kooperatif", all_products, prefix="tarimkredi")
 
     print(f"{filename} oluşturuldu ({count} ürün, alfabetik sıralı).")
 

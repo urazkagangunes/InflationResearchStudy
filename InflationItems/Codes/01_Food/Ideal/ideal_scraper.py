@@ -145,9 +145,9 @@ if __name__ == "__main__":
     if all_products:
         print("CSV dosyası oluşturuluyor...")
         try:
-            # Ortak 4 sütunlu format: Datas/01_Food/Ideal/ideal_prices_YYYY-MM-DD.csv
+            # Ortak 4 sütunlu format: Datas/01_Food/Ideal/ideal_YYYY-MM-DD.csv
             rows = ((p["name"], p["price"], category_of[p["url"]]) for p in all_products)
-            csv_path, count = coicop_food.write_csv("Ideal", rows, prefix="ideal_prices")
+            csv_path, count = coicop_food.write_csv("Ideal", rows, prefix="ideal")
             print(f"Veriler başarıyla {csv_path} dosyasına kaydedildi ({count} ürün).")
         except Exception as e:
             print(f"CSV kaydedilirken hata oluştu: {e}")

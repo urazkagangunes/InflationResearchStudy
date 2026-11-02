@@ -175,9 +175,9 @@ def main():
         driver.quit()
 
     if rows:
-        # Ortak 4 sütunlu format: Datas/01_Food/Kale/kalemarketleri_prices_YYYY-MM-DD.csv
+        # Ortak 4 sütunlu format: Datas/01_Food/Kale/kale_YYYY-MM-DD.csv
         satirlar = ((r["product_name"], r["product_price"], r["kategori"]) for r in rows)
-        csv_path, sayi = coicop_food.write_csv("Kale", satirlar, prefix="kalemarketleri_prices", date=bugun)
+        csv_path, sayi = coicop_food.write_csv("Kale", satirlar, prefix="kale", date=bugun)
         print(f"\n🎉 İşlem tamam! {sayi} ürün '{csv_path}' dosyasına kaydedildi.")
     else:
         print("\n❌ Hiç ürün çekilemedi!")

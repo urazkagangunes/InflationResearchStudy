@@ -124,9 +124,9 @@ def scrape_entire_market():
         # Drops duplicates from promo pages
         df.drop_duplicates(subset=['name'], keep='first', inplace=True)
 
-        # Shared 4-column format: InflationItems/Datas/01_Food/Mopas/mopas_prices_YYYY-MM-DD.csv
+        # Shared 4-column format: InflationItems/Datas/01_Food/Mopas/mopas_YYYY-MM-DD.csv
         rows = zip(df['name'], df['price'], df['category'])
-        filename, count = coicop_food.write_csv("Mopas", rows, prefix="mopas_prices")
+        filename, count = coicop_food.write_csv("Mopas", rows, prefix="mopas")
 
         print(f"\nSUCCESS! Scraped and cleaned a total of {count} unique items.")
         print(f"Data saved to {filename}")

@@ -15,7 +15,7 @@ BASE_URL = "https://www.macrocenter.com.tr/rest/products/search"
 PAGE_SIZE = 100
 MAX_WORKERS = 5
 
-# Cikti: InflationItems/Datas/01_Food/Macrocenter/macrocenter_prices_YYYY-MM-DD.csv (coicop_food formati)
+# Cikti: InflationItems/Datas/01_Food/Macrocenter/macrocenter_YYYY-MM-DD.csv (coicop_food formati)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -125,7 +125,7 @@ def main():
 
     if all_products:
         rows = ((p["Name"], p["Price"], f"{p['Category']} > {p['Subcategory']}") for p in all_products)
-        path, count = coicop_food.write_csv("Macrocenter", rows, prefix="macrocenter_prices")
+        path, count = coicop_food.write_csv("Macrocenter", rows, prefix="macrocenter")
         print(f"\nTamamlandi! {count} urun -> {path}")
     else:
         print("Hic urun bulunamadi.")

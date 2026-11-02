@@ -34,7 +34,7 @@ HEADERS = {
 }
 
 REQUEST_DELAY = 0.7
-# Output: InflationItems/Datas/01_Food/BizimMarket/bizimtoptan_urunler_YYYY-MM-DD.csv (coicop_food format)
+# Output: InflationItems/Datas/01_Food/BizimMarket/bizimmarket_YYYY-MM-DD.csv (coicop_food format)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
 import coicop_food  # noqa: E402
 
@@ -157,7 +157,7 @@ def append_to_csv(products):
 
 def save_csv():
     rows = ((p["product_name"], p["price"], p["category"]) for p in all_products)
-    return coicop_food.write_csv("BizimMarket", rows, prefix="bizimtoptan_urunler")
+    return coicop_food.write_csv("BizimMarket", rows, prefix="bizimmarket")
 
 def main():
     print("Scraper started.")

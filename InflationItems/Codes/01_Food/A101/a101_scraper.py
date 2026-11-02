@@ -24,7 +24,7 @@ import coicop_food  # noqa: E402
 BASE_URL   = "https://www.a101.com.tr"
 RIO_BASE   = "https://rio.a101.com.tr/dbmk89vnr/CALL"
 STORE_ID   = "VS032"          # Varsayilan magaza (Istanbul)
-# Cikti: InflationItems/Datas/01_Food/A101/a101_kapida_YYYY-MM-DD.csv (4 sutun)
+# Cikti: InflationItems/Datas/01_Food/A101/a101_YYYY-MM-DD.csv (4 sutun)
 
 # Scrape edilecek ana kategoriler — bos birakirsan HEPSINI ceker
 # Ornek: ["C05", "C01"]  veya  []  (tum kategoriler)
@@ -234,7 +234,7 @@ def main():
         (r["ad"], r["fiyat"], f"{r.get('ana_kategori', '')} > {r.get('alt_kategori', '')}")
         for _, r in df.iterrows()
     )
-    path, count = coicop_food.write_csv("A101", rows, prefix="a101_kapida")
+    path, count = coicop_food.write_csv("A101", rows, prefix="a101")
 
     print(f"  Tamamlandi!")
     print(f"  Toplam urun          : {count}")

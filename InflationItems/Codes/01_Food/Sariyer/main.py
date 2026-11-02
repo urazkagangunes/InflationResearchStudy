@@ -112,7 +112,7 @@ def _dedup_csv() -> int:
     category = df["category"] if "category" in df.columns else [""] * len(df)
     # Son dosya ortak 4 sütunlu formatta (coicop_food); write_csv tekrar eden adları da atar.
     _, count = coicop_food.write_csv(
-        "Sariyer", zip(df["product_name"], df["price"], category), prefix="sariyermarket",
+        "Sariyer", zip(df["product_name"], df["price"], category), prefix="sariyer",
         path=config.CSV_OUTPUT_FILE)
     removed = before - count
     if removed:

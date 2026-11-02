@@ -152,9 +152,9 @@ def save_data(products):
     
     df = pd.DataFrame(products)
 
-    # 1. Daily snapshot: InflationItems/Datas/01_Food/Cagri/cagri_products_YYYY-MM-DD.csv (coicop_food format)
+    # 1. Daily snapshot: InflationItems/Datas/01_Food/Cagri/cagri_YYYY-MM-DD.csv (coicop_food format)
     rows = zip(df['product_name'], df['price_tl'], df['category'])
-    daily_file, count = coicop_food.write_csv("Cagri", rows, prefix="cagri_products")
+    daily_file, count = coicop_food.write_csv("Cagri", rows, prefix="cagri")
     print(f"\nSaved: {daily_file} ({count} products)")
     
     # 2. History file (all products)

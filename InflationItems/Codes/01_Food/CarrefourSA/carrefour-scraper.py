@@ -51,7 +51,7 @@ def scroll_to_bottom(driver):
 options = uc.ChromeOptions()
 driver = uc.Chrome(options=options)
 
-# Output: InflationItems/Datas/01_Food/CarrefourSA/carrefourSA_YYYY-MM-DD.csv (coicop_food format)
+# Output: InflationItems/Datas/01_Food/CarrefourSA/carrefoursa_YYYY-MM-DD.csv (coicop_food format)
 products = []
 
 for cat in categories:
@@ -98,5 +98,5 @@ driver.quit()
 
 if not products:
     sys.exit("no products found")
-filename, count = coicop_food.write_csv("CarrefourSA", products, prefix="carrefourSA")
+filename, count = coicop_food.write_csv("CarrefourSA", products, prefix="carrefoursa")
 print(f"done. {count} products -> {filename}")

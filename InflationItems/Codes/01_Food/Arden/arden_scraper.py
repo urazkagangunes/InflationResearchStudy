@@ -6,7 +6,7 @@ popup, and failed every night on the server. Category pages are server-rendered
 Magento, so plain HTTP is enough: ?p=N pages the main list, and a page past the
 end repeats the last page.
 
-Output: InflationItems/Datas/01_Food/Arden/arden_urunler_YYYY-MM-DD.csv (coicop_food format)
+Output: InflationItems/Datas/01_Food/Arden/arden_YYYY-MM-DD.csv (coicop_food format)
 """
 import re
 import sys
@@ -114,7 +114,7 @@ def main():
         sys.exit(1)
 
     rows = ((u["product_name"], u["price"], u["category"]) for u in tum_urunler.values())
-    dosya_adi, sayi = coicop_food.write_csv("Arden", rows, prefix="arden_urunler")
+    dosya_adi, sayi = coicop_food.write_csv("Arden", rows, prefix="arden")
     print(f"TOPLAM ÜRÜN: {sayi} -> {dosya_adi}")
 
 
