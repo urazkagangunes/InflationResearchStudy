@@ -6,51 +6,60 @@ Kurulum:     pip install requests pandas   (requirements.txt ile zaten kurulu)
 Çalıştırma:  PyCharm'da sağ tık -> Run  ya da  python sok_market_scraper.py
 Konum:       Bu dosya repoda InflationItems/Codes/01_Food/sok_market_scraper/ klasöründe durmalı.
 
-Çıktı:
-  InflationItems/Datas/01_Food/sok_market/sok_YYYY-MM-DD.csv
-  -> price_name, price, category_number, subcategory_number
+Çıktı (tek dosya, başka dosya yazılmaz):
+  InflationItems/Datas/01_Food/sok_market/sok_YYYY-MM-DD.csv   (tarih İstanbul saatine göre)
+  -> product_name, price, category_number, sub_category_number
+  (Grup 01'in ortak formatı, bkz. Codes/01_Food/coicop_food/README.md)
 
 Oturum bilgisi (.env) GEREKMEZ: scraper her çalışmada Şok'un ana sayfasını açıp
 sitenin her ziyaretçiye verdiği misafir oturumunu kendisi alır.
+
+Çalışma mantığı:
+  1. Aşağıdaki gıda ana kategorileri sayfa sayfa (100'er ürün, tek tek) okunur.
+     429/5xx gelirse Retry-After kadar beklenir; 401/403'te oturum yenilenir.
+  2. Bir sayfa yine alınamazsa ya da sitenin bildirdiği (page.totalElements) kadar
+     ürün gelmezse kategori yarım kaydedilmez, "başarısız" sayılır.
+  3. Her başarılı kategoriden sonra günün CSV'si baştan yazılır.
+  4. Başarısız kategoriler 60 sn sonra bir kez daha denenir. Hâlâ eksik varsa listelenir
+     ve program çıkış kodu 1 ile biter.
+  5. Dosyaya yalnızca TÜİK kodu 01 ya da 0 (sepette karşılığı yok) olan ürünler yazılır.
 """
+import csv
 import re
 import sys
 import time
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
-import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
 import coicop_food  # noqa: E402
+import coicop  # noqa: E402  (coicop_food bunu yolu ayarlayarak yükler; sepet listesi için)
 
 BASE = "https://www.sokmarket.com.tr"
 SEARCH_URL = f"{BASE}/api/v2/search"
 STORE_ID = "13412"          # Sitenin varsayılan mağazası
 APP_VERSION = "7f5219d9"    # Sitenin 24.10.2026'daki sürümü (gerekirse güncellenir)
-PAGE_SIZE = 20
+STORE = "sok_market"
+PREFIX = "sok"
+TODAY = coicop_food.today()                               # İstanbul saatine göre
+OUT_CSV = coicop_food.daily_path(STORE, PREFIX, TODAY)    # Datas/01_Food/sok_market/sok_<tarih>.csv
+
+PAGE_SIZE = 100             # site 200'e kadar kabul ediyor; 100 ile en büyük kategori 6 sayfa
 SLEEP = 0.5
-MAX_PAGES = 200
+MAX_PAGES = 200             # kategori başına güvenlik sınırı
+MAX_RETRIES = 5
+RETRY_BACKOFF = 5           # sn; her denemede iki katına çıkar (5, 10, 20, 40)
+RETRY_BACKOFF_MAX = 60
+FAILED_RETRY_PAUSE = 60     # başarısız kategorileri tekrar denemeden önce bekleme
+MIN_ROW_RATIO = 0.8         # dünkü dosyanın %80'inden az satır olursa uyarı
+KEEP_CATEGORIES = {"01", "0"}   # 01 = gıda ve alkolsüz içecek, 0 = sepette karşılığı yok
 
-# Tarih Türkiye saatine göre (sunucu UTC kullansa bile doğru gün yazılır)
-TODAY = datetime.now(ZoneInfo("Europe/Istanbul")).date().isoformat()
-
-# Script repoda InflationItems/Codes/01_Food/sok_market_scraper/ içinde durur;
-# CSV, InflationItems/Datas/01_Food/sok_market/ içine sok_YYYY-MM-DD.csv olarak yazılır.
-ITEMS_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = ITEMS_ROOT / "Datas" / "01_Food" / "sok_market"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-OUT_CSV = DATA_DIR / f"sok_{TODAY}.csv"
-
-# True yapılırsa kontrol için ek dosya da yazılır (sitedeki kategori yolu, liste fiyatı vb.).
-# Bu dosyayı repoya yüklemen gerekmez.
-SAVE_EXTRA_FILES = False
-DETAIL_CSV = DATA_DIR / f"sok_detayli_{TODAY}.csv"
-
-# Şok'un gıda ve içecek ana kategorileri (sitedeki adres: <kod>-c-<id>)
+# Şok'un gıda ve içecek ana kategorileri (sitedeki adres: <kod>-c-<id>).
+# Dışarıda kalanlar (2026-11 kontrolü): Kişisel Bakım, Temizlik, Kağıt, Evcil Dostlar,
+# Elektronik, Giyim, Ev ve Yaşam; bunlarda gıda ürünü yok. "Yemek" (109602) sadece
+# fırın servisli mağazalarda ürün gösteriyor, varsayılan mağazada boş.
 CATEGORIES = [
     (1770, "Yemeklik Malzemeler"),
     (160, "Et & Tavuk & Şarküteri"),
@@ -64,8 +73,9 @@ CATEGORIES = [
     (31102, "Dondurma"),
     (20634, "Anne, Bebek ve Çocuk"),
 ]
-# Bu ana kategorilerden sadece kategori yolunda bu kelimeler geçen ürünler alınır
-ONLY_IF = {20634: ["mama"]}   # Anne-bebek: sadece bebek maması (bez, ıslak mendil vb. hariç)
+# Bu ana kategorilerden sadece kategori yolunda bu kelimeler geçen ürünler alınır.
+# Anne-bebek: sadece "Bebek Mama" ve "Bebek Bisküvisi" (bez, mendil, oyuncak vb. hariç)
+ONLY_IF = {20634: ["bebek mama", "bebek biskuvisi"]}
 # Kategori yolunda bu kelimeler geçen ürünler hiç alınmaz
 EXCLUDE = ["alkol", "bira", "sarap", "raki", "viski", "votka", "likor", "sigara", "tutun",
            "kedi", "kopek", "evcil"]
@@ -295,21 +305,32 @@ SUBCAT_RULES = {
 SUBCAT_RULES["Hazır Yemek ve Meze"] = SUBCAT_RULES["Hazır Yemek-Meze"]
 _RULES = {norm(k): v for k, v in SUBCAT_RULES.items()}
 
+# Kurallardaki her kod TÜİK 2026 sepetinde olmalı (coicop_food ile aynı kontrol)
+for _leaf, _rules in SUBCAT_RULES.items():
+    for _kw, _code in _rules:
+        if _code != "0" and _code not in coicop.BASKET:
+            raise ValueError(f"SUBCAT_RULES['{_leaf}'] '{_kw}': {_code} 2026 sepetinde yok")
+
 
 def _kw_in(kw, padded_name):
     return all(f" {part}" in padded_name for part in kw.split("+"))
 
 
-def assign_subcategory(leaf_category, product_name):
-    """Ürünün TÜİK 7 haneli kodunu döndürür; karşılık yoksa '0'."""
+def matching_rule(leaf_category, product_name):
+    """Ürüne uyan ilk kural: (anahtar kelime, 7 haneli kod). Uyan kural yoksa (None, '0')."""
     rules = _RULES.get(norm(leaf_category))
     if not rules:
-        return "0"
+        return None, "0"
     padded = f" {norm(product_name)}"
     for kw, code in rules:
         if kw == "*" or _kw_in(kw, padded):
-            return code
-    return "0"
+            return kw, code
+    return None, "0"
+
+
+def assign_subcategory(leaf_category, product_name):
+    """Ürünün TÜİK 7 haneli kodunu döndürür; karşılık yoksa '0'."""
+    return matching_rule(leaf_category, product_name)[1]
 
 
 # ---------- oturum ----------
@@ -337,42 +358,72 @@ def make_session():
 
 
 # ---------- ürünler ----------
+class FetchError(Exception):
+    """Bir istek tüm denemelere rağmen alınamadı ya da kategori eksik geldi."""
+
+
+def _retry_wait(response, attempt):
+    """Retry-After başlığı varsa ona uyar, yoksa 5, 10, 20, 40 sn bekler (en fazla 60)."""
+    if response is not None:
+        retry_after = response.headers.get("Retry-After", "").strip()
+        if retry_after.isdigit():
+            return min(float(retry_after), RETRY_BACKOFF_MAX)
+    return min(RETRY_BACKOFF * 2 ** (attempt - 1), RETRY_BACKOFF_MAX)
+
+
 def get_page(state, cat_id, page):
+    """Bir kategori sayfasını alır. 429/5xx ve ağ hatalarında bekleyip tekrar dener,
+    401/403'te oturumu yeniler; yine olmazsa FetchError fırlatır."""
     params = {"cat": cat_id, "sort": "SCORE_DESC", "page": page, "size": PAGE_SIZE,
               "isOvenAvailable": "false", "pgt": "CATEGORY_LISTING"}
-    for attempt in range(3):
+    last_error = ""
+    for attempt in range(1, MAX_RETRIES + 1):
+        r = None
         try:
             r = state["session"].get(SEARCH_URL, params=params, timeout=30)
             if r.status_code == 200:
                 return r.json()
-            print(f"    ! HTTP {r.status_code} (kategori {cat_id}, sayfa {page})")
+            last_error = f"HTTP {r.status_code}"
             if r.status_code in (401, 403):
                 # Oturum düşmüş olabilir: yenisini al ve tekrar dene
                 print("    ! Oturum yenileniyor...")
                 state["session"] = make_session()
-        except Exception as e:
-            print(f"    ! Hata ({attempt + 1}/3): {e}")
-        time.sleep(2)
-    return None
+            elif r.status_code != 429 and r.status_code < 500:
+                raise FetchError(f"{last_error} (kategori {cat_id}, sayfa {page})")
+        except (requests.RequestException, ValueError, RuntimeError) as e:
+            last_error = str(e)
+        if attempt == MAX_RETRIES:
+            break
+        wait = _retry_wait(r, attempt)
+        print(f"    ! {last_error} ({attempt}/{MAX_RETRIES}), {wait:.0f} sn sonra tekrar "
+              f"(kategori {cat_id}, sayfa {page})")
+        time.sleep(wait)
+    raise FetchError(f"{MAX_RETRIES} denemede alınamadı ({last_error}): kategori {cat_id}, sayfa {page}")
 
 
 def fetch_category(state, cat_id):
-    items, seen, empty_streak = [], set(), 0
+    """Kategorinin tüm sayfalarını okur. Bir sayfa alınamazsa ya da sitenin bildirdiği
+    ürün sayısı (page.totalElements) kadar ürün gelmezse FetchError fırlatır."""
+    items, seen = [], set()
+    total = None
     for page in range(MAX_PAGES):
         data = get_page(state, cat_id, page)
-        if not data:
-            break
+        info = data.get("page") or {}
+        total = info.get("totalElements", total)
         results = data.get("results") or []
-        new = [it for it in results if it.get("id") not in seen]
-        for it in new:
-            seen.add(it.get("id"))
-            items.append(it)
-        if not results or len(results) < PAGE_SIZE:
+        for it in results:
+            if it.get("id") not in seen:
+                seen.add(it.get("id"))
+                items.append(it)
+        if not results or page + 1 >= (info.get("totalPages") or 0):
             break                       # son sayfa
-        empty_streak = 0 if new else empty_streak + 1
-        if empty_streak >= 2:
-            break                       # iki sayfa üst üste yeni ürün gelmedi
         time.sleep(SLEEP)
+    else:
+        raise FetchError(f"kategori {cat_id}: {MAX_PAGES} sayfa sınırı aşıldı")
+    if total is None:
+        raise FetchError(f"kategori {cat_id}: sayfa bilgisi gelmedi, site yapısı değişmiş olabilir")
+    if len(items) < total:
+        raise FetchError(f"kategori {cat_id}: sitede {total} ürün var, {len(items)} tanesi okunabildi")
     return items
 
 
@@ -396,18 +447,62 @@ def parse(it):
     }
 
 
-def main():
-    start = time.time()
-    print("=" * 60)
-    print(f"  Şok Market Gıda Scraper  |  {TODAY}")
-    print("=" * 60)
+def codes_for(leaf_category, product_name):
+    """(category_number, sub_category_number): kendi 7 haneli kodumuz varsa o,
+    yoksa ortak coicop_food kuralları. Bir anahtar kelime kuralı bilinçli olarak "0"
+    diyorsa (gıda ama sepette yok, ör. kaju) ve ortak kurallar 01 dışı bir kod verirse
+    ürün atılmaz, "0" olarak kalır."""
+    kw, code = matching_rule(leaf_category, product_name)
+    if code != "0":
+        return code[:2], code
+    cat_no, sub_no = coicop_food.codes(product_name, leaf_category, STORE)
+    if kw not in (None, "*") and cat_no not in KEEP_CATEGORIES:
+        return coicop_food.NO_MATCH
+    return cat_no, sub_no
 
-    state = {"session": make_session()}
-    print("Misafir oturumu alındı.\n")
 
-    rows, seen_ids, excluded = [], set(), Counter()
-    for i, (cat_id, cat_name) in enumerate(CATEGORIES, 1):
-        items = fetch_category(state, cat_id)
+def write_csv(rows):
+    """Günün CSV'sini baştan yazar (coicop_food.write_csv ile aynı kurallar: fiyat iki
+    ondalık, adı ya da fiyatı olmayan satır atılır, aynı ad iki kez gelirse ilki kalır).
+    Kendi TÜİK kodlarımızı koruyabilmek için coicop_food.write_csv yerine kullanılır."""
+    seen, count = set(), 0
+    OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(coicop_food.FIELDS)
+        for name, price, cat_no, sub_no in rows:
+            name = " ".join(str(name or "").split())
+            price = coicop_food.parse_price(price)
+            if not name or price is None or name in seen:
+                continue
+            seen.add(name)
+            writer.writerow([name, f"{price:.2f}", cat_no, sub_no])
+            count += 1
+    return count
+
+
+def previous_row_count():
+    """Bugünden önceki son günün dosyası ve satır sayısı (yoksa None)."""
+    pattern = re.compile(rf"{PREFIX}_\d{{4}}-\d{{2}}-\d{{2}}\.csv")
+    earlier = sorted(p for p in OUT_CSV.parent.glob(f"{PREFIX}_*.csv")
+                     if pattern.fullmatch(p.name) and p.name < OUT_CSV.name)
+    if not earlier:
+        return None
+    with open(earlier[-1], encoding="utf-8-sig") as fh:
+        return earlier[-1].name, max(sum(1 for _ in fh) - 1, 0)
+
+
+def scrape(state, categories, rows, seen_ids, excluded, dropped):
+    """Kategorileri sırayla okur, başarılı olanların ürünlerini rows'a ekler ve
+    dosyayı yeniden yazar. Başarısız kategorileri döndürür."""
+    failed = []
+    for i, (cat_id, cat_name) in enumerate(categories, 1):
+        try:
+            items = fetch_category(state, cat_id)
+        except FetchError as e:
+            print(f"[{i}/{len(categories)}] ! {cat_name}: {e}")
+            failed.append((cat_id, cat_name))
+            continue
         added = 0
         for raw in items:
             p = parse(raw)
@@ -418,54 +513,68 @@ def main():
                 excluded[path] += 1
                 continue
             seen_ids.add(p["id"])
+            leaf = p["crumbs"][-1] if p["crumbs"] else cat_name
+            cat_no, sub_no = codes_for(leaf, p["name"])
+            if cat_no not in KEEP_CATEGORIES:
+                dropped.append((p["name"], cat_no, sub_no, path))
+                continue
+            rows.append((p["name"], p["price"], cat_no, sub_no))
             added += 1
-            rows.append({
-                "price_name": p["name"],
-                "price": float(p["price"]),
-                "category_number": 1,
-                "subcategory_number": assign_subcategory(p["crumbs"][-1] if p["crumbs"] else "", p["name"]),
-                "ana_kategori": p["crumbs"][0] if p["crumbs"] else cat_name,
-                "alt_kategori": p["crumbs"][-1] if p["crumbs"] else cat_name,
-                "kategori_yolu": path,
-                "urun_id": p["id"],
-                "marka": p["brand"],
-                "liste_fiyati": p["original"],
-                "stokta": p["in_stock"],
-                "url": f"{BASE}/{p['path']}",
-                "tarih": TODAY,
-            })
-        print(f"[{i}/{len(CATEGORIES)}] {cat_name}: {len(items)} ürün okundu, {added} eklendi")
+        write_csv(rows)
+        print(f"[{i}/{len(categories)}] {cat_name}: {len(items)} ürün okundu, {added} eklendi")
         time.sleep(SLEEP)
+    return failed
+
+
+def main():
+    start = time.time()
+    print("=" * 60)
+    print(f"  Şok Market Gıda Scraper  |  {TODAY}")
+    print("=" * 60)
+
+    try:
+        state = {"session": make_session()}
+    except (requests.RequestException, RuntimeError) as e:
+        print(f"HATA: misafir oturumu alınamadı: {e}")
+        sys.exit(1)
+    print("Misafir oturumu alındı.\n")
+
+    rows, seen_ids, excluded, dropped = [], set(), Counter(), []
+    failed = scrape(state, CATEGORIES, rows, seen_ids, excluded, dropped)
+    if failed:
+        print(f"\n{len(failed)} kategori alınamadı, {FAILED_RETRY_PAUSE} sn sonra bir kez daha denenecek...")
+        time.sleep(FAILED_RETRY_PAUSE)
+        failed = scrape(state, failed, rows, seen_ids, excluded, dropped)
+
+    count = write_csv(rows) if rows else 0
 
     if excluded:
         print("\nDışarıda bırakılan kategori yolları:")
         for path, n in excluded.most_common():
             print(f"  {n:4d}  {path}")
+    if dropped:
+        print(f"\n01 dışı koda düştüğü için atılan {len(dropped)} ürün:")
+        for name, cat_no, sub_no, path in dropped:
+            print(f"  {cat_no} {sub_no}  {name}  ({path})")
 
-    if not rows:
-        print("\nHiç ürün bulunamadı.")
-        sys.exit(1)
-
-    df = pd.DataFrame(rows)
-    # Ortak 4 sütunlu format (coicop_food): kendi 7 haneli kodumuz varsa o, yoksa ortak kurallar.
-    def kodlar(r):
-        sub = str(r["subcategory_number"])
-        if len(sub) == 7:
-            return sub[:2], sub
-        return coicop_food.codes(r["price_name"], r["alt_kategori"], "sok_market")
-    df[["category_number", "sub_category_number"]] = df.apply(kodlar, axis=1, result_type="expand")
-    df["product_name"] = df["price_name"]
-    df[coicop_food.FIELDS].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
-    if SAVE_EXTRA_FILES:
-        df.to_csv(DETAIL_CSV, index=False, encoding="utf-8-sig")
+    previous = previous_row_count()
+    if previous and count < previous[1] * MIN_ROW_RATIO:
+        print(f"\n! UYARI: bugün {count} satır var, {previous[0]} dosyasında {previous[1]} vardı. "
+              "Tarama eksik olabilir.")
 
     print("\n" + "=" * 60)
-    print(f"  Toplam ürün : {len(df)}")
-    print(f"  Dosya       : {OUT_CSV}")
-    if SAVE_EXTRA_FILES:
-        print(f"  Detaylı     : {DETAIL_CSV}")
+    print(f"  Toplam ürün : {count}")
+    print(f"  Dosya       : {OUT_CSV if count else '(yazılmadı)'}")
     print(f"  Süre        : {time.time() - start:.0f} sn")
     print("=" * 60)
+
+    if failed:
+        print(f"\nHATA: {len(failed)} kategori eksik: " + ", ".join(name for _, name in failed))
+        print("Scraper'ı baştan tekrar çalıştırın.")
+        sys.exit(1)
+    if not count:
+        print("\nHATA: hiç ürün yazılamadı.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

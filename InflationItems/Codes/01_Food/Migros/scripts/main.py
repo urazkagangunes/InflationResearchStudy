@@ -10,19 +10,22 @@ Core Responsibilities
 ----------------------
 - Command-line argument parsing and validation
 - Category discovery coordination via category_fetcher module
-- Parallel product extraction using ThreadPoolExecutor
-- Incremental data persistence and checkpoint management
+- Product extraction using ThreadPoolExecutor
+- Incremental data persistence (the day's CSV is rewritten after each category)
 - Cross-category product deduplication
 - CSV export with standardized formatting
 
 Execution Pipeline
 -----------------
-1. Category Discovery: Probes Migros REST API to extract complete product taxonomy
-2. Checkpoint Management: Loads previous session state when resume mode is enabled
-3. Parallel Processing: Dispatches categories to worker threads with independent sessions
-4. Incremental Persistence: Saves data and checkpoints after each category completion
-5. Data Deduplication: Removes duplicate products across category boundaries
-6. Export Generation: Creates CSV output file with standardized formatting
+1. Category Discovery: Probes Migros REST API for the food sections' sub-categories
+2. Processing: Dispatches categories to worker threads (one by default) with independent sessions
+3. Incremental Persistence: Rewrites the day's CSV after each successful category
+4. Retry: Failed categories are retried once, one at a time, after a pause
+5. Export Generation: Final 4-column CSV (coicop_food), duplicates dropped
+6. Report: Lists missing categories and exits with code 1 when any remain
+
+There is no checkpoint or resume: an interrupted or incomplete run is started
+again from the beginning.
 
 Threading Model
 ---------------
@@ -37,7 +40,6 @@ All file paths are resolved relative to the config.py location, ensuring
 consistent operation regardless of execution directory:
 
 - CSV Export: UTF-8 with BOM formatting for Excel compatibility
-- Checkpoint Files: Daily session state for resume capability
 
 CLI Interface
 -------------
@@ -45,7 +47,6 @@ The module provides comprehensive command-line options including:
 - Category listing and selective scraping
 - Output format selection (CSV)
 - Performance tuning (workers, delays, limits)
-- Session management (resume functionality)
 - Debug mode with verbose logging
 
 Usage Examples
@@ -57,8 +58,8 @@ python main.py --list-categories
 # Scrape single category with CSV output
 python main.py --category 2
 
-# Full catalog extraction with parallel processing
-python main.py --workers 3
+# Full food catalog extraction (one worker by default)
+python main.py
 
 # Rate-limited scraping with custom delay
 python main.py --delay 1.0
@@ -66,36 +67,23 @@ python main.py --delay 1.0
 # Testing with page limits
 python main.py --category 2 --limit 2
 
-# Resume interrupted session
-python main.py --resume
-
   # Enable verbose / debug-level logging
   python main.py -v
 """
 
 import argparse
-import json
 import logging
 import os
+import re
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import pandas as pd
 import requests
 from tqdm import tqdm
 
 import config
-
-# Add the location of inflation.py to sys.path (Inflations/Codes/01_Food/Migros since
-# the COICOP restructure; the old Markets folder is kept for older checkouts).
-for _group in ("01_Food", "Markets"):
-    _inflation_dir = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)),
-        "..", "..", "..", "..", "..", "Inflations", "Codes", _group, "Migros"
-    )
-    sys.path.append(os.path.abspath(_inflation_dir))
-import inflation
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # Codes/01_Food
 import coicop_food  # noqa: E402
@@ -110,113 +98,58 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# ── Thread-safety locks ──────────────────────────────────────────────────────
-_csv_lock        = threading.Lock()
-_checkpoint_lock = threading.Lock()
-_counter_lock    = threading.Lock()
+# ── Thread-safety lock ───────────────────────────────────────────────────────
+_csv_lock = threading.Lock()
 
 
-# ── Checkpoint helpers ───────────────────────────────────────────────────────
+# ── Output helper ────────────────────────────────────────────────────────────
 
-def _load_checkpoint() -> dict:
-    """Load today's checkpoint file from disk.
+def _write_csv(products: list[dict]) -> int:
+    """Write the day's CSV from every product scraped so far in this run.
 
-    Returns
-    -------
-    dict
-        Parsed checkpoint dict.  Schema: ``{"done": [<category_id>, ...]}``. 
-        Returns ``{"done": []}`` when the checkpoint file does not yet exist.
-    """
-    if os.path.exists(config.CHECKPOINT_FILE):
-        with open(config.CHECKPOINT_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {"done": []}
-
-
-def _save_checkpoint(checkpoint: dict) -> None:
-    """Write ``checkpoint`` to ``config.CHECKPOINT_FILE`` atomically under a lock.
-
-    Creates ``config.CHECKPOINT_DIR`` if it does not already exist.  The write
-    is protected by ``_checkpoint_lock`` so concurrent worker threads cannot
-    corrupt the file.
+    Called after each successful category so that data is on disk even if the
+    process is interrupted mid-run; the file is rewritten from scratch each
+    time, so no other file is needed.  The format is the shared 4-column one
+    (coicop_food); write_csv also drops repeated product names and rows
+    without a price.
 
     Args
     ----
-    checkpoint : dict
-        Checkpoint dict to serialise.  Expected schema:
-        ``{"done": [<category_id>, ...]}``.
-    """
-    os.makedirs(config.CHECKPOINT_DIR, exist_ok=True)
-    with _checkpoint_lock:
-        with open(config.CHECKPOINT_FILE, "w", encoding="utf-8") as f:
-            json.dump(checkpoint, f, ensure_ascii=False, indent=2)
-
-
-# ── Output helpers ───────────────────────────────────────────────────────────
-
-def _append_products(new_products: list[dict]) -> None:
-    """Thread-safely append ``new_products`` to the daily CSV output file.
-
-    Called immediately after each category is scraped so that data is
-    persisted to disk even if the process is interrupted mid-run.
-
-    - **CSV**: rows are appended with a header written only for the first
-      batch (``mode="a"``).  Uses UTF-8-with-BOM encoding for wide Excel
-      compatibility.
-
-    Writing is serialised via ``_csv_lock`` so concurrent worker threads
-    never interleave their writes.
-
-    Args
-    ----
-    new_products : list[dict]
-        Products scraped from a single category (as returned by
-        ``fetch_products_for_category``).  A no-op when the list is empty.
-    """
-    if not new_products:
-        return
-
-    os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-    df_new = pd.DataFrame(new_products)
-
-    with _csv_lock:
-        write_header = not os.path.exists(config.CSV_OUTPUT_FILE)
-        df_new.to_csv(
-            config.CSV_OUTPUT_FILE,
-            mode="a",
-            index=False,
-            header=write_header,
-            encoding="utf-8-sig",
-        )
-
-
-def _dedup_csv() -> int:
-    """Remove rows with duplicate product IDs from the CSV output file in-place.
-
-    Reads the entire CSV, drops duplicates on the ``id`` column (keeping the
-    first occurrence), resets the index, and overwrites the file.
+    products : list[dict]
+        All product records of this run (``product_name``, ``price``,
+        ``category``).  Nothing is written when the list is empty.
 
     Returns
     -------
     int
-        Number of rows in the file after deduplication.  Returns ``0`` when
-        the file does not exist.
+        Number of rows written.
     """
-    if not os.path.exists(config.CSV_OUTPUT_FILE):
+    if not products:
         return 0
-    df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
-    if "sub_category_number" in df.columns:      # already in the final format
-        return len(df)
-    before = len(df)
-    category = df["category"] if "category" in df.columns else [""] * len(df)
-    # Final file in the shared 4-column format (coicop_food); write_csv also drops
-    # repeated product names.
-    _, count = coicop_food.write_csv(
-        "Migros", zip(df["product_name"], df["price"], category), prefix="migros",
-        path=config.CSV_OUTPUT_FILE)
-    if count < before:
-        logger.info("Removed %d duplicate or unpriced rows. Final count: %d", before - count, count)
+    with _csv_lock:
+        _, count = coicop_food.write_csv(
+            "Migros",
+            [(p["product_name"], p["price"], p["category"]) for p in products],
+            prefix="migros",
+            path=config.CSV_OUTPUT_FILE,
+        )
     return count
+
+
+def _previous_row_count() -> "tuple[str, int] | None":
+    """Return (file name, row count) of the latest daily CSV before today, if any."""
+    if not os.path.isdir(config.OUTPUT_DIR):
+        return None
+    today = os.path.basename(config.CSV_OUTPUT_FILE)
+    pattern = re.compile(r"migros_\d{4}-\d{2}-\d{2}\.csv")
+    earlier = sorted(
+        name for name in os.listdir(config.OUTPUT_DIR)
+        if pattern.fullmatch(name) and name < today
+    )
+    if not earlier:
+        return None
+    with open(os.path.join(config.OUTPUT_DIR, earlier[-1]), encoding="utf-8-sig") as f:
+        return earlier[-1], max(sum(1 for _ in f) - 1, 0)
 
 
 # ── Per-worker session factory ───────────────────────────────────────────────────
@@ -272,34 +205,85 @@ def _scrape_category_worker(cat: dict, delay: float, page_limit: int) -> list[di
 # ── Core scraping logic ──────────────────────────────────────────────────────
 
 
+def _scrape_categories(
+    categories: list[dict],
+    args: argparse.Namespace,
+    products: list[dict],
+    workers: int,
+    desc: str,
+) -> list[dict]:
+    """Scrape ``categories`` into ``products`` and return the ones that failed.
+
+    A category counts as done (added to ``products`` and written to the CSV)
+    only when its scrape finished without error and returned products; a
+    category that raised, or came back empty although Migros listed products
+    for it, is returned so it can be retried and reported.
+    """
+    failed: list[dict] = []
+
+    futures = {}
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        for cat in categories:
+            future = executor.submit(_scrape_category_worker, cat, args.delay, args.limit)
+            futures[future] = cat
+
+        with tqdm(total=len(futures), unit="category", desc=desc) as pbar:
+            for future in as_completed(futures):
+                cat = futures[future]
+                pbar.set_postfix_str(cat["name"])
+                try:
+                    cat_products = future.result()
+                except Exception as exc:
+                    logger.error("Category '%s' failed: %s", cat["name"], exc)
+                    failed.append(cat)
+                    pbar.update(1)
+                    continue
+
+                if not cat_products and cat.get("product_count"):
+                    logger.error(
+                        "Category '%s' returned no products although Migros lists %d.",
+                        cat["name"], cat["product_count"],
+                    )
+                    failed.append(cat)
+                    pbar.update(1)
+                    continue
+
+                # Save immediately after each category — no data lost on interruption
+                products.extend(cat_products)
+                _write_csv(products)
+
+                logger.info(
+                    "Category '%s': +%d products (total so far: %d)",
+                    cat["name"], len(cat_products), len(products),
+                )
+                pbar.update(1)
+
+    return failed
+
+
 def run_scraper(args: argparse.Namespace) -> None:
     """Execute the full scraping pipeline according to parsed CLI arguments.
 
     Steps
     -----
-    1. Fetch the full category list (single-threaded bootstrap).
+    1. Fetch the food category list (single-threaded bootstrap).
     2. Optionally filter to a single ``--category`` ID.
-    3. Load (or initialise) the today's checkpoint.
-    4. Clear stale output files when not resuming.
-    5. Dispatch remaining categories to a ``ThreadPoolExecutor``; save
-       products and update the checkpoint after every completed category.
-    6. Run a final deduplication pass on the output files.
+    3. Scrape the categories; rewrite the day's CSV after every successful
+       category.
+    4. Retry the failed categories once, one at a time, after a pause.
+    5. Report what is missing.  Exits with code 1 when any category is
+       still missing, so schedulers see the failure.
 
     Args
     ----
     args : argparse.Namespace
         Parsed command-line arguments as produced by ``_build_parser().parse_args()``.
-        Expected attributes: ``category``, ``workers``, ``delay``,
-        ``limit``, ``resume``.
+        Expected attributes: ``category``, ``workers``, ``delay``, ``limit``.
     """
     # 1. Fetch categories (single-threaded bootstrap)
     logger.info("Fetching category list...")
     bootstrap_session = _make_session()
-    try:
-        categories = fetch_categories(session=bootstrap_session)
-    except RuntimeError as exc:
-        logger.error("Could not fetch categories: %s", exc)
-        sys.exit(1)
+    categories, failed_sections = fetch_categories(session=bootstrap_session)
 
     if not categories:
         logger.error("No categories found. Exiting.")
@@ -308,102 +292,62 @@ def run_scraper(args: argparse.Namespace) -> None:
     # 2. Filter to a single category if requested
     if args.category:
         categories = [c for c in categories if c["id"] == args.category]
+        failed_sections = []
         if not categories:
             logger.error(
-                "Category ID '%s' not found in sitemap. "
+                "Category ID '%s' not found. "
                 "Use --list-categories to see available IDs.",
                 args.category,
             )
             sys.exit(1)
 
-    # 3. Load checkpoint for resume support
-    checkpoint = _load_checkpoint() if args.resume else {"done": []}
-
-    # 4. On a fresh (non-resume) run, clear any old output file
-    if not args.resume:
-        if os.path.exists(config.CSV_OUTPUT_FILE):
-            os.remove(config.CSV_OUTPUT_FILE)
-            logger.info("Cleared old output file: %s", config.CSV_OUTPUT_FILE)
-
-    categories_to_scrape = [
-        c for c in categories if c["id"] not in checkpoint["done"]
-    ]
-
-    if not categories_to_scrape:
-        logger.info("All categories already scraped. Run without --resume to start fresh.")
-        return
-
-    total_products = 0
-
-    # Count products already in CSV (when resuming)
-    if args.resume and os.path.exists(config.CSV_OUTPUT_FILE):
-        try:
-            existing_df = pd.read_csv(config.CSV_OUTPUT_FILE, encoding="utf-8-sig")
-            total_products = len(existing_df)
-            logger.info(
-                "Resuming: %d existing products already saved in %s",
-                total_products, config.CSV_OUTPUT_FILE,
-            )
-        except Exception as exc:
-            logger.warning("Could not count existing products: %s", exc)
-
     logger.info(
         "Scraping %d categor%s with %d worker(s)...",
-        len(categories_to_scrape),
-        "y" if len(categories_to_scrape) == 1 else "ies",
+        len(categories),
+        "y" if len(categories) == 1 else "ies",
         args.workers,
     )
+    # 3. Main pass
+    products: list[dict] = []
+    failed = _scrape_categories(categories, args, products, args.workers, "Categories")
 
-    # 5. Parallel scraping with ThreadPoolExecutor
-    futures = {}
-    with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        for cat in categories_to_scrape:
-            future = executor.submit(_scrape_category_worker, cat, args.delay, args.limit)
-            futures[future] = cat
+    # 4. One more, slower pass over the failures
+    if failed:
+        logger.warning(
+            "%d categor%s failed. Waiting %ds before retrying them one at a time...",
+            len(failed), "y" if len(failed) == 1 else "ies", config.FAILED_RETRY_PAUSE,
+        )
+        time.sleep(config.FAILED_RETRY_PAUSE)
+        failed = _scrape_categories(failed, args, products, 1, "Retrying")
 
-        with tqdm(total=len(futures), unit="category", desc="Categories") as pbar:
-            for future in as_completed(futures):
-                cat = futures[future]
-                pbar.set_postfix_str(cat["name"])
-                try:
-                    cat_products = future.result()
-                except Exception as exc:
-                    logger.error("Category '%s' failed: %s", cat["name"], exc)
-                    cat_products = []
+    # 5. Final file and report
+    final_count = _write_csv(products)
+    if final_count:
+        logger.info("Output → %s (%d unique products)", config.CSV_OUTPUT_FILE, final_count)
+    else:
+        logger.error("No products scraped; %s was not written.", config.CSV_OUTPUT_FILE)
 
-                # Save immediately after each category — no data lost on interruption
-                if cat_products:
-                    _append_products(cat_products)
-                    with _counter_lock:
-                        total_products += len(cat_products)
+    previous = _previous_row_count()
+    if previous and not args.category and not args.limit:
+        name, count = previous
+        if final_count < count * config.MIN_ROW_RATIO:
+            logger.warning(
+                "Only %d rows today vs %d in %s; the scrape may be incomplete.",
+                final_count, count, name,
+            )
 
-                # Mark category done in checkpoint
-                with _checkpoint_lock:
-                    checkpoint["done"].append(cat["id"])
-                _save_checkpoint(checkpoint)
-
-                if cat_products:
-                    logger.info(
-                        "Category '%s': +%d products (total so far: %d)",
-                        cat["name"], len(cat_products), total_products,
-                )
-
-                pbar.update(1)
-
-    # 5. Final deduplication pass
-    logger.info("Running final deduplication...")
-    final_count = _dedup_csv()
+    missing = [s["name"] + " (section)" for s in failed_sections] + [c["name"] for c in failed]
+    if missing:
+        logger.error(
+            "ERROR: %d categor%s missing: %s",
+            len(missing), "y is" if len(missing) == 1 else "ies are", ", ".join(missing),
+        )
+        logger.error("Run the scraper again from the beginning.")
+        sys.exit(1)
+    if not final_count:
+        sys.exit(1)
 
     logger.info("Done! Total unique products: %d", final_count)
-    logger.info("Output → %s", config.CSV_OUTPUT_FILE)
-
-    # 6. Calculate Inflation
-    logger.info("Calculating inflation metrics...")
-    inflation.calculate_inflation()
-
-
-
-
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
@@ -415,7 +359,7 @@ def _build_parser() -> argparse.ArgumentParser:
     -------
     argparse.ArgumentParser
         Configured parser with arguments: ``--list-categories``, ``--category``,
-        ``--workers``, ``--delay``, ``--limit``, ``--resume``, ``-v``.
+        ``--workers``, ``--delay``, ``--limit``, ``-v``.
     """
     parser = argparse.ArgumentParser(
         prog="migros-scraper",
@@ -456,11 +400,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Maximum pages to scrape per category (0 = unlimited, useful for testing).",
     )
     parser.add_argument(
-        "--resume",
-        action="store_true",
-        help="Skip categories already listed in the checkpoint file.",
-    )
-    parser.add_argument(
         "-v", "--verbose",
         action="store_true",
         help="Enable debug-level logging.",
@@ -483,17 +422,16 @@ def main() -> None:
 
     if args.list_categories:
         session = _make_session()
-        try:
-            categories = fetch_categories(session=session)
-        except RuntimeError as exc:
-            logger.error(str(exc))
-            sys.exit(1)
+        categories, failed_sections = fetch_categories(session=session)
 
-        print(f"\n{'ID':<12} {'Name'}")
-        print("-" * 50)
+        print(f"\n{'ID':<12} {'Section':<20} {'Name'}")
+        print("-" * 60)
         for cat in categories:
-            print(f"{cat['id']:<12} {cat['name']}")
+            print(f"{cat['id']:<12} {cat['parent_name'] or '':<20} {cat['name']}")
         print(f"\nTotal: {len(categories)} categories")
+        if failed_sections:
+            print("Failed sections: " + ", ".join(s["name"] for s in failed_sections))
+            sys.exit(1)
         return
 
     run_scraper(args)
