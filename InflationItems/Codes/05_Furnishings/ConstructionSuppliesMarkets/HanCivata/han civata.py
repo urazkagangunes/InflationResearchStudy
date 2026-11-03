@@ -12,7 +12,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import pandas as pd
 import requests
@@ -21,7 +21,10 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
 import coicop  # noqa: E402
 
-BASE_URL = "https://www.hancivata.com/"
+BASE_URL = "https://hancivata.com/"
+# The site moved to a new shop on 2026-11-01 whose category pages are mostly
+# empty; the empty search lists the whole catalogue.
+SEARCH_URL = BASE_URL + "index.php?route=product/search&search=&limit=100"
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -48,80 +51,6 @@ def clean_text(text):
     return re.sub(r"\s+", " ", text or "").strip()
 
 
-def normalize_url(href):
-    if not href:
-        return ""
-    return urljoin(BASE_URL, href).rstrip("/")
-
-
-def is_valid_category_url(url):
-    """
-    Kategori linklerini bırak, hesap/sepet vb. linkleri ele.
-    """
-    if not url.startswith(BASE_URL):
-        return False
-
-    banned_keywords = [
-        "giris", "uye-ol", "kayit", "sepet", "kasaya-git",
-        "hesabim", "siparis", "wishlist", "affiliate",
-        "blog", "hakkimizda", "iletisim", "gizlilik",
-        "site-haritasi", "markalar", "kampanya", "special",
-        "manufacturer", "information", "contact", "checkout",
-        "account", "login", "register"
-    ]
-
-    lower_url = url.lower()
-    if any(x in lower_url for x in banned_keywords):
-        return False
-
-    # product/category route kullanan linkleri kabul et
-    if "route=product%2fcategory" in lower_url or "route=product/category" in lower_url:
-        return True
-
-    # SEO slug yapısındaki kategori linkleri
-    path = urlparse(url).path.strip("/").lower()
-    if not path:
-        return False
-
-    # sayfalama linki kategori başlangıcı değil
-    if re.search(r"/page-\d+$", path):
-        return False
-
-    return True
-
-
-def get_categories(session):
-    soup = get_soup(session, BASE_URL)
-
-    categories = []
-    seen = set()
-
-    for a in soup.select("a[href]"):
-        href = normalize_url(a.get("href"))
-        name = clean_text(a.get_text(" ", strip=True))
-
-        if not name:
-            continue
-        if not is_valid_category_url(href):
-            continue
-
-        # çok kısa/işlevsel olmayan isimleri ele
-        if len(name) < 2:
-            continue
-
-        key = (name.lower(), href.lower())
-        if key in seen:
-            continue
-
-        seen.add(key)
-        categories.append({
-            "kategori": name,
-            "url": href
-        })
-
-    return categories
-
-
 def get_total_pages(soup):
     text = clean_text(soup.get_text(" ", strip=True))
     m = re.search(r"toplam:\s*\d+\s*\((\d+)\s*Sayfa\)", text, flags=re.I)
@@ -141,99 +70,51 @@ def get_total_products(soup):
 def extract_price(text):
     prices = re.findall(r"\d{1,3}(?:\.\d{3})*,\d{2}\s*TL", text, flags=re.I)
     if prices:
-        # son fiyatı al
-        return prices[-1].replace(" ", "")
+        return prices[0].replace(" ", "")
     return ""
 
 
-def extract_product_id(product_url):
-    """
-    URL'de numeric id varsa al.
-    Yoksa boş döner.
-    """
-    m = re.search(r"(\d+)", product_url)
-    return m.group(1) if m else ""
-
-
-def parse_products(soup, kategori):
+def parse_products(soup):
     products = []
-    seen = set()
 
-    # Ürün isimleri çoğunlukla h4/h4 altındaki linkte
-    for h4 in soup.find_all(["h4", "h5"]):
-        product_name = clean_text(h4.get_text(" ", strip=True))
-        if not product_name:
+    for card in soup.select("div.main-products-wrapper div.product-layout"):
+        a = card.select_one(".name a")
+        # price-new is the discounted price paid; price-old is the list price
+        # and price-tax the price without VAT.
+        price_el = card.select_one(".price-new") or card.select_one(".price-normal")
+        if not a or not price_el:
             continue
 
-        # footer/sabit alanları ele
-        banned_names = {
-            "WHATSAPP", "İADE & DEĞİŞİM", "ÜCRETSİZ KARGO",
-            "9 TAKSİT", "Yurtdışı Kargo"
-        }
-        if product_name in banned_names:
+        product_name = clean_text(a.get_text(" ", strip=True))
+        fiyat = extract_price(price_el.get_text(" ", strip=True))
+        if not product_name or not fiyat:
             continue
-
-        # ürün linkini bul
-        a = h4.find("a", href=True)
-        if not a:
-            parent_a = h4.find_parent("a", href=True)
-            a = parent_a
-
-        product_url = normalize_url(a["href"]) if a and a.get("href") else ""
-
-        # isim çevresindeki bloktan fiyat ara
-        block = h4
-        for _ in range(4):
-            if block.parent:
-                block = block.parent
-
-        block_text = clean_text(block.get_text(" ", strip=True))
-        fiyat = extract_price(block_text)
-
-        if not fiyat:
-            continue
-
-        urun_id = extract_product_id(product_url)
-
-        key = (product_name.lower(), kategori.lower(), fiyat, product_url)
-        if key in seen:
-            continue
-        seen.add(key)
 
         products.append({
-            "urun_id": urun_id,
+            "urun_id": card.get("data-product-id", ""),
             # The central inflation script reads only product_name and price columns.
             "product_name": product_name,
-            "kategori": kategori,
             "price": fiyat,
-            "urun_url": product_url
+            "urun_url": urljoin(BASE_URL, a.get("href", "")),
         })
 
     return products
 
 
-def build_page_url(category_url, page_num):
-    if page_num == 1:
-        return category_url
-    return f"{category_url}/page-{page_num}"
-
-
-def scrape_category(session, kategori, category_url):
-    first_soup = get_soup(session, category_url)
+def scrape_search(session):
+    first_soup = get_soup(session, SEARCH_URL)
     total_pages = get_total_pages(first_soup)
     total_products = get_total_products(first_soup)
 
-    print(f"Kategori: {kategori}")
     print(f"Beklenen toplam ürün: {total_products}")
     print(f"Toplam sayfa: {total_pages}")
 
     rows = []
 
     for page in range(1, total_pages + 1):
-        url = build_page_url(category_url, page)
-        soup = first_soup if page == 1 else get_soup(session, url)
+        soup = first_soup if page == 1 else get_soup(session, f"{SEARCH_URL}&page={page}")
 
-        products = parse_products(soup, kategori)
+        products = parse_products(soup)
         print(f"  Sayfa: {page} | ürün: {len(products)}")
 
         rows.extend(products)
@@ -245,12 +126,9 @@ def scrape_category(session, kategori, category_url):
 def main():
     session = get_session()
 
-    categories = get_categories(session)
-    print(f"Bulunan kategori sayısı: {len(categories)}")
-
     today = datetime.now().strftime("%Y-%m-%d")
     # The data folder mirrors this code folder (InflationItems/Codes/... ->
-    # InflationItems/Datas/...); the resume file stays next to the code.
+    # InflationItems/Datas/...); the control file stays next to the code.
     script_dir = os.path.dirname(os.path.abspath(__file__))
     parts = script_dir.split(os.sep)
     root = parts.index("InflationItems")
@@ -261,64 +139,26 @@ def main():
     file_name = os.path.join(data_dir, f"han_civata_{today}.csv")
     kontrol_name = os.path.join(checkpoint_dir, f"han_civata_kontrol_{today}.csv")
 
-    # --- Yarıda kesilmeye karşı kaldığı yerden devam etme (Resume) Mantığı ---
-    processed_categories = set()
-    if os.path.exists(kontrol_name):
-        try:
-            kontrol_df = pd.read_csv(kontrol_name)
-            processed_categories = set(kontrol_df["kategori"].tolist())
-            print(f"\n[!] Kaldığı yerden devam ediliyor. {len(processed_categories)} kategori zaten çekilmiş.\n")
-        except Exception as e:
-            print(f"Kontrol dosyası okunamadı: {e}")
+    rows, expected_total = scrape_search(session)
 
-    for cat in categories:
-        kategori = cat["kategori"]
-        url = cat["url"]
+    df = pd.DataFrame(rows, columns=["urun_id", "product_name", "price", "urun_url"])
+    df.drop_duplicates(subset=["urun_id"], inplace=True)
 
-        if kategori in processed_categories:
-            print(f"ATLANDI (Zaten Çekilmiş) -> Kategori: {kategori}")
-            continue
+    # Products carry no site category any more, so only name rules can code them.
+    if not df.empty:
+        out = pd.DataFrame(
+            [coicop.row(r["product_name"], r["price"], "", "HanCivata") for r in df.to_dict("records")],
+            columns=coicop.FIELDS,
+        )
+        out.to_csv(file_name, index=False, encoding="utf-8-sig")
 
-        try:
-            rows, expected_total = scrape_category(session, kategori, url)
-            
-            # Bu kategori için verileri DataFrame'e dönüştür
-            if rows:
-                df = pd.DataFrame(rows)
-                # Kategori bazında kopyaları temizle
-                df.drop_duplicates(subset=["urun_id", "product_name", "kategori", "price", "urun_url"], inplace=True)
-                
-                # CSV'ye ekleme modunda (append - 'a') yazdır
-                # Dosya yoksa header ekle, varsa ekleme
-                out = pd.DataFrame(
-                    [coicop.row(r["product_name"], r["price"], r["kategori"], "HanCivata") for r in df.to_dict("records")],
-                    columns=coicop.FIELDS,
-                )
-                out.to_csv(file_name, mode='a', index=False, header=not os.path.exists(file_name), encoding="utf-8-sig")
+    pd.DataFrame([{
+        "kaynak": SEARCH_URL,
+        "beklenen_toplam_urun": expected_total,
+        "cekilen_urun_sayisi": len(df),
+    }]).to_csv(kontrol_name, index=False, encoding="utf-8-sig")
 
-            # Kontrol dosyasını güncelle
-            kontrol_data = [{
-                "kategori": kategori,
-                "kategori_url": url,
-                "beklenen_toplam_urun": expected_total,
-                "cekilen_urun_sayisi": len(rows)
-            }]
-            kontrol_df = pd.DataFrame(kontrol_data)
-            kontrol_df.to_csv(kontrol_name, mode='a', index=False, header=not os.path.exists(kontrol_name), encoding="utf-8-sig")
-
-        except Exception as e:
-            print(f"HATA -> {kategori}: {e}")
-            # Hata alanları da kontrol dosyasına 0 ürün olarak ekle ki sürekli aynı hataya takılmasın
-            # (İsteğe bağlı olarak bu kısmı atlayabilirsiniz, böylece hata alanlar bir sonraki çalışmada tekrar denenir)
-            kontrol_data = [{
-                "kategori": kategori,
-                "kategori_url": url,
-                "beklenen_toplam_urun": None,
-                "cekilen_urun_sayisi": 0
-            }]
-            pd.DataFrame(kontrol_data).to_csv(kontrol_name, mode='a', index=False, header=not os.path.exists(kontrol_name), encoding="utf-8-sig")
-
-    print(f"\nİşlem Tamamlandı!")
+    print(f"\nİşlem Tamamlandı! {len(df)} ürün")
     print(f"Ana dosya: {file_name}")
     print(f"Kontrol dosyası: {kontrol_name}")
 
