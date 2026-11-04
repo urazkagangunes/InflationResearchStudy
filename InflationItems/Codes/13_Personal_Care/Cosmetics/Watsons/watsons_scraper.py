@@ -19,12 +19,19 @@ SITEMAP_CACHE_PATH = os.path.join(DATAS_DIR, "sitemap_cache.json")
 
 def get_cookies():
     print("🔄 Opening browser with Camoufox (Akamai Bypass)...")
-    with Camoufox(headless=True) as browser:
-        page = browser.new_page()
-        page.goto("https://www.watsons.com.tr/", wait_until="domcontentloaded")
-        page.wait_for_timeout(4000)
-        cookies = {c['name']: c['value'] for c in page.context.cookies()}
-        return cookies
+    for attempt in range(1, 4):
+        try:
+            with Camoufox(headless=True) as browser:
+                page = browser.new_page()
+                page.goto("https://www.watsons.com.tr/", wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_timeout(4000)
+                cookies = {c['name']: c['value'] for c in page.context.cookies()}
+                if cookies:
+                    return cookies
+        except Exception as e:
+            print(f"  Attempt {attempt} failed ({e}), retrying in 5s...")
+            time.sleep(5)
+    return {}
 
 
 def run_poc_scraper():

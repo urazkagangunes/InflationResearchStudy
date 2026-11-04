@@ -61,13 +61,28 @@ def scrape_atasun(target_date: str, overwrite: bool = False) -> None:
 
             if BeautifulSoup is not None:
                 soup = BeautifulSoup(r.text, "lxml" if "lxml" in sys.modules else "html.parser")
+                # 1. Direct HTML .p-item extraction
+                pitems = soup.select(".p-item")
+                for pitem in pitems:
+                    raw_name = (pitem.get("data-name") or "").strip()
+                    raw_price = pitem.get("data-price")
+                    if raw_name and raw_price:
+                        price = parse_price(raw_price)
+                        if price and raw_name not in seen:
+                            seen.add(raw_name)
+                            all_rows.append({
+                                "product_name": raw_name,
+                                "price": price,
+                                "category_number": "13",
+                                "sub_category_number": "1329111",
+                            })
+
                 scripts = [sc.string or "" for sc in soup.find_all("script", type="application/ld+json")]
             else:
                 scripts = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', r.text, flags=re.DOTALL | re.IGNORECASE)
 
             for txt in scripts:
                 if "ItemList" in txt and "ListItem" in txt:
-                    # Regex extract products
                     blocks = re.split(r'\{\s*"@type":\s*"ListItem"', txt)
                     for b in blocks[1:]:
                         m_name = re.search(r'"name":\s*"([^"]+)"', b)

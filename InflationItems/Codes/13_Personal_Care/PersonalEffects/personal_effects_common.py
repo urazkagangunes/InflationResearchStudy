@@ -27,32 +27,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger("PersonalEffects")
 
-try:
-    from curl_cffi import requests as http_requests
-    USE_CURL = True
-except ImportError:
-    try:
-        import requests as http_requests
-        USE_CURL = False
-    except ImportError:
-        http_requests = None
-        USE_CURL = False
+import requests as http_requests
 
 
 def make_session():
-    """Create session with browser impersonation or headers."""
-    if USE_CURL:
-        session = http_requests.Session(impersonate="chrome120")
-    elif http_requests:
-        session = http_requests.Session()
-    else:
-        return None
-
+    """Create session with standard browser headers."""
+    session = http_requests.Session()
     session.headers.update({
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/124.0.0.0 Safari/537.36"
+            "Chrome/123.0.0.0 Safari/537.36"
         ),
         "Accept": "application/json, text/html, */*",
         "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",

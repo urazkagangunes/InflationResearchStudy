@@ -49,7 +49,7 @@ def get_save_path():
     return os.path.join(datas_dir, f"LOccitane_{today}.csv")
 
 
-async def fetch_page(session, page, max_retries=3):
+async def fetch_page(session, page, max_retries=6):
     params = {"limit": PAGE_LIMIT, "page": page}
     for attempt in range(1, max_retries + 1):
         try:
@@ -58,7 +58,9 @@ async def fetch_page(session, page, max_retries=3):
                 if resp.status_code != 200:
                     print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
                     if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                        await asyncio.sleep(2 * attempt)
+                        sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
+                        print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
+                        await asyncio.sleep(sleep_time)
                         continue
                     return None
                 data = resp.json()
@@ -72,7 +74,9 @@ async def fetch_page(session, page, max_retries=3):
                     if resp.status != 200:
                         print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status}")
                         if resp.status in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                            await asyncio.sleep(2 * attempt)
+                            sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
+                            print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
+                            await asyncio.sleep(sleep_time)
                             continue
                         return None
                     data = await resp.json(content_type=None)
@@ -80,7 +84,8 @@ async def fetch_page(session, page, max_retries=3):
         except Exception as e:
             print(f"  Page {page} (attempt {attempt}/{max_retries}) error: {type(e).__name__}: {e}")
             if attempt < max_retries:
-                await asyncio.sleep(2 * attempt)
+                sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
+                await asyncio.sleep(sleep_time)
             else:
                 return None
     return None
