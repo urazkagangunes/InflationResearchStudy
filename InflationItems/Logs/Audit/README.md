@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-04` | **Updated At:** `2026-11-04 20:51:18` | **Overall Success:** `183/331` (**55.3%**) | **Total Items Collected:** `527,196`
+> **Audit Date:** `2026-11-04` | **Updated At:** `2026-11-04 21:25:52` | **Overall Success:** `184/331` (**55.6%**) | **Total Items Collected:** `568,324`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -8,9 +8,9 @@
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`01_Food`** | 22 / 22 | 100.0% | 94,951 rows | 🟢 **Complete (100%)** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 16 / 16 | 100.0% | 4,134 rows | 🟢 **Complete (100%)** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
-| **`03_Clothing`** | 23 / 23 | 100.0% | 115,734 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
+| **`03_Clothing`** | 23 / 23 | 100.0% | 125,627 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 1 / 21 | 4.8% | 14,749 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 29 / 30 | 96.7% | 145,287 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`05_Furnishings`** | 30 / 30 | 100.0% | 176,371 rows | 🟢 **Complete (100%)** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 20 / 20 | 100.0% | 31,900 rows | 🟢 **Complete (100%)** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 4 / 26 | 15.4% | 5,833 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
@@ -18,7 +18,7 @@
 | **`10_Education`** | 12 / 12 | 100.0% | 3,683 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 47 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
 | **`12_Insurance`** | 18 / 18 | 100.0% | 1,064 rows | 🟢 **Complete (100%)** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
-| **`13_Personal_Care`** | 37 / 37 | 100.0% | 98,031 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
+| **`13_Personal_Care`** | 37 / 37 | 100.0% | 98,182 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
 
@@ -90,7 +90,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Altınyıldız` | ✅ (3,687) | ✅ (3,675) | ✅ (3,670) | ✅ (3,682) | ✅ (3,698) | ✅ (3,749) | ✅ (3,726) |
 | `Avva` | ✅ (1,511) | ✅ (1,496) | ✅ (1,491) | ✅ (1,498) | ✅ (1,486) | ✅ (1,477) | ✅ (1,474) |
 | `Bershka/ProductData` | ✅ (5,048) | ✅ (5,109) | ✅ (5,105) | ✅ (5,114) | ✅ (5,107) | ✅ (5,110) | ✅ (5,056) |
-| `Civil` | ✅ (9,648) | ✅ (9,596) | ✅ (9,793) | ✅ (9,736) | ✅ (9,634) | ✅ (9,672) | ✅ (249) |
+| `Civil` | ✅ (9,648) | ✅ (9,596) | ✅ (9,793) | ✅ (9,736) | ✅ (9,634) | ✅ (9,672) | ✅ (10,142) |
 | `Colins` | ✅ (6,168) | ✅ (6,105) | ✅ (6,061) | ✅ (6,009) | ✅ (5,976) | ✅ (6,019) | ✅ (6,044) |
 | `Defacto` | ✅ (7,423) | ✅ (7,370) | ✅ (7,479) | ✅ (7,599) | ✅ (7,561) | ✅ (7,891) | ✅ (7,766) |
 | `DryCenter` | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) |
@@ -144,13 +144,13 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (29/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (30/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-10-29` | `2026-10-30` | `2026-10-31` | `2026-11-01` | `2026-11-02` | `2026-11-03` | `2026-11-04` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,531) | ✅ (12,531) | ✅ (12,531) | ✅ (12,531) | ✅ (12,531) | ❌ MISSING | ✅ (12,531) |
-| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (30,955) | ✅ (30,431) | ✅ (30,227) | ✅ (30,795) | ✅ (31,058) | ❌ MISSING | ❌ MISSING |
+| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (30,955) | ✅ (30,431) | ✅ (30,227) | ✅ (30,795) | ✅ (31,058) | ❌ MISSING | ✅ (31,084) |
 | `ConstructionSuppliesMarkets/Ereyon` | ✅ (1,406) | ✅ (1,405) | ✅ (1,403) | ✅ (1,660) | ✅ (1,660) | ❌ MISSING | ✅ (1,409) |
 | `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ❌ MISSING | ✅ (299) |
 | `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,318) | ✅ (1,357) | ✅ (1,357) | ✅ (1,357) | ✅ (1,357) | ❌ MISSING | ✅ (1,045) |
@@ -495,7 +495,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Hairdresser/KuaforlerOdasi` | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) |
 | `Jewelry/Altinbas` | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) |
 | `Jewelry/Gold` | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) |
-| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (149) |
+| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) |
 | `PersonalEffects/AtasunOptik` | ❌ MISSING | ❌ MISSING | ✅ (166) | ✅ (167) | ✅ (166) | ✅ (167) | ✅ (168) |
 | `PersonalEffects/Bagmori` | ❌ MISSING | ❌ MISSING | ✅ (2,898) | ✅ (2,898) | ✅ (2,629) | ✅ (2,898) | ✅ (2,898) |
 | `PersonalEffects/CivilBaby` | ❌ MISSING | ❌ MISSING | ✅ (213) | ✅ (211) | ✅ (209) | ✅ (212) | ✅ (220) |
@@ -542,7 +542,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Tetik` | ❌ MISSING |
 | `04_Housing` | `Ulusoy` | ❌ MISSING |
 | `04_Housing` | `Yakgelsin` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EGO` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EPDKLPG` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/ESHOT` | ❌ MISSING |
@@ -681,8 +680,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 | Category | Scraper / Store | Last Day Rows | Today Rows | Lost Rows | Drop % | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `03_Clothing` | `Civil` | 9,672 | 249 | -9,423 | **-97.4%** | ⚠️ Severe Loss |
-| `13_Personal_Care` | `Jewelry/SaatVeSaat` | 300 | 149 | -151 | **-50.3%** | ⚠️ Severe Loss |
 | `03_Clothing` | `Koton` | 21,191 | 18,698 | -2,493 | **-11.8%** | ⚠️ Partial Loss |
 
 </details>

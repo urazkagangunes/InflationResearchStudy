@@ -24,26 +24,25 @@ import re
 import time
 from datetime import datetime
 
-try:
-    from curl_cffi import requests as http
-    _IMPERSONATE = {"impersonate": "chrome120"}
-except ImportError:  # pragma: no cover - fallback when curl_cffi is missing
-    import requests as http
-    _IMPERSONATE = {}
+import random
+import requests as http
+
+session = http.Session()
 
 BASE_URL = "https://www.civilim.com"
 PAGE_LIMIT = 250        # Shopify maximum page size
 MAX_PAGES = 400         # safety limit (100k products)
-DELAY_SEC = 1.0         # polite delay between pages (avoids 429)
+DELAY_SEC = 0.8         # polite delay between pages (avoids 429)
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
     ),
     "Accept": "application/json",
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
+session.headers.update(HEADERS)
 
 # Clothing & footwear keywords (matched on the normalised product_type / title).
 CLOTHING_KEYWORDS = [
@@ -95,21 +94,21 @@ def to_float(value) -> float | None:
         return None
 
 
-def fetch_page(url: str, retries: int = 5) -> list[dict] | None:
+def fetch_page(url: str, retries: int = 6) -> list[dict] | None:
     for attempt in range(1, retries + 1):
         try:
-            resp = http.get(url, headers=HEADERS, timeout=40, **_IMPERSONATE)
+            resp = session.get(url, timeout=30)
             if resp.status_code == 200:
                 return resp.json().get("products", [])
             if resp.status_code == 429:
-                wait = 20 * attempt
-                print(f"  [429] rate limited on {url}, sleeping {wait}s")
+                wait = min(30, 2 ** attempt + random.uniform(2, 5))
+                print(f"  [429] rate limited on {url}, sleeping {wait:.1f}s before retry {attempt}/{retries}")
                 time.sleep(wait)
                 continue
             print(f"  [WARN] HTTP {resp.status_code} on {url} (attempt {attempt})")
         except Exception as exc:
             print(f"  [WARN] {exc} on {url} (attempt {attempt})")
-        time.sleep(5 * attempt)
+        time.sleep(2 * attempt)
     return None
 
 

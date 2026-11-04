@@ -64,42 +64,49 @@ def get_product_urls(limit: int = 350) -> list[str]:
     return urls
 
 
-def fetch_single_watch(url: str) -> tuple[str, float] | None:
+def fetch_single_watch(url: str, retries: int = 2) -> tuple[str, float] | None:
     """Fetches a single watch page and extracts name and price from JSON-LD schema."""
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
 
-        json_ld_blocks = re.findall(
-            r'<script[^>]*type=[\'"]application/ld\+json[\'"][^>]*>(.*?)</script>',
-            html,
-            re.DOTALL
-        )
+            json_ld_blocks = re.findall(
+                r'<script[^>]*type=[\'"]application/ld\+json[\'"][^>]*>(.*?)</script>',
+                html,
+                re.DOTALL
+            )
 
-        for block in json_ld_blocks:
-            try:
-                data = json.loads(block)
-                if data.get("@type") == "Product":
-                    name = str(data.get("name", "")).strip()
-                    offers = data.get("offers", {})
-                    price = float(offers.get("price", 0))
-                    if name and price > 0:
-                        return name, price
-            except Exception:
-                continue
-    except Exception:
-        return None
+            for block in json_ld_blocks:
+                try:
+                    data = json.loads(block)
+                    if data.get("@type") == "Product":
+                        name = str(data.get("name", "")).strip()
+                        offers = data.get("offers", {})
+                        price = float(offers.get("price", 0))
+                        if name and price > 0:
+                            return name, price
+                except Exception:
+                    continue
+            return None
+        except Exception:
+            if attempt < retries:
+                import time
+                time.sleep(1)
+            else:
+                return None
     return None
 
 
-def scrape_watches(max_items: int = 350, max_workers: int = 10) -> list[tuple[str, float]]:
-    """Scrapes watch products concurrently."""
-    urls = get_product_urls(limit=max_items)
+def scrape_watches(max_items: int = 300, max_workers: int = 12) -> list[tuple[str, float]]:
+    """Scrapes watch products concurrently until target unique items are collected."""
+    candidate_limit = max_items * 3
+    urls = get_product_urls(limit=candidate_limit)
     results = []
     seen = set()
 
-    logger.info("Scraping %d watch URLs with %d worker threads...", len(urls), max_workers)
+    logger.info("Scraping watch URLs with %d worker threads to collect %d unique items...", max_workers, max_items)
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_to_url = {executor.submit(fetch_single_watch, u): u for u in urls}
         for future in as_completed(future_to_url):
@@ -109,6 +116,10 @@ def scrape_watches(max_items: int = 350, max_workers: int = 10) -> list[tuple[st
                 if name not in seen:
                     seen.add(name)
                     results.append((name, price))
+                    if len(results) >= max_items:
+                        for f in future_to_url:
+                            f.cancel()
+                        break
 
     logger.info("Successfully extracted %d watch items", len(results))
     return results
