@@ -63,10 +63,10 @@ Each normalized product contains:
 
 Error Handling
 --------------
-- Network failures trigger exponential backoff retries
-- Invalid page responses are logged and skipped
-- Malformed product data is filtered with warnings
-- Rate limit detection triggers automatic delay increases
+- 429 / 403 / 5xx responses and network failures are retried with
+  exponential backoff, honouring a Retry-After header when present
+- A page that still fails raises FetchError; the category is then reported
+  as failed instead of being saved half-scraped
 
 Performance Features
 -------------------
@@ -187,8 +187,9 @@ def fetch_products_for_category(
 
     Sends paginated GET requests to ``config.PRODUCT_SEARCH_URL`` using the
     ``sayfa`` (page number) query parameter, incrementing page by one after
-    each successful response.  Stops when a page returns an empty product list
-    or all retries for a page are exhausted.
+    each successful response.  Stops when a page returns an empty product list.
+    When a page still fails after all retries, ``FetchError`` is raised and
+    the products collected so far are discarded.
 
     A jitter-randomised delay (``delay × uniform(JITTER_MIN, JITTER_MAX)``)
     is inserted between every page request to reduce the risk of triggering
@@ -213,8 +214,12 @@ def fetch_products_for_category(
     -------
     list[dict]
         List of normalised product records (see ``_parse_product``) for every
-        product found across all fetched pages.  Returns an empty list if the
-        first page request fails.
+        product found across all fetched pages.
+
+    Raises
+    ------
+    FetchError
+        When any page fails after all retries.
     """
     if session is None:
         session = _make_session()
@@ -246,10 +251,7 @@ def fetch_products_for_category(
             break
 
         params = {**base_params, "sayfa": page}
-        data = _fetch_with_retry(session, params)
-
-        if data is None:
-            break
+        data = fetch_json(session, params)  # raises FetchError; no partial lists
 
         products_raw = (
             data.get("data", {}).get("storeProductInfos")
@@ -275,11 +277,32 @@ def fetch_products_for_category(
     return all_products
 
 
-def _fetch_with_retry(
-    session: requests.Session,
-    params: dict,
-) -> Optional[dict]:
-    """GET the product search API with exponential-backoff retries.
+class FetchError(Exception):
+    """Raised when a search request still fails after all retries.
+
+    Callers treat the whole category as failed instead of keeping a partial
+    product list, so a rate-limited category is never mistaken for a finished one.
+    """
+
+
+def _retry_wait(response: Optional[requests.Response], attempt: int) -> float:
+    """Seconds to wait before the next attempt.
+
+    Honours a numeric ``Retry-After`` header (sent with 429 responses);
+    otherwise doubles ``config.RETRY_BACKOFF`` per attempt up to
+    ``config.RETRY_BACKOFF_MAX``.
+    """
+    if response is not None:
+        retry_after = response.headers.get("Retry-After", "")
+        if retry_after.strip().isdigit():
+            return min(float(retry_after), config.RETRY_BACKOFF_MAX)
+    return min(config.RETRY_BACKOFF * 2 ** (attempt - 1), config.RETRY_BACKOFF_MAX)
+
+
+def fetch_json(session: requests.Session, params: dict) -> dict:
+    """GET the product search API, retrying rate limits and transient errors.
+
+    Used for both category discovery and product pages.
 
     Args
     ----
@@ -291,45 +314,43 @@ def _fetch_with_retry(
 
     Returns
     -------
-    dict or None
-        Parsed JSON response body on success.  ``None`` when:
-        - A 403 Forbidden response is received (the caller should slow down
-          requests or increase ``--delay``).
-        - All ``config.MAX_RETRIES`` attempts raise a ``RequestException``.
+    dict
+        Parsed JSON response body.
 
-    Notes
-    -----
-    Retry wait time follows a linear back-off:
-    ``config.RETRY_BACKOFF × attempt`` seconds (1×, 2×, 3×, …).
+    Raises
+    ------
+    FetchError
+        After ``config.MAX_RETRIES`` failed attempts (429, 403, 5xx, network
+        errors or an unreadable body). Other 4xx responses fail at once.
     """
+    last_error = ""
     for attempt in range(1, config.MAX_RETRIES + 1):
+        response = None
         try:
             response = session.get(
                 config.PRODUCT_SEARCH_URL,
                 params=params,
                 timeout=30,
             )
+            status = response.status_code
+            if status in (403, 429) or status >= 500:
+                last_error = f"HTTP {status}"
+            elif status >= 400:
+                raise FetchError(f"HTTP {status} for params {params}")
+            else:
+                return response.json()
+        except (requests.RequestException, ValueError) as exc:
+            last_error = str(exc)
 
-            if response.status_code == 403:
-                logger.warning(
-                    "403 Forbidden for params %s — try increasing --delay.", params
-                )
-                return None
+        if attempt == config.MAX_RETRIES:
+            break
+        wait = _retry_wait(response, attempt)
+        logger.warning(
+            "Attempt %d/%d failed (%s) for params %s. Retrying in %.0fs...",
+            attempt, config.MAX_RETRIES, last_error, params, wait,
+        )
+        time.sleep(wait)
 
-            response.raise_for_status()
-            return response.json()
-
-        except requests.RequestException as exc:
-            if attempt == config.MAX_RETRIES:
-                logger.error(
-                    "All %d attempts failed for params %s: %s",
-                    config.MAX_RETRIES, params, exc,
-                )
-                return None
-            wait = config.RETRY_BACKOFF * attempt
-            logger.warning(
-                "Attempt %d failed (%s). Retrying in %ds...", attempt, exc, wait
-            )
-            time.sleep(wait)
-
-    return None
+    raise FetchError(
+        f"All {config.MAX_RETRIES} attempts failed for params {params}: {last_error}"
+    )

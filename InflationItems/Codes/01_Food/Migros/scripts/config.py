@@ -20,8 +20,7 @@ Scraping Parameters
     and rate limiting settings
 
 Path Management
-    Computed file paths for data exports, checkpoints, and session storage
-    relative to the configuration file location
+    Computed path of the daily CSV relative to the configuration file location
 
 API Configuration
 -----------------
@@ -40,19 +39,20 @@ Custom headers are mandatory for Migros API access:
 
 Performance Parameters
 ---------------------
-REQUEST_DELAY: float (default: 0.5 seconds)
+REQUEST_DELAY: float (default: 1.5 seconds)
     Base delay between paginated API requests with random jitter applied
 
-MAX_RETRIES: int (default: 3)
-    Maximum retry attempts for failed HTTP requests before skipping
+MAX_RETRIES: int (default: 5)
+    Maximum attempts for one HTTP request before the category counts as failed
 
-RETRY_BACKOFF: float (default: 2.0 seconds)
-    Seed value for exponential backoff calculation (actual wait = seed × attempt)
+RETRY_BACKOFF: float (default: 5 seconds)
+    First retry wait; doubles each attempt up to RETRY_BACKOFF_MAX (60 s).
+    A Retry-After header on 429/5xx responses takes precedence.
 
 DEFAULT_SORT: str (default: "onerilenler")
     Product sorting parameter for API requests
 
-DEFAULT_WORKERS: int (default: 3)
+DEFAULT_WORKERS: int (default: 1)
     Thread pool size for parallel category processing
 
 JITTER_RANGE: tuple (default: (0.5, 1.5))
@@ -64,17 +64,12 @@ All paths are computed relative to this configuration file to ensure
 consistent operation regardless of execution directory:
 
 OUTPUT_DIR: str
-    Target directory for CSV and JSON data exports
-
-CHECKPOINT_DIR: str
-    Storage location for daily session checkpoint files
+    Target directory for the daily CSV (the only file the scraper writes)
 
 Daily File Naming
 ----------------
-Files use YYYY-MM-DD format for daily organization:
+The file uses the YYYY-MM-DD date in Istanbul (Europe/Istanbul):
 - CSV Export: migros_YYYY-MM-DD.csv
-- JSON Export: migros_YYYY-MM-DD.json
-- Checkpoint: migros_checkpoint_YYYY-MM-DD.json
 
 Import Usage
 -------------
@@ -110,19 +105,27 @@ DEFAULT_HEADERS = {
 
 # ── Scraping Parameters ──────────────────────────────────────────────────────
 # Seconds to wait between paginated requests to avoid rate limiting
-REQUEST_DELAY = 0.5
+REQUEST_DELAY = 1.5
 
-# Maximum retries on a failed request before skipping
-MAX_RETRIES = 3
+# Maximum attempts for one request before the category counts as failed
+MAX_RETRIES = 5
 
-# Retry backoff in seconds (doubles each retry)
-RETRY_BACKOFF = 2
+# Retry backoff in seconds (doubles each retry, capped at RETRY_BACKOFF_MAX).
+# A Retry-After header on a 429/5xx response takes precedence.
+RETRY_BACKOFF = 5
+RETRY_BACKOFF_MAX = 60
+
+# Seconds to wait before the second pass over categories that failed
+FAILED_RETRY_PAUSE = 60
+
+# Warn when the day's file has fewer rows than this share of the previous file
+MIN_ROW_RATIO = 0.8
 
 # Default sort order (onerilenler = recommended)
 DEFAULT_SORT = "onerilenler"
 
-# Number of parallel category workers
-DEFAULT_WORKERS = 3
+# Number of parallel category workers (Migros answers 429 to parallel scraping)
+DEFAULT_WORKERS = 1
 
 # Jitter multiplier range applied to REQUEST_DELAY (uniform random between these)
 JITTER_MIN = 0.5
@@ -131,28 +134,25 @@ JITTER_MAX = 1.5
 # ── Output Settings ──────────────────────────────────────────────────────────
 import datetime as _dt
 from pathlib import Path as _Path
+from zoneinfo import ZoneInfo as _ZoneInfo
 
 # Resolve paths relative to this config file so the scraper works regardless
 # of the working directory from which main.py is invoked.
-_SCRIPTS_DIR    = _Path(__file__).resolve().parent          # …/InflationItems/Codes/Markets/Migros/scripts
-_MIGROS_DIR     = _SCRIPTS_DIR.parent                       # …/InflationItems/Codes/Markets/Migros
+_SCRIPTS_DIR    = _Path(__file__).resolve().parent          # …/InflationItems/Codes/01_Food/Migros/scripts
+_MIGROS_DIR     = _SCRIPTS_DIR.parent                       # …/InflationItems/Codes/01_Food/Migros
 _PROJECT_ROOT   = _MIGROS_DIR.parent.parent.parent.parent   # …/InflationResearchStudy
 
 # Base output directory
 BASE_OUTPUT_DIR = str(_PROJECT_ROOT / "InflationItems" / "Datas" / "01_Food" / "Migros")
 
-# CSV / JSON output  →  InflationItems/Datas/01_Food/Migros/
+# CSV output  →  InflationItems/Datas/01_Food/Migros/
 OUTPUT_DIR      = str(_Path(BASE_OUTPUT_DIR))
-INFLATION_DIR   = str(_Path(BASE_OUTPUT_DIR) / "InflationData")
 
-# Checkpoint files   →  InflationItems/Codes/Markets/Migros/checkpoints/
-CHECKPOINT_DIR  = str(_MIGROS_DIR / "checkpoints")
+# Files are named with the date in Istanbul (as coicop_food.today() does), so a
+# server running on UTC still writes the Turkish day. The date is fixed when the
+# run starts, so a run that passes midnight still writes the day it started.
+TIMEZONE = _ZoneInfo("Europe/Istanbul")
+_TODAY = _dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
 
-# Files are named with today's date so each daily run produces its own set.
-# Re-running on the same day with --resume picks up where it left off.
-_TODAY = _dt.date.today().strftime("%Y-%m-%d")
-
-CSV_OUTPUT_FILE  = str(_Path(OUTPUT_DIR)     / f"migros_{_TODAY}.csv")
-JSON_OUTPUT_FILE = str(_Path(OUTPUT_DIR)     / f"migros_{_TODAY}.json")
-CHECKPOINT_FILE  = str(_Path(CHECKPOINT_DIR) / f"migros_checkpoint_{_TODAY}.json")
+CSV_OUTPUT_FILE  = str(_Path(OUTPUT_DIR) / f"migros_{_TODAY}.csv")
 

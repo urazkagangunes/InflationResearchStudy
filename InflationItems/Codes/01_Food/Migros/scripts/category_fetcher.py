@@ -8,14 +8,15 @@ product taxonomy.
 
 Public Interface
 ----------------
-fetch_categories(session=None) -> list[dict]
-    Discovers and returns all scrapable product categories from the Migros API.
+fetch_categories(session=None) -> tuple[list[dict], list[dict]]
+    Discovers the scrapable food categories from the Migros API and returns them
+    together with the top-level sections whose discovery failed.
     Each category dictionary contains id, name, parent_id, parent_name, and product_count.
 
 Discovery Strategy
 -----------------
-The module leverages Migros's 13 top-level category IDs to systematically map the
-complete product catalog:
+The module walks Migros's food sections (IDs 2-6, 124-126, 1051, 70651 and the
+baby-food part of 9) to map the group 01 catalog:
 
 1. **API Probing**: Each top-level category is queried against the search endpoint
 2. **Aggregation Analysis**: Response payloads contain aggregationGroups with category filters
@@ -47,8 +48,8 @@ Each returned category dictionary contains:
 
 Error Handling
 --------------
-- Network failures are handled with retry logic
-- Invalid API responses are logged and skipped
+- Requests go through product_fetcher.fetch_json (429-aware retries)
+- A section that still fails is returned in the failed list, never scraped whole
 - Missing aggregation groups trigger fallback mode
 - Malformed category data is filtered out
 
@@ -67,6 +68,7 @@ between two top-level buckets.
 
 """
 
+import re
 import time
 import logging
 from typing import Optional
@@ -74,26 +76,31 @@ from typing import Optional
 import requests
 
 import config
+from product_fetcher import FetchError, fetch_json
 
 logger = logging.getLogger(__name__)
 
-# Verified top-level category IDs — confirmed by exhaustive probe of /rest/products/search.
-# IDs 2-10 are the main grocery/home sections.
-# IDs 158, 160, 165, 166 are standalone sections found by probing the 11-500 range.
+# Food sections only (group 01). The rest of the verified top-level IDs are
+# 7 Deterjan, 8 Kişisel Bakım, 10 Ev-Yaşam, 158 Oyuncak, 160 Evcil Hayvan,
+# 165 Kitap and 166 Elektronik; they are not scraped.
+# 124-126, 1051 and 70651 are food sections that do not show up as
+# sub-categories of 2-6; their IDs come from the category sitemap, where
+# IDs are written in hex (dondurulmus-gida-c-7c = 124).
+# "subcategories" keeps only the sub-categories whose label matches the regex:
+# from Bebek only "Bebek Beslenme" (baby food), not nappies, wipes or
+# "Mama Sandalyesi" (high chairs).
 TOP_LEVEL_CATEGORIES = [
     {"id": "2",   "name": "Meyve, Sebze"},
     {"id": "3",   "name": "Et, Tavuk, Balık"},
     {"id": "4",   "name": "Süt, Kahvaltılık"},
     {"id": "5",   "name": "Temel Gıda"},
     {"id": "6",   "name": "İçecek"},
-    {"id": "7",   "name": "Deterjan, Temizlik"},
-    {"id": "8",   "name": "Kişisel Bakım, Kozmetik, Sağlık"},
-    {"id": "9",   "name": "Bebek"},
-    {"id": "10",  "name": "Ev, Yaşam"},
-    {"id": "158", "name": "Oyuncak"},
-    {"id": "160", "name": "Evcil Hayvan"},
-    {"id": "165", "name": "Kitap, Dergi, Gazete"},
-    {"id": "166", "name": "Elektronik"},
+    {"id": "70651", "name": "Atıştırmalık"},
+    {"id": "1051",  "name": "Dondurma"},
+    {"id": "124",   "name": "Dondurulmuş Gıda"},
+    {"id": "125",   "name": "Hazır Yemek, Meze"},
+    {"id": "126",   "name": "Fırın, Pastane"},
+    {"id": "9",   "name": "Bebek", "subcategories": r"beslenme"},
 ]
 
 
@@ -144,33 +151,16 @@ def _fetch_subcategories(
               "product_count": 50,
             }
 
-        Returns an empty list if all retries are exhausted.
+    Raises
+    ------
+    FetchError
+        When the request still fails after all retries.
     """
-    for attempt in range(1, config.MAX_RETRIES + 1):
-        try:
-            resp = session.get(
-                config.PRODUCT_SEARCH_URL,
-                params={
-                    "category-id": parent_id,
-                    "sayfa": 1,
-                    "sirala": config.DEFAULT_SORT,
-                },
-                timeout=30,
-            )
-            resp.raise_for_status()
-            break
-        except requests.RequestException as exc:
-            if attempt == config.MAX_RETRIES:
-                logger.error(
-                    "Failed to fetch aggregations for top-level category %s: %s",
-                    parent_id, exc,
-                )
-                return []
-            wait = config.RETRY_BACKOFF * attempt
-            logger.warning("Attempt %d failed (%s). Retrying in %ds...", attempt, exc, wait)
-            time.sleep(wait)
-
-    data = resp.json().get("data", {})
+    data = fetch_json(session, {
+        "category-id": parent_id,
+        "sayfa": 1,
+        "sirala": config.DEFAULT_SORT,
+    }).get("data", {})
     subcats = []
 
     for agg_group in data.get("aggregationGroups", []):
@@ -196,13 +186,16 @@ def _fetch_subcategories(
     return subcats
 
 
-def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
-    """Return the full flat list of scrapable (sub)categories.
+def fetch_categories(
+    session: Optional[requests.Session] = None,
+) -> tuple[list[dict], list[dict]]:
+    """Return the flat list of scrapable (sub)categories and the failed sections.
 
     Iterates over every entry in ``TOP_LEVEL_CATEGORIES``, calls
     ``_fetch_subcategories``, and collects the results.  Duplicate IDs are
     silently skipped.  Top-level categories that expose no sub-categories are
-    included as a fallback entry (see module docstring).
+    included as a fallback entry (see module docstring), except sections with a
+    ``subcategories`` filter, which are never scraped whole.
 
     Args
     ----
@@ -212,8 +205,9 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
 
     Returns
     -------
-    list[dict]
-        Flat list of category dicts, each with the shape::
+    tuple[list[dict], list[dict]]
+        ``(categories, failed)``.  ``categories`` is a flat list of category
+        dicts, each with the shape::
 
             {
               "id":            "101",         # ?kategoriler= filter value
@@ -223,15 +217,20 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
               "product_count": 50,            # None for fallbacks
             }
 
+        ``failed`` holds the ``TOP_LEVEL_CATEGORIES`` entries whose
+        sub-categories could not be fetched (or matched no sub-category), so
+        the caller can report the run as incomplete.
+
     Notes
     -----
-    A 0.3-second pause is inserted between top-level requests to avoid
-    triggering rate-limiting on the Migros API.
+    A pause of ``config.REQUEST_DELAY`` is inserted between top-level requests
+    to avoid triggering rate-limiting on the Migros API.
     """
     if session is None:
         session = _make_session()
 
     all_categories: list[dict] = []
+    failed: list[dict] = []
     seen_ids: set[str] = set()
 
     for top in TOP_LEVEL_CATEGORIES:
@@ -240,8 +239,25 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
             top["name"], top["id"],
         )
 
-        subcats = _fetch_subcategories(session, top["id"], top["name"])
-        time.sleep(0.3)
+        try:
+            subcats = _fetch_subcategories(session, top["id"], top["name"])
+        except FetchError as exc:
+            logger.error("Could not fetch subcategories for '%s': %s", top["name"], exc)
+            failed.append(top)
+            continue
+        finally:
+            time.sleep(config.REQUEST_DELAY)
+
+        if top.get("subcategories"):
+            wanted = re.compile(top["subcategories"])
+            subcats = [sc for sc in subcats if wanted.search(sc["name"].lower())]
+            if not subcats:
+                logger.error(
+                    "No sub-category of '%s' matches '%s'; check the labels with --list-categories.",
+                    top["name"], top["subcategories"],
+                )
+                failed.append(top)
+                continue
 
         if subcats:
             for sc in subcats:
@@ -262,4 +278,4 @@ def fetch_categories(session: Optional[requests.Session] = None) -> list[dict]:
                 seen_ids.add(top["id"])
 
     logger.info("Total scrapable categories: %d", len(all_categories))
-    return all_categories
+    return all_categories, failed
