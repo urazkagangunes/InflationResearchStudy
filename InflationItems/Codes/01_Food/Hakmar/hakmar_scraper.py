@@ -46,6 +46,8 @@ MAX_RETRIES = 5
 RETRY_BACKOFF = 5           # sn; her denemede iki katına çıkar (5, 10, 20, 40)
 RETRY_BACKOFF_MAX = 60
 FAILED_RETRY_PAUSE = 60     # başarısız kategorileri tekrar denemeden önce bekleme
+MISSING_RATIO = 0.02        # ikinci okumadan sonra kategoride %2'ye kadar eksik kabul edilir (stok değişimi)
+MISSING_MIN = 5             # küçük kategorilerde de en az 5 ürünlük eksik kabul edilir
 MIN_ROW_RATIO = 0.8         # dünkü dosyanın %80'inden az satır olursa uyarı
 KEEP_CATEGORIES = {"01", "0"}   # 01 = gıda ve alkolsüz içecek, 0 = sepette karşılığı yok
 
@@ -372,12 +374,11 @@ def find_cards(obj, out, skip_sections):
             find_cards(v, out, skip_sections)
 
 
-def fetch_category(cat):
-    """Kategorinin tüm sayfalarını okur. Bir sayfa alınamazsa ya da sitenin bildirdiği
-    ürün sayısı (paging.totalRecords) kadar ürün gelmezse FetchError fırlatır.
+def read_pages(cat, products, seen):
+    """Kategorinin tüm sayfalarını bir kez okur, yeni ürünleri products'a ekler ve
+    sitenin bildirdiği ürün sayısını (paging.totalRecords) döndürür.
     Not: menüdeki productCount listelenmeyen ürünleri de sayar, o yüzden kullanılmaz."""
     slug = cat["slug"]
-    products, seen = [], set()
     total = None
     for page in range(1, MAX_PAGES + 1):
         data = get_json(f"home/slug/{slug}?", {
@@ -399,8 +400,26 @@ def fetch_category(cat):
         raise FetchError(f"{cat['path']}: {MAX_PAGES} sayfa sınırı aşıldı")
     if total is None:
         raise FetchError(f"{cat['path']}: sayfa bilgisi (paging) gelmedi, site yapısı değişmiş olabilir")
+    return total
+
+
+def fetch_category(cat):
+    """Kategorinin tüm sayfalarını okur. Sitenin bildirdiği sayıdan az ürün gelirse
+    kategoriyi bir kez daha okur: sıralama sayfalar okunurken kayabildiği için ilk
+    turda kaçan ürünler ikinci turda gelir. Hâlâ eksik kalan, stok değişimi payından
+    (en az MISSING_MIN, en çok toplamın MISSING_RATIO'su) fazlaysa ya da bir sayfa
+    alınamazsa FetchError fırlatır."""
+    products, seen = [], set()
+    total = read_pages(cat, products, seen)
     if len(products) < total:
+        time.sleep(SLEEP)
+        total = read_pages(cat, products, seen)
+    missing = total - len(products)
+    if missing > max(MISSING_MIN, total * MISSING_RATIO):
         raise FetchError(f"{cat['path']}: sitede {total} ürün var, {len(products)} tanesi okunabildi")
+    if missing > 0:
+        print(f"    ~ {cat['path']}: sitede {total} ürün var, {len(products)} okundu "
+              f"({missing} eksik, stok değişimi payı içinde)")
     return products
 
 
