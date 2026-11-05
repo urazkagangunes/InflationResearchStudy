@@ -58,10 +58,15 @@ Deduplication (two-stage):
     lowercased, whitespace collapsed) × TUIK category × store × sector.
 
 Outlier filtering:
-  Product-store pairs whose price changed by more than ±_OUTLIER_THRESHOLD %
-  (default 80%) between snapshots are treated as scraping artefacts and excluded
-  from all metrics. Both the relative and the underlying prices are nullified for
-  those rows so they do not bias the Dutot index either.
+  Product-store pairs whose price ratio p_t/p_0 falls outside
+  [1/(1+T), 1+T] with T = _OUTLIER_THRESHOLD % (default 80% → ratios outside
+  [0.556, 1.8], i.e. |log r| > log 1.8) are treated as scraping artefacts and
+  excluded from all metrics. The band is symmetric in logs: a −44.4% cut and the
+  +80% rebound that undoes it are treated alike. (A plain ±80% band on the
+  percentage change kept −50% promotions but dropped their +100% rebounds,
+  biasing chained/short-interval indices downward.) Both the relative and the
+  underlying prices are nullified for those rows so they do not bias the Dutot
+  index either.
 
 Rent treatment:
   Rent is loaded separately from city-level listing files (HousesRent/).  The
@@ -114,8 +119,9 @@ _OUT_DIR = _PROJECT_ROOT / "Inflations" / "Datas" / "Final_Reports"
 
 logger = logging.getLogger(__name__)
 
-# Products whose price changed by more than this absolute % between snapshots are treated
-# as scraping artefacts (e.g. a unit-price recorded at the kg-price scale).
+# Products whose price rose by more than this % (or fell by the log-symmetric amount,
+# 1 − 1/(1+T/100) ≈ 44.4% for T = 80) between snapshots are treated as scraping
+# artefacts (e.g. a unit-price recorded at the kg-price scale).
 # Documented at module level for reproducibility; run sensitivity analyses at ±20 pp.
 _OUTLIER_THRESHOLD = 80.0
 
@@ -490,13 +496,16 @@ def _compute_metrics(
     matched["relative"] = (matched["price"] / matched["past_price"] - 1) * 100
     matched["relative"] = matched["relative"].replace([float("inf"), float("-inf")], pd.NA)
 
-    # Drop outliers likely caused by scraping errors (e.g. prices recorded at 10× scale)
+    # Drop outliers likely caused by scraping errors (e.g. prices recorded at 10× scale).
+    # Symmetric in logs: keep 1/(1+T) <= p_t/p_0 <= 1+T.
     n_before_outlier = matched["relative"].notna().sum()
-    matched.loc[matched["relative"].abs() > _OUTLIER_THRESHOLD, "relative"] = pd.NA
+    _ratio = matched["relative"] / 100 + 1
+    _hi = 1 + _OUTLIER_THRESHOLD / 100
+    matched.loc[(_ratio > _hi) | (_ratio < 1 / _hi), "relative"] = pd.NA
     matched.loc[matched["relative"].isna(), ["price", "past_price"]] = pd.NA
     n_dropped = n_before_outlier - matched["relative"].notna().sum()
     if n_dropped:
-        logger.info("  Outlier filter: dropped %d product-store pairs with |change| > %.0f%%", n_dropped, _OUTLIER_THRESHOLD)
+        logger.info("  Outlier filter: dropped %d product-store pairs with ratio outside [1/%.2f, %.2f]", n_dropped, _hi, _hi)
 
     # Step 1: average across stores → one row per (canonical_key, tuik_category, sector).
     # Tracks price and past_price so we can build a deduped price index later.
