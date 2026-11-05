@@ -30,6 +30,7 @@ import argparse
 import csv
 import logging
 import os
+import random
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -88,7 +89,9 @@ def find_project_root() -> Path:
     return current.parents[3]
 
 
-RETRY_STATUSES = (429, 500, 502, 503, 504)
+RETRY_STATUSES = (429, 500, 502, 503, 504, 520)
+# Eight concurrent plan requests produced repeated gateway HTTP 520 responses in a live run.
+DEFAULT_MAX_WORKERS = 1
 
 
 def request_get_json(
@@ -132,7 +135,7 @@ def request_get_json(
 
 
 def request_post_json(url: str, payload: Dict[str, Any], timeout: int = 15, retries: int = 3) -> Optional[Dict[str, Any]]:
-    """Execute POST request with retry and JSON response parsing."""
+    """Execute POST request with retries for transient gateway failures."""
     for attempt in range(1, retries + 1):
         try:
             if curl_requests is not None:
@@ -153,13 +156,27 @@ def request_post_json(url: str, payload: Dict[str, Any], timeout: int = 15, retr
 
             if resp.status_code == 200:
                 return resp.json()
-            elif resp.status_code in (429, 500, 502, 503, 504):
-                wait_sec = attempt * 2
-                logger.warning("POST %s returned HTTP %d, retrying in %ds...", url, resp.status_code, wait_sec)
+            if resp.status_code == 404 and attempt < retries:
+                wait_sec = random.uniform(3, 4)
+                logger.warning(
+                    "POST %s returned HTTP 404 for club %s, retry %d/%d in %.1fs...",
+                    url, payload.get("clubId"), attempt, retries - 1, wait_sec,
+                )
                 time.sleep(wait_sec)
-            else:
-                logger.debug("POST %s returned HTTP %d for payload %s", url, resp.status_code, payload)
-                return None
+                continue
+            if resp.status_code in RETRY_STATUSES and attempt < retries:
+                wait_sec = attempt * 2
+                logger.warning(
+                    "POST %s returned HTTP %d for club %s, retrying in %ds...",
+                    url, resp.status_code, payload.get("clubId"), wait_sec,
+                )
+                time.sleep(wait_sec)
+                continue
+            logger.warning(
+                "POST %s failed with HTTP %d for club %s on attempt %d/%d",
+                url, resp.status_code, payload.get("clubId"), attempt, retries,
+            )
+            return None
         except Exception as exc:
             if attempt == retries:
                 logger.error("POST %s failed after %d attempts: %s", url, retries, exc)
@@ -213,6 +230,8 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
         "channel": "Portal",
     }
     resp1 = request_post_json(PLAN_RULES_ENDPOINT, p_committed)
+    if resp1 is None:
+        raise RuntimeError(f"12-month commitment plan request failed for club {cid}")
     if resp1 and resp1.get("isValid") and resp1.get("data"):
         for grp in resp1["data"].get("paymentPlans") or []:
             for it in grp.get("items") or []:
@@ -274,6 +293,8 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
         "channel": "Portal",
     }
     resp2 = request_post_json(PLAN_RULES_ENDPOINT, p_flex_upfront)
+    if resp2 is None:
+        raise RuntimeError(f"Flexible/upfront plan request failed for club {cid}")
     if resp2 and resp2.get("isValid") and resp2.get("data"):
         for grp in resp2["data"].get("paymentPlans") or []:
             for it in grp.get("items") or []:
@@ -347,13 +368,58 @@ def fetch_plans_for_club(club: Dict[str, Any]) -> List[Dict[str, Any]]:
     return items_collected
 
 
+PUBLIC_PRICE_URL = "https://www.macfit.com/fiyat-listesi"
+
+
+def fetch_public_price_list() -> List[Dict[str, Any]]:
+    """Fallback while the portal gateway is down: the "from" monthly price per concept.
+
+    www.macfit.com/fiyat-listesi shows only the cheapest club price of each concept
+    (MACRaw, MACFit, MAC/One, MACStudio), not the per-club plans of the gateway.
+    """
+    try:
+        if curl_requests is not None:
+            resp = curl_requests.get(
+                PUBLIC_PRICE_URL, headers=COMMON_HEADERS, impersonate="chrome", timeout=30
+            )
+        else:
+            resp = requests.get(PUBLIC_PRICE_URL, headers=COMMON_HEADERS, timeout=30)
+        if resp.status_code != 200:
+            logger.error("GET %s failed with HTTP %d", PUBLIC_PRICE_URL, resp.status_code)
+            return []
+        html_text = resp.content.decode("utf-8", errors="replace")
+    except Exception as exc:
+        logger.error("GET %s failed: %s", PUBLIC_PRICE_URL, exc)
+        return []
+
+    import re
+
+    records: List[Dict[str, Any]] = []
+    for card in re.finditer(
+        r"<h3>\s*([^<]+?)\s*</h3>.*?class=\"newprice[^\"]*\"[^>]*>\s*<span class=\"price\">\s*([\d.,]+)\s*TL",
+        html_text,
+        re.S,
+    ):
+        concept = card.group(1).strip()
+        price = float(card.group(2).replace(".", "").replace(",", "."))
+        records.append(
+            {
+                "product_name": f"{concept} en ucuz kulüp - Aylık Üyelik (web sitesi başlangıç fiyatı)",
+                "price": price,
+                "category_number": CATEGORY_NUMBER,
+                "sub_category_number": SUB_CATEGORY_NUMBER,
+            }
+        )
+    return records
+
+
 def scrape_macfit(
     target_date: str,
     output_path: Optional[Path] = None,
     club_limit: Optional[int] = None,
     club_type_filter: Optional[str] = None,
     city_filter: Optional[str] = None,
-    max_workers: int = 8,
+    max_workers: int = DEFAULT_MAX_WORKERS,
 ) -> Tuple[Path, int]:
     """Execute complete MACFit scraping run across all clubs and save CSV."""
     root = find_project_root()
@@ -367,8 +433,19 @@ def scrape_macfit(
 
     all_clubs = fetch_all_clubs()
     if not all_clubs:
-        logger.error("No clubs retrieved, aborting scrape.")
-        return output_path, 0
+        logger.error("No clubs retrieved from the gateway; falling back to %s", PUBLIC_PRICE_URL)
+        records = fetch_public_price_list()
+        if not records:
+            logger.error("Fallback price list is empty, aborting scrape.")
+            return output_path, 0
+        tmp_path = output_path.with_suffix(".csv.tmp")
+        with open(tmp_path, "w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(records)
+        tmp_path.replace(output_path)
+        logger.warning("Gateway down: saved %d fallback concept prices to %s", len(records), output_path)
+        return output_path, len(records)
 
     # Filter active clubs and exclude virtual ones (e.g. MAC+ Dijital)
     clubs_to_scrape = [
@@ -402,6 +479,7 @@ def scrape_macfit(
 
     all_items: List[Dict[str, Any]] = []
     completed_count = 0
+    failed_clubs: List[str] = []
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_to_club = {
@@ -421,6 +499,16 @@ def scrape_macfit(
                     logger.info("Progress: %d/%d clubs processed (%d items collected)", completed_count, len(clubs_to_scrape), len(all_items))
             except Exception as exc:
                 logger.error("Error scraping club %s: %s", club_title, exc)
+                failed_clubs.append(club_title)
+                for pending in future_to_club:
+                    pending.cancel()
+                break
+
+    if failed_clubs:
+        raise RuntimeError(
+            f"Plan requests failed for {', '.join(failed_clubs)}; stopping the crawl and "
+            f"refusing to write an incomplete CSV at {output_path}."
+        )
 
     # Deduplicate records by unique product_name
     seen_names: set = set()
@@ -483,8 +571,8 @@ def main():
     parser.add_argument(
         "--max-workers",
         type=int,
-        default=8,
-        help="Number of concurrent worker threads (default 8)",
+        default=DEFAULT_MAX_WORKERS,
+        help=f"Number of concurrent worker threads (default {DEFAULT_MAX_WORKERS})",
     )
 
     args = parser.parse_args()
