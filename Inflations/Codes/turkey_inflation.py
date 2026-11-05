@@ -17,7 +17,10 @@ inflation metrics for each comparison interval:
                             relatives within each TUIK category. Stage 2:
                             weighted average across categories using normalised
                             TÜİK weights (rescaled to sum to 100% over tracked
-                            categories only). Excludes rent (group 04).
+                            categories only). Excludes rent: group 04 enters
+                            only through its product items (utilities, fuels,
+                            maintenance) with their non-rent share of the
+                            group-04 weight.
 
   4. tuik_weighted_full   – Same as tuik_weighted_products but with rent
                             inflation (group 04) injected when city-level rent
@@ -37,7 +40,9 @@ inflation metrics for each comparison interval:
 Sectors and TUIK groups covered:
   Grocery markets      → group 01  (Gıda ve alkolsüz içecekler)
   Clothing stores      → group 03  (Giyim ve ayakkabı)
-  Rent / housing       → group 04  (Konut, su, elektrik, gaz) [city-level]
+  Housing              → group 04  (Konut, su, elektrik, gaz)
+                           rent (subclass 0411) [city-level, see below];
+                           water / electricity / gas / fuel / maintenance as products
   HomeGoods +
   ConstructionSupplies → group 05  (Mobilya, mefruşat ve ev ekipmanları)
   Health               → group 06  (Sağlık) [monthly snapshots]
@@ -69,12 +74,16 @@ Outlier filtering:
   index either.
 
 Rent treatment:
-  Rent is loaded separately from city-level listing files (HousesRent/).  The
-  inflation rate is computed as the Carli index across cities: arithmetic mean of
-  (mean_current_rent_city / mean_past_rent_city − 1) × 100 over all cities
-  present in both snapshots. This city-level relative is injected into
-  tuik_weighted_full as group 04; it does not enter basic_index, avg_inflation,
-  or tuik_weighted_products, which are product-level metrics only.
+  Rent rows are the rows of 04_Housing/ whose sub_category_number starts with
+  0411 (actual rentals; Sahibinden, Emlakjet, Hepsiemlak, …). They are kept out
+  of the product pool and aggregated per (source, city): city = the file's
+  Province column, else the listing folder name (Sahibinden/<city>/). The rent
+  inflation rate is the Carli index across (source, city) pairs present in both
+  snapshots: mean of (mean_current_rent / mean_past_rent − 1) × 100. In
+  tuik_weighted_full it is combined with the product-based group-04 relative
+  (utilities, fuels, maintenance) by their TÜİK weights inside group 04
+  (_RENT_SHARE_OF_04); with no 04 products it stands for group 04 alone. It does
+  not enter basic_index, avg_inflation or tuik_weighted_products.
 
 Output files (Inflations/Datas/Final_Reports/):
   turkey_inflation_{YYYY-MM-DD}.csv  — one row per (canonical_key, tuik_category,
@@ -266,6 +275,11 @@ def _load_store_csv(fpath: Path, store: str, sector: str, tuik_code: str) -> pd.
         out["store"] = store
         out["sector"] = sector
         out["tuik_category"] = tuik_code
+        sub_col = next((c for c in df.columns if c.lower() in ("sub_category_number", "subcategory_number")), None)
+        out["sub_category"] = df[sub_col].fillna("").astype(str).str.strip() if sub_col else ""
+        if tuik_code == "04":  # rent listings are handled by _rent_city_prices, not as products
+            out = out[~out["sub_category"].str.startswith(_RENT_PREFIX)]
+        out = out.drop(columns="sub_category")
         out = out[out["canonical_key"] != ""].dropna(subset=["price"])
         out = out[out["price"] > 0].reset_index(drop=True)
         return out if not out.empty else None
@@ -284,7 +298,7 @@ _SKIP_STORES: set[str] = {"EnglishHome"}
 _SECTOR_CONFIG: dict[str, tuple[str, str, str]] = {
     "01_Food":                                ("01", "market",       "daily"),
     "03_Clothing":                            ("03", "clothing",     "daily"),
-    "04_Housing":                             ("04", "rent",         "daily"),
+    "04_Housing":                             ("04", "housing",      "daily"),  # rent rows (0411) excluded, see _rent_city_prices
     "05_Furnishings/HomeGoods":               ("05", "homegoods",    "daily"),
     "05_Furnishings/ConstructionSuppliesMarkets": ("05", "construction", "daily"),
     "06_Health":                              ("06", "health",       "monthly"),
@@ -391,32 +405,45 @@ def _load_all_stores(date_str: str) -> tuple[pd.DataFrame, list[str], int]:
 
 # ── Rent inflation helper ─────────────────────────────────────────────────────
 
+_RENT_PREFIX = "0411"          # TÜİK subclass "actual rentals paid by tenants"
+_HOUSING_DIR = "04_Housing"
+# TÜİK 2026 weights inside group 04 (tuik_cpi_categories_comma.csv): 041 rent 6.7638 of 11.4020.
+_RENT_SHARE_OF_04 = 6.7638 / 11.4020
+
+
 def _rent_city_prices(date_str: str) -> dict[str, float]:
-    rent_root = _DATA_ROOT / "HousesRent"
+    """Mean listing rent per (source, city) for one date, from 0411-coded rows in 04_Housing/."""
+    rent_root = _DATA_ROOT / _HOUSING_DIR
     city_prices: dict[str, list[float]] = {}
+    if not rent_root.exists():
+        return {}
     for fpath in rent_root.rglob(f"*{date_str}*.csv"):
-        if fpath.parent == rent_root:  # skip root-level aggregate files
+        rel = fpath.relative_to(rent_root).parts
+        if len(rel) < 2 or any(p in _SKIP_SUBDIRS for p in rel[:-1]):
             continue
         if not _has_standard_header(fpath):
             continue
-        city_key = fpath.parent.name
         try:
             df = pd.read_csv(fpath, dtype=str, on_bad_lines="skip")
-            df.columns = [c.lstrip("﻿").strip() for c in df.columns]
-            col_lower = {c.lower(): c for c in df.columns}
-            price_col = next(
-                (col_lower[a] for a in ("price", "product cost", "fiyat") if a in col_lower),
-                None,
-            )
-            if price_col is None:
-                logger.debug("rent file %s has no recognised price column — skipping", fpath.name)
-                continue
-            prices = df[price_col].apply(_parse_price).dropna()
-            prices = prices[prices > 0]
-            if not prices.empty:
-                city_prices.setdefault(city_key, []).extend(prices.tolist())
         except Exception:
             continue
+        df.columns = [c.lstrip("\ufeff").strip() for c in df.columns]
+        col_lower = {c.lower(): c for c in df.columns}
+        sub_col = col_lower.get("sub_category_number") or col_lower.get("subcategory_number")
+        price_col = next((col_lower[a] for a in ("price", "product cost", "fiyat") if a in col_lower), None)
+        if sub_col is None or price_col is None:
+            logger.debug("rent: %s has no sub_category_number/price column — skipping", fpath.name)
+            continue
+        df = df[df[sub_col].fillna("").astype(str).str.strip().str.startswith(_RENT_PREFIX)]
+        if df.empty:
+            continue
+        source = rel[0]
+        prov_col = col_lower.get("province")
+        cities = df[prov_col].fillna("").astype(str).map(_norm) if prov_col else pd.Series(_norm(fpath.parent.name), index=df.index)
+        prices = df[price_col].apply(_parse_price)
+        for city, price in zip(cities, prices):
+            if city and price is not None and price > 0:
+                city_prices.setdefault(f"{source}/{city}", []).append(price)
     return {k: sum(v) / len(v) for k, v in city_prices.items()}
 
 
@@ -553,7 +580,12 @@ def _compute_metrics(
     # tuik_weighted: category-level TUIK-weighted average (deduped)
     cat_rel = product_deduped.groupby("tuik_category")["relative"].mean()
     present_codes = list(cat_rel.dropna().index)
-    norm_w = normalised_weights(present_codes)
+    # Product-based group 04 items (utilities, fuels, maintenance) represent only the non-rent
+    # part of group 04, so they carry (1 − _RENT_SHARE_OF_04) of its weight here.
+    raw_w = {c: TUIK_WEIGHTS[c]["weight"] * ((1 - _RENT_SHARE_OF_04) if c == "04" else 1.0)
+             for c in present_codes if c in TUIK_WEIGHTS}
+    total_w = sum(raw_w.values())
+    norm_w = {c: w / total_w * 100.0 for c, w in raw_w.items()} if total_w else {}
     missing_codes = [c for c in TUIK_WEIGHTS if c not in present_codes]
     if missing_codes:
         missing_weight = sum(TUIK_WEIGHTS[c]["weight"] for c in missing_codes)
@@ -622,7 +654,7 @@ def calculate_turkey_inflation(
     logger.info("\n%s", coverage_str)
     if rent_cities:
         logger.info(
-            "  Rent data present for %s (%d cities, group 04 weight %.2f%%) "
+            "  Rent data present for %s (%d source/city pairs, group 04 weight %.2f%%) "
             "— will be included in tuik_weighted_full when past data allows.",
             today_str, len(rent_cities), TUIK_WEIGHTS["04"]["weight"],
         )
@@ -706,7 +738,11 @@ def calculate_turkey_inflation(
         if rent_inf is not None and tuik_w_products is not None:
             cat_rel = product_deduped.groupby("tuik_category")["relative"].mean()
             cat_rel_full = cat_rel.copy()
-            cat_rel_full["04"] = rent_inf
+            # group 04 = TÜİK-weighted mix of rent and the product-based 04 items (utilities, fuels…)
+            if pd.notna(cat_rel_full.get("04")):
+                cat_rel_full["04"] = _RENT_SHARE_OF_04 * rent_inf + (1 - _RENT_SHARE_OF_04) * cat_rel_full["04"]
+            else:
+                cat_rel_full["04"] = rent_inf
             present_all = list(cat_rel_full.dropna().index)
             norm_w_all = normalised_weights(present_all)
             tuik_w_full = float(sum(
