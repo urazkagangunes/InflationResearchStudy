@@ -5,39 +5,29 @@ loccitane_scraper.py — L'Occitane Turkey Daily Product Price Scraper
 loccitane.com.tr runs on Shopify.
 Uses the public JSON endpoint:
   GET /collections/all/products.json?limit=250&page=N
-
-Uses curl_cffi with Chrome TLS impersonation to bypass Cloudflare bot challenges,
-with fallback to aiohttp if curl_cffi is not installed.
 """
 
-import asyncio
 import csv
 import os
 import random
-import sys
+import time
 from datetime import datetime
-
-try:
-    from curl_cffi.requests import AsyncSession
-except ImportError:
-    AsyncSession = None
-
-try:
-    import aiohttp
-except ImportError:
-    aiohttp = None
+import requests
 
 BASE_URL = "https://www.loccitane.com.tr"
 PRODUCTS_ENDPOINT = f"{BASE_URL}/collections/all/products.json"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+    ),
     "Accept": "application/json",
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
 
 PAGE_LIMIT = 250
-DELAY_RANGE = (0.5, 1.2)
+DELAY_RANGE = (0.8, 1.5)
 
 
 def get_save_path():
@@ -49,102 +39,76 @@ def get_save_path():
     return os.path.join(datas_dir, f"LOccitane_{today}.csv")
 
 
-async def fetch_page(session, page, max_retries=6):
+def fetch_page(session, page, max_retries=6):
     params = {"limit": PAGE_LIMIT, "page": page}
     for attempt in range(1, max_retries + 1):
         try:
-            if AsyncSession is not None and isinstance(session, AsyncSession):
-                resp = await session.get(PRODUCTS_ENDPOINT, params=params, timeout=30)
-                if resp.status_code != 200:
-                    print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
-                    if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                        sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
-                        print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
-                        await asyncio.sleep(sleep_time)
-                        continue
-                    return None
+            resp = session.get(PRODUCTS_ENDPOINT, params=params, timeout=30)
+            if resp.status_code == 200:
                 data = resp.json()
                 return data.get("products", [])
-            else:
-                async with session.get(
-                    PRODUCTS_ENDPOINT,
-                    params=params,
-                    timeout=aiohttp.ClientTimeout(total=30)
-                ) as resp:
-                    if resp.status != 200:
-                        print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status}")
-                        if resp.status in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                            sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
-                            print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
-                            await asyncio.sleep(sleep_time)
-                            continue
-                        return None
-                    data = await resp.json(content_type=None)
-                    return data.get("products", [])
+            print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
+            if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
+                sleep_time = min(30, 2 ** attempt + random.uniform(2, 5))
+                print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
+                time.sleep(sleep_time)
+                continue
+            return None
         except Exception as e:
             print(f"  Page {page} (attempt {attempt}/{max_retries}) error: {type(e).__name__}: {e}")
             if attempt < max_retries:
-                sleep_time = min(30, 2 ** attempt + random.uniform(1, 3))
-                await asyncio.sleep(sleep_time)
+                sleep_time = min(30, 2 ** attempt + random.uniform(2, 5))
+                time.sleep(sleep_time)
             else:
                 return None
     return None
 
 
-async def run():
+def run():
     save_path = get_save_path()
-
-    if os.path.exists(save_path):
-        print(f"⛔ File already exists for today: {save_path}")
-        return
 
     all_items = []
     seen = set()
     page = 1
 
-    mode = "curl_cffi (Chrome impersonation)" if AsyncSession is not None else "aiohttp"
-    print(f"🚀 L'Occitane TR scraper started using {mode}...")
+    print("🚀 L'Occitane TR scraper started...")
 
-    session_ctx = (
-        AsyncSession(headers=HEADERS, impersonate="chrome120")
-        if AsyncSession is not None
-        else aiohttp.ClientSession(headers=HEADERS)
-    )
+    session = requests.Session()
+    session.headers.update(HEADERS)
 
-    async with session_ctx as session:
-        while True:
-            products = await fetch_page(session, page)
+    while True:
+        products = fetch_page(session, page)
 
-            if products is None:
-                print(f"  Could not load page {page}, stopping.")
-                break
+        if products is None:
+            print(f"  Could not load page {page}, stopping.")
+            break
 
-            if not products:
-                print(f"  Page {page}: empty — finished.")
-                break
+        if not products:
+            print(f"  Page {page}: empty — finished.")
+            break
 
-            for p in products:
-                title = p.get("title", "N/A").strip()
-                variants = p.get("variants", [])
-                for v in variants:
-                    sku = v.get("sku", "") or v.get("id", "")
-                    key = f"{title}|{sku}"
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    try:
-                        price = float(v.get("price", 0))
-                    except (ValueError, TypeError):
-                        price = 0.0
-                    all_items.append({
-                        "title": title,
-                        "variant": v.get("title", ""),
-                        "price": price,
-                    })
+        for p in products:
+            title = p.get("title", "N/A").strip()
+            variants = p.get("variants", [])
+            for v in variants:
+                sku = v.get("sku", "") or v.get("id", "")
+                key = f"{title}|{sku}"
+                if key in seen:
+                    continue
+                seen.add(key)
+                try:
+                    price = float(v.get("price", 0))
+                except (ValueError, TypeError):
+                    price = 0.0
+                all_items.append({
+                    "title": title,
+                    "variant": v.get("title", ""),
+                    "price": price,
+                })
 
-            print(f"  Page {page}: {len(products)} products (total: {len(all_items)})")
-            page += 1
-            await asyncio.sleep(random.uniform(*DELAY_RANGE))
+        print(f"  Page {page}: {len(products)} products (total: {len(all_items)})")
+        page += 1
+        time.sleep(random.uniform(*DELAY_RANGE))
 
     if not all_items:
         print("❌ No products collected.")
@@ -164,4 +128,4 @@ async def run():
 
 
 if __name__ == "__main__":
-    asyncio.run(run())
+    run()
