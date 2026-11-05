@@ -1,13 +1,13 @@
-﻿product_name,price
-Garanti BBVA - Düzenli EFT (0 - 8300 TL) (BSMV hariç),7.97
-"Garanti BBVA - Düzenli EFT (399000,01 TL ve üstü) (BSMV hariç)",199.41
-"Garanti BBVA - Düzenli EFT (8300,01 - 399000TL) (BSMV hariç)",15.96
-Garanti BBVA - EFT ATM (0-8300 TL) (BSMV hariç),27.84
-Garanti BBVA - EFT ATM (399000 TL ve üstü) (BSMV hariç),398.83
-"Garanti BBVA - EFT ATM (8300,01-399000 TL) (BSMV hariç)",55.69
-Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (0-8300 TL) (BSMV hariç),7.97
-Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (399000 TL ve üstü) (BSMV hariç),199.41
-"Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (8300,01-399000 TL) (BSMV hariç)",15.96
-Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (0- 8300 TL) (BSMV hariç),39.87
-"Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (399000,01 TL ve üstü) (BSMV hariç)",797.68
-"Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (8300,01 - 399000 TL) (BSMV hariç)",79.76
+﻿product_name,price,category_number,sub_category_number
+Garanti BBVA - Düzenli EFT (0 - 8300 TL) (BSMV hariç),7.97,12,
+"Garanti BBVA - Düzenli EFT (399000,01 TL ve üstü) (BSMV hariç)",199.41,12,
+"Garanti BBVA - Düzenli EFT (8300,01 - 399000TL) (BSMV hariç)",15.96,12,
+Garanti BBVA - EFT ATM (0-8300 TL) (BSMV hariç),27.84,12,
+Garanti BBVA - EFT ATM (399000 TL ve üstü) (BSMV hariç),398.83,12,
+"Garanti BBVA - EFT ATM (8300,01-399000 TL) (BSMV hariç)",55.69,12,
+Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (0-8300 TL) (BSMV hariç),7.97,12,
+Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (399000 TL ve üstü) (BSMV hariç),199.41,12,
+"Garanti BBVA - EFT Garanti BBVA Mobil / İnternet (8300,01-399000 TL) (BSMV hariç)",15.96,12,
+Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (0- 8300 TL) (BSMV hariç),39.87,12,
+"Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (399000,01 TL ve üstü) (BSMV hariç)",797.68,12,
+"Garanti BBVA - EFT Şube / Müşteri İletişim Merkezi (8300,01 - 399000 TL) (BSMV hariç)",79.76,12,

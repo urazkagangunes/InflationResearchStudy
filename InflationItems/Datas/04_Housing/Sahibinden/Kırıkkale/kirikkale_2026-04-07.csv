@@ -1,618 +1,618 @@
-product_name,price
-Yahşihan - 4+1,65000
-Yahşihan - 1+1,22000
+product_name,price,category_number,sub_category_number
+Yahşihan - 4+1,65000,04,0411001
+Yahşihan - 1+1,22000,04,0411001
 "Merkez
-Sanayi - 3+1",30500
+Sanayi - 3+1",30500,04,0411001
 "Merkez
-Sanayi - 3+1",11000
-Yahşihan - 3+0,30000
-Yahşihan - 4+1,38500
-Yahşihan - 2+1,15000
+Sanayi - 3+1",11000,04,0411001
+Yahşihan - 3+0,30000,04,0411001
+Yahşihan - 4+1,38500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13000
+Fabrikalar - 3+1",13000,04,0411001
 "Merkez
-Sanayi - 3+1",13000
-Yahşihan - 1+1,11000
+Sanayi - 3+1",13000,04,0411001
+Yahşihan - 1+1,11000,04,0411001
 "Merkez
-Fabrikalar - 2+1",16000
-Yahşihan - 4+1,25500
+Fabrikalar - 2+1",16000,04,0411001
+Yahşihan - 4+1,25500,04,0411001
 "Merkez
-Sanayi - 4+1",35000
-Yahşihan - 3+0,20000
+Sanayi - 4+1",35000,04,0411001
+Yahşihan - 3+0,20000,04,0411001
 "Merkez
-Sanayi - 3+1",25000
+Sanayi - 3+1",25000,04,0411001
 "Merkez
-Sanayi - 2+1",9500
-Yahşihan - 2+1,15000
+Sanayi - 2+1",9500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Fabrikalar - 2+1",10000
+Fabrikalar - 2+1",10000,04,0411001
 "Merkez
-Yuva - 3+1",13000
-Yahşihan - 2+0,9000
+Yuva - 3+1",13000,04,0411001
+Yahşihan - 2+0,9000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13000
-Yahşihan - 3+1,15000
-Yahşihan - 4+1,30000
-Yahşihan - 5+1,29900
-Yahşihan - 4+1,26000
+Fabrikalar - 3+1",13000,04,0411001
+Yahşihan - 3+1,15000,04,0411001
+Yahşihan - 4+1,30000,04,0411001
+Yahşihan - 5+1,29900,04,0411001
+Yahşihan - 4+1,26000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13500
-Yahşihan - 3+0,9000
+Fabrikalar - 3+1",13500,04,0411001
+Yahşihan - 3+0,9000,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Sanayi - 3+1",13000
-Yahşihan - 2+1,15000
-Yahşihan - 2+1,29000
+Sanayi - 3+1",13000,04,0411001
+Yahşihan - 2+1,15000,04,0411001
+Yahşihan - 2+1,29000,04,0411001
 "Merkez
-Fabrikalar - 3+1",24000
+Fabrikalar - 3+1",24000,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
-Yahşihan - 2+1,13750
+Fabrikalar - 3+1",21000,04,0411001
+Yahşihan - 2+1,13750,04,0411001
 "Merkez
-Fabrikalar - 3+1",12000
-Yahşihan - 2+1,13500
+Fabrikalar - 3+1",12000,04,0411001
+Yahşihan - 2+1,13500,04,0411001
 "Merkez
-Yuva - 2+1",8500
-Yahşihan - 1+1,15000
+Yuva - 2+1",8500,04,0411001
+Yahşihan - 1+1,15000,04,0411001
 "Merkez
-Fabrikalar - 2+1",13000
+Fabrikalar - 2+1",13000,04,0411001
 "Merkez
-Tepebaşı - 2+1",10000
+Tepebaşı - 2+1",10000,04,0411001
 "Merkez
-Sanayi - 3+1",26000
-Yahşihan - 4+1,28000
-Yahşihan - 2+1,13000
+Sanayi - 3+1",26000,04,0411001
+Yahşihan - 4+1,28000,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Fabrikalar - 2+1",15500
+Fabrikalar - 2+1",15500,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
+Fabrikalar - 3+1",25000,04,0411001
 "Merkez
-Sanayi - 2+1",10000
-Yahşihan - 1+1,25000
+Sanayi - 2+1",10000,04,0411001
+Yahşihan - 1+1,25000,04,0411001
 "Merkez
-Tepebaşı - 3+1",15000
-Keskin - 3+1,12000
-Yahşihan - 4+1,25000
+Tepebaşı - 3+1",15000,04,0411001
+Keskin - 3+1,12000,04,0411001
+Yahşihan - 4+1,25000,04,0411001
 "Merkez
-Fabrikalar - 2+1",20000
+Fabrikalar - 2+1",20000,04,0411001
 "Merkez
-Tepebaşı - 3+1",13000
+Tepebaşı - 3+1",13000,04,0411001
 "Merkez
-Fabrikalar - 3+1",18000
+Fabrikalar - 3+1",18000,04,0411001
 "Merkez
-Tepebaşı - 3+1",20000
+Tepebaşı - 3+1",20000,04,0411001
 "Merkez
-Fabrikalar - 3+1",19000
-Yahşihan - 3+1,22000
-Yahşihan - 2+1,15000
-Yahşihan - 3+1,16000
-Yahşihan - 2+1,30000
+Fabrikalar - 3+1",19000,04,0411001
+Yahşihan - 3+1,22000,04,0411001
+Yahşihan - 2+1,15000,04,0411001
+Yahşihan - 3+1,16000,04,0411001
+Yahşihan - 2+1,30000,04,0411001
 "Merkez
-Sanayi - 3+1",24000
+Sanayi - 3+1",24000,04,0411001
 "Merkez
-Sanayi - 3+1",25000
-Yahşihan - 2+1,11000
-Yahşihan - 2+1,22000
-Yahşihan - 4+1,25000
-Yahşihan - 2+0,15000
-Yahşihan - 2+0,15000
-Yahşihan - 2+0,12000
+Sanayi - 3+1",25000,04,0411001
+Yahşihan - 2+1,11000,04,0411001
+Yahşihan - 2+1,22000,04,0411001
+Yahşihan - 4+1,25000,04,0411001
+Yahşihan - 2+0,15000,04,0411001
+Yahşihan - 2+0,15000,04,0411001
+Yahşihan - 2+0,12000,04,0411001
 "Merkez
-Tepebaşı - 3+1",18000
+Tepebaşı - 3+1",18000,04,0411001
 "Merkez
-Sanayi - 3+1",13000
+Sanayi - 3+1",13000,04,0411001
 "Merkez
-Sanayi - 3+1",17000
-Yahşihan - 2+1,15200
-Yahşihan - 2+0,12000
+Sanayi - 3+1",17000,04,0411001
+Yahşihan - 2+1,15200,04,0411001
+Yahşihan - 2+0,12000,04,0411001
 "Merkez
-Fabrikalar - 3+1",20000
-Yahşihan - 2+0,12000
-Yahşihan - 2+1,14000
+Fabrikalar - 3+1",20000,04,0411001
+Yahşihan - 2+0,12000,04,0411001
+Yahşihan - 2+1,14000,04,0411001
 "Merkez
-Fabrikalar - 2+1",12500
-Yahşihan - 1+1,14000
-Yahşihan - 1+1,22000
+Fabrikalar - 2+1",12500,04,0411001
+Yahşihan - 1+1,14000,04,0411001
+Yahşihan - 1+1,22000,04,0411001
 "Merkez
-Sanayi - 2+1",10000
-Yahşihan - 2+1,15500
+Sanayi - 2+1",10000,04,0411001
+Yahşihan - 2+1,15500,04,0411001
 "Merkez
-Tepebaşı - 4+1",32000
+Tepebaşı - 4+1",32000,04,0411001
 "Merkez
-Fabrikalar - 3+1",10000
+Fabrikalar - 3+1",10000,04,0411001
 "Merkez
-Tepebaşı - 3+1",13000
+Tepebaşı - 3+1",13000,04,0411001
 "Merkez
-Tepebaşı - 3+1",15000
+Tepebaşı - 3+1",15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
+Fabrikalar - 3+1",25000,04,0411001
 "Merkez
-Sanayi - 2+0",16000
+Sanayi - 2+0",16000,04,0411001
 "Merkez
-Fabrikalar - 3+1",8500
+Fabrikalar - 3+1",8500,04,0411001
 "Merkez
-Fabrikalar - 3+1",22000
+Fabrikalar - 3+1",22000,04,0411001
 "Merkez
-Sanayi - 3+1",25000
-Yahşihan - 1+1,13500
+Sanayi - 3+1",25000,04,0411001
+Yahşihan - 1+1,13500,04,0411001
 "Merkez
-Yuva - 3+1",25000
+Yuva - 3+1",25000,04,0411001
 "Merkez
-Fabrikalar - 3+1",15500
-Yahşihan - 1+1,24000
-Yahşihan - 3+1,23500
+Fabrikalar - 3+1",15500,04,0411001
+Yahşihan - 1+1,24000,04,0411001
+Yahşihan - 3+1,23500,04,0411001
 "Merkez
-Sanayi - 3+1",18000
-Yahşihan - 2+0,13000
+Sanayi - 3+1",18000,04,0411001
+Yahşihan - 2+0,13000,04,0411001
 "Merkez
-Tepebaşı - 3+1",24000
-Yahşihan - 3+1,22000
+Tepebaşı - 3+1",24000,04,0411001
+Yahşihan - 3+1,22000,04,0411001
 "Merkez
-Fabrikalar - 2+1",17000
+Fabrikalar - 2+1",17000,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
-Yahşihan - 2+1,22000
+Fabrikalar - 3+1",21000,04,0411001
+Yahşihan - 2+1,22000,04,0411001
 "Merkez
-Tepebaşı - 3+1",14000
+Tepebaşı - 3+1",14000,04,0411001
 "Merkez
-Sanayi - 3+1",23000
-Yahşihan - 2+0,15000
-Yahşihan - 2+1,13000
+Sanayi - 3+1",23000,04,0411001
+Yahşihan - 2+0,15000,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Fabrikalar - 2+1",20000
-Yahşihan - 4+1,35000
+Fabrikalar - 2+1",20000,04,0411001
+Yahşihan - 4+1,35000,04,0411001
 "Merkez
-Fabrikalar - 2+1",27000
-Yahşihan - 2+1,13000
+Fabrikalar - 2+1",27000,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Tepebaşı - 3+1",15500
-Yahşihan - 2+1,14000
-Yahşihan - 2+1,16000
-Yahşihan - 2+0,11500
+Tepebaşı - 3+1",15500,04,0411001
+Yahşihan - 2+1,14000,04,0411001
+Yahşihan - 2+1,16000,04,0411001
+Yahşihan - 2+0,11500,04,0411001
 "Merkez
-Fabrikalar - 3+1",14500
-Yahşihan - 4+1,32000
-Yahşihan - 2+0,16000
+Fabrikalar - 3+1",14500,04,0411001
+Yahşihan - 4+1,32000,04,0411001
+Yahşihan - 2+0,16000,04,0411001
 "Merkez
-Tepebaşı - 3+1",13000
-Yahşihan - 2+1,19500
-Yahşihan - Stüdyo (1+0),12000
-Yahşihan - 3+1,13000
+Tepebaşı - 3+1",13000,04,0411001
+Yahşihan - 2+1,19500,04,0411001
+Yahşihan - Stüdyo (1+0),12000,04,0411001
+Yahşihan - 3+1,13000,04,0411001
 "Merkez
-Sanayi - 1+1",16250
+Sanayi - 1+1",16250,04,0411001
 "Merkez
-Tepebaşı - 1+1",20000
-Yahşihan - 2+1,13500
+Tepebaşı - 1+1",20000,04,0411001
+Yahşihan - 2+1,13500,04,0411001
 "Merkez
-Fabrikalar - 3+1",12000
+Fabrikalar - 3+1",12000,04,0411001
 "Merkez
-Tepebaşı - 3+1",12500
+Tepebaşı - 3+1",12500,04,0411001
 "Merkez
-Tepebaşı - 3+1",29000
+Tepebaşı - 3+1",29000,04,0411001
 "Merkez
-Sanayi - 3+1",26000
-Yahşihan - 2+1,35000
+Sanayi - 3+1",26000,04,0411001
+Yahşihan - 2+1,35000,04,0411001
 "Merkez
-Sanayi - 3+1",18500
+Sanayi - 3+1",18500,04,0411001
 "Merkez
-Yuva - 3+1",12500
-Yahşihan - 5+1,34000
-Yahşihan - 1+1,21000
+Yuva - 3+1",12500,04,0411001
+Yahşihan - 5+1,34000,04,0411001
+Yahşihan - 1+1,21000,04,0411001
 "Merkez
-Sanayi - 2+1",14000
+Sanayi - 2+1",14000,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Fabrikalar - 4+1",55000
+Fabrikalar - 4+1",55000,04,0411001
 "Merkez
-Tepebaşı - 3+1",18500
-Yahşihan - 2+1,25000
-Yahşihan - 4+1,32500
-Yahşihan - Stüdyo (1+0),14000
+Tepebaşı - 3+1",18500,04,0411001
+Yahşihan - 2+1,25000,04,0411001
+Yahşihan - 4+1,32500,04,0411001
+Yahşihan - Stüdyo (1+0),14000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13500
-Yahşihan - 2+1,15000
+Fabrikalar - 3+1",13500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
+Fabrikalar - 3+1",21000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13000
-Yahşihan - 3+0,23950
+Fabrikalar - 3+1",13000,04,0411001
+Yahşihan - 3+0,23950,04,0411001
 "Merkez
-Tepebaşı - 3+1",13500
-Yahşihan - 2+1,13000
+Tepebaşı - 3+1",13500,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Sanayi - 3+1",20000
+Sanayi - 3+1",20000,04,0411001
 "Merkez
-Sanayi - 1+1",16000
+Sanayi - 1+1",16000,04,0411001
 "Merkez
-Tepebaşı - 3+1",14500
+Tepebaşı - 3+1",14500,04,0411001
 "Merkez
-Fabrikalar - 3+1",15500
+Fabrikalar - 3+1",15500,04,0411001
 "Merkez
-Sanayi - 3+1",21000
+Sanayi - 3+1",21000,04,0411001
 "Merkez
-Tepebaşı - 3+1",12000
-Yahşihan - 2+0,11500
-Yahşihan - 2+0,14000
+Tepebaşı - 3+1",12000,04,0411001
+Yahşihan - 2+0,11500,04,0411001
+Yahşihan - 2+0,14000,04,0411001
 "Merkez
-Tepebaşı - 3+1",14000
-Yahşihan - 2+1,8000
-Yahşihan - 1+1,28000
+Tepebaşı - 3+1",14000,04,0411001
+Yahşihan - 2+1,8000,04,0411001
+Yahşihan - 1+1,28000,04,0411001
 "Merkez
-Sanayi - 2+1",12000
+Sanayi - 2+1",12000,04,0411001
 "Merkez
-Sanayi - 3+1",40000
+Sanayi - 3+1",40000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13000
-Yahşihan - 2+1,13500
+Fabrikalar - 3+1",13000,04,0411001
+Yahşihan - 2+1,13500,04,0411001
 "Merkez
-Fabrikalar - 4+1",29750
-Yahşihan - 2+1,10500
+Fabrikalar - 4+1",29750,04,0411001
+Yahşihan - 2+1,10500,04,0411001
 "Merkez
-Fabrikalar - 4+1",17500
-Yahşihan - 1+1,14000
-Yahşihan - 2+0,12750
+Fabrikalar - 4+1",17500,04,0411001
+Yahşihan - 1+1,14000,04,0411001
+Yahşihan - 2+0,12750,04,0411001
 "Merkez
-Fabrikalar - 3+1",14500
+Fabrikalar - 3+1",14500,04,0411001
 "Merkez
-Fabrikalar - 3+1",11000
+Fabrikalar - 3+1",11000,04,0411001
 "Merkez
-Fabrikalar - 2+1",11000
+Fabrikalar - 2+1",11000,04,0411001
 "Merkez
-Sanayi - 3+1",15000
+Sanayi - 3+1",15000,04,0411001
 "Merkez
-Tepebaşı - 3+1",11500
-Yahşihan - 2+1,12500
-Yahşihan - 3+1,18000
-Yahşihan - 4+1,28000
-Yahşihan - 2+1,25000
+Tepebaşı - 3+1",11500,04,0411001
+Yahşihan - 2+1,12500,04,0411001
+Yahşihan - 3+1,18000,04,0411001
+Yahşihan - 4+1,28000,04,0411001
+Yahşihan - 2+1,25000,04,0411001
 "Merkez
-Fabrikalar - 2+1",16000
+Fabrikalar - 2+1",16000,04,0411001
 "Merkez
-Fabrikalar - 2+1",22000
+Fabrikalar - 2+1",22000,04,0411001
 "Merkez
-Sanayi - 2+1",21000
-Yahşihan - 2+0,14000
-Yahşihan - 3+1,22500
+Sanayi - 2+1",21000,04,0411001
+Yahşihan - 2+0,14000,04,0411001
+Yahşihan - 3+1,22500,04,0411001
 "Merkez
-Sanayi - 3+1",9000
+Sanayi - 3+1",9000,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
+Fabrikalar - 3+1",21000,04,0411001
 "Merkez
-Fabrikalar - 3+1",12750
-Yahşihan - 1+1,10100
+Fabrikalar - 3+1",12750,04,0411001
+Yahşihan - 1+1,10100,04,0411001
 "Merkez
-Yuva - 3+1",13000
+Yuva - 3+1",13000,04,0411001
 "Merkez
-Sanayi - 3+1",32500
+Sanayi - 3+1",32500,04,0411001
 "Merkez
-Sanayi - 3+1",21000
-Yahşihan - 4.5+1,35000
+Sanayi - 3+1",21000,04,0411001
+Yahşihan - 4.5+1,35000,04,0411001
 "Merkez
-Sanayi - 3+1",21000
+Sanayi - 3+1",21000,04,0411001
 "Merkez
-Tepebaşı - 2+1",11000
+Tepebaşı - 2+1",11000,04,0411001
 "Merkez
-Tepebaşı - 2+1",16000
+Tepebaşı - 2+1",16000,04,0411001
 "Merkez
-Fabrikalar - 3+1",20500
+Fabrikalar - 3+1",20500,04,0411001
 "Merkez
-Fabrikalar - 3+1",9500
-Yahşihan - 2+0,12750
-Yahşihan - 4+1,30000
-Yahşihan - 1+1,24000
+Fabrikalar - 3+1",9500,04,0411001
+Yahşihan - 2+0,12750,04,0411001
+Yahşihan - 4+1,30000,04,0411001
+Yahşihan - 1+1,24000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16000
+Fabrikalar - 3+1",16000,04,0411001
 "Merkez
-Sanayi - 3+1",25000
-Yahşihan - 2+1,13000
+Sanayi - 3+1",25000,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Tepebaşı - 3+1",16000
+Tepebaşı - 3+1",16000,04,0411001
 "Merkez
-Tepebaşı - 3+1",18000
+Tepebaşı - 3+1",18000,04,0411001
 "Merkez
-Fabrikalar - 3+1",26750
-Yahşihan - 1+1,12500
-Yahşihan - 4+1,34000
-Yahşihan - 2+0,15000
+Fabrikalar - 3+1",26750,04,0411001
+Yahşihan - 1+1,12500,04,0411001
+Yahşihan - 4+1,34000,04,0411001
+Yahşihan - 2+0,15000,04,0411001
 "Merkez
-Sanayi - 3+1",22500
+Sanayi - 3+1",22500,04,0411001
 "Merkez
-Tepebaşı - 3+1",13000
+Tepebaşı - 3+1",13000,04,0411001
 "Merkez
-Tepebaşı - 3+1",1010
+Tepebaşı - 3+1",1010,04,0411001
 "Merkez
-Yuva - 3+1",12500
+Yuva - 3+1",12500,04,0411001
 "Merkez
-Tepebaşı - 2+1",14250
+Tepebaşı - 2+1",14250,04,0411001
 "Merkez
-Tepebaşı - 3+1",12000
+Tepebaşı - 3+1",12000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16000
-Yahşihan - 4+1,28000
+Fabrikalar - 3+1",16000,04,0411001
+Yahşihan - 4+1,28000,04,0411001
 "Merkez
-Sanayi - 3+1",45000
-Yahşihan - 4+1,25000
+Sanayi - 3+1",45000,04,0411001
+Yahşihan - 4+1,25000,04,0411001
 "Merkez
-Tepebaşı - 2+1",10000
-Yahşihan - 4+1,24000
+Tepebaşı - 2+1",10000,04,0411001
+Yahşihan - 4+1,24000,04,0411001
 "Merkez
-Sanayi - 3+1",28000
-Yahşihan - 3+1,21000
-Yahşihan - 4+1,26000
-Yahşihan - 2+1,27000
-Yahşihan - 1+1,25000
-Yahşihan - 2+1,12000
+Sanayi - 3+1",28000,04,0411001
+Yahşihan - 3+1,21000,04,0411001
+Yahşihan - 4+1,26000,04,0411001
+Yahşihan - 2+1,27000,04,0411001
+Yahşihan - 1+1,25000,04,0411001
+Yahşihan - 2+1,12000,04,0411001
 "Merkez
-Fabrikalar - 4+1",45000
+Fabrikalar - 4+1",45000,04,0411001
 "Merkez
-Sanayi - 3+1",23000
+Sanayi - 3+1",23000,04,0411001
 "Merkez
-Yuva - 4.5+1",38000
+Yuva - 4.5+1",38000,04,0411001
 "Merkez
-Sanayi - 3+1",9500
-Yahşihan - 3+1,25500
-Yahşihan - 2+1,15000
+Sanayi - 3+1",9500,04,0411001
+Yahşihan - 3+1,25500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Tepebaşı - 3+1",12000
+Tepebaşı - 3+1",12000,04,0411001
 "Merkez
-Tepebaşı - 3+1",23000
+Tepebaşı - 3+1",23000,04,0411001
 "Merkez
-Sanayi - 3+1",15000
+Sanayi - 3+1",15000,04,0411001
 "Merkez
-Tepebaşı - 2+1",10000
-Yahşihan - 1+1,12250
+Tepebaşı - 2+1",10000,04,0411001
+Yahşihan - 1+1,12250,04,0411001
 "Merkez
-Tepebaşı - 3+1",32000
-Yahşihan - 3+1,25000
-Yahşihan - 2+1,12000
+Tepebaşı - 3+1",32000,04,0411001
+Yahşihan - 3+1,25000,04,0411001
+Yahşihan - 2+1,12000,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",23000
+Fabrikalar - 3+1",23000,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
-Yahşihan - 2+0,12500
+Fabrikalar - 3+1",25000,04,0411001
+Yahşihan - 2+0,12500,04,0411001
 "Merkez
-Sanayi - 3+1",25000
+Sanayi - 3+1",25000,04,0411001
 "Merkez
-Fabrikalar - 4+1",32000
+Fabrikalar - 4+1",32000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16000
-Yahşihan - 4+1,28000
-Yahşihan - 1+1,17000
+Fabrikalar - 3+1",16000,04,0411001
+Yahşihan - 4+1,28000,04,0411001
+Yahşihan - 1+1,17000,04,0411001
 "Merkez
-Fabrikalar - 3+1",18500
-Yahşihan - 2+1,9500
-Yahşihan - 2+1,13500
+Fabrikalar - 3+1",18500,04,0411001
+Yahşihan - 2+1,9500,04,0411001
+Yahşihan - 2+1,13500,04,0411001
 "Merkez
-Tepebaşı - 3+1",12500
+Tepebaşı - 3+1",12500,04,0411001
 "Merkez
-Tepebaşı - 3+1",11000
+Tepebaşı - 3+1",11000,04,0411001
 "Merkez
-Sanayi - 3+1",35000
+Sanayi - 3+1",35000,04,0411001
 "Merkez
-Sanayi - 2+1",15500
+Sanayi - 2+1",15500,04,0411001
 "Merkez
-Sanayi - 3+1",13000
+Sanayi - 3+1",13000,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
-Yahşihan - 2+0,14000
-Yahşihan - 3+1,12000
-Yahşihan - 2+0,10500
+Fabrikalar - 3+1",25000,04,0411001
+Yahşihan - 2+0,14000,04,0411001
+Yahşihan - 3+1,12000,04,0411001
+Yahşihan - 2+0,10500,04,0411001
 "Merkez
-Tepebaşı - 2+1",15000
+Tepebaşı - 2+1",15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16500
+Fabrikalar - 3+1",16500,04,0411001
 "Merkez
-Fabrikalar - 3+1",19500
+Fabrikalar - 3+1",19500,04,0411001
 "Merkez
-Sanayi - 3+1",20500
-Yahşihan - 1+1,21000
-Yahşihan - 1+1,13500
-Yahşihan - 2+1,13000
+Sanayi - 3+1",20500,04,0411001
+Yahşihan - 1+1,21000,04,0411001
+Yahşihan - 1+1,13500,04,0411001
+Yahşihan - 2+1,13000,04,0411001
 "Merkez
-Fabrikalar - 2+1",19500
+Fabrikalar - 2+1",19500,04,0411001
 "Merkez
-Tepebaşı - 2+1",13000
+Tepebaşı - 2+1",13000,04,0411001
 "Merkez
-Fabrikalar - 4+1",37000
-Yahşihan - 3+1,21000
+Fabrikalar - 4+1",37000,04,0411001
+Yahşihan - 3+1,21000,04,0411001
 "Merkez
-Tepebaşı - 3+1",14000
+Tepebaşı - 3+1",14000,04,0411001
 "Merkez
-Fabrikalar - 2+1",14000
-Yahşihan - 2+1,20000
-Yahşihan - 2+1,13000
-Yahşihan - 1+1,10000
+Fabrikalar - 2+1",14000,04,0411001
+Yahşihan - 2+1,20000,04,0411001
+Yahşihan - 2+1,13000,04,0411001
+Yahşihan - 1+1,10000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16500
-Yahşihan - 2+1,10000
+Fabrikalar - 3+1",16500,04,0411001
+Yahşihan - 2+1,10000,04,0411001
 "Merkez
-Sanayi - 3+1",14500
-Yahşihan - 4+1,37000
-Yahşihan - 1+1,22000
-Yahşihan - 1+1,25500
+Sanayi - 3+1",14500,04,0411001
+Yahşihan - 4+1,37000,04,0411001
+Yahşihan - 1+1,22000,04,0411001
+Yahşihan - 1+1,25500,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Fabrikalar - 2+1",5500
+Fabrikalar - 2+1",5500,04,0411001
 "Merkez
-Fabrikalar - 2+1",30000
+Fabrikalar - 2+1",30000,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
+Fabrikalar - 3+1",25000,04,0411001
 "Merkez
-Fabrikalar - 2+1",22500
+Fabrikalar - 2+1",22500,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
+Fabrikalar - 3+1",21000,04,0411001
 "Merkez
-Tepebaşı - 3+1",20000
+Tepebaşı - 3+1",20000,04,0411001
 "Merkez
-Yuva - 2+1",12500
+Yuva - 2+1",12500,04,0411001
 "Merkez
-Sanayi - 3+1",18750
-Yahşihan - 4+1,28000
+Sanayi - 3+1",18750,04,0411001
+Yahşihan - 4+1,28000,04,0411001
 "Merkez
-Sanayi - 3+1",29500
-Yahşihan - 2+0,11000
+Sanayi - 3+1",29500,04,0411001
+Yahşihan - 2+0,11000,04,0411001
 "Merkez
-Fabrikalar - 3+1",31000
+Fabrikalar - 3+1",31000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13000
-Yahşihan - 2+1,21000
-Yahşihan - 2+1,13750
+Fabrikalar - 3+1",13000,04,0411001
+Yahşihan - 2+1,21000,04,0411001
+Yahşihan - 2+1,13750,04,0411001
 "Merkez
-Sanayi - 3+1",22000
+Sanayi - 3+1",22000,04,0411001
 "Merkez
-Sanayi - 3+1",34000
-Yahşihan - 2+1,25000
+Sanayi - 3+1",34000,04,0411001
+Yahşihan - 2+1,25000,04,0411001
 "Merkez
-Tepebaşı - 3+1",20000
-Yahşihan - 2+1,18500
-Yahşihan - 1+1,20000
-Yahşihan - 2+1,12500
+Tepebaşı - 3+1",20000,04,0411001
+Yahşihan - 2+1,18500,04,0411001
+Yahşihan - 1+1,20000,04,0411001
+Yahşihan - 2+1,12500,04,0411001
 "Merkez
-Tepebaşı - 2+1",12000
-Bahşılı - 2+1,13000
+Tepebaşı - 2+1",12000,04,0411001
+Bahşılı - 2+1,13000,04,0411001
 "Merkez
-Sanayi - 3+1",25900
-Yahşihan - 3+1,19000
-Yahşihan - 2+0,11000
-Yahşihan - 3+0,20000
-Yahşihan - 2+1,10000
-Yahşihan - 9+1,60000
-Yahşihan - 3+0,30000
+Sanayi - 3+1",25900,04,0411001
+Yahşihan - 3+1,19000,04,0411001
+Yahşihan - 2+0,11000,04,0411001
+Yahşihan - 3+0,20000,04,0411001
+Yahşihan - 2+1,10000,04,0411001
+Yahşihan - 9+1,60000,04,0411001
+Yahşihan - 3+0,30000,04,0411001
 "Merkez
-Fabrikalar - 2+1",15000
+Fabrikalar - 2+1",15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",26000
-Yahşihan - 2+1,15000
+Fabrikalar - 3+1",26000,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Tepebaşı - 2+1",16500
+Tepebaşı - 2+1",16500,04,0411001
 "Merkez
-Sanayi - 3+1",27000
-Yahşihan - 4+1,21000
-Yahşihan - 2+0,17000
-Yahşihan - 2+1,18500
-Yahşihan - 2+0,10000
-Yahşihan - 3+1,19500
+Sanayi - 3+1",27000,04,0411001
+Yahşihan - 4+1,21000,04,0411001
+Yahşihan - 2+0,17000,04,0411001
+Yahşihan - 2+1,18500,04,0411001
+Yahşihan - 2+0,10000,04,0411001
+Yahşihan - 3+1,19500,04,0411001
 "Merkez
-Tepebaşı - 3+1",23000
-Yahşihan - 4+1,45000
+Tepebaşı - 3+1",23000,04,0411001
+Yahşihan - 4+1,45000,04,0411001
 "Merkez
-Tepebaşı - 3+1",20000
+Tepebaşı - 3+1",20000,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Tepebaşı - 3+1",10000
-Yahşihan - 2+0,12000
-Yahşihan - 3+1,14500
-Yahşihan - 4+1,25500
-Bahşılı - 2+1,12000
+Tepebaşı - 3+1",10000,04,0411001
+Yahşihan - 2+0,12000,04,0411001
+Yahşihan - 3+1,14500,04,0411001
+Yahşihan - 4+1,25500,04,0411001
+Bahşılı - 2+1,12000,04,0411001
 "Merkez
-Sanayi - 4+1",25000
+Sanayi - 4+1",25000,04,0411001
 "Merkez
-Fabrikalar - 6+1",26000
+Fabrikalar - 6+1",26000,04,0411001
 "Merkez
-Sanayi - 3+1",10000
-Yahşihan - 4+1,22500
-Yahşihan - 2+1,15000
+Sanayi - 3+1",10000,04,0411001
+Yahşihan - 4+1,22500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",21000
-Yahşihan - 4+1,43500
+Fabrikalar - 3+1",21000,04,0411001
+Yahşihan - 4+1,43500,04,0411001
 "Merkez
-Tepebaşı - 2+1",18000
-Bahşılı - 4+1,12500
+Tepebaşı - 2+1",18000,04,0411001
+Bahşılı - 4+1,12500,04,0411001
 "Merkez
-Fabrikalar - 3+1",25000
+Fabrikalar - 3+1",25000,04,0411001
 "Merkez
-Fabrikalar - 4+1",10000
-Yahşihan - 3+1,26000
+Fabrikalar - 4+1",10000,04,0411001
+Yahşihan - 3+1,26000,04,0411001
 "Merkez
-Fabrikalar - 3.5+1",11000
-Yahşihan - 3+1,17000
+Fabrikalar - 3.5+1",11000,04,0411001
+Yahşihan - 3+1,17000,04,0411001
 "Merkez
-Fabrikalar - 3+1",13500
+Fabrikalar - 3+1",13500,04,0411001
 "Merkez
-Yuva - 2.5+1",12000
+Yuva - 2.5+1",12000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16500
-Yahşihan - 2+1,19000
-Yahşihan - 2+0,13000
+Fabrikalar - 3+1",16500,04,0411001
+Yahşihan - 2+1,19000,04,0411001
+Yahşihan - 2+0,13000,04,0411001
 "Merkez
-Sanayi - 2+0",17000
+Sanayi - 2+0",17000,04,0411001
 "Merkez
-Sanayi - 3+1",19500
+Sanayi - 3+1",19500,04,0411001
 "Merkez
-Sanayi - 2+0",15250
-Yahşihan - 3+1,18500
-Yahşihan - 2+1,15000
+Sanayi - 2+0",15250,04,0411001
+Yahşihan - 3+1,18500,04,0411001
+Yahşihan - 2+1,15000,04,0411001
 "Merkez
-Fabrikalar - 3+1",11500
-Yahşihan - 1+1,19500
-Yahşihan - 2+1,16000
+Fabrikalar - 3+1",11500,04,0411001
+Yahşihan - 1+1,19500,04,0411001
+Yahşihan - 2+1,16000,04,0411001
 "Merkez
-Fabrikalar - 3+1",16000
+Fabrikalar - 3+1",16000,04,0411001
 "Merkez
-Tepebaşı - 2+1",14000
-Yahşihan - 2+1,11000
+Tepebaşı - 2+1",14000,04,0411001
+Yahşihan - 2+1,11000,04,0411001
 "Merkez
-Fabrikalar - 2+1",9000
-Yahşihan - 3+1,25000
+Fabrikalar - 2+1",9000,04,0411001
+Yahşihan - 3+1,25000,04,0411001
 "Merkez
-Sanayi - 2+1",17750
+Sanayi - 2+1",17750,04,0411001
 "Merkez
-Sanayi - 3+1",12500
-Yahşihan - 2+1,12000
+Sanayi - 3+1",12500,04,0411001
+Yahşihan - 2+1,12000,04,0411001
 "Merkez
-Tepebaşı - 3+1",24000
-Yahşihan - 1+1,30500
+Tepebaşı - 3+1",24000,04,0411001
+Yahşihan - 1+1,30500,04,0411001
 "Merkez
-Tepebaşı - 3+1",12000
+Tepebaşı - 3+1",12000,04,0411001
 "Merkez
-Tepebaşı - 3+1",20000
-Yahşihan - 2+0,14000
-Yahşihan - 2+0,13000
-Yahşihan - 2+1,16500
+Tepebaşı - 3+1",20000,04,0411001
+Yahşihan - 2+0,14000,04,0411001
+Yahşihan - 2+0,13000,04,0411001
+Yahşihan - 2+1,16500,04,0411001
 "Merkez
-Fabrikalar - 3+1",15000
+Fabrikalar - 3+1",15000,04,0411001
 "Merkez
-Fabrikalar - 2+1",14000
+Fabrikalar - 2+1",14000,04,0411001
 "Merkez
-Fabrikalar - 2+1",16500
+Fabrikalar - 2+1",16500,04,0411001
 "Merkez
-Tepebaşı - 3+1",14000
-Yahşihan - 2+1,12500
-Yahşihan - 1+1,22000
-Yahşihan - 2+0,13000
+Tepebaşı - 3+1",14000,04,0411001
+Yahşihan - 2+1,12500,04,0411001
+Yahşihan - 1+1,22000,04,0411001
+Yahşihan - 2+0,13000,04,0411001
 "Merkez
-Tepebaşı - 2+1",13250
-Yahşihan - 1+1,12000
-Yahşihan - 2+1,12000
-Yahşihan - 2+1,13500
+Tepebaşı - 2+1",13250,04,0411001
+Yahşihan - 1+1,12000,04,0411001
+Yahşihan - 2+1,12000,04,0411001
+Yahşihan - 2+1,13500,04,0411001
 "Merkez
-Fabrikalar - 3+1",16500
+Fabrikalar - 3+1",16500,04,0411001
 "Merkez
-Yuva - 3+1",13000
-Yahşihan - 2+1,14500
-Yahşihan - 4+1,27000
-Yahşihan - 2+1,17500
+Yuva - 3+1",13000,04,0411001
+Yahşihan - 2+1,14500,04,0411001
+Yahşihan - 4+1,27000,04,0411001
+Yahşihan - 2+1,17500,04,0411001
 "Merkez
-Tepebaşı - 3+1",13500
-Yahşihan - 2+0,12000
+Tepebaşı - 3+1",13500,04,0411001
+Yahşihan - 2+0,12000,04,0411001
 "Merkez
-Sanayi - 3+1",25000
+Sanayi - 3+1",25000,04,0411001
 "Merkez
-Fabrikalar - 2+1",10000
+Fabrikalar - 2+1",10000,04,0411001
 "Merkez
-Yuva - 2+1",12500
-Yahşihan - 3+1,14750
+Yuva - 2+1",12500,04,0411001
+Yahşihan - 3+1,14750,04,0411001
 "Merkez
-Fabrikalar - 3+1",15500
+Fabrikalar - 3+1",15500,04,0411001
 "Merkez
-Fabrikalar - 2+1",25000
-Yahşihan - 3+1,17500
+Fabrikalar - 2+1",25000,04,0411001
+Yahşihan - 3+1,17500,04,0411001
 "Merkez
-Yuva - 3+1",9500
-Yahşihan - 4+1,26000
+Yuva - 3+1",9500,04,0411001
+Yahşihan - 4+1,26000,04,0411001
