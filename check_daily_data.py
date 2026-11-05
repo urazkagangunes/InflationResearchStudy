@@ -64,6 +64,14 @@ INCLUDED_STORES = {
         "igdas", "iski", "izsu", "ipragaz", "izmirgaz", "komurdeposu", "milangaz",
         "mogaz", "odunal", "odunmarket", "tki", "tetik", "ulusoy", "yakgelsin",
     },
+    "11_Restaurants": {
+        "ankara üniversitesi", "başkent üniversitesi", "bilkent üniversitesi",
+        "özyeğin üniversitesi", "istanbul beykent üniversitesi", "i̇stanbul beykent üniversitesi",
+        "istanbul teknik üniversitesi", "i̇stanbul teknik üniversitesi", "ankara", "antalya",
+        "bursa", "diyarbakir", "erzurum", "gaziantep", "istanbul", "i̇stanbul", "izmir", "i̇zmir",
+        "konya", "trabzon", "burger king", "domino's", "komagene", "köfteci yusuf",
+        "little caesars", "mcdonald's", "oses çiğ köfte", "simit sarayı", "starbucks", "tavuk dünyası",
+    },
 }
 
 # Stores explicitly excluded from audit per category (e.g. decommissioned/dormant scrapers)
@@ -85,6 +93,11 @@ EXCLUDED_STORES = {
 # Subpaths or path patterns that should be excluded (e.g. decommissioned nested subdirectories)
 EXCLUDED_STORE_PATHS = {
     "06_Health": {"0613102_contact_lenses", "0613102"},
+    "11_Restaurants": {
+        "archive", "accommodation", "food and beverage",
+        "restaurants and accommodation", "traveltourism",
+        "restaurantmealpricesvenuehallrentalfees",
+    },
 }
 
 
