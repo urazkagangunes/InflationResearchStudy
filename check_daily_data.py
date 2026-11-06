@@ -88,6 +88,7 @@ EXCLUDED_STORES = {
         "doctor",
     },
     "08_Communication": {"vatancomputer", "vatan computer", "teknoraks", "egemek", "tod"},
+    "09_Recreation": {"kitapyurdu"},
     "13_Personal_Care": {"boyner"},
 }
 
