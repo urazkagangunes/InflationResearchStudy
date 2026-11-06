@@ -77,6 +77,7 @@ INCLUDED_STORES = {
 # Stores explicitly excluded from audit per category (e.g. decommissioned/dormant scrapers)
 EXCLUDED_STORES = {
     "01_Food": {"onur", "sozsanal", "sözsanal"},
+    "02_Alcohol_Tobacco": {"karekod"},
     "03_Clothing": {"inflationdata"},
     "05_Furnishings": {"nalburdayim", "nalburdayım"},
     "06_Health": {
