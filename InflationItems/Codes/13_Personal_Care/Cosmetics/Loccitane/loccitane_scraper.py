@@ -2,32 +2,52 @@ from pathlib import Path
 """
 loccitane_scraper.py — L'Occitane Turkey Daily Product Price Scraper
 
-loccitane.com.tr runs on Shopify.
-Uses the public JSON endpoint:
-  GET /collections/all/products.json?limit=250&page=N
+Uses Shopify Storefront GraphQL API (/api/2024-01/graphql.json) with cursor
+pagination to reliably fetch the full catalog without REST /products.json 429 blocks.
 """
 
 import csv
 import os
-import random
+import re
 import time
 from datetime import datetime
 import requests
 
 BASE_URL = "https://www.loccitane.com.tr"
-PRODUCTS_ENDPOINT = f"{BASE_URL}/collections/all/products.json"
+GRAPHQL_URL = f"{BASE_URL}/api/2024-01/graphql.json"
+DEFAULT_TOKEN = "ce8ad2e61cc4f9d8772100eabd07a579"
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
     ),
-    "Accept": "application/json",
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
 
-PAGE_LIMIT = 250
-DELAY_RANGE = (0.8, 1.5)
+PRODUCTS_QUERY = """
+query GetProducts($cursor: String) {
+  products(first: 250, after: $cursor) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      title
+      variants(first: 50) {
+        nodes {
+          id
+          sku
+          title
+          price {
+            amount
+          }
+        }
+      }
+    }
+  }
+}
+"""
 
 
 def get_save_path():
@@ -39,28 +59,34 @@ def get_save_path():
     return os.path.join(datas_dir, f"LOccitane_{today}.csv")
 
 
-def fetch_page(session, page, max_retries=6):
-    params = {"limit": PAGE_LIMIT, "page": page}
+def get_storefront_token(session: requests.Session) -> str:
+    try:
+        r = session.get(f"{BASE_URL}/", timeout=15)
+        if r.status_code == 200:
+            m = re.search(r'(?:storefrontAccessToken|accessToken)["\'\s:=]+([a-f0-9]{32})', r.text, re.I)
+            if m:
+                return m.group(1)
+    except Exception:
+        pass
+    return DEFAULT_TOKEN
+
+
+def fetch_graphql_page(session: requests.Session, token: str, cursor: str | None, max_retries: int = 5):
+    gql_headers = {
+        "X-Shopify-Storefront-Access-Token": token,
+        "Content-Type": "application/json",
+    }
+    payload = {"query": PRODUCTS_QUERY, "variables": {"cursor": cursor}}
     for attempt in range(1, max_retries + 1):
         try:
-            resp = session.get(PRODUCTS_ENDPOINT, params=params, timeout=30)
+            resp = session.post(GRAPHQL_URL, headers=gql_headers, json=payload, timeout=30)
             if resp.status_code == 200:
-                data = resp.json()
-                return data.get("products", [])
-            print(f"  Page {page} (attempt {attempt}/{max_retries}): HTTP {resp.status_code}")
-            if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_retries:
-                sleep_time = min(30, 2 ** attempt + random.uniform(2, 5))
-                print(f"  Rate limited/server error, sleeping {sleep_time:.1f}s before retry...")
-                time.sleep(sleep_time)
-                continue
-            return None
+                body = resp.json()
+                if "data" in body and body["data"] and "products" in body["data"]:
+                    return body["data"]["products"]
         except Exception as e:
-            print(f"  Page {page} (attempt {attempt}/{max_retries}) error: {type(e).__name__}: {e}")
-            if attempt < max_retries:
-                sleep_time = min(30, 2 ** attempt + random.uniform(2, 5))
-                time.sleep(sleep_time)
-            else:
-                return None
+            print(f"  Error (attempt {attempt}/{max_retries}): {e}")
+        time.sleep(2 * attempt)
     return None
 
 
@@ -70,45 +96,52 @@ def run():
     all_items = []
     seen = set()
     page = 1
+    cursor = None
 
-    print("🚀 L'Occitane TR scraper started...")
+    print("🚀 L'Occitane TR scraper started (Storefront GraphQL)...")
 
     session = requests.Session()
     session.headers.update(HEADERS)
+    token = get_storefront_token(session)
 
     while True:
-        products = fetch_page(session, page)
-
-        if products is None:
+        products_block = fetch_graphql_page(session, token, cursor)
+        if products_block is None:
             print(f"  Could not load page {page}, stopping.")
             break
 
-        if not products:
-            print(f"  Page {page}: empty — finished.")
+        nodes = products_block.get("nodes", [])
+        if not nodes:
             break
 
-        for p in products:
-            title = p.get("title", "N/A").strip()
-            variants = p.get("variants", [])
+        for p in nodes:
+            title = (p.get("title") or "N/A").strip()
+            variants = (p.get("variants") or {}).get("nodes") or []
             for v in variants:
-                sku = v.get("sku", "") or v.get("id", "")
+                raw_id = str(v.get("id") or "").split("/")[-1]
+                sku = v.get("sku") or raw_id
                 key = f"{title}|{sku}"
                 if key in seen:
                     continue
                 seen.add(key)
                 try:
-                    price = float(v.get("price", 0))
+                    price = float((v.get("price") or {}).get("amount", 0))
                 except (ValueError, TypeError):
                     price = 0.0
                 all_items.append({
                     "title": title,
-                    "variant": v.get("title", ""),
+                    "variant": v.get("title") or "",
                     "price": price,
                 })
 
-        print(f"  Page {page}: {len(products)} products (total: {len(all_items)})")
+        print(f"  Page {page}: {len(nodes)} products (total: {len(all_items)})")
+        page_info = products_block.get("pageInfo") or {}
+        if not page_info.get("hasNextPage"):
+            print(f"  Finished after {page} pages.")
+            break
+        cursor = page_info.get("endCursor")
         page += 1
-        time.sleep(random.uniform(*DELAY_RANGE))
+        time.sleep(0.25)
 
     if not all_items:
         print("❌ No products collected.")
