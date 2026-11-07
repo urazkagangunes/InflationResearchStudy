@@ -2,15 +2,9 @@
 Civil (civilim.com) scraper (03_Clothing)
 =========================================
 
-civilim.com is a Shopify store. The previous implementation discovered
-collections via the sitemap and then requested every single product page
-(~20k requests). After a few hundred requests Shopify answered with
-`429 Too Many Requests` and the job hit the 2-hour runner timeout.
-
-Shopify exposes the full public catalogue through the paginated JSON endpoint
-`/products.json?limit=250&page=N`, so the whole store is fetched in a few dozen
-requests. Products are then filtered to clothing only, using the Shopify
-`product_type` (e.g. "Kız Çocuk Sweatshirt") and, when that is empty, the title.
+civilim.com is a Shopify store. Uses Shopify Storefront GraphQL API
+(`/api/2024-01/graphql.json`) with cursor pagination to reliably fetch the
+entire catalogue without REST `/products.json` HTTP 429 rate-limit blocks.
 
 Output:
     InflationItems/Datas/03_Clothing/Civil/civilim_<YYYY-MM-DD>.csv
@@ -23,26 +17,84 @@ import os
 import re
 import time
 from datetime import datetime
-
-import random
 import requests as http
 
 session = http.Session()
 
 BASE_URL = "https://www.civilim.com"
-PAGE_LIMIT = 250        # Shopify maximum page size
-MAX_PAGES = 400         # safety limit (100k products)
-DELAY_SEC = 0.8         # polite delay between pages (avoids 429)
+GRAPHQL_URL = f"{BASE_URL}/api/2024-01/graphql.json"
+DEFAULT_TOKEN = "3b74a48770d291fa5cb31866174be91e"
+MAX_PAGES = 400
+DELAY_SEC = 0.25
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
     ),
-    "Accept": "application/json",
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
 }
 session.headers.update(HEADERS)
+
+PRODUCTS_QUERY = """
+query GetProducts($cursor: String) {
+  products(first: 250, after: $cursor) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      title
+      handle
+      productType
+      vendor
+      variants(first: 25) {
+        nodes {
+          availableForSale
+          price {
+            amount
+          }
+          compareAtPrice {
+            amount
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+COLLECTION_QUERY = """
+query GetCollectionProducts($handle: String!, $cursor: String) {
+  collection(handle: $handle) {
+    products(first: 250, after: $cursor) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        title
+        handle
+        productType
+        vendor
+        variants(first: 25) {
+          nodes {
+            availableForSale
+            price {
+              amount
+            }
+            compareAtPrice {
+              amount
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
 
 # Clothing & footwear keywords (matched on the normalised product_type / title).
 CLOTHING_KEYWORDS = [
@@ -79,7 +131,7 @@ def normalize(text: str) -> str:
 
 
 def is_clothing(product: dict) -> bool:
-    ptype = normalize(product.get("product_type", ""))
+    ptype = normalize(product.get("productType", ""))
     title = normalize(product.get("title", ""))
     basis = ptype if ptype.strip() else title
     if any(k in basis for k in EXCLUDE_KEYWORDS):
@@ -94,20 +146,37 @@ def to_float(value) -> float | None:
         return None
 
 
-def fetch_page(url: str, retries: int = 6) -> list[dict] | None:
+def get_storefront_token() -> str:
+    try:
+        r = session.get(f"{BASE_URL}/", timeout=15)
+        if r.status_code == 200:
+            m = re.search(r'(?:storefrontAccessToken|accessToken)["\'\s:=]+([a-f0-9]{32})', r.text, re.I)
+            if m:
+                return m.group(1)
+    except Exception:
+        pass
+    return DEFAULT_TOKEN
+
+
+def fetch_graphql_page(token: str, query: str, variables: dict, collection_mode: bool = False, retries: int = 5) -> dict | None:
+    gql_headers = {
+        "X-Shopify-Storefront-Access-Token": token,
+        "Content-Type": "application/json",
+    }
     for attempt in range(1, retries + 1):
         try:
-            resp = session.get(url, timeout=30)
+            resp = session.post(GRAPHQL_URL, headers=gql_headers, json={"query": query, "variables": variables}, timeout=30)
             if resp.status_code == 200:
-                return resp.json().get("products", [])
-            if resp.status_code == 429:
-                wait = min(30, 2 ** attempt + random.uniform(2, 5))
-                print(f"  [429] rate limited on {url}, sleeping {wait:.1f}s before retry {attempt}/{retries}")
-                time.sleep(wait)
-                continue
-            print(f"  [WARN] HTTP {resp.status_code} on {url} (attempt {attempt})")
+                body = resp.json()
+                data = body.get("data") or {}
+                if collection_mode:
+                    col = data.get("collection") or {}
+                    return col.get("products")
+                if "products" in data:
+                    return data["products"]
+            print(f"  [WARN] HTTP {resp.status_code} (attempt {attempt})")
         except Exception as exc:
-            print(f"  [WARN] {exc} on {url} (attempt {attempt})")
+            print(f"  [WARN] {exc} (attempt {attempt})")
         time.sleep(2 * attempt)
     return None
 
@@ -115,48 +184,55 @@ def fetch_page(url: str, retries: int = 6) -> list[dict] | None:
 def scrape_clothing_products() -> list[dict]:
     rows, seen = [], set()
     total_seen = 0
+    token = get_storefront_token()
 
-    endpoints = [
-        f"{BASE_URL}/products.json?limit={PAGE_LIMIT}&page={{page}}",
-        f"{BASE_URL}/collections/ayakkabi/products.json?limit={PAGE_LIMIT}&page={{page}}",
+    sources = [
+        ("all_products", PRODUCTS_QUERY, {}, False),
+        ("collection:ayakkabi", COLLECTION_QUERY, {"handle": "ayakkabi"}, True),
     ]
 
-    for ep_template in endpoints:
+    for source_name, query, base_vars, col_mode in sources:
+        cursor = None
         for page in range(1, MAX_PAGES + 1):
-            url = ep_template.format(page=page)
-            products = fetch_page(url)
-            if products is None:
-                print(f"URL {url} could not be fetched, skipping rest of this endpoint.")
+            variables = dict(base_vars, cursor=cursor)
+            block = fetch_graphql_page(token, query, variables, collection_mode=col_mode)
+            if not block:
                 break
+            products = block.get("nodes") or []
             if not products:
                 break
             total_seen += len(products)
 
             for p in products:
-                if p.get("id") in seen or not is_clothing(p):
+                pid = p.get("id")
+                if pid in seen or not is_clothing(p):
                     continue
-                seen.add(p.get("id"))
-                variants = p.get("variants") or []
-                # Use the cheapest available variant as the shelf price (fallback: first variant).
-                available = [v for v in variants if v.get("available")]
+                seen.add(pid)
+                variants = ((p.get("variants") or {}).get("nodes")) or []
+                available = [v for v in variants if v.get("availableForSale")]
                 pool = available or variants
                 if not pool:
                     continue
-                v = min(pool, key=lambda x: to_float(x.get("price")) or float("inf"))
-                price = to_float(v.get("price"))
+                v = min(pool, key=lambda x: to_float((x.get("price") or {}).get("amount")) or float("inf"))
+                price = to_float((v.get("price") or {}).get("amount"))
                 if price is None:
                     continue
+                cmp_price = to_float(((v.get("compareAtPrice") or {}).get("amount")))
                 rows.append({
                     "product_name": (p.get("title") or "").strip(),
                     "price": price,
-                    "compare_at_price": to_float(v.get("compare_at_price")),
-                    "product_type": p.get("product_type") or "",
+                    "compare_at_price": cmp_price,
+                    "product_type": p.get("productType") or "",
                     "vendor": p.get("vendor") or "",
                     "available": bool(available),
                     "product_url": f"{BASE_URL}/products/{p.get('handle')}",
                 })
 
-            print(f"page {page}: {len(products)} products | clothing kept so far: {len(rows)}")
+            print(f"[{source_name}] page {page}: {len(products)} products | clothing kept so far: {len(rows)}")
+            page_info = block.get("pageInfo") or {}
+            if not page_info.get("hasNextPage"):
+                break
+            cursor = page_info.get("endCursor")
             time.sleep(DELAY_SEC)
 
     print(f"Catalogue size: {total_seen} | clothing products: {len(rows)}")
