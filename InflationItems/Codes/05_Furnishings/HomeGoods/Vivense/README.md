@@ -65,8 +65,9 @@ current price (matching the convention used for Migros, Rossmann and Bauhaus).
 ## Pagination & End-of-Catalogue Detection
 
 Vivense uses 1-indexed `?page=N` pagination, returning ~60 products per page.
-Pages are requested with `&sort=price_asc` (`config.SORT_ORDER`): the default
-order repeats some products on adjacent pages and never shows others.
+Pages are requested with `&sort=newest` (`config.SORT_ORDER`): the default
+order repeats some products on adjacent pages and never shows others, and the
+price orders do the same among products of equal price.
 A page number past the end redirects to page 1 of the category. Since late
 October the site also redirects real pages, page 1 included, to the bare
 category URL; that answer is in the default order, so it is asked for again

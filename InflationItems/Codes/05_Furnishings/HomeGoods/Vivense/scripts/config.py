@@ -154,8 +154,11 @@ JITTER_MAX = 3.0
 
 # Listing order requested with ``&sort=``.  The default ("smart") order
 # repeats some products on adjacent pages and hides others (2026-09-28:
-# 38 of 2949 rugs unreachable); ``price_asc`` pages without overlap.
-SORT_ORDER = "price_asc"
+# 38 of 2949 rugs unreachable).  ``price_asc`` and ``price_desc`` do the
+# same within groups of equal price, whose order changes between requests
+# (2026-11-08: 2508 of 2707 rugs, 131 of 152 tea sets); ``newest`` returned
+# every product of the six categories tried.
+SORT_ORDER = "newest"
 
 # Hard upper bound on pages per category — defensive guard against runaway
 # scraping if Vivense ever returns a non-empty page indefinitely.  The largest
