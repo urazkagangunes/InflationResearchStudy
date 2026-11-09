@@ -1,4 +1,4 @@
-"""TCDD displayed base fares via its ordinary anonymous booking UI.
+"""Daily intercity train fares: published Trensaat prices or optional TCDD search.
 
 No copied credentials or CAPTCHA solvers. Security verification means blocked,
 not a successful collection with zero prices. See README.md for sampling limits.
@@ -8,6 +8,7 @@ import csv
 from datetime import datetime, timedelta
 from decimal import Decimal
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -143,10 +144,10 @@ def search_route(page, route, travel_date, deadline):
     raise TimeoutError("TCDD returned neither verifiable fares nor an explicit no-service result")
 
 
-def save_results(rows, output_dir, collection_date):
+def save_results(rows, output_dir, collection_date, prefix="tcdd_trains"):
     if not rows:
         return None
-    target = Path(output_dir) / f"tcdd_trains_{collection_date.isoformat()}.csv"
+    target = Path(output_dir) / f"{prefix}_{collection_date.isoformat()}.csv"
     buffer = io.StringIO(newline="")
     writer = csv.DictWriter(buffer, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
     writer.writeheader()
@@ -176,9 +177,10 @@ def write_status(path, report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", choices=["trensaat", "tcdd"], default="trensaat")
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--diagnostics-dir", type=Path,
-                        default=Path(tempfile.gettempdir()) / "inflation-tcdd")
+                        default=Path(tempfile.gettempdir()) / "inflation-train")
     parser.add_argument("--route", action="append", help="Exact station names separated by |; repeat for more routes")
     parser.add_argument("--max-routes", type=int, default=40)
     parser.add_argument("--budget-seconds", type=int, default=240)
@@ -187,6 +189,8 @@ def main(argv=None):
         parser.error("--max-routes must be positive and --budget-seconds at least 45")
     started = datetime.now(TZ)
     collection_date = started.date()
+    if args.source == "trensaat":
+        return run_trensaat(args, started)
     travel_date = collection_date + timedelta(days=1)
     report = dict(status="failed", source=BASE_URL, collected_at=started.isoformat(),
                   collection_date=collection_date.isoformat(), travel_date=travel_date.isoformat(),
@@ -243,7 +247,28 @@ def main(argv=None):
         report.update(status="failed", message=f"CSV publication failed: {exc}")
         exit_code = 1
     report["finished_at"] = datetime.now(TZ).isoformat()
-    write_status(args.diagnostics_dir / "tcdd_status.json", report)
+    write_status(args.diagnostics_dir / "train_status.json", report)
+    print(json.dumps(report, ensure_ascii=False), flush=True)
+    return exit_code
+
+
+def run_trensaat(args, started):
+    # Also works when the server adapter imports this entrypoint by file path.
+    spec = importlib.util.spec_from_file_location("train_trensaat", Path(__file__).with_name("trensaat.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        rows, report, exit_code = module.collect(args, started, TZ)
+        if rows:
+            target = save_results(rows, args.output_dir, started.date(), prefix="trensaat")
+            report.update(rows=len(rows), output=str(target))
+    except Exception as exc:
+        report = dict(status="failed", source="Trensaat", collection_date=started.date().isoformat(),
+                      collected_at=started.isoformat(), rows=0, output=None,
+                      message=f"{type(exc).__name__}: {exc}", limitations=module.LIMITATION)
+        exit_code = 1
+    report["finished_at"] = datetime.now(TZ).isoformat()
+    write_status(args.diagnostics_dir / "train_status.json", report)
     print(json.dumps(report, ensure_ascii=False), flush=True)
     return exit_code
 

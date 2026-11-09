@@ -87,9 +87,9 @@ class TrainTests(unittest.TestCase):
               patch("playwright.sync_api.sync_playwright", return_value=playwright),
               patch.object(train, "search_route", side_effect=side_effect),
               contextlib.redirect_stdout(io.StringIO())):
-            code = train.main(["--output-dir", str(Path(directory) / "csv"),
+            code = train.main(["--source", "tcdd", "--output-dir", str(Path(directory) / "csv"),
                                "--diagnostics-dir", directory])
-        report = json.loads((Path(directory) / "tcdd_status.json").read_text(encoding="utf-8"))
+        report = json.loads((Path(directory) / "train_status.json").read_text(encoding="utf-8"))
         return code, report
 
     def test_blocked_run_returns_two_without_creating_csv(self):
