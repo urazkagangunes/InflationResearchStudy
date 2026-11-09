@@ -1,329 +1,252 @@
-import csv
-import os
-import time
-from datetime import datetime
-from pathlib import Path
+"""TCDD displayed base fares via its ordinary anonymous booking UI.
 
+No copied credentials or CAPTCHA solvers. Security verification means blocked,
+not a successful collection with zero prices. See README.md for sampling limits.
+"""
+import argparse
+import csv
+from datetime import datetime, timedelta
+from decimal import Decimal
+import io
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import time
+from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
 import requests
 
-BASE_URL = "https://ebilet.tcddtasimacilik.gov.tr"
-STATIONS_URL = (
-    "https://cdn-api-prod-ytp.tcddtasimacilik.gov.tr/"
-    "datas/station-pairs-INTERNET.json?environment=dev&userId=1"
-)
-SEARCH_URL = (
-    "https://web-api-prod-ytp.tcddtasimacilik.gov.tr/"
-    "tms/train/train-availability?environment=dev&userId=1"
-)
+BASE_URL = "https://ebilet.tcddtasimacilik.gov.tr/"
+STATIONS_URL = ("https://cdn-api-prod-ytp.tcddtasimacilik.gov.tr/"
+                "datas/station-pairs-INTERNET.json?environment=dev&userId=1")
+TZ = ZoneInfo("Europe/Istanbul")
+CATEGORY_NUMBER, SUB_CATEGORY_NUMBER = "7", "0731102"
+OUTPUT_DIR = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport"
+              / "PublicTransportation" / "Train")
+OUTPUT_COLUMNS = ["product_name", "price", "category_number", "sub_category_number"]
+RESULT_SELECTOR = "#accordionSefer > .card"
 
-CATEGORY_NUMBER = 7
-SUB_CATEGORY_NUMBER = 1
-MAX_ROUTES = 40  # Keep at 1 while testing.
-REQUEST_TIMEOUT = 15
-REQUEST_DELAY = 0.1
 
-AUTH_TOKEN = os.getenv("TCDD_AUTHORIZATION_TOKEN", "").strip()
-COOKIE = os.getenv("TCDD_COOKIE", "").strip()
-XSRF_TOKEN = os.getenv("TCDD_XSRF_TOKEN", "").strip()
-CAPTCHA_SESSION = os.getenv("TCDD_CAPTCHA_SESSION", "").strip()
-
-INFLATION_ITEMS_DIR = Path(__file__).resolve().parents[4]
-OUTPUT_DIR = (
-    INFLATION_ITEMS_DIR / "Data" / "07_Transport"
-    / "PublicTransportation" / "Train" / "Datas"
-)
-OUTPUT_COLUMNS = [
-    "product_name", "price", "category_number", "sub_category_number"
-]
-
-session = requests.Session()
-headers = {
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "tr",
-    "Content-Type": "application/json",
-    "Origin": BASE_URL,
-    "Referer": BASE_URL + "/",
-    "Connection": "keep-alive",
-    "Sec-Fetch-Dest": "empty",
-    "Sec-Fetch-Mode": "cors",
-    "Sec-Fetch-Site": "same-site",
-    "sec-ch-ua": '"Chromium";v="154", "Google Chrome";v="154", "Not:A-Brand";v="99"',
-    "sec-ch-ua-mobile": "?0",
-    "sec-ch-ua-platform": '"Windows"',
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/154.0.0.0 Safari/537.36"
-    ),
-    "unit-id": "3895",
-}
-if AUTH_TOKEN:
-    headers["Authorization"] = AUTH_TOKEN
-if COOKIE:
-    headers["Cookie"] = COOKIE
-if XSRF_TOKEN:
-    headers["X-TMS-XSRF-TOKEN"] = XSRF_TOKEN
-if CAPTCHA_SESSION:
-    headers["captcha-session"] = CAPTCHA_SESSION
-session.headers.update(headers)
+class CollectionBlocked(RuntimeError):
+    pass
 
 
 def fetch_stations():
-    print("Fetching TCDD station list...")
-    try:
-        response = session.get(STATIONS_URL, timeout=REQUEST_TIMEOUT)
-        if response.status_code != 200:
-            print(f"Station request failed: HTTP {response.status_code}")
-            print("Response body:", response.text[:500])
-            return []
-        data = response.json()
-        if isinstance(data, dict):
-            data = (
-                data.get("data")
-                or data.get("stations")
-                or data.get("stationList")
-                or []
-            )
-        if not isinstance(data, list):
-            print("Unexpected station-list response format.")
-            return []
-        print(f"Loaded {len(data)} stations.")
-        return data
-    except requests.Timeout:
-        print("The station request timed out.")
-    except requests.RequestException as error:
-        print(f"Could not retrieve stations: {error}")
-    except ValueError:
-        print("The station endpoint did not return valid JSON.")
-    return []
+    response = requests.get(STATIONS_URL, timeout=25)
+    response.raise_for_status()
+    stations = response.json()
+    if not isinstance(stations, list) or not stations:
+        raise ValueError("Unexpected or empty station metadata")
+    return stations
 
 
-def build_routes(stations):
-    station_by_id = {}
-    station_data_by_id = {}
-    for station in stations:
-        if not isinstance(station, dict):
+def build_routes(stations, selected=None, limit=40):
+    """Retain the previous pair sample; optionally use explicit stable routes."""
+    by_id = {s["id"]: s for s in stations if isinstance(s, dict) and s.get("name") and "id" in s}
+    by_name = {s["name"]: s for s in by_id.values()}
+    routes, seen = [], set()
+    if selected:
+        pairs = []
+        for route in selected:
+            names = route.split("|")
+            if len(names) != 2 or any(name not in by_name for name in names):
+                raise ValueError("Use --route 'EXACT DEPARTURE NAME|EXACT ARRIVAL NAME'")
+            origin, destination = (by_name[name] for name in names)
+            if destination["id"] not in (origin.get("pairs") or []):
+                raise ValueError(f"Station pair is not in TCDD metadata: {route}")
+            pairs.append((origin, destination))
+    else:
+        pairs = ((s, by_id[d]) for s in by_id.values()
+                 for d in (s.get("pairs") or []) if d in by_id)
+    for origin, destination in pairs:
+        key = origin["id"], destination["id"]
+        if key in seen or key[0] == key[1]:
             continue
-        station_id = station.get("id")
-        station_name = station.get("name")
-        if station_id is None or not station_name:
-            continue
-        station_by_id[station_id] = station_name
-        station_data_by_id[station_id] = station
-
-    routes = []
-    seen_routes = set()
-    for departure_id, departure_data in station_data_by_id.items():
-        departure_name = departure_data.get("name")
-        for arrival_id in departure_data.get("pairs") or []:
-            if arrival_id not in station_by_id:
-                continue
-            route_key = (departure_id, arrival_id)
-            if route_key in seen_routes:
-                continue
-            seen_routes.add(route_key)
-            routes.append({
-                "departure_id": departure_id,
-                "departure_name": departure_name,
-                "arrival_id": arrival_id,
-                "arrival_name": station_by_id[arrival_id],
-            })
-    print(f"Found {len(routes)} valid route connections.")
+        seen.add(key)
+        routes.append(dict(departure_id=key[0], departure_name=origin["name"],
+                           arrival_id=key[1], arrival_name=destination["name"]))
+        if len(routes) >= limit:
+            break
+    if not routes:
+        raise ValueError("No valid station pairs")
     return routes
 
 
-def extract_prices(train):
-    fares = (
-        train.get("trainAvailabilities")
-        or train.get("fareList")
-        or train.get("fares")
-        or []
-    )
-    prices = []
-    if isinstance(fares, list):
-        for fare in fares:
-            if not isinstance(fare, dict):
-                continue
-            for key in ("minPrice", "amount", "price"):
-                value = fare.get(key)
-                if value is None:
-                    continue
-                try:
-                    price = float(value)
-                    if price > 0:
-                        prices.append(price)
-                    break
-                except (ValueError, TypeError):
-                    continue
-    if not prices:
-        for key in ("minPrice", "amount", "price"):
-            value = train.get(key)
-            if value is None:
-                continue
-            try:
-                price = float(value)
-                if price > 0:
-                    prices.append(price)
-                break
-            except (ValueError, TypeError):
-                continue
-    return prices
+def parse_price(value):
+    token = re.sub(r"\s+", "", value).replace("₺", "").replace("TL", "")
+    if not re.fullmatch(r"(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?", token):
+        raise ValueError(f"Unrecognized displayed fare: {value!r}")
+    result = Decimal(token.replace(".", "").replace(",", "."))
+    if not result.is_finite() or result <= 0:
+        raise ValueError("A fare must be positive")
+    return result.quantize(Decimal("0.01"))
 
 
-def search_route(route, departure_date):
-    departure_name = route["departure_name"]
-    arrival_name = route["arrival_name"]
-    print(f"Searching: {departure_name} -> {arrival_name}")
+def parse_results(html, route, travel_date):
+    """Require matching result identity/date before using a displayed fare."""
+    soup, fares = BeautifulSoup(html, "html.parser"), []
+    expected_date = travel_date.strftime("%d.%m.%Y")
+    for card in soup.select(RESULT_SELECTOR):
+        header = card.select_one(".card-header")
+        price = header.select_one(".price") if header else None
+        if price is None:
+            continue
+        origin = header.select_one(".textStationName .left")
+        destination = header.select_one(".textStationName .right")
+        dates = header.select(".textDateArea .textRecipe")
+        if origin is None or destination is None or not dates:
+            raise ValueError("TCDD result layout changed; cannot verify route/date")
+        def clean(node):
+            return " ".join(node.get_text(" ", strip=True).split())
+        if (clean(origin) != route["departure_name"] or
+                clean(destination) != route["arrival_name"] or
+                clean(dates[0]) != expected_date):
+            raise ValueError("TCDD result route/date does not match this search")
+        fares.append(parse_price(clean(price)))
+    return fares
 
-    payload = {
-        "searchRoutes": [{
-            "departureStationId": route["departure_id"],
-            "departureStationName": departure_name,
-            "arrivalStationId": route["arrival_id"],
-            "arrivalStationName": arrival_name,
-            "departureDate": departure_date,
-        }],
-        "passengerTypeCounts": [{"id": 0, "count": 1}],
-        "searchReservation": False,
-        "blTrainTypes": ["TURISTIK_TREN"],
-    }
 
+def search_route(page, route, travel_date, deadline):
+    page.goto(BASE_URL, wait_until="domcontentloaded", timeout=30000)
+    for input_id, prefix, name_key, id_key in (
+        ("fromTrainInput", "gidis", "departure_name", "departure_id"),
+        ("toTrainInput", "donus", "arrival_name", "arrival_id"),
+    ):
+        field = page.locator("#" + input_id)
+        field.click()
+        field.fill(route[name_key])
+        page.locator(f"#{prefix}-{route[id_key]}").click()
+    page.get_by_role("button", name="Yarın", exact=True).click()
+    page.locator("#searchSeferButton").click()
+    challenge_seen = False
+    stop = min(deadline, time.monotonic() + 35)
+    while time.monotonic() < stop:
+        page.wait_for_timeout(750)
+        challenge = page.get_by_text("Güvenlik Doğrulaması", exact=True)
+        if challenge.count() and challenge.first.is_visible():
+            challenge_seen = True
+            continue  # Allow the site's own check to finish; never click it.
+        if page.locator(RESULT_SELECTOR + " .card-header .price").count():
+            fares = parse_results(page.content(), route, travel_date)
+            if not fares:
+                raise ValueError("Result cards contain no verifiable fares")
+            return fares
+        for message in ("Aradığınız kriterlere uygun sefer bulunamadı", "Sefer bulunamadı"):
+            notice = page.get_by_text(message, exact=False)
+            if notice.count() and notice.first.is_visible():
+                return []
+    if challenge_seen:
+        raise CollectionBlocked("TCDD requires interactive security verification; unattended fares unavailable")
+    raise TimeoutError("TCDD returned neither verifiable fares nor an explicit no-service result")
+
+
+def save_results(rows, output_dir, collection_date):
+    if not rows:
+        return None
+    target = Path(output_dir) / f"tcdd_trains_{collection_date.isoformat()}.csv"
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    content = buffer.getvalue().encode("utf-8-sig")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, suffix=".tmp", delete=False) as handle:
+        temporary = Path(handle.name)
+        handle.write(content)
     try:
-        response = session.post(
-            SEARCH_URL, json=payload, timeout=REQUEST_TIMEOUT
-        )
-        if response.status_code in (401, 403):
-            print(f"API rejected the request: HTTP {response.status_code}.")
-            print("Response body:", response.text[:500])
-            print("Response content type:", response.headers.get("Content-Type"))
-            print("Stopping to avoid unnecessary requests.")
-            return None
-        if response.status_code == 429:
-            print("HTTP 429: rate limited. Stopping the scraper.")
-            print("Response body:", response.text[:500])
-            return None
-        if response.status_code != 200:
-            print(f"Train-search request failed: HTTP {response.status_code}.")
-            print("Response body:", response.text[:500])
-            return []
-
         try:
-            data = response.json()
-        except ValueError:
-            print("Train-search endpoint returned invalid JSON.")
-            print("Response body:", response.text[:500])
-            return []
-
-        if not isinstance(data, dict):
-            print("Unexpected train-search response format.")
-            return []
-
-        train_list = (
-            data.get("trainLegs")
-            or data.get("trains")
-            or data.get("seferListesi")
-        )
-        if train_list is None and isinstance(data.get("data"), dict):
-            nested = data["data"]
-            train_list = (
-                nested.get("trainLegs")
-                or nested.get("trains")
-                or nested.get("seferListesi")
-            )
-        if not isinstance(train_list, list) or not train_list:
-            print("No trains or fares returned for this route.")
-            print("Response keys:", list(data.keys())[:30])
-            return []
-
-        all_prices = []
-        for train in train_list:
-            if isinstance(train, dict):
-                all_prices.extend(extract_prices(train))
-        if not all_prices:
-            print("Train data returned, but no recognized prices found.")
-            if isinstance(train_list[0], dict):
-                print("First train keys:", list(train_list[0].keys())[:30])
-            return []
-
-        minimum_price = min(all_prices)
-        result = {
-            "product_name": f"Train ticket: {departure_name} -> {arrival_name}",
-            "price": round(minimum_price, 2),
-            "category_number": CATEGORY_NUMBER,
-            "sub_category_number": SUB_CATEGORY_NUMBER,
-        }
-        print(f"Minimum price: {minimum_price:.2f} TL")
-        return [result]
-    except requests.Timeout:
-        print("Train-search request timed out.")
-        return []
-    except requests.RequestException as error:
-        print(f"Train-search request failed: {error}")
-        return []
+            os.link(temporary, target)  # Atomic publication without overwriting another run.
+        except FileExistsError:
+            if target.read_bytes() != content:
+                raise FileExistsError(f"Different daily CSV already exists: {target}")
+    finally:
+        temporary.unlink(missing_ok=True)
+    return target
 
 
-def save_results(results):
-    if not results:
-        print("No prices collected; no CSV was written.")
-        return
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    filename = OUTPUT_DIR / f"tcdd_trains_{timestamp}.csv"
-    with filename.open("w", newline="", encoding="utf-8-sig") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=OUTPUT_COLUMNS)
-        writer.writeheader()
-        writer.writerows(results)
-    print(f"Saved {len(results)} records.")
-    print(f"Output file: {filename}")
+def write_status(path, report):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(temporary, path)
 
 
-def main():
-    print("=" * 55)
-    print("TCDD TRAIN TICKET PRICE SCRAPER")
-    print("=" * 55)
-
-    missing = []
-    if not AUTH_TOKEN:
-        missing.append("Authorization")
-    if not XSRF_TOKEN:
-        missing.append("XSRF")
-    if not COOKIE:
-        missing.append("Cookie")
-    if not CAPTCHA_SESSION:
-        missing.append("captcha-session")
-    if missing:
-        print("Missing environment variables:", ", ".join(missing))
-        print("Set them in this PowerShell session, then rerun.")
-        return
-
-    stations = fetch_stations()
-    if not stations:
-        print("No stations loaded. Cannot continue.")
-        return
-
-    routes = build_routes(stations)
-    if not routes:
-        print("No valid station pairs were found.")
-        return
-    if MAX_ROUTES is not None and MAX_ROUTES > 0:
-        routes = routes[:MAX_ROUTES]
-    print(f"Routes selected for testing: {len(routes)}")
-
-    departure_date = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
-    results = []
-    for index, route in enumerate(routes, start=1):
-        print(f"\nRoute {index}/{len(routes)}")
-        route_results = search_route(route, departure_date)
-        if route_results is None:
-            print("Scraping stopped because access was rejected.")
-            break
-        results.extend(route_results)
-        if index < len(routes):
-            time.sleep(REQUEST_DELAY)
-
-    save_results(results)
-    print("Scraping process finished.")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--diagnostics-dir", type=Path,
+                        default=Path(tempfile.gettempdir()) / "inflation-tcdd")
+    parser.add_argument("--route", action="append", help="Exact station names separated by |; repeat for more routes")
+    parser.add_argument("--max-routes", type=int, default=40)
+    parser.add_argument("--budget-seconds", type=int, default=240)
+    args = parser.parse_args(argv)
+    if args.max_routes < 1 or args.budget_seconds < 45:
+        parser.error("--max-routes must be positive and --budget-seconds at least 45")
+    started = datetime.now(TZ)
+    collection_date = started.date()
+    travel_date = collection_date + timedelta(days=1)
+    report = dict(status="failed", source=BASE_URL, collected_at=started.isoformat(),
+                  collection_date=collection_date.isoformat(), travel_date=travel_date.isoformat(),
+                  fare_basis="Minimum displayed base fare, one adult, next-day departures; extras/discounts excluded",
+                  routes=[], rows=0, output=None)
+    rows, exit_code = [], 1
+    deadline = time.monotonic() + args.budget_seconds
+    try:
+        routes = build_routes(fetch_stations(), args.route, args.max_routes)
+        report["routes_requested"] = len(routes)
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            try:
+                page = browser.new_page(locale="tr-TR", timezone_id="Europe/Istanbul",
+                                        viewport={"width":1280, "height":900})
+                page.set_default_timeout(20000)
+                for route in routes:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("Train collection time budget exhausted")
+                    if datetime.now(TZ).date() != collection_date:
+                        raise ValueError("Collection crossed midnight; refusing to mix collection dates")
+                    entry = dict(route=route, status="failed")
+                    report["routes"].append(entry)
+                    print(f"Searching {route['departure_name']} -> {route['arrival_name']}", flush=True)
+                    fares = search_route(page, route, travel_date, deadline)
+                    entry.update(status="success" if fares else "no_service", departures_with_fares=len(fares))
+                    if fares:
+                        price = format(min(fares), ".2f")
+                        entry["minimum_base_fare"] = price
+                        rows.append(dict(product_name=f"Train ticket: {route['departure_name']} -> {route['arrival_name']}",
+                                         price=price, category_number=CATEGORY_NUMBER,
+                                         sub_category_number=SUB_CATEGORY_NUMBER))
+                    if route is not routes[-1]:
+                        page.wait_for_timeout(2000)
+                report["status"] = "success" if rows else "empty"
+                exit_code = 0 if rows else 1
+            finally:
+                browser.close()
+    except CollectionBlocked as exc:
+        report.update(status="blocked", message=str(exc))
+        if report["routes"]:
+            report["routes"][-1]["status"] = "blocked"
+        exit_code = 2
+    except Exception as exc:
+        report.update(status="partial" if rows else "failed",
+                      message=f"{type(exc).__name__}: {str(exc)[:1000]}")
+        exit_code = 1
+    try:
+        if rows:
+            target = save_results(rows, args.output_dir, collection_date)
+            report.update(rows=len(rows), output=str(target))
+    except Exception as exc:
+        report.update(status="failed", message=f"CSV publication failed: {exc}")
+        exit_code = 1
+    report["finished_at"] = datetime.now(TZ).isoformat()
+    write_status(args.diagnostics_dir / "tcdd_status.json", report)
+    print(json.dumps(report, ensure_ascii=False), flush=True)
+    return exit_code
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

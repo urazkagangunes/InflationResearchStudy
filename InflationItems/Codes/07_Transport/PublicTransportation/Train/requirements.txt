@@ -1,0 +1,4 @@
+beautifulsoup4>=4.12,<5
+playwright>=1.50,<2
+requests>=2.32,<3
+tzdata>=2025.1
