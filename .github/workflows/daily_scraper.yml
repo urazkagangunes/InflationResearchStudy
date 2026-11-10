@@ -25,23 +25,27 @@ jobs:
 
     # --- ЗАПУСК ВСЕХ ВАШИХ ПАРСЕРОВ ---
     - name: Run Scraper 1 (LensMarket)
+      continue-on-error: true
       run: python InflationItems/Codes/06_Health/LensMarket/lensmarket_scraper.py
 
     - name: Run Scraper 2 (LensOptik)
+      continue-on-error: true
       run: python InflationItems/Codes/06_Health/LensOptik/lensoptik_scraper.py
 
     - name: Run Scraper 3 (LensOptikal)
+      continue-on-error: true
       run: python InflationItems/Codes/06_Health/LensOptikal/lensoptikal_scraper.py
 
     - name: Run Scraper 4 (Lensci)
+      continue-on-error: true
       run: python InflationItems/Codes/06_Health/Lensci/lensci_scraper.py
 
     # --- ЕДИНЫЙ ИМПОРТ ВСЕХ CSV В БАЗУ ДАННЫХ ---
-     - name: Upload ALL generated CSVs to PostgreSQL
-       env:
-          DB_HOST: ${{ secrets.DB_HOST }}
-          DB_PORT: ${{ secrets.DB_PORT }}
-          DB_NAME: ${{ secrets.DB_NAME }}
-          DB_USER: ${{ secrets.DB_USER }}
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          run: python InflationItems/Codes/Personalized Inflation/cvs_to_postgress
+    - name: Upload ALL generated CSVs to PostgreSQL
+      env:
+        DB_HOST: ${{ secrets.DB_HOST }}
+        DB_PORT: ${{ secrets.DB_PORT }}
+        DB_NAME: ${{ secrets.DB_NAME }}
+        DB_USER: ${{ secrets.DB_USER }}
+        DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      run: python "InflationItems/Codes/Personalized Inflation/cvs_to_postgress.py"
