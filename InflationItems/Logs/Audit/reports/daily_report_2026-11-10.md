@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-10` | **Updated At:** `2026-11-10 13:25:25` | **Overall Success:** `169/311` (**54.3%**) | **Total Items Collected:** `471,222`
+> **Audit Date:** `2026-11-10` | **Updated At:** `2026-11-10 13:27:18` | **Overall Success:** `171/311` (**55.0%**) | **Total Items Collected:** `491,197`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -11,10 +11,10 @@
 | **`03_Clothing`** | 23 / 23 | 100.0% | 124,034 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
 | **`05_Furnishings`** | 28 / 30 | 93.3% | 139,411 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
-| **`06_Health`** | 19 / 20 | 95.0% | 23,868 rows | 🟡 **Partial Success** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
+| **`06_Health`** | 20 / 20 | 100.0% | 31,914 rows | 🟢 **Complete (100%)** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 0 / 28 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
-| **`09_Recreation`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
+| **`09_Recreation`** | 1 / 29 | 3.4% | 11,929 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
 | **`10_Education`** | 12 / 12 | 100.0% | 3,683 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 26 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
 | **`12_Insurance`** | 17 / 18 | 94.4% | 1,044 rows | 🟡 **Partial Success** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
@@ -182,7 +182,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 06_Health — 7-Day CSV Matrix (19/20 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 06_Health — 7-Day CSV Matrix (20/20 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-04` | `2026-11-05` | `2026-11-06` | `2026-11-07` | `2026-11-08` | `2026-11-09` | `2026-11-10` |
@@ -191,7 +191,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `AntalyaDisKlinik` | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) |
 | `Armut` | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) |
 | `Baymedikal` | ✅ (560) | ✅ (560) | ✅ (560) | ✅ (560) | ✅ (557) | ✅ (557) | ✅ (558) |
-| `Diagnostic&Surgical Services` | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ❌ MISSING |
+| `Diagnostic&Surgical Services` | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) | ✅ (8,046) |
 | `Fizyoterapistimiz` | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) |
 | `GozumOptik` | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (31) | ✅ (31) | ✅ (31) | ✅ (31) |
 | `IstanbulLaboratuvarlari` | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) | ✅ (35) |
@@ -286,7 +286,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 09_Recreation — 7-Day CSV Matrix (0/29 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 09_Recreation — 7-Day CSV Matrix (1/29 Active)</b> — <a href='./categories/09_Recreation_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-04` | `2026-11-05` | `2026-11-06` | `2026-11-07` | `2026-11-08` | `2026-11-09` | `2026-11-10` |
@@ -309,7 +309,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Korayspor` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `MACFit` | ✅ (177) | ✅ (4) | ✅ (4) | ✅ (4) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Milli_Piyango` | ✅ (59) | ✅ (59) | ✅ (59) | ✅ (59) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Nezih` | ✅ (11,830) | ✅ (11,813) | ✅ (11,852) | ✅ (11,810) | ✅ (11,810) | ✅ (11,853) | ❌ MISSING |
+| `Nezih` | ✅ (11,830) | ✅ (11,813) | ✅ (11,852) | ✅ (11,810) | ✅ (11,810) | ✅ (11,853) | ✅ (11,929) |
 | `Petchef` | ✅ (338) | ✅ (338) | ✅ (337) | ✅ (338) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Petlebi` | ✅ (7,108) | ✅ (7,350) | ✅ (7,415) | ✅ (7,514) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Petzzshop` | ✅ (3,324) | ✅ (3,232) | ✅ (3,179) | ✅ (3,261) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
@@ -491,7 +491,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Yakgelsin` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Koctas` | ❌ MISSING |
-| `06_Health` | `Diagnostic&Surgical Services` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EGO` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EPDKLPG` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/ESHOT` | ❌ MISSING |
@@ -567,7 +566,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `09_Recreation` | `Korayspor` | ❌ MISSING |
 | `09_Recreation` | `MACFit` | ❌ MISSING |
 | `09_Recreation` | `Milli_Piyango` | ❌ MISSING |
-| `09_Recreation` | `Nezih` | ❌ MISSING |
 | `09_Recreation` | `Petchef` | ❌ MISSING |
 | `09_Recreation` | `Petlebi` | ❌ MISSING |
 | `09_Recreation` | `Petzzshop` | ❌ MISSING |
