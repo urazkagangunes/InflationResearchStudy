@@ -36,6 +36,7 @@ BASE_URLS = [
     ("Kadın", "https://www.defacto.com.tr/app/yeni-sezon-secim-kadin"),
     ("Erkek", "https://www.defacto.com.tr/app/yeni-sezon-secim-erkek"),
     ("Çocuk & Bebek", "https://www.defacto.com.tr/app/yeni-sezon-secim-cocuk-bebek"),
+    ("Çocuk & Bebek", "https://www.defacto.com.tr/indirim/cocuk-yeni-gelenler"),
     ("Ayakkabı", "https://www.defacto.com.tr/ayakkabi"),
 ]
 
