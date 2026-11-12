@@ -15,7 +15,7 @@ GUIDES={'raki':271590,'whisky':282074,'bira':282109,'votka':282107,'sarap':28209
 ITEM=re.compile(r'(.+?)(?:\s*:\s*|\s+)((?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?)\s*TL\.?')
 
 def parse(html):
-    body=BeautifulSoup(html,'html.parser').select_one('.contentdetail')
+    body=BeautifulSoup(html,'html.parser').select_one('[itemprop="articleBody"]')
     if body is None:raise ValueError('Rehber govdesi bulunamadi.')
     prices={}
     for li in body.find_all('li'):

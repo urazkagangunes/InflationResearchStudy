@@ -19,13 +19,17 @@ FIELDS = ['product_name', 'price', 'quantity', 'quantity_unit', 'currency', 'pro
 def parse(html, stamp):
     now = datetime.fromisoformat(stamp)
     soup = BeautifulSoup(html, 'html.parser')
-    bodies = soup.select('.contentdetail')
+    bodies = soup.select('[itemprop="articleBody"]')
     if len(bodies) != 1:
         raise ValueError('Tek haber govdesi bulunamadi.')
     body = bodies[0]
     articles = []
     for script in soup.select('script[type="application/ld+json"]'):
-        data = json.loads(script.get_text())
+        # Since the November 2026 redesign the site-wide WebSite block is malformed JSON.
+        try:
+            data = json.loads(script.get_text())
+        except json.JSONDecodeError:
+            continue
         values = data if isinstance(data,list) else [data]
         for obj in values:
             if isinstance(obj,dict) and obj.get('@type') == 'NewsArticle':
