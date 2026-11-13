@@ -24,8 +24,10 @@ jobs:
           python-version: '3.11'
 
       - name: Run Daily Audit
+        env:
+          TZ: Europe/Istanbul
         run: |
-          python check_daily_data.py --allow-missing --markdown-summary
+          python check_daily_data.py --backfill 2 --allow-missing --markdown-summary
 
       - name: Display Summary in GitHub Actions
         run: |

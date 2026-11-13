@@ -29,8 +29,19 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    ISTANBUL_TZ = ZoneInfo("Europe/Istanbul")
+except Exception:
+    ISTANBUL_TZ = timezone(timedelta(hours=3))
+
+
+def get_istanbul_now() -> datetime:
+    """Returns current datetime in Europe/Istanbul timezone (UTC+3)."""
+    return datetime.now(ISTANBUL_TZ)
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -95,6 +106,7 @@ EXCLUDED_STORES = {
 # Subpaths or path patterns that should be excluded (e.g. decommissioned nested subdirectories)
 EXCLUDED_STORE_PATHS = {
     "06_Health": {"0613102_contact_lenses", "0613102"},
+    "07_Transport": {"datas"},
     "11_Restaurants": {
         "archive", "accommodation", "food and beverage",
         "restaurants and accommodation", "traveltourism",
@@ -792,7 +804,7 @@ def run_audit_for_date(
     min_rows: int = 10,
 ) -> tuple[int, int, int]:
     """Runs a single audit pass for target_date across all 13 categories and records all outputs."""
-    checked_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    checked_at = get_istanbul_now().strftime("%Y-%m-%d %H:%M:%S")
 
     store_dirs = get_all_store_dirs(category_filter=category_filter)
 
@@ -860,7 +872,7 @@ def main():
     # Backfill mode
     if args.backfill and args.backfill > 0:
         print(f"🔄 Backfilling matrices for the last {args.backfill} days...")
-        today = datetime.now()
+        today = get_istanbul_now()
         for i in range(args.backfill - 1, -1, -1):
             day_str = (today - timedelta(days=i)).strftime("%Y-%m-%d")
             s, m, l = run_audit_for_date(
@@ -876,7 +888,7 @@ def main():
         return
 
     # Single date mode
-    target_date = args.date or datetime.now().strftime("%Y-%m-%d")
+    target_date = args.date or get_istanbul_now().strftime("%Y-%m-%d")
     success_count, missing_count, loss_count = run_audit_for_date(
         target_date,
         category_filter=args.category,
