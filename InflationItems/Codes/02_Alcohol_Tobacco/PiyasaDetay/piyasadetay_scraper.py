@@ -1,7 +1,8 @@
 """Alcohol prices from PiyasaDetay's price list pages.
 
 The site has one page per category (whisky, raki, vodka, beer, wine, tequila,
-gin, liqueur, rum), each with a Marka / Urun / Hacim / Guncel fiyat table.
+gin, liqueur, rum), each with a Marka / Urun / Hacim / Liste fiyati table
+(Guncel fiyat until 16 November 2026).
 
 Output: piyasadetay_YYYY-MM-DD.csv with product_name, price, category_number,
 sub_category_number, in the data folder that mirrors this code folder
@@ -68,12 +69,15 @@ def scrape_category(slug, category):
         brand_i = find_col(header, "marka")
         product_i = find_col(header, "ürün")
         volume_i = find_col(header, "hacim")
-        price_i = find_col(header, "güncel")
+        price_i = find_col(header, "güncel", "liste fiyat")
         # Skip other tables on the page (e.g. the 5-year history table)
         if None in (brand_i, volume_i, price_i):
             continue
 
         for tr in trs[1:]:
+            # Product cells carry editorial notes in <small> ("Önceki liste fiyatı; ...").
+            for note in tr.find_all("small"):
+                note.decompose()
             cells = [c.get_text(strip=True) for c in tr.find_all(["td", "th"])]
             if len(cells) <= max(brand_i, volume_i, price_i):
                 continue
