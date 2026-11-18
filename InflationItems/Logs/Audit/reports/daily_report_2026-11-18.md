@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-18` | **Updated At:** `2026-11-18 19:46:52` | **Overall Success:** `108/307` (**35.2%**) | **Total Items Collected:** `342,283`
+> **Audit Date:** `2026-11-18` | **Updated At:** `2026-11-18 19:50:56` | **Overall Success:** `109/307` (**35.5%**) | **Total Items Collected:** `372,912`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -10,7 +10,7 @@
 | **`02_Alcohol_Tobacco`** | 0 / 16 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 23 / 23 | 100.0% | 140,906 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 1 / 21 | 4.8% | 17,275 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 0 / 30 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`05_Furnishings`** | 1 / 30 | 3.3% | 30,629 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 0 / 20 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 0 / 24 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
@@ -143,13 +143,13 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (0/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (1/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-12` | `2026-11-13` | `2026-11-14` | `2026-11-15` | `2026-11-16` | `2026-11-17` | `2026-11-18` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,528) | ✅ (12,538) | ✅ (12,538) | ✅ (12,538) | ✅ (12,538) | ✅ (12,539) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (31,201) | ✅ (30,672) | ✅ (30,992) | ✅ (30,909) | ✅ (31,065) | ✅ (30,984) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (31,201) | ✅ (30,672) | ✅ (30,992) | ✅ (30,909) | ✅ (31,065) | ✅ (30,984) | ✅ (30,629) |
 | `ConstructionSuppliesMarkets/Ereyon` | ✅ (1,344) | ✅ (1,347) | ✅ (1,350) | ✅ (1,353) | ✅ (1,352) | ✅ (1,344) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,048) | ✅ (1,049) | ✅ (1,050) | ✅ (1,050) | ✅ (1,050) | ✅ (1,050) | ❌ MISSING |
@@ -500,7 +500,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Ulusoy` | ❌ MISSING |
 | `04_Housing` | `Yakgelsin` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Ereyon` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/FiltasYapi` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/HanCivata` | ❌ MISSING |
