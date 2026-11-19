@@ -206,19 +206,15 @@ def updated_date(note):
 
 
 def discover_categories(html):
-    pages = {}
-    for link in BeautifulSoup(html, "html.parser").select("nav .nav-links a[href]"):
+    # Since the November 2026 redesign the home page has no menu, so the required
+    # pages are read from their fixed addresses; a missing one fails with 404.
+    pages = {slug: (category, urljoin(BASE_URL, f"{slug}/")) for slug, category in CATEGORIES.items()}
+    for link in BeautifulSoup(html, "html.parser").select("a[href]"):
         url = urljoin(BASE_URL, link["href"])
         parsed = urlsplit(url)
         slug = parsed.path.strip("/").removesuffix(".html")
-        if parsed.netloc != urlsplit(BASE_URL).netloc or not slug or "/" in slug:
-            continue
-        if slug in {"kokteyl", "index", "iletisim"} or SERVICE_RE.search(link.get_text(" ", strip=True)):
-            continue
-        category = CATEGORIES.get(slug, OPTIONAL_CATEGORIES.get(slug, normalize(link.get_text(" ", strip=True))))
-        pages[slug] = (category, url)
-    if missing := CATEGORIES.keys() - pages.keys():
-        raise ValueError(f"Ana menude beklenen kategoriler eksik: {sorted(missing)}")
+        if parsed.netloc == urlsplit(BASE_URL).netloc and slug in OPTIONAL_CATEGORIES:
+            pages.setdefault(slug, (OPTIONAL_CATEGORIES[slug], url))
     return pages
 
 
