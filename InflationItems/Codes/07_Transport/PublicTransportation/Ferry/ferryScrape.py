@@ -1,58 +1,84 @@
-from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
-import csv
-from datetime import date
+"""Collect IDO's published ferry tariffs with route and payment context."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime
+import hashlib
+import json
+import os
 from pathlib import Path
+import sys
+import tempfile
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from ferry_core import CLASSIFICATION_URL, parse_fares, publish
 
 URL = "https://www.ido.com.tr/tr/tarife/ucret-tarifesi"
-print("Loading page...")
+TSI = ZoneInfo("Europe/Istanbul")
 
-try:
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        response = page.goto(URL, wait_until="domcontentloaded", timeout=45000)
-        if response is not None and response.status >= 400:
-            raise RuntimeError(f"Fare page returned HTTP {response.status}")
-        page.wait_for_selector("table", timeout=30000)
-        page_html = page.content()
-        browser.close()
-except Exception as error:
-    print(f"Could not load the fare tables: {error}")
-    raise SystemExit(1)
 
-soup = BeautifulSoup(page_html, "html.parser")
-print("Tables loaded.")
-tables = soup.find_all("table")
-print(f"Found {len(tables)} tables.")
+def now() -> datetime:
+    return datetime.now(TSI)
 
-all_rows = []
-for table in tables:
-    for tr in table.find_all("tr"):
-        cols = tr.find_all(["td"])
-        if len(cols) >= 2:
-            col1 = " ".join(cols[0].get_text(strip=True).split())
-            col2 = " ".join(cols[1].get_text(strip=True).split())
-            col2 = col2.replace(" ", "").replace("TL", "").replace("₺", "")
-            if "," in col2:
-                col2 = col2.replace(".", "").replace(",", ".")
-            elif col2.count(".") > 1:
-                col2 = col2.replace(".", "")
-            try:
-                price = float(col2)
-            except ValueError:
-                continue
-            if col1 and price > 0:
-                all_rows.append([col1, price])
 
-if all_rows:
-    output_dir = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport" / "PublicTransportation" / "Ferry")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    filename = output_dir / f"ido_fares_{date.today():%Y-%m-%d}.csv"
-    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
-        writer.writerows([list(row) + ["07", "0734001"] for row in all_rows])
-    print(f"Saved {len(all_rows)} rows to {filename}")
-else:
-    print("No rows extracted.")
+def fetch_html() -> tuple[str, dict]:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            page = browser.new_page()
+            response = page.goto(URL, wait_until="domcontentloaded", timeout=45000)
+            if response is None or response.status >= 400:
+                raise RuntimeError(f"Fare page HTTP status: {response.status if response else 'missing'}")
+            page.wait_for_selector("table", timeout=30000)
+            return page.content(), {"url": page.url, "http_status": response.status, "title": page.title()}
+        finally:
+            browser.close()
+
+
+def collect(output_dir: Path, evidence_dir: Path) -> dict:
+    started = now()
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    receipt = {"source": "Ferry", "source_url": URL, "observed_at": started.isoformat(),
+               "observation_day": started.date().isoformat(), "classification_reference": CLASSIFICATION_URL,
+               "measurement": "First published fare column per route/service table; not a booking quote"}
+    try:
+        html, response = fetch_html()
+        evidence = html.encode("utf-8")
+        (evidence_dir / "ido-response.html").write_bytes(evidence)
+        receipt.update(response)
+        receipt["response_sha256"] = hashlib.sha256(evidence).hexdigest()
+        rows = parse_fares(html)
+        if now().date() != started.date():
+            raise RuntimeError("Istanbul date changed during collection; refusing dated CSV")
+        output = output_dir / f"ido_fares_{started.date().isoformat()}.csv"
+        publish(output, rows)
+        reasons = dict(Counter(row["classification_reason"] for row in rows))
+        unknown = [row for row in rows if row["sub_category_number"] == "0"]
+        receipt.update(status="ok", rows=len(rows), output_csv=str(output),
+                       output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+                       classification_counts=reasons, unknown_subcategories=len(unknown), observations=rows,
+                       warnings=[f"{len(unknown)} commercial/mixed or unreviewed observations retained with subcategory 0"] if unknown else [])
+    except Exception as error:
+        receipt.update(status="failed", rows=0, error=f"{type(error).__name__}: {error}")
+    (evidence_dir / "ferry_status.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
+    return receipt
+
+
+def main(argv=None) -> int:
+    data_root = Path(os.environ.get("INFLATION_DATA_ROOT", str(Path(__file__).resolve().parents[4] / "Datas")))
+    default_evidence = Path(os.environ.get("INFLATION_DIAGNOSTICS_ROOT", str(Path(tempfile.gettempdir()) / "inflation-ferry")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=data_root / "07_Transport/PublicTransportation/Ferry")
+    parser.add_argument("--evidence-dir", type=Path, default=default_evidence)
+    args = parser.parse_args(argv)
+    result = collect(args.output_dir, args.evidence_dir)
+    print(json.dumps({key: value for key, value in result.items() if key != "observations"}, ensure_ascii=False))
+    return 0 if result["status"] == "ok" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

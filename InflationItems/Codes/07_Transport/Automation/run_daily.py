@@ -216,6 +216,10 @@ def run(args):
                 receipt = run_dir / 'raw' / job['source'] / 'route_status.json'
                 if receipt.is_file():
                     entry['collection_details'] = diagnostic_json(receipt, entry)
+            if job['id'] == 'Ferry':
+                receipt = run_dir / 'raw' / job['source'] / 'ferry_status.json'
+                if receipt.is_file():
+                    entry['collection_details'] = diagnostic_json(receipt, entry)
             if job['kind'] in {'additional_tariff', 'additional_service'}:
                 receipt_names = ('receipt.json',) if job['kind'] == 'additional_tariff' else ('result.json', 'receipt.json')
                 receipts = sorted(path for name in receipt_names for path in (run_dir / 'raw' / job['source']).rglob(name))
@@ -239,7 +243,8 @@ def run(args):
                 if not result['errors']:
                     entry['files'].append(result['path'])
             entry['status'] = job_status(entry['returncode'], entry['files'])
-            if entry.get('diagnostic_warnings') and entry['status'] == 'success':
+            source_warnings = any(item.get('warnings') for item in summary['files'] if item['job'] == job['id'])
+            if (entry.get('diagnostic_warnings') or source_warnings) and entry['status'] == 'success':
                 entry['status'] = 'partial'
             summary['jobs'].append(entry)
             write_json(run_dir / 'status.json', summary)

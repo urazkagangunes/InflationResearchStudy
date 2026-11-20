@@ -7,7 +7,10 @@ campus-canteen providers use a separate explicit allowlist.
 
 Restaurant items are classified by what the product is, not by the
 provider: a cola at McDonald's is a cold beverage (1111153), a hamburger is
-1111237. ``RULES`` lists, per code, patterns over the *folded* product name
+1111237. The project owner reaffirmed this product-based mapping on
+20 November 2026; the full-service wording in the basket is not a claim
+that a delivery-menu observation proves table service at the branch.
+``RULES`` lists, per code, patterns over the *folded* product name
 (lowercase, Turkish accents removed: "çorba" -> "corba"). A provider may add
 ``SECTION_CODES``: menu-section patterns that classify items whose name alone
 does not ("Kendini Beğenmiş" under "Tavuk Yemekleri"). Within a tier exactly
@@ -69,7 +72,11 @@ def _rule(code, name, exclude=(), allow_bundles=False) -> Rule:
 
 _ALCOHOL = (r"\bbira|\bbeers?\b|\bsarap|\bwines?\b|\braki\b|vodka|votka|viski|whisk|\bgin\b|tekila|tequila|"
             r"\brom\b|\brum\b|likor|kokteyl|cocktail|mojito|aperol|martini|sangria|spritz")
-_DESSERT = r"baklava|kunefe|sutlac|tatli|\bpasta\b|\bkek\b|cheese ?cake|dondurma|ice ?cream|gelato|cookie|brownie"
+# These named Algida ice-cream families do not contain "dondurma" in the
+# source menu. In particular, Sandwich and Kakao are not a meal/drink here.
+NAMED_ICE_CREAM = re.compile(r"\balgida\s+(?:magnum\b|max\s+classics\b)")
+_ICE_CREAM = r"dondurma|ice ?cream|gelato|" + NAMED_ICE_CREAM.pattern
+_DESSERT = r"baklava|kunefe|sutlac|tatli|\bpasta\b|\bkek\b|cheese ?cake|cookie|brownie|" + _ICE_CREAM
 _WEIGHED = r"\b\d+ ?(?:gr|g|kg)\b"      # packaged coffee, sold by weight
 
 # The patterns come from the earlier category adapters (Archive/Code), with
@@ -94,11 +101,11 @@ RULES: tuple[Rule, ...] = (
     _rule("1111135", [r"sandvic", r"sandwich", r"\bkumru\b", r"\bpanini\b", r"ekmek arasi", r"simit arasi",
                       r"\bciabatta\b"],
           [r"\btost", r"durum|\bwrap\b|\blavas|zurna", r"burger", r"\bpide\b", r"\bacma\b", r"pogaca",
-           r"\bbore[gk]"]),
+           r"\bbore[gk]", _DESSERT]),
     _rule("1111144", [
         r"kunefe", r"baklava", r"sutlac", r"kazandibi", r"tavuk gogsu", r"kemalpasa", r"revani", r"tiramisu",
         r"cheese ?cake", r"\bsuf+le\b|souffle", r"profiterol", r"magnolia", r"brownie", r"waffle", r"dondurma",
-        r"ice ?cream", r"gelato", r"trilece", r"kadayif", r"\bkatmer", r"\btatli(?:si|lar|lari)?\b", r"\bekler\b",
+        _ICE_CREAM, r"trilece", r"kadayif", r"\bkatmer", r"\btatli(?:si|lar|lari)?\b", r"\bekler\b",
         r"\blokma\b", r"tulumba", r"\bhelva", r"sekerpare", r"muhallebi", r"pud+ing", r"san sebastian",
         r"lava ?cake", r"\bcookie", r"\bmozaik", r"\bkek\b", r"pasta(?:si)? dilim|dilim pasta", r"\bdesserts?\b",
         r"\bmuffin", r"cinnamon roll|tarcinli rulo", r"\bdonut", r"kurabiye", r"cikolatali pasta|\bpasta dilimi",
@@ -149,7 +156,11 @@ GOODS = re.compile(r"\bcanta|\bbag\b|termal|tasima|\bkupa\b|\bmug\b|termos|\bpre
 ADDON = re.compile(r"\bekstra\b|\bextra\b|\bilave\b|\bsos(?:u|lar)?\b|\bsauce\b|\bgarnitur|\btopping|\bketcap|"
                    r"\bmayonez|\bhardal\b|\bbaharati\b|\bposet\b")
 # Raw meat and other groceries sold for cooking at home.
-RAW = re.compile(r"\(cig\)|\bcig (?:urun|et|kiyma)|\bkiyma\b|\bkusbasi\b")
+RAW = re.compile(r"\(cig\)|\bcig (?:urun|et|kiyma)|\bkiyma\b|\bkusbasi\b|"
+                 r"\b(?:pisirilmemis|pisirmelik|uncooked|unbaked)\b")
+# Do not confuse a donation/test catalogue entry with a consumer meal.
+# The fused source title "testbagispizzasi" must also be recognised.
+NON_CONSUMPTION = re.compile(r"\bbagis(?:\b|pizz)|\bdonation\b|\btest(?:\b|bagis|pizz)|\bdemo\b")
 
 
 @dataclass(frozen=True)
@@ -202,6 +213,8 @@ def classify(product: str, section: str = "", *, sections: tuple[tuple[re.Patter
              names: tuple[tuple[re.Pattern, str], ...] = (),
              overrides: tuple[tuple[re.Pattern, str | None], ...] = (), is_bundle: bool = False) -> Classified:
     name, folded_section = fold(product), fold(section)
+    if NON_CONSUMPTION.search(name):
+        return Classified(None, "non_consumption")
     if ADDON.search(name):
         return Classified(None, "addon")
     if RAW.search(name):
@@ -225,6 +238,8 @@ def classify(product: str, section: str = "", *, sections: tuple[tuple[re.Patter
     if named and not all(rule.allow_bundles for rule in named) and bundle:
         return Classified(None, "bundle")
     if len(named) == 1:
+        if named[0].code == "1111144" and NAMED_ICE_CREAM.search(name):
+            return Classified("1111144", "matched_named_ice_cream")
         return Classified(named[0].code, "matched")
     if len(named) > 1:
         return Classified(None, "ambiguous")

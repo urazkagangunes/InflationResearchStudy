@@ -1,6 +1,7 @@
 """Four-column daily export. Unknown Excel subcategories remain 0."""
 import csv
 import io
+import re
 import unicodedata
 from decimal import Decimal
 
@@ -11,12 +12,40 @@ EXCEL_CODES={'raki':211001,'votka':211002,'whisky':211006,'sarap':212101,'bira':
  'installation':723001,'maintenance':723002}
 def norm(value):
     return ''.join(c for c in unicodedata.normalize('NFKD',value.casefold().replace('ı','i')) if not unicodedata.combining(c))
+def is_unresolved_atv(name):
+    """Flag quad/ATV listings whose Turkish seven-digit leaf is unverified.
+
+    This is not a finding that an ATV price is invalid. The marketplace adapter
+    applies this only to Akakce; ordinary motorcycles retain their existing code.
+    """
+    return bool(re.search(r'\b(?:atv|quad(?:ricycle)?s?|quad[- ]?bikes?)\b', norm(str(name))))
+
+def transport_code_correction(row,source):
+    """Return only reviewed transport overrides, or None; never touch prices.
+
+    Rules and primary-source rationale are documented in
+    07_Transport/VehiclePrices/classification_review_2026-11-20.json.
+    """
+    name=norm(row['product_name'])
+    if source=='Akakce' and is_unresolved_atv(name):
+        return dict(code=0,rule='unverified_atv_leaf',reason='ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.')
+    if source=='Lastikcim' and ('252-sbt043' in name or 't-rax nano teknoloji mikrofiber bez' in name):
+        return dict(code=0,rule='general_purpose_cleaning_cloth',reason='The retailer describes this cloth for home, car and office. Non-specific household cleaning goods are excluded from COICOP07.2.1.3; no category7 leaf applies.')
+    if source=='Euromaster':
+        service=name.split(' | ')[-1]
+        fluid_changes=('yag degisim','yagi degisim','hidroligi degisim','hidrolik degisim','sogutma sivisi degisim','antifriz degisim')
+        if any(term in service for term in fluid_changes):
+            return dict(code=EXCEL_CODES['maintenance'],rule='fluid_change_maintenance',reason='Fluid/oil replacement is a maintenance service; the combined oil-and-filter labour fee is retained as one maintenance service, not split or treated as standalone part installation.')
+    return None
+
 def classify(row,source,group):
     name=norm(row['product_name'])
     if group==2:
         category=norm(row.get('category',''))
         category={'viski':'whisky','wine':'sarap','beer':'bira','vodka':'votka'}.get(category,category)
         return EXCEL_CODES.get(category,0)
+    correction=transport_code_correction(row,source)
+    if correction is not None: return correction['code']
     if source in ('Honda','Mondial'): return EXCEL_CODES['motorcycle']
     if source in ('Decathlon','Salcano'): return EXCEL_CODES['bicycle']
     if source=='Lastikcim':

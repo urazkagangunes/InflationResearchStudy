@@ -1,0 +1,4777 @@
+{
+  "status": "applied_verified",
+  "classification_reference": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_3_4_0",
+  "snapshot_provenance": {
+    "day": "2026-11-20",
+    "html_sha256": "3d0e358a0008895630ad7972cea73280ec79b0c26097ce89054baccf67f84027",
+    "receipt_sha256": "7a4543f655915295c678fdb2ca57df18560994e827295aa9c7c2b22f1d1d7b8e"
+  },
+  "files_scanned": 44,
+  "files_changed": 44,
+  "totals": {
+    "passenger_fare": 312,
+    "no_observed_price": 240,
+    "accompanied_private_vehicle": 272,
+    "commercial_or_mixed_vehicle_class": 416,
+    "rows": 1240,
+    "changed_rows": 666,
+    "code_changes": 656,
+    "name_changes": 18,
+    "positive_prices": 1000
+  },
+  "skipped_legacy_or_archive_files": [
+    "Datas/ido_fares_5-31.csv",
+    "ido_fares_10-1.csv",
+    "ido_fares_10-2.csv",
+    "ido_fares_10-3.csv",
+    "ido_fares_10-4.csv",
+    "ido_fares_8-22.csv",
+    "ido_fares_8-23.csv",
+    "ido_fares_8-24.csv",
+    "ido_fares_8-25.csv",
+    "ido_fares_8-26.csv",
+    "ido_fares_8-27.csv",
+    "ido_fares_8-28.csv",
+    "ido_fares_8-29.csv",
+    "ido_fares_8-30.csv",
+    "ido_fares_8-31.csv",
+    "ido_fares_9-1.csv",
+    "ido_fares_9-2.csv",
+    "ido_fares_9-23.csv",
+    "ido_fares_9-24.csv",
+    "ido_fares_9-29.csv",
+    "ido_fares_9-3.csv",
+    "ido_fares_9-30.csv",
+    "ido_fares_9-4.csv",
+    "ido_fares_9-5.csv"
+  ],
+  "files_written_this_call": 0,
+  "files": [
+    {
+      "file": "ido_fares_2026-10-06.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-08.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-09.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-10.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-11.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-12.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-13.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-14.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-15.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-16.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-17.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-18.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-19.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-20.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-21.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-22.csv",
+      "rows": 46,
+      "before_sha256": "3cce1dfcc0068a768fbc094d40197823deba63f4b798aa98e6b65d72baa99040",
+      "after_sha256": "c824c2d911429a8f5c46757a07a7a5495fc9938de8cc3de8e9c7cb3da313bb51",
+      "prices_sha256": "9984042e65a0a032702ddd2a2b1050a4fde87efd936efd74f4fcbf7f10775d75",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 9,
+        "no_observed_price": 15,
+        "accompanied_private_vehicle": 10,
+        "commercial_or_mixed_vehicle_class": 12
+      },
+      "row_changes": [
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 22,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 23,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 24,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 25,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 26,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 27,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 28,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 29,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 30,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 31,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 32,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 33,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "no_observed_price"
+        },
+        {
+          "row_number": 37,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 38,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 39,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 40,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 41,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 42,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 43,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 44,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-23.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-25.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-26.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-27.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-28.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-29.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-30.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-10-31.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-01.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-02.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-03.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-04.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-05.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-06.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "777c16eeedfb1abda3dfe1b66afadfd8e64776dddfca6fecccacb8303f31bb94",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-07.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-08.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-09.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-10.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-11.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-12.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-13.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-14.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-15.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-16.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-17.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-18.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-19.csv",
+      "rows": 18,
+      "before_sha256": "b8159cc02aeee8412940ed7ddfdcdf99f457bf3874223792b8ae3fb7f833f8b7",
+      "after_sha256": "07ceb99daf96b625b0b982a5edfb81b012728438a1cc55ed24f1518ad1b6e0d7",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class"
+        }
+      ]
+    },
+    {
+      "file": "ido_fares_2026-11-20.csv",
+      "rows": 18,
+      "before_sha256": "18d0e25b99e19fed90844fe4c028933cd2cb999067c1d8929bb9946578122cc2",
+      "after_sha256": "a6245a8b24a01c561e445197a7259a98a9b1537c7ad9ccf068ca327cf0c90069",
+      "prices_sha256": "e0b1e19b30acfd9d3d48b823c84574b4363aafc733cdc8a3462d10a8d3da96db",
+      "price_strings_preserved": true,
+      "classification_counts": {
+        "passenger_fare": 6,
+        "accompanied_private_vehicle": 4,
+        "commercial_or_mixed_vehicle_class": 8
+      },
+      "row_changes": [
+        {
+          "row_number": 1,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Yolcu (Tam)",
+          "after_name": "İDO | Sirkeci - Harem | Yaya yolcu | Yolcu (Tam) | BİLET VEYA KREDİ KARTI",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 2,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Yolcu (Öğrenci)",
+          "after_name": "İDO | Sirkeci - Harem | Yaya yolcu | Yolcu (Öğrenci) | BİLET VEYA KREDİ KARTI",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 3,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Yolcu (Sosyal, İndirimli 2)",
+          "after_name": "İDO | Sirkeci - Harem | Yaya yolcu | Yolcu (Sosyal, İndirimli 2) | BİLET VEYA KREDİ KARTI",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 4,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "accompanied_private_vehicle",
+          "before_name": "Motosiklet",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Motosiklet | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 5,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "accompanied_private_vehicle",
+          "before_name": "Otomobil, Minivan",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Otomobil, Minivan | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 6,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "accompanied_private_vehicle",
+          "before_name": "Arazi Aracı (SUV, Off Road, Jip Vb)",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Arazi Aracı (SUV, Off Road, Jip Vb) | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 7,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Panelvan",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Panelvan | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 8,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Minibüs, Midibüs (1-19 koltuk)Karavan, Moto Karavan ve Çekme Karavan",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Minibüs, Midibüs (1-19 koltuk) Karavan, Moto Karavan ve Çekme Karavan | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 9,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Otobüs (20-27 koltuk)*",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Otobüs (20-27 koltuk) * | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 10,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Azami yüklü ağırlığı 3500 kilogramı geçmeyen ve yük taşımak için imal edilmiş N1 kategorisindeki motorlu taşıt (Panelvan, Minivan dahil) N1 araç",
+          "after_name": "İDO | Sirkeci - Harem | Araç geçişi | Azami yüklü ağırlığı 3500 kilogramı geçmeyen ve yük taşımak için imal edilmiş N1 kategorisindeki motorlu taşıt (Panelvan, Minivan dahil) N1 araç | NAKİT VEYA KREDİ KARTI TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 11,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Yolcu Tam",
+          "after_name": "İDO | Eskihisar - Topçular | Yaya yolcu | Yolcu Tam | ÜCRET",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 12,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Yolcu İndirimli",
+          "after_name": "İDO | Eskihisar - Topçular | Yaya yolcu | Yolcu İndirimli | ÜCRET",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 13,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "passenger_fare",
+          "before_name": "Kredi Kartı Temassız Geçiş",
+          "after_name": "İDO | Eskihisar - Topçular | Yaya yolcu | Kredi Kartı Temassız Geçiş | ÜCRET",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 14,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Otomobil, Minivan, Jip, Minibüs, Midibüs, Kamyonet (Aks aralığı 0 m - 3,20 m)",
+          "after_name": "İDO | Eskihisar - Topçular | Araç geçişi | Otomobil, Minivan, Jip, Minibüs, Midibüs, Kamyonet (Aks aralığı 0 m - 3,20 m) | HGS - İDO ARABALI UYGULAMA - GİŞE / TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 15,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Kamyonet (Aks aralığı 3,21 m - 7,20 m)",
+          "after_name": "İDO | Eskihisar - Topçular | Araç geçişi | Kamyonet (Aks aralığı 3,21 m - 7,20 m) | HGS - İDO ARABALI UYGULAMA - GİŞE / TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 16,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Kamyon, Otobüs (2,3,4 Aks)",
+          "after_name": "İDO | Eskihisar - Topçular | Araç geçişi | Kamyon, Otobüs (2,3,4 Aks) | HGS - İDO ARABALI UYGULAMA - GİŞE / TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 17,
+          "before_code": "0734001",
+          "after_code": "0",
+          "reason": "commercial_or_mixed_vehicle_class",
+          "before_name": "Dorseli Çekiciler 4-5 Aks TIR",
+          "after_name": "İDO | Eskihisar - Topçular | Araç geçişi | Dorseli Çekiciler 4-5 Aks TIR | HGS - İDO ARABALI UYGULAMA - GİŞE / TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        },
+        {
+          "row_number": 18,
+          "before_code": "0734001",
+          "after_code": "0734001",
+          "reason": "accompanied_private_vehicle",
+          "before_name": "Motosiklet",
+          "after_name": "İDO | Eskihisar - Topçular | Araç geçişi | Motosiklet | HGS - İDO ARABALI UYGULAMA - GİŞE / TEK YÖN",
+          "route_provenance": "same_day_exact_ordered_name_price_match"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "review_date": "2026-11-20",
+  "scope": "Classification rules only. The current observation cohort is evidence; prices are neither replaced nor re-scraped.",
+  "authorities": {
+    "accessories": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3",
+    "maintenance": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_3_0",
+    "lubricants": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4",
+    "motorcycles": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+    "new_used_cars": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_1",
+    "turkish_leaf_labels": "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+  },
+  "national_leaf_boundary": "The supplied Turkish seven-digit list controls allowed leaf codes. UNSD 2018 parent definitions explain purposes; they do not create missing Turkish leaves.",
+  "decisions": {
+    "maintenance": "Oil/fluid change services, including the combined oil-change and oil-filter labour line, use maintenance0723002. Standalone filter/part installation retains0723001.",
+    "accessories": "Transport-specific cleaners, polish, repair/sealing products and designed automotive cleaning tools are supported. The T-Rax general home/car/office cloth is excluded; its price stays, code0.",
+    "ATVs": "Current Akakce ATV/quad titles lack sufficient governing evidence for the supplied Turkish motorcycle leaf. Set0 pending taxonomy clarification. This is an unresolved-code decision, not an assertion that all ATVs are excluded by COICOP or that the price is wrong.",
+    "LPG_car": "Renault Eco-G remains0: no explicit LPG/bifuel new-car leaf is provided. Fuel purchase LPG0722301 cannot classify vehicle purchase.",
+    "tire_storage": "Four lastik-oteli services remain0: no exact seven-digit storage-service leaf is provided.",
+    "Arabam": "49 used-car rows remain unknown; do not infer fuel or assign a new-car leaf."
+  },
+  "lastikcim_current_product_reviews": [
+    {
+      "product_name": "Lastikcim Hankook Ventus Prime 4 K135 205/55R16 91H | lastik | Uretim 2026 | 8-1029255",
+      "sku": "8-1029255",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/hankook-ventus-prime-4-k135-205-55-r16-91h,8-1029255?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Hankook Ventus Prime 4 K135 225/45R17 91Y | lastik | Uretim 2026 | 8-1029241",
+      "sku": "8-1029241",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/hankook-ventus-prime-4-k135-225-45-r17-91y,8-1029241?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Lassa Snoways 5 205/55R16 91H M+S 3PMSF EV Ready | lastik | Uretim 2026 | 6-214800",
+      "sku": "6-214800",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/lassa-snoways-5-20555r16-91h-ms-3pmsf-ev-ready,6-214800?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Hankook Ventus Prime 4 K135 + 215/55R17 98H XL | lastik | Uretim 2026 | 8-1031953",
+      "sku": "8-1031953",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/hankook-ventus-prime-4-k135-21555r17-98h-xl,8-1031953?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Goodyear Eagle Sport 4 Seasons 195/55R16 91V XL | lastik | Uretim 2026 | 4-582981",
+      "sku": "4-582981",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/goodyear-eagle-sport-4-seasons-195-55-r16-91v-xl,4-582981?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Continental WinterContact TS 870 205/55R16 91T M+S 3PMSF | lastik | Uretim 2026 | 3-355463",
+      "sku": "3-355463",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/continental-wintercontact-ts-870-205-55-r16-91t,3-355463?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Goodyear Eagle Sport 2 195/55R16 91V XL | lastik | Uretim 2026 | 4-596026",
+      "sku": "4-596026",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/goodyear-eagle-sport-2-195-55-r16-91v-xl,4-596026?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Lassa Revola 215/55R17 94W EV Ready | lastik | Uretim 2026 | 6-212726",
+      "sku": "6-212726",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/lassa-revola-21555r17-94w-ev-ready,6-212726?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Lassa Revola 205/55R16 91V EV Ready | lastik | Uretim 2026 | 6-218052",
+      "sku": "6-218052",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/lassa-revola-20555r16-91v-ev-ready,6-218052?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Continental PremiumContact 7 205/55R16 91V EV | lastik | Uretim 2026 | 3-313035",
+      "sku": "3-313035",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/continental-premiumcontact-7-205-55-r16-91v,3-313035?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Petlas Velox Sport PT741 245/40ZR18 97W RF | lastik | Uretim 2024 | 7-28146",
+      "sku": "7-28146",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/petlas-velox-sport-pt741-p--245-40-r18-97w-rf,7-28146?dot=2024",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Goodyear Eagle Sport 2 UHP 225/45R17 94Y XL FP | lastik | Uretim 2026 | 4-596148",
+      "sku": "4-596148",
+      "before": "721101",
+      "after": "721101",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named automotive tyre with size/production context.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/lastik/otomobil/goodyear-eagle-sport-2-uhp-225-45-r17-94y-xl-fp,4-596148?dot=2026",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Mobil Super 3000 X1 5W-40 Tam Sentetik Motor Yağı 1 Litre | motor_yagi | 319-13102145",
+      "sku": "319-13102145",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/mobil-super-3000-x1-5w-40-tam-sentetik-motor-yagi-1-litre,319-13102145",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Liqui Moly Tec 4100 5W-40 Motor Yağı 4 Litre | motor_yagi | 210-2195",
+      "sku": "210-2195",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/liqui-moly-tec-4100-5w-40-motor-yagi-4-litre,210-2195",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Liqui Moly Top Tec 4410 5W-30 Motor Yağı 5 Litre | motor_yagi | 210-21404",
+      "sku": "210-21404",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/liqui-moly-top-tec-4410-5w-30-motor-yagi-5-litre,210-21404",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Liqui Moly Special Tec AA 5W-30 Motor Yağı 5 Litre | motor_yagi | 210-7530",
+      "sku": "210-7530",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/liqui-moly-special-tec-aa-5w-30-motor-yagi-5-litre,210-7530",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Mobil 10W-40 Yarı Sentetik Motor Yağı 1 Litre | motor_yagi | 319-13103360",
+      "sku": "319-13103360",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/mobil-10w-40-yari-sentetik-motor-yagi-1-litre,319-13103360",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Mobil Super 2000 X1 10W-40 Yarı Sentetik Motor Yağı 1 Litre | motor_yagi | 319-13102112",
+      "sku": "319-13102112",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/mobil-super-2000-x1-10w-40-yari-sentetik-motor-yagi-1-litre,319-13102112",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Mobil 1 Esp 5W-30 Tam Sentetik Motor Yağı 1 Litre | motor_yagi | 319-13101138",
+      "sku": "319-13101138",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/mobil-1-esp-5w-30-tam-sentetik-motor-yagi-1-litre,319-13101138",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Mobil 1 Esp Formula P 5W-30 Tam Sentetik Motor Yağı 1 Litre | motor_yagi | 319-13106280",
+      "sku": "319-13106280",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/mobil-1-esp-formula-p-5w-30-tam-sentetik-motor-yagi-1-litre,319-13106280",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Liqui Moly Mos2 Leichtlauf 10W-40 Motor Yağı 1 Litre | motor_yagi | 210-2626",
+      "sku": "210-2626",
+      "before": "722401",
+      "after": "722401",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Named engine lubricant, viscosity and pack size.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/motor-yaglari/liqui-moly-mos2-leichtlauf-10w-40-motor-yagi-1-litre,210-2626",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_2_4"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Turtle Wax Oto Kumaş, Paspas & Koltuk Temizleyici 400 ml Fırça Hediyeli | aksesuar | 235-10211085",
+      "sku": "235-10211085",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/oto-koltuk-temizleyiciler/turtle-wax-oto-kumas-paspas-koltuk-temizleyici-400-ml-firca-hediyeli,235-10211085",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Carpex Yoğun Çizik Giderici Pasta 200 gr | aksesuar | 234-10111018",
+      "sku": "234-10111018",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/arac-kaplama-ve-boya-koruyuculari/carpex-yogun-cizik-giderici-pasta-200-gr,234-10111018",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Gojo Antifirizli Cam Suyu 4.75 LT | aksesuar | 238-12211103",
+      "sku": "238-12211103",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/cam-sulari/gojo-antifirizli-cam-suyu-475-lt,238-12211103",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim T-Rax Nano Teknoloji Mikrofiber Bez 30x30 cm 4 Adet | aksesuar | 252-SBT043",
+      "sku": "252-SBT043",
+      "before": "721302",
+      "after": "0",
+      "decision": "exclude from category7 leaf, preserve observation",
+      "rule": "general_purpose_cleaning_cloth",
+      "reason": "The retailer describes this cloth for home, car and office. Non-specific household cleaning goods are excluded from COICOP07.2.1.3; no category7 leaf applies.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/bez-ve-sungerler/t-rax-nano-teknoloji-mikrofiber-bez-30x30-cm-4-adet,252-SBT043",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim T-Rax Lastik Tamir Kiti 400 ml | aksesuar | 252-SBT081",
+      "sku": "252-SBT081",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/lastik-tamir-kitleri/t-rax-lastik-tamir-kiti-400-ml,252-SBT081",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Michelin Oto Yıkama ve Parlatma Süngeri | aksesuar | 2-MC32514",
+      "sku": "2-MC32514",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant. The retailer explicitly describes car-paint-specific design; possible secondary household use does not erase its specific automotive design.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/bez-ve-sungerler/michelin-oto-yikama-ve-parlatma-sungeri-MC32514,2-MC32514",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Michelin Süper Konsantre Cam Suyu Katkılı Bahar Kokulu 250 ml | aksesuar | 2-MC31999",
+      "sku": "2-MC31999",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/cam-sulari/michelin-250-ml-super-konsantre-cam-suyu-katkili-bahar-kokulu-MC31999,2-MC31999",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Michelin Koltuk, Döşeme, Halı Temizleyici ve Leke Sökücü Sprey 650 ml | aksesuar | 2-MC31425",
+      "sku": "2-MC31425",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/oto-koltuk-temizleyiciler/michelin-650-ml-koltuk-doseme-hali-temizleyici-ve-leke-sokucu-sprey-MC31425,2-MC31425",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim FormulaX Extreme Motosiklet Lastik Koruyucu Jel 250 ml | aksesuar | 245-FRMLX015",
+      "sku": "245-FRMLX015",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/motosiklet-bakim-ve-temizlik-urunleri/formulax-extreme-motosiklet-lastik-koruyucu-jel-250-ml-FRMLX015,245-FRMLX015",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Turtle Wax Metalik PTFE Katkılı Boya Koruyucu & Sünger & Bez | aksesuar | 235-10211240",
+      "sku": "235-10211240",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/arac-kaplama-ve-boya-koruyuculari/turtle-wax-metalik-ptfe-katkili-boya-koruyucu-sunger-bez,235-10211240",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim T-Rax Klima Bombası Special Million 150 ml | aksesuar | 252-SBT008",
+      "sku": "252-SBT008",
+      "before": "721302",
+      "after": "721302",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-specific cleaning/maintenance accessory; UNSD07.2.1.3 explicitly includes this purpose. Screenwash is treated as vehicle glass cleaner, not engine lubricant.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/klima-temizleyiciler/t-rax-klima-bombasi-150-ml,252-SBT008",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1_3"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Bosch Aeroeco Ön Cam Muz Silecek Takımı Jeep Patriot 2008-2017 | silecek | 535-BSAE-502340",
+      "sku": "535-BSAE-502340",
+      "before": "721201",
+      "after": "721201",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-fitment windscreen-wiper replacement part.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/oto-cam-silecekleri/bosch-aeroeco-on-cam-muz-silecek-takimi-jeep-patriot-2008-2017,535-BSAE-502340",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    },
+    {
+      "product_name": "Lastikcim Bosch Aeroeco Ön Cam Muz Silecek Takımı Nissan Micra Hatchback 5 Kapı 2010-2017 | silecek | 535-BSAE-502550",
+      "sku": "535-BSAE-502550",
+      "before": "721201",
+      "after": "721201",
+      "decision": "retain",
+      "rule": "existing_supported_product_type",
+      "reason": "Vehicle-fitment windscreen-wiper replacement part.",
+      "source_urls": [
+        "https://www.lastikcim.com.tr/oto-aksesuar/oto-cam-silecekleri/bosch-aeroeco-on-cam-muz-silecek-takimi-nissan-micra-hatchback-5-kapi-2010-2017,535-BSAE-502550",
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_1"
+      ]
+    }
+  ],
+  "other_current_overrides": [
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 2,
+      "product_name": "Arora Sonic 125 cc ATV Motosiklet",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 3,
+      "product_name": "Kuba Hussar 135 ATV 125 cc Motosiklet",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 10,
+      "product_name": "Kuba Hussar 220 Pro Atv",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 16,
+      "product_name": "Arora Hector Pro 450 T3 287 cc ATV Motosiklet",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 17,
+      "product_name": "Arora Hunter 300 T3 Onroad 176 cc ATV Motosiklet",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 25,
+      "product_name": "Volta RA5 Off-Road ATV 180 cc Motosiklet",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Akakce",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-11-20.csv",
+      "line": 31,
+      "product_name": "Arora Anka 300 Onroad Atv Turuncu",
+      "before": "0712001",
+      "after": "0",
+      "rule": "unverified_atv_leaf",
+      "reason": "ATV/quad listing: the supplied Turkish seven-digit motorcycle leaf is not verified for this vehicle; retain its price with an unknown code.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_1_2_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Euromaster",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Euromaster/euromaster_2026-11-20.csv",
+      "line": 35,
+      "product_name": "Euromaster PERİYODİK SERVİSLER İŞÇİLİK FİYATLARI FİYATLARI (*İŞÇİLİK, **İŞÇİLİK + MALZEME) | FREN HİDROLİĞİ DEĞİŞİMİ FİYATI (18'' E KADAR)**",
+      "before": "723001",
+      "after": "723002",
+      "rule": "fluid_change_maintenance",
+      "reason": "Fluid/oil replacement is a maintenance service; the combined oil-and-filter labour fee is retained as one maintenance service, not split or treated as standalone part installation.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_3_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Euromaster",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Euromaster/euromaster_2026-11-20.csv",
+      "line": 36,
+      "product_name": "Euromaster PERİYODİK SERVİSLER İŞÇİLİK FİYATLARI FİYATLARI (*İŞÇİLİK, **İŞÇİLİK + MALZEME) | FREN HİDROLİĞİ DEĞİŞİMİ FİYATI (18'' VE ÜZERİ, 4X4)**",
+      "before": "723001",
+      "after": "723002",
+      "rule": "fluid_change_maintenance",
+      "reason": "Fluid/oil replacement is a maintenance service; the combined oil-and-filter labour fee is retained as one maintenance service, not split or treated as standalone part installation.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_3_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    },
+    {
+      "source": "Euromaster",
+      "file": "InflationItems/Datas/07_Transport/VehiclePrices/Euromaster/euromaster_2026-11-20.csv",
+      "line": 54,
+      "product_name": "Euromaster PERİYODİK SERVİSLER İŞÇİLİK FİYATLARI FİYATLARI (*İŞÇİLİK, **İŞÇİLİK + MALZEME) | YAĞ DEĞİŞİMİ + YAĞ FİLTRESİ İŞÇİLİĞİ FİYATI",
+      "before": "723001",
+      "after": "723002",
+      "rule": "fluid_change_maintenance",
+      "reason": "Fluid/oil replacement is a maintenance service; the combined oil-and-filter labour fee is retained as one maintenance service, not split or treated as standalone part installation.",
+      "source_urls": [
+        "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2094/07_2_3_0",
+        "https://veriportali.tuik.gov.tr/api/tr/data/downloads?p=kwa0i6i%2BMrPpHu2g%2FK%2BCNxv8Mnz7pbnBEjJqdfA2DIJN9l2c%2Bmw%2BA6qjwBmWNv3jhU3aSuwF1sBv%2FRiGCsWGUjkPTVNXLkGiBSe95eQeB4Sdf27CKF3eamkgdDR3HTOc&t=r"
+      ]
+    }
+  ],
+  "preview_summary": {
+    "historical_files": 143,
+    "historical_rows": 560,
+    "by_rule": {
+      "unverified_atv_leaf": 418,
+      "fluid_change_maintenance": 108,
+      "general_purpose_cleaning_cloth": 34
+    },
+    "preexisting_empty_files_unchanged": [
+      "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-09-07.csv"
+    ],
+    "today_overrides": 11
+  },
+  "preservation": "Category2 mapping unchanged. Historical migration changes only reviewed sub_category_number cells and preserves BOM/newlines/record quoting, names, prices, dates, filenames and order. Archive is not traversed.",
+  "regression_tests": "python -B -m unittest test_classification -v (8 tests)",
+  "supplied_taxonomy_sha256": "b06150f97ac4931ea7399f7491f5d402cdcf2f67dd401296ef061ffc035ee8f4"
+}

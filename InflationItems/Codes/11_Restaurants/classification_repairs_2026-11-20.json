@@ -1,0 +1,1528 @@
+{
+  "repair_version": "2026-11-20-product-semantics-v1",
+  "data_root": "InflationItems/Datas/11_Restaurants",
+  "mode": "apply",
+  "status": "applied",
+  "policy": "Product-based project mapping retained, including the existing Simit Sarayi exception; no service-setting recoding.",
+  "scanned_csv_files": 691,
+  "changed_csv_files": 33,
+  "event_counts": {
+    "exclude": 33,
+    "recode": 48
+  },
+  "backup_root": "External byte-for-byte backups retained locally; private filesystem location omitted from this versioned receipt.",
+  "files": [
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-12.csv",
+      "observation_date": "2026-11-12",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-13.csv",
+      "observation_date": "2026-11-13",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-14.csv",
+      "observation_date": "2026-11-14",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-15.csv",
+      "observation_date": "2026-11-15",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-16.csv",
+      "observation_date": "2026-11-16",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-17.csv",
+      "observation_date": "2026-11-17",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-18.csv",
+      "observation_date": "2026-11-18",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-19.csv",
+      "observation_date": "2026-11-19",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-20.csv",
+      "observation_date": "2026-11-20",
+      "before_sha256": "d69fa3180f45cf1fcbc14d48b3f06c3b4cc844d8808cc55a12f65171df7818ff",
+      "after_sha256": "f005753f2c6f336cc438ca3a9d197ad4a63d6db4503de83891d0ca2537fe2447",
+      "events": [
+        {
+          "csv_record_number": 8,
+          "action": "exclude",
+          "reason": "raw_food_not_served_hot_meal",
+          "original_row": {
+            "product_name": "Aşkana Mantı | Mantı (Pişirilmemiş) | Mantılar | yemeksepeti.com branch siu3",
+            "price": "560.00",
+            "category_number": "11",
+            "sub_category_number": "1111131"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-10-28.csv",
+      "observation_date": "2026-10-28",
+      "before_sha256": "43c62700ae8a9b2d4681521f2fdd6a84fc8d5ae9f0700bd3db7a223759a5fc3b",
+      "after_sha256": "cc820290795caff9b88e68597e7bb03603aa01df38a45e4529c46b13e52d5a4f",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-10-29.csv",
+      "observation_date": "2026-10-29",
+      "before_sha256": "ace37986778057b2e87639ad2916543b16affde04a897ea68187b0e2c2024a51",
+      "after_sha256": "32d4a5846ec07cb01ce051e38f07a30ee7386d8147c9627bc7bf5b04474e0147",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-10-30.csv",
+      "observation_date": "2026-10-30",
+      "before_sha256": "74ba0e1a51ebde905b29eec4b1594e40c8f1a8fb3ed07c4394f01031b5fb4639",
+      "after_sha256": "85ed080455855d96df8a92a8d8543411e8a907c99739d1a778a0b7d5eab21cba",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-10-31.csv",
+      "observation_date": "2026-10-31",
+      "before_sha256": "b10169f0db74b1abd2a99f0fded7fc0c16cc098f0c6d55847c76cee374ca77dd",
+      "after_sha256": "9e00c9616c3488b54bb6557a822f152e87ba6d7ef083f9c0dbd41a90962707dd",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-01.csv",
+      "observation_date": "2026-11-01",
+      "before_sha256": "c6cddfb5e616e936a6d60fe91213d81b007895c8886d1d6bf9cdbc17c504f101",
+      "after_sha256": "08ecbd2c5284e9cf44fa6ddb1c215ab4383158a968412c0fa3d0b0fe5acac659",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-02.csv",
+      "observation_date": "2026-11-02",
+      "before_sha256": "6a99c08317081948a60aa4b02f360da70d6fe20752a5a82919be8068c5329188",
+      "after_sha256": "d5936ed6bfa17c90f4ba6986cc6c52db8306ea971df9559dab9469fd45940c00",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-03.csv",
+      "observation_date": "2026-11-03",
+      "before_sha256": "43c62700ae8a9b2d4681521f2fdd6a84fc8d5ae9f0700bd3db7a223759a5fc3b",
+      "after_sha256": "cc820290795caff9b88e68597e7bb03603aa01df38a45e4529c46b13e52d5a4f",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-04.csv",
+      "observation_date": "2026-11-04",
+      "before_sha256": "7d46ae6ff2e1ae0ba91afd13ae6c4bc957d3d66c0e2440ab6e7247a1d6abc67a",
+      "after_sha256": "43c7c9718d5495380aa32e575942d67a32946aa8fdfad2f5e130d43eae889304",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 71,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-05.csv",
+      "observation_date": "2026-11-05",
+      "before_sha256": "dbaf5737fee7ada5f82d125e61e124e536d2cd5d38b7456082fec5c896aea633",
+      "after_sha256": "8f1f6405f95cc0d842b45c031ec8673495590e9593cf0dfb9c2c322afb26e982",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 71,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-06.csv",
+      "observation_date": "2026-11-06",
+      "before_sha256": "c8806bb040ce11a4f3e222d1e0065d12c6c6e8e40fd7d9baf02b9117c4321226",
+      "after_sha256": "31a7d49e8552e840042919cfbcea57440c0a1a15371bd44ed6d6c7f797693222",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-07.csv",
+      "observation_date": "2026-11-07",
+      "before_sha256": "4c8048a7e0ac542bbacbd7e7c0b2ac59494b605761505793753e6c942060340e",
+      "after_sha256": "815c694176a3664b1a23b34b6523d1b956204549dfcc7a362a4e76ed5ad36e4b",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-08.csv",
+      "observation_date": "2026-11-08",
+      "before_sha256": "c4a4d2e3c7f1311765d6394b112cccac31c48409dd49825c75001fe641f37387",
+      "after_sha256": "8becbe0122bb04c0aef54d6bac807146bd75e7d00d28b188155107f10b66c41d",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-09.csv",
+      "observation_date": "2026-11-09",
+      "before_sha256": "230a285be10fdaff067d1bc5f778afcb1d90887597dafd9234f4574ece3f76d8",
+      "after_sha256": "a8eb809afca81bca3bf63b1bef2b86da3fdbf5767aec83b62bfa3dd4bc3a5aa7",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-10.csv",
+      "observation_date": "2026-11-10",
+      "before_sha256": "31202d7f32f708fc8099d98ed61cb2f4fa14273c8c24bbbf20da85e12b926c6b",
+      "after_sha256": "8bd7a289b30c9ceacb3263903bbd4440f95374c2d5d02e703079ba866e0a1459",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-11.csv",
+      "observation_date": "2026-11-11",
+      "before_sha256": "59de9625e1fd24ef9b352b93c1acc8ba0d787ffe27e586ce0e1e9a6d0bd8f968",
+      "after_sha256": "10d846e7024113ae3052cf1f941686aac08fccc40bbb1696156f701d6065d4ca",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 71,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-12.csv",
+      "observation_date": "2026-11-12",
+      "before_sha256": "dfdac279077410e76405b46dd1bf12d15b760eaccdec3521dbb6ad1ad33895bf",
+      "after_sha256": "ae319ab7fb2bf25afcb60e95ca2969d3f79920703286790099dd059458d3be59",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 71,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-13.csv",
+      "observation_date": "2026-11-13",
+      "before_sha256": "784b844f5d35a3208163956a48e573d9d852dd6379bfddf7fa876eb86c4d3689",
+      "after_sha256": "e3ddf6b91bd26e7600aeedbadea094d3d214b3513004239a8e64e243f017e875",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-14.csv",
+      "observation_date": "2026-11-14",
+      "before_sha256": "7089bf80a02eb68ed4ef4f68d6f00f01f827317548861ef0702a9b5fd1a54ddc",
+      "after_sha256": "3e6dfbc6be9163ea12dee8310b95566bfae8ccad83998d6c85905f26626464af",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 73,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-15.csv",
+      "observation_date": "2026-11-15",
+      "before_sha256": "f627dd19f69ef2409041bb09dd6a0882bdca0f3c86e27fdef231d52a425deeef",
+      "after_sha256": "4591fa88858690f0484ccfe6beb5666406c065c3ab4b0faf4f27b89b11e841bc",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-16.csv",
+      "observation_date": "2026-11-16",
+      "before_sha256": "82cbaa194fc3ffe0230a6a403dc552ba0d816cdfe4a652d254daf0c2ffdd533b",
+      "after_sha256": "ff622f50ba62cc15fcf5549dcabc187c7ec1524fd4f6e367b56bdec213124341",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 74,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-17.csv",
+      "observation_date": "2026-11-17",
+      "before_sha256": "b22b50af1b561201e57278a54481a5f7a66ccaa87cec771ec09b4fd1eac29288",
+      "after_sha256": "a457c0bc5607b7f706ab98ac8fde3ebb3709b72ef06384b16e5e511655087d3a",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-18.csv",
+      "observation_date": "2026-11-18",
+      "before_sha256": "0b7cf856bfcd75a93009dda1a4d6cb797d67a1d1b81417df002f9e2693e2c3b0",
+      "after_sha256": "3547dbb74f2109908a07ccc88366793c958afe473ca21892223c61c7de70fa7a",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-19.csv",
+      "observation_date": "2026-11-19",
+      "before_sha256": "2f03386ab2bea194806ceeef75a074da1a637f85f140b57f165ffc1acf656db5",
+      "after_sha256": "f855d09637265e6a1f0118bafa473a893165bcc832886ed61ff4fece8fb5326c",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    },
+    {
+      "source_file": "Restaurants/Domino's/Domino's_2026-11-20.csv",
+      "observation_date": "2026-11-20",
+      "before_sha256": "0b7cf856bfcd75a93009dda1a4d6cb797d67a1d1b81417df002f9e2693e2c3b0",
+      "after_sha256": "3547dbb74f2109908a07ccc88366793c958afe473ca21892223c61c7de70fa7a",
+      "events": [
+        {
+          "csv_record_number": 69,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111152"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Max Classics Kakao (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "60.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 70,
+          "action": "recode",
+          "reason": "named_ice_cream_is_dessert",
+          "original_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111135"
+          },
+          "replacement_row": {
+            "product_name": "Domino's | Algida Magnum Sandwich (Adet) | Yan Ürünler | dominos.com.tr",
+            "price": "105.00",
+            "category_number": "11",
+            "sub_category_number": "1111144"
+          }
+        },
+        {
+          "csv_record_number": 72,
+          "action": "exclude",
+          "reason": "non_consumption_test_donation",
+          "original_row": {
+            "product_name": "Domino's | testbağışpizzası (Orta Boy) | Yan Ürünler | dominos.com.tr",
+            "price": "150.00",
+            "category_number": "11",
+            "sub_category_number": "1111231"
+          },
+          "replacement_row": null
+        }
+      ]
+    }
+  ],
+  "applied_files": [
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-12.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-13.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-14.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-15.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-16.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-17.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-18.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-19.csv",
+    "Restaurants/Aşkana Mantı/Aşkana Mantı_2026-11-20.csv",
+    "Restaurants/Domino's/Domino's_2026-10-28.csv",
+    "Restaurants/Domino's/Domino's_2026-10-29.csv",
+    "Restaurants/Domino's/Domino's_2026-10-30.csv",
+    "Restaurants/Domino's/Domino's_2026-10-31.csv",
+    "Restaurants/Domino's/Domino's_2026-11-01.csv",
+    "Restaurants/Domino's/Domino's_2026-11-02.csv",
+    "Restaurants/Domino's/Domino's_2026-11-03.csv",
+    "Restaurants/Domino's/Domino's_2026-11-04.csv",
+    "Restaurants/Domino's/Domino's_2026-11-05.csv",
+    "Restaurants/Domino's/Domino's_2026-11-06.csv",
+    "Restaurants/Domino's/Domino's_2026-11-07.csv",
+    "Restaurants/Domino's/Domino's_2026-11-08.csv",
+    "Restaurants/Domino's/Domino's_2026-11-09.csv",
+    "Restaurants/Domino's/Domino's_2026-11-10.csv",
+    "Restaurants/Domino's/Domino's_2026-11-11.csv",
+    "Restaurants/Domino's/Domino's_2026-11-12.csv",
+    "Restaurants/Domino's/Domino's_2026-11-13.csv",
+    "Restaurants/Domino's/Domino's_2026-11-14.csv",
+    "Restaurants/Domino's/Domino's_2026-11-15.csv",
+    "Restaurants/Domino's/Domino's_2026-11-16.csv",
+    "Restaurants/Domino's/Domino's_2026-11-17.csv",
+    "Restaurants/Domino's/Domino's_2026-11-18.csv",
+    "Restaurants/Domino's/Domino's_2026-11-19.csv",
+    "Restaurants/Domino's/Domino's_2026-11-20.csv"
+  ],
+  "scope_note": "Only active ISO-dated CSVs; archive and non-ISO filenames unchanged. Service-setting mappings retained by explicit project-owner decision on 2026-11-20."
+}

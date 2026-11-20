@@ -1,0 +1,54 @@
+{
+  "migration_date": "2026-11-20",
+  "status": "applied_and_verified",
+  "scope": "Active ISO-dated Akakce, Euromaster and Lastikcim category7 CSVs only; Archive excluded.",
+  "baseline_commit": "36696233c80eff79b952e8aaf13031009a8d9fd3",
+  "changed_files": 143,
+  "changed_code_cells": 560,
+  "changed_files_by_source": {
+    "Akakce": 73,
+    "Euromaster": 36,
+    "Lastikcim": 34
+  },
+  "date_ranges_by_source": {
+    "Akakce": {
+      "first": "2026-08-11",
+      "last": "2026-11-20"
+    },
+    "Euromaster": {
+      "first": "2026-10-15",
+      "last": "2026-11-20"
+    },
+    "Lastikcim": {
+      "first": "2026-10-16",
+      "last": "2026-11-20"
+    }
+  },
+  "changed_cells_by_rule": {
+    "unverified_atv_leaf": 418,
+    "fluid_change_maintenance": 108,
+    "general_purpose_cleaning_cloth": 34
+  },
+  "2026-11-20_changes": {
+    "unverified_atv_leaf": 7,
+    "fluid_change_maintenance": 3,
+    "general_purpose_cleaning_cloth": 1
+  },
+  "validation": {
+    "originals_compared_to_pre_repair_backup": true,
+    "all_before_after_sha256_match_preview": true,
+    "all_non_code_cells_identical": true,
+    "filenames_dates_and_row_order_unchanged": true,
+    "BOM_quoting_legacy_columns_line_endings_preserved": true,
+    "all_second_passes_have_zero_changes": true,
+    "classifier_tests_passed": 8,
+    "migration_preservation_tests_passed": 3
+  },
+  "untouched_preexisting_empty_files": [
+    "InflationItems/Datas/07_Transport/VehiclePrices/Akakce/akakce_guncel_2026-09-07.csv"
+  ],
+  "classifier_sha256": "d45f8be52252608afede47168485de95e6bac5f103fc395b4b760778dcac26ed",
+  "full_preview_manifest_sha256": "2333a1936dfaf74534b173b23048589e046bb13987cfe5bae4a1dcca97f36dab",
+  "row_diff_sha256": "9ae4a07b647587f1b8e756fe24a35ecbc7fc806277e191fb102e5982744271d5",
+  "policy": "classification_review_2026-11-20.json contains decisions and primary source URLs. Code0 denotes unresolved or absent supplied leaf, not invalid price. Category2 mapping is unchanged."
+}

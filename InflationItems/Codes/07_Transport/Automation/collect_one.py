@@ -114,12 +114,20 @@ def main():
                 '--output-dir', str(data / '07_Transport/PublicTransportation/Train'),
                 '--diagnostics-dir', str(raw_dir),
             ])
+        elif args.source == 'Ferry':
+            module = load_file(path, 'ido_source')
+            return module.main([
+                '--output-dir', str(data / '07_Transport/PublicTransportation/Ferry'),
+                '--evidence-dir', str(raw_dir),
+            ])
         else:
             os.environ['INFLATION_DATA_ROOT'] = str(data)
             os.environ['INFLATION_DIAGNOSTICS_ROOT'] = str(raw_dir)
             runpy.run_path(str(path), run_name='__main__')
         return 0
     sys.path.insert(0, str(transport / 'VehiclePrices'))
+    sys.path.insert(0, str(transport.parent))
+    from price_csv import is_unresolved_atv
     day = datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
     path = transport / 'VehiclePrices' / f'{args.source.lower()}_scraper.py'
     module = load_file(path, f'{args.source.lower()}_source')
@@ -137,7 +145,9 @@ def main():
         if not price or not record.get('Title'):
             raise ValueError('Source record has no valid product title or price; inspect raw CSV')
         # A used car's fuel cannot be inferred reliably from its advert title.
-        code = {'Motosiklet': '0712001', 'Bisiklet': '0713001'}.get(record.get('Category'), '') if args.source == 'Akakce' else ''
+        code = {'Motosiklet': '0712001', 'Bisiklet': '0713001'}.get(record.get('Category'), '0') if args.source == 'Akakce' else '0'
+        if args.source == 'Akakce' and is_unresolved_atv(name):
+            code = '0'
         rows.append(dict(zip(FIELDS, [name, price, '7', code])))
     filename = f'akakce_guncel_{day}.csv' if args.source == 'Akakce' else f'arabam_{day}.csv'
     target = data / '07_Transport/VehiclePrices' / args.source / filename
@@ -147,7 +157,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f'{args.source}: {len(rows)} rows -> {target}', flush=True)
-    if any(not row['sub_category_number'] for row in rows):
+    if any(row['sub_category_number'] in ('', '0') for row in rows):
         print('REVIEW: some subcategory codes are unknown; not guessed from advert titles', flush=True)
     return 0
 

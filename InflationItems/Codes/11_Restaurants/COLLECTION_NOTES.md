@@ -109,6 +109,25 @@ Each item gets the code of what it is, not the provider's default category (READ
 
 The rules are in `scraper_common/classification.py`. They are the patterns of the earlier category adapters, without the old full-service/limited-service split.
 
+### Product mapping policy and corrections (20 November 2026)
+
+The project owner explicitly reaffirmed the **existing product-based mapping** on 20 November 2026. The basket labels retain their full-service/limited-service wording, but the project does not reassign a drink or dessert merely because a provider's default is a limited-service code. These delivery-menu observations do not independently establish table service at the branch. Simit Sarayı's existing plain-simit exception is also retained as a project mapping choice; it is not evidence that this ordinary branch is a university or school canteen. The separate Akdeniz and Bingöl providers supply actual campus-canteen observations.
+
+Real product-type errors are corrected independently of that service-setting choice:
+
+* Algida Magnum Sandwich and Algida Max Classics Kakao are ice cream, so they are desserts (1111144), not a sandwich meal or hot cocoa. Their collection audit reason is `matched_named_ice_cream`.
+* Explicitly uncooked/unbaked or cooking-at-home products, including `Mantı (Pişirilmemiş)`, are outside the served-meal sample (`raw_food`). This does not exclude ready-to-eat çiğ köfte.
+* Donation and test catalogue entries, including `testbağışpizzası`, are outside regular consumption observations (`non_consumption`). Both exclusions are retained in the normal per-item audit and summary counts; no made-up zero category is emitted.
+
+`repair_classification.py` is a bounded, idempotent historical repair helper. It only recognises the four reviewed product names and their source/brand context, not every historical row through today's general classifier. By default it writes a dry-run JSON receipt. `--apply` also requires an external backup directory and a new receipt path. It retains full original CSV backups before mutation and records every changed/excluded original row, unchanged price, source filename, observation date and reason in the receipt. Retained names, prices and row order are preserved; untouched files keep their original bytes. UTF-8 BOM and line-ending style are retained when rewriting affected files. `Archive/` and filenames without an ISO date suffix are excluded.
+
+```powershell
+python Codes/repair_classification.py --data-root <path-to-Datas/11_Restaurants> --receipt <new-preview.json>
+python Codes/repair_classification.py --data-root <path-to-Datas/11_Restaurants> --receipt <new-audit.json> --backup-root <external-backups> --apply
+```
+
+The versioned `classification_repairs_2026-11-20.json` records the applied historical correction; original excluded prices remain inspectable there instead of being silently discarded. The helper refuses to overwrite an existing receipt, including on an idempotent second pass.
+
 1. **Product name:** exactly one code must match; two make the item ambiguous and it is left out.
 2. **Menu section** (`SECTION_CODES` in each restaurant's `scraper.py`): for items whose names do not say what they are. Examples: "Whopper" under "Burgerler", "Kendini Beğenmiş Tavuk" under "Beyaz Etler" (hot meals), "McFlurry" under "Tatlılar".
 3. **Section overrides** (`SECTION_OVERRIDES`): a section whose items all get one code, even when a name rule matches something else, or are all left out (code `None`). Little Caesars uses it so that every item under "Orta Boy Pizzalar" is a pizza ("Yanar Döner" is a pizza, not a kebab) and its "Ekstra Lezzetler" section (breads, fries, a döner snack) is left out. Set offers in such a section are still left out.
