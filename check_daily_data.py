@@ -82,6 +82,8 @@ INCLUDED_STORES = {
         "bursa", "diyarbakir", "erzurum", "gaziantep", "istanbul", "i̇stanbul", "izmir", "i̇zmir",
         "konya", "trabzon", "burger king", "domino's", "komagene", "köfteci yusuf",
         "little caesars", "mcdonald's", "oses çiğ köfte", "simit sarayı", "starbucks", "tavuk dünyası",
+        "akdenizuniversitesi", "bingoluniversitesi", "anzelha", "aşkana mantı", "askana manti",
+        "pizza bulls", "publin", "terra pizza",
     },
 }
 
@@ -100,13 +102,14 @@ EXCLUDED_STORES = {
     },
     "08_Communication": {"vatancomputer", "vatan computer", "teknoraks", "egemek", "tod"},
     "09_Recreation": {"kitapyurdu"},
+    "12_Insurance": {"akbank", "garantibbva", "garanti", "isbank", "isbankasi", "işbankası"},
     "13_Personal_Care": {"boyner"},
 }
 
 # Subpaths or path patterns that should be excluded (e.g. decommissioned nested subdirectories)
 EXCLUDED_STORE_PATHS = {
     "06_Health": {"0613102_contact_lenses", "0613102"},
-    "07_Transport": {"datas"},
+    "07_Transport": {"datas", "motor_bicyle_car"},
     "11_Restaurants": {
         "archive", "accommodation", "food and beverage",
         "restaurants and accommodation", "traveltourism",
