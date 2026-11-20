@@ -2,7 +2,8 @@
 
 The site has one page per category (whisky, raki, vodka, beer, wine, tequila,
 gin, liqueur, rum), each with a Marka / Urun / Hacim / Liste fiyati table
-(Guncel fiyat until 16 November 2026).
+(Guncel fiyat until 16 November 2026). Since 20 November the whisky page has a
+wide table instead: one product per row and one column per volume.
 
 Output: piyasadetay_YYYY-MM-DD.csv with product_name, price, category_number,
 sub_category_number, in the data folder that mirrors this code folder
@@ -38,6 +39,7 @@ CATEGORIES = {
     "rom-fiyatlari": "Rom",
 }
 STORE = "PiyasaDetay"
+VOLUME_HEADER = re.compile(r"\d+(?:[.,]\d+)?\s*(?:cl|ml|lt?)", re.I)
 
 
 def parse_price(text):
@@ -66,6 +68,21 @@ def scrape_category(slug, category):
         if len(trs) < 2:
             continue
         header = [c.get_text(strip=True) for c in trs[0].find_all(["th", "td"])]
+        volume_cols = {i: h for i, h in enumerate(header) if VOLUME_HEADER.fullmatch(h)}
+        if volume_cols:
+            for tr in trs[1:]:
+                # Cells also show the price per cl in <small>.
+                for note in tr.find_all("small"):
+                    note.decompose()
+                cells = tr.find_all(["td", "th"])
+                if len(cells) != len(header):
+                    continue
+                name = cells[0].get_text(" ", strip=True)
+                for i, volume in volume_cols.items():
+                    price = cells[i].get_text(" ", strip=True)
+                    if re.search(r"\d", price):
+                        rows.append(("", name, volume, price, category))
+            continue
         brand_i = find_col(header, "marka")
         product_i = find_col(header, "ürün")
         volume_i = find_col(header, "hacim")
