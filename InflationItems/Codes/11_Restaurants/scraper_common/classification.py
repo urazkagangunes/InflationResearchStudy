@@ -2,7 +2,8 @@
 
 ``CPI_category_11.csv`` is the only source of codes: every row's
 ``sub_category_number`` must be one of its terminal codes. Canteen codes
-(class 1112) are deferred, so no restaurant row may use them.
+(class 1112) are excluded from the general restaurant classifier. Dedicated
+campus-canteen providers use a separate explicit allowlist.
 
 Restaurant items are classified by what the product is, not by the
 provider: a cola at McDonald's is a cold beverage (1111153), a hamburger is
@@ -27,7 +28,7 @@ from .paths import CATEGORY_CSV
 from .text import fold
 
 RESTAURANT_CLASS = "111"
-DEFERRED_CLASSES = ("1112",)          # canteens: deferred by the project owner
+DEFERRED_CLASSES = ("1112",)          # only the general restaurant classifier
 HOTEL_CODE = "1120101"
 DORMITORY_CODES = {"private": "1120301", "public": "1120398"}
 

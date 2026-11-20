@@ -1,0 +1,1122 @@
+[
+  {
+    "path": "Minibus/Datas/minibus_prices5-31.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/Datas/minibus_prices6-1.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/Datas/minibus_prices6-2.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/Datas/minibus_prices6-3.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/Datas/minibus_prices6-4.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/Datas/minibus_prices6-5.csv",
+    "source": "Minibus",
+    "before_rows": 5665,
+    "after_rows": 5627,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "091663e82cf645a14db86bdff5bcd9a57bcb8a319160958787157d92dbf96bb7",
+    "after_sha256": "f3f4ed853cf6ac85fe3c867c63fbefb0060d007f820b1727df98047cb01dc3c7"
+  },
+  {
+    "path": "Minibus/minibus_prices10-1.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices10-2.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices10-3.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices10-4.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-17.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-18.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-19.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-20.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-21.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-22.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-23.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-24.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-25.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-26.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-27.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-28.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-29.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-30.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices8-31.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-1.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-2.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-23.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-24.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-29.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-3.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-30.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-4.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-5.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices9-6.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": true,
+    "before_sha256": "35c7b86dcbd2921a85dac1baacddb520df78997ff3784a995ffceeb5dd8ae84f",
+    "after_sha256": "aa3d0f36393cd9bd17ea1b55a466954203738ebefffc1b6aa56152bdec8bd135"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-06.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-08.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-09.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-10.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-11.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-12.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-13.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-14.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-15.csv",
+    "source": "Minibus",
+    "before_rows": 5533,
+    "after_rows": 5533,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "379700d995f4c56b65353e5f9c4e37bb8a013587d05500d855d711aa5003693f",
+    "after_sha256": "6136bf6b33befab48598c4486fa19279358c5838e94ddb1acac7961efa31cd65"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-20.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-21.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-22.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-23.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-25.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-26.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-27.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-28.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-29.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-30.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-10-31.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-01.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-02.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-04.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-05.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-06.csv",
+    "source": "Minibus",
+    "before_rows": 5664,
+    "after_rows": 5626,
+    "excluded_zero_headings": 38,
+    "legacy": false,
+    "before_sha256": "14a2ad324b38381b85cbdd16e3dd9901121c16c50658b32221b676385d556fff",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-07.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-08.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-09.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-10.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-11.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-12.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-13.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-14.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-15.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-16.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-17.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-18.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Minibus/minibus_prices_2026-11-19.csv",
+    "source": "Minibus",
+    "before_rows": 5626,
+    "after_rows": 5626,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "8a940f1e938d1eaada1237c384e4aeeb6c9033a7db4613bd5d1052bdbe0c9065",
+    "after_sha256": "05e22258e4486d38fb6931127b71c8dcd4512603fb65584bfd4d66055e92a82b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-06.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-08.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-09.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-10.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-11.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-12.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-13.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-14.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-15.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "a78b4e24a96e6dd757af9e1842d60ff7e1bed8852192977034585f894f094247",
+    "after_sha256": "7787ce03f82609cdccd3ca8a6a686e071eb4ee330197af32aea311d40c81124b"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-20.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-21.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-22.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-23.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-25.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-26.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-27.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-28.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-29.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-30.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-10-31.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-01.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-02.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-03.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-04.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-05.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-06.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "7378e15d34ecf9385b87936254f96392027a33e9520f499268301b545c22b7ea",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-07.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-08.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-09.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-10.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-11.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-12.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-13.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-14.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-15.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-16.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-17.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-18.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  },
+  {
+    "path": "Taxi/taxi_prices_2026-11-19.csv",
+    "source": "Taxi",
+    "before_rows": 19,
+    "after_rows": 19,
+    "excluded_zero_headings": 0,
+    "legacy": false,
+    "before_sha256": "5f565d2f2e9c900210a781e259e9731722d9699dcd807a1548e505ae3139be62",
+    "after_sha256": "969009dbc73cc95d8e827000de3fa4763377456151c6561be0a16593798f9830"
+  }
+]

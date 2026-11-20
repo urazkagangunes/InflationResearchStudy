@@ -4,10 +4,13 @@ import csv
 import time
 import datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from route_output import bound_requests, parse_route_table, save, write_diagnostics
 
 BASE_URL = "https://application2.ibb.gov.tr/tulasim/ucrettarife.aspx?ARACTUR=1"
 
-session = requests.Session()
+session = bound_requests(requests.Session())
 session.headers.update({
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ...",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -43,6 +46,7 @@ submit_name = "Search"
 submit_value = "Arama"
 
 all_prices = []
+unpublished_routes = []
 
 for opt in options:
     opt_val = opt.get("value", "").strip()
@@ -78,39 +82,16 @@ for opt in options:
                 break
 
     if not table:
-        print(f"  Warning: no price table for {opt_text}")
-        continue
+        raise ValueError(f"No price table for {opt_text}; incomplete collection rejected")
 
-    rows = table.find_all("tr")[1:]
-    for row in rows:
-        cols = row.find_all("td")
-        if len(cols) < 2:
-            continue
-        if len(cols) == 2:
-            binis_inis = cols[0].get_text(strip=True)
-            ucret = cols[1].get_text(strip=True)
-        elif len(cols) >= 3:
-            binis = cols[0].get_text(strip=True)
-            inis = cols[1].get_text(strip=True)
-            binis_inis = f"{binis}  //  {inis}"
-            ucret = cols[2].get_text(strip=True)
-        else:
-            continue
-
-        ucret = ucret.replace("\xa0", " ").strip()
-        product_name = f"{opt_text} | {binis_inis}"
-        all_prices.append([product_name, ucret])
+    all_prices.extend(parse_route_table(table, opt_text, "Minibus", unpublished_routes=unpublished_routes))
 
     time.sleep(0.5)
 
-if all_prices:
-    output_dir = (Path(__file__).resolve().parents[4] / "Datas" / "07_Transport" / "PublicTransportation" / "Minibus")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    filename = output_dir / f"minibus_prices_{datetime.date.today():%Y-%m-%d}.csv"
-    with open(filename, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
-        writer.writerows([list(row) + ["07", "0732106"] for row in all_prices])
-    print(f"Saved {len(all_prices)} rows to {filename}")
-else:
-    print("No data collected.")
+if not all_prices:
+    write_diagnostics("Minibus", 0, unpublished_routes)
+    raise ValueError("No prices collected")
+save([dict(product_name=name, price=price) for name, price in all_prices], "Minibus",
+     unpublished_routes=unpublished_routes)
+if unpublished_routes:
+    raise SystemExit(1)  # Valid published fares exist, but route coverage is partial.

@@ -1,0 +1,15 @@
+{
+  "journey_offset_days": 1,
+  "adult_count": 1,
+  "metro_bus": {
+    "departure": "BAYRAMPASA",
+    "departure_label": "İstanbul Bayrampaşa",
+    "destinations": [
+      {"code": "ANKARA", "label": "Ankara"},
+      {"code": "IZMIR", "label": "İzmir"}
+    ],
+    "earliest_departure": "12:00",
+    "latest_departure": "18:00",
+    "max_seat_maps_per_route": 5
+  }
+}

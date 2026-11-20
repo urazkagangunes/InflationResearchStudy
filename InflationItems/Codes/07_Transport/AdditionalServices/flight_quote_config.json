@@ -1,0 +1,17 @@
+{
+  "journey_offset_days": 1,
+  "adults": 1,
+  "cabin_class": "economy",
+  "direct_only": true,
+  "currency": "TRY",
+  "origin_airports": ["IST", "SAW"],
+  "routes": {
+    "domestic": [
+      {"slug": "istanbul-ankara-ista-anka", "destination_airports": ["ESB"]},
+      {"slug": "istanbul-izmir-ista-izma", "destination_airports": ["ADB"]}
+    ],
+    "international": [
+      {"slug": "istanbul-berlin-ista-bera", "destination_airports": ["BER"]}
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 Each provider has its own folder with a ``scraper.py``:
 
     Codes/Restaurants/<restaurant>/scraper.py
+    Codes/Canteens/<university or campus outlet>/scraper.py
     Codes/Accommodations/Hotels/<booking site>/<city>/scraper.py
     Codes/Accommodations/Dormitories/<dormitory>/scraper.py
 
@@ -25,11 +26,13 @@ from .classification import DORMITORY_CODES, HOTEL_CODE, restaurant_codes, termi
 from .http import SourceBlockedError
 
 SCRAPER_FILENAME = "scraper.py"
-RESTAURANT, HOTEL, DORMITORY = "restaurant", "hotel", "dormitory"
+RESTAURANT, HOTEL, DORMITORY, CANTEEN = "restaurant", "hotel", "dormitory", "canteen"
+CANTEEN_CODES = {"1112108", "1112113", "1112120"}
 
 # kind: (folder under Codes/ and Datas/, folder depth below it)
 LAYOUT = {
     RESTAURANT: (Path("Restaurants"), 1),
+    CANTEEN: (Path("Canteens"), 1),
     HOTEL: (Path("Accommodations", "Hotels"), 2),
     DORMITORY: (Path("Accommodations", "Dormitories"), 1),
 }
@@ -61,6 +64,8 @@ class Provider:
             return restaurant_codes() | extra
         if self.kind == HOTEL:
             return {HOTEL_CODE}
+        if self.kind == CANTEEN:
+            return CANTEEN_CODES & set(terminal_codes())
         return set(DORMITORY_CODES.values())
 
     def load(self) -> ModuleType:

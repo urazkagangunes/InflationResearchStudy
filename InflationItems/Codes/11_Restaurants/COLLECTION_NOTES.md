@@ -23,6 +23,7 @@ Tests (no network): `python -m unittest discover -s tests -t .` from inside `Cod
 | Codes/ | Datas/ |
 | --- | --- |
 | `Restaurants/<restaurant>/scraper.py` | `Restaurants/<restaurant>/<restaurant>_<yyyy-mm-dd>.csv` |
+| `Canteens/<campus provider>/scraper.py` | `Canteens/<campus provider>/<campus provider>_<yyyy-mm-dd>.csv` |
 | `Accommodations/Hotels/<booking site>/<city>/scraper.py` | `Accommodations/Hotels/<booking site>/<city>/<city>_<yyyy-mm-dd>.csv` |
 | `Accommodations/Dormitories/<dormitory>/scraper.py` | `Accommodations/Dormitories/<dormitory>/<dormitory>_<yyyy-mm-dd>.csv` |
 
@@ -42,6 +43,7 @@ Each `scraper.py` defines `collect(context)` and names its source. The folder na
 
 Validation checks that every row has `category_number` 11 and a `sub_category_number` that exists in `CPI_category_11.csv` and fits the provider:
 * restaurants: a code of class 111, but not the deferred canteen codes, except a provider's approved `EXTRA_CODES` (only Simit Sarayı: 1112113)
+* dedicated university canteens/cafeterias: only toast 1112108, simit 1112113 and tea 1112120
 * hotels: 1120101
 * dormitories: 1120301 or 1120398
 
@@ -51,6 +53,22 @@ It also checks that every price is a positive number and that no two rows share 
 * One transparent User-Agent and at least 5 seconds between requests.
 * No proxies, identity rotation or CAPTCHA solving, and no calls to internal JavaScript services found by reading a site's code.
 * HTTP 403/429 or an access-check page stops that host for the rest of the run, for every provider that uses it.
+
+## Campus canteens and published restaurant menus (20 November 2026)
+
+Three dedicated providers fill the service-specific gaps using official public HTML, with no new dependencies:
+
+| Provider | Source and scope | Classification |
+| --- | --- | --- |
+| `AkdenizUniversitesi` | [Akdeniz University canteen price list](https://sosyaltesis.akdeniz.edu.tr/tr/fiyat_listesi-16159); toast variants and plain tea only | 1112108, 1112120 |
+| `BingolUniversitesi` | [Bingöl SKS campus Börek ve Pide outlet](https://sks.bingol.edu.tr/birimlerimize-bagli-tesisler-kantin-ve-kafeterya-fiyat-listeleri/kampus-borek-ve-pide-fiyat-listesi/); the separate plain Simit row only, not the combined Poğaça–Simit label on another page | 1112113 |
+| `Publin` | [Publin's own restaurant menu](https://publin.com.tr/publin-menu/); the Biralar section, with explicit serving sizes; non-alcoholic beers excluded | 1111156 |
+
+These are **published menu/tariff observations**, not transaction/checkout prices. The CSV date is the collection date. Akdeniz's page displayed a last-update date of 7 September 2026 when checked on 20 November 2026; the scraper reads that date dynamically and reports it in the log/audit. Publin and Bingöl do not publish an effective/update date, so its absence is explicitly logged, not inferred from collection time. The sources did not state an expiry date. A published value can remain unchanged across daily observations; this alone does not prove that an establishment charged the same amount in person.
+
+`python Codes/run_all.py --only Publin AkdenizUniversitesi BingolUniversitesi --data-root <isolated-output> --audit <audit.csv>` uses the normal runner. Each provider makes one GET through the shared polite client. Missing/ambiguous prices, changed table/section structure, future Akdeniz update dates or missing required items fail without creating a result CSV. There is no saved-price fallback. Source URLs and available update dates are included in the audit's `published` field.
+
+These campus providers have their own three-code allowlist. General restaurant classification still excludes 1112; the pre-existing Simit Sarayı exception is unchanged. `scraper_common/published_menus.py` contains the source parsers; `tests/test_published_menus.py` exercises source-setting boundaries, adjacent table columns, malformed/ambiguous prices, missing serving sizes and preservation of existing files on failure.
 
 ## Restaurants
 
