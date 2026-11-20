@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "fresh_same_day_source_observation",
+  "observation_date": "2026-11-20",
+  "provider": "Domino's",
+  "source_url": "https://www.dominos.com.tr",
+  "source_file": "InflationItems/Datas/11_Restaurants/Restaurants/Domino's/Domino's_2026-11-20.csv",
+  "source_code_commit": "acda9541a17653cbc7cfa097970657b1d47e6b92",
+  "previous_data_commit": "acda9541a17653cbc7cfa097970657b1d47e6b92",
+  "checked_at": "2026-11-20T20:11:25.167353+03:00",
+  "before_sha256": "3547dbb74f2109908a07ccc88366793c958afe473ca21892223c61c7de70fa7a",
+  "after_sha256": "7454c78cb105124897547f209da00ba39dd4de7310ab09a3e8932cf516b98153",
+  "before_rows": 71,
+  "after_rows": 73,
+  "added_rows": [
+    {
+      "product_name": "Domino's | Algida Magnum Mini Badem (Adet) | Yan Ürünler | dominos.com.tr",
+      "price": "75.00",
+      "category_number": "11",
+      "sub_category_number": "1111144"
+    },
+    {
+      "product_name": "Domino's | Algida Max Classics Vanilya (Adet) | Yan Ürünler | dominos.com.tr",
+      "price": "60.00",
+      "category_number": "11",
+      "sub_category_number": "1111144"
+    }
+  ],
+  "removed_rows": [],
+  "changed_common_rows": [],
+  "pc_csv_sha256": "7454c78cb105124897547f209da00ba39dd4de7310ab09a3e8932cf516b98153",
+  "server_csv_sha256": "0081da3402aed8e3a3e0e6bc85513ffc5002472618fb957a22f09a00bed5efd2",
+  "pc_linux_all_row_fields_equal_ignoring_order": true,
+  "pc_linux_row_order_equal": false,
+  "common_rows_preserved": 71,
+  "source_run_dates": {
+    "pc": "2026-11-20",
+    "linux": "2026-11-20"
+  },
+  "evidence": {
+    "pc": "work/classification-fixes-2026-11-20/dominos-pc-live",
+    "server": "work/classification-fixes-2026-11-20/dominos-linux-live"
+  },
+  "notes": [
+    "Two additional named ice creams were previously missed by source-URL filtering; the corrected classifier collected them live on both PC and Linux today.",
+    "All 71 existing observations retain their exact name, price, category and subcategory. The final CSV uses PC collection order.",
+    "Historical CSVs and classification_repairs_2026-11-20.json are unchanged. Added prices are actual new same-day observations, not historical estimates.",
+    "No exact HTTP capture timestamps were recorded; run reports establish the observation date. checked_at is verification time only."
+  ]
+}
