@@ -1,8 +1,13 @@
 @echo off
-cd /d "%~dp0"
-if exist ".venv\Scripts\python.exe" (
-  ".venv\Scripts\python.exe" run_vehicle_prices.py %*
+setlocal
+for %%I in ("%~dp0..\..\..") do set "TRANSPORT_REPO=%%~fI"
+pushd "%TRANSPORT_REPO%"
+if exist "%TRANSPORT_REPO%\.venv\Scripts\python.exe" (
+  "%TRANSPORT_REPO%\.venv\Scripts\python.exe" "%TRANSPORT_REPO%\InflationItems\Codes\07_Transport\VehiclePrices\run_prices.py" %*
 ) else (
-  python run_vehicle_prices.py %*
+  python "%TRANSPORT_REPO%\InflationItems\Codes\07_Transport\VehiclePrices\run_prices.py" %*
 )
+set "TRANSPORT_EXIT=%errorlevel%"
+popd
 pause
+exit /b %TRANSPORT_EXIT%

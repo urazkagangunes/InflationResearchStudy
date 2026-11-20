@@ -58,3 +58,37 @@ Additional checks validated the job registry and isolation of interrupted
 diagnostic JSON. Four previously added restaurant providers (Anzelha, Aşkana
 Mantı, Pizza Bulls and Terra Pizza) also passed the candidate server run before
 refreshing the deployed category 11 discovery tree.
+
+## Daily completion and folder migration
+
+The remaining daily collection adds **52 CSVs / 18,805 rows**, including Opet.
+Together with the 15 files above, 2026-11-20 has **67 CSVs / 24,721 rows**:
+35 category-7 files and 32 category-11 files. All 34 transport and 20
+restaurant/accommodation leaf codes in the supplied taxonomy have at least
+one observation. This does not imply that every product or provider is covered.
+EPDKPetrol had no 2026-11-20 records when checked; Little Caesars redirected
+its configured menu to a city page. Neither source was filled with older data.
+The Taxi unpublished-route limitation above still applies.
+
+Opet was independently collected on PC and Linux: both produced the same
+246-row CSV hash (82 provider region groups, each with one gasoline and two
+diesel entries). The observation date and provider update date are retained
+separately in private receipts; no pasted historical JSON was republished.
+
+Category-7 code/data now use `FuelAndTariffs`, `PublicTransportation`,
+`VehiclePrices` and `Services`; see `../README.md`. All **404 relocated CSVs**
+were verified byte-for-byte, and the 15 previously published files for today
+retained their Git blob hashes. Nine historical Arabam files were moved from
+the former Akakce folder to Arabam without changing their names or contents.
+
+The Opet candidate completed successfully through the actual daily adapter.
+The new registry has **37 jobs**; the existing daily **17:00 Europe/Istanbul**
+schedule is retained. **68 Linux regression tests passed**, including output
+routing, quote validation, menus, routes and the Akakce price suffix regression.
+Akakce's `+N FİYAT` / `TEK FİYAT` labels are excluded from prices; all 64 actual
+daily raw records were checked. Source names and prices were preserved.
+
+The 54 unclassified rows are 49 used-car adverts, one Renault LPG entry and
+four Euromaster storage entries; no unsupported leaf code was assigned.
+Ferry retains both source-published `Motosiklet` observations (100 and 450 TRY),
+matching the existing duplicate-label pattern rather than inventing new labels.

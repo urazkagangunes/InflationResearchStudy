@@ -12,8 +12,9 @@ run gets an isolated repository copy, source logs, source validation and dated
 exports. Failed sources remain explicit in `COLLECTION_STATUS.json`.
 
 In addition to the established jobs, category 11 discovers the new Canteens
-and Publin providers, and category 7 schedules AdditionalTariffs and
-AdditionalServices. New-source receipts are included in collection status;
+and Publin providers. Category 7 routes source code and CSVs through
+`FuelAndTariffs`, `PublicTransportation`, `VehiclePrices` and `Services`.
+New-source receipts are included in collection status;
 HTML responses remain in the private run's `raw/` directory. Minibus has a
 900-second job budget because its sequential IBB route requests exceed the old
 300-second server budget. Network requests still have bounded timeouts.
@@ -25,7 +26,7 @@ day's `latest.zip`. Candidate testing may set `INFLATION_CATEGORY11_ONLY` to
 comma-separated provider path/name filters; production leaves it unset and
 runs all discovered category 11 providers.
 
-Source IDs added here: `PetrolOfisi`, `IsikSurucu`, `TUVTURK`, `YurticiKargo`,
+Source IDs added here: `PetrolOfisi`, `Opet`, `IsikSurucu`, `TUVTURK`, `YurticiKargo`,
 `IKEA`, `EtasNakliyat`, `MetroTurizm`, `EnuygunDomestic`,
 `EnuygunInternational`, `EnuygunWindyCar`. Their individual measurement
 definitions and limitations are documented alongside each collector. Bus and

@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
@@ -19,6 +20,15 @@ VEHICLES = dict(Toyota='toyota', Renault='renault', Hyundai='hyundai', Honda='ho
                 Lastikcim='lastikcim', Euromaster='euromaster')
 PUBLIC = dict(Boat='Boat/boatScraper.py', Ferry='Ferry/ferryScrape.py',
               Minibus='Minibus/Scraper.py', Taxi='Taxi/scraper.py', Train='Train/trainScrape.py')
+TARIFF_GROUPS = dict(PetrolOfisi='FuelAndTariffs', Opet='FuelAndTariffs',
+                     IsikSurucu='Services', TUVTURK='Services', YurticiKargo='Services')
+
+
+def marketplace_price(value):
+    """Remove Akakce's offer-count label without treating it as part of the price."""
+    from transport_common import parse_price
+    value = re.sub(r'\s*(?:\+\s*\d+|TEK)\s*F[İI]YAT\s*$', '', str(value), flags=re.IGNORECASE)
+    return parse_price(value.replace('TL', '').strip())
 
 
 def load_file(path, name):
@@ -64,20 +74,23 @@ def main():
         import run_tariffs
         return run_tariffs.main(['--sources', args.source, '--output-root', str(data / '07_Transport/FuelAndTariffs')])
     if args.kind == 'additional_tariff':
-        return subprocess.call([sys.executable, '-u', str(transport / 'AdditionalTariffs/run_tariffs.py'),
-                                '--source', args.source, '--output-root', str(data),
+        return subprocess.call([sys.executable, '-u', str(transport / TARIFF_GROUPS[args.source] / args.source / 'scraper.py'),
+                                '--output-root', str(data),
                                 '--evidence-root', str(raw_dir)])
     if args.kind == 'additional_service':
         if args.source in {'EnuygunDomestic', 'EnuygunInternational'}:
             source = {'EnuygunDomestic': 'domestic', 'EnuygunInternational': 'international'}[args.source]
-            script = 'flight_quotes.py'
+            script = 'PublicTransportation/Flights/flight_quotes.py'
         elif args.source == 'EnuygunWindyCar':
             source = 'enuygun_windycar'
-            script = 'rental_quotes.py'
+            script = 'Services/rental_quotes.py'
+        elif args.source == 'MetroTurizm':
+            source = 'metro'
+            script = 'PublicTransportation/IntercityBus/metro_bus_scraper.py'
         else:
             source = {'IKEA': 'ikea', 'EtasNakliyat': 'etas', 'MetroTurizm': 'metro'}[args.source]
-            script = 'additional_services_scraper.py'
-        return subprocess.call([sys.executable, '-u', str(transport / 'AdditionalServices' / script),
+            script = 'Services/additional_services_scraper.py'
+        return subprocess.call([sys.executable, '-u', str(transport / script),
                                 '--source', source, '--output-root', str(data / '07_Transport'),
                                 '--evidence-root', str(raw_dir)])
     if args.kind == 'vehicle':
@@ -90,7 +103,7 @@ def main():
         if not rows:
             raise ValueError('Collector returned no prices')
         day = rows[0]['collected_at'][:10]
-        target = publish(data / '07_Transport/motor_bicyle_car', args.source, day, rows)
+        target = publish(data / '07_Transport/VehiclePrices', args.source, day, rows)
         print(f'{args.source}: {len(rows)} rows -> {target}', flush=True)
         return 0
     if args.kind == 'public':
@@ -107,9 +120,8 @@ def main():
             runpy.run_path(str(path), run_name='__main__')
         return 0
     sys.path.insert(0, str(transport / 'VehiclePrices'))
-    from transport_common import parse_price
     day = datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
-    path = transport / 'motor_bicyle_car' / f'{args.source.lower()}_scraper.py'
+    path = transport / 'VehiclePrices' / f'{args.source.lower()}_scraper.py'
     module = load_file(path, f'{args.source.lower()}_source')
     instance = module.ArabamScraper() if args.source == 'Arabam' else module.AkakceScraper()
     instance.run(max_pages=2 if args.source == 'Arabam' else 1)
@@ -120,14 +132,15 @@ def main():
     rows = []
     for record in records:
         name_parts = [args.source] + [str(record.get(key, '')).strip() for key in ('Model', 'Title', 'Year', 'KM', 'URL')]
-        name = ' | '.join(value for value in name_parts if value)
-        price = parse_price(str(record.get('Price', '')).replace('TL', '').strip())
+        name = str(record.get('Title', '')).strip() if args.source == 'Akakce' else ' | '.join(value for value in name_parts if value)
+        price = marketplace_price(record.get('Price', ''))
         if not price or not record.get('Title'):
             raise ValueError('Source record has no valid product title or price; inspect raw CSV')
         # A used car's fuel cannot be inferred reliably from its advert title.
         code = {'Motosiklet': '0712001', 'Bisiklet': '0713001'}.get(record.get('Category'), '') if args.source == 'Akakce' else ''
         rows.append(dict(zip(FIELDS, [name, price, '7', code])))
-    target = data / '07_Transport/motor_bicyle_car' / args.source / f'{args.source.lower()}_{day}.csv'
+    filename = f'akakce_guncel_{day}.csv' if args.source == 'Akakce' else f'arabam_{day}.csv'
+    target = data / '07_Transport/VehiclePrices' / args.source / filename
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('w', encoding='utf-8-sig', newline='') as handle:
         writer = csv.DictWriter(handle, FIELDS)

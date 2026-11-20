@@ -19,7 +19,7 @@ def main(argv=None):
     parser.add_argument('--non-interactive', action='store_true', help='Decathlon ve Salcano atlanir.')
     parser.add_argument('--replace-day', action='store_true', help='Ayni gunun CSV dosyasini yenile.')
     parser.add_argument('--headed', action='store_true', help='Diger kaynaklarda da tarayiciyi goster.')
-    parser.add_argument('--data-root', type=Path, default=repo_root() / 'InflationItems/Datas/07_Transport/motor_bicyle_car')
+    parser.add_argument('--data-root', type=Path, default=repo_root() / 'InflationItems/Datas/07_Transport/VehiclePrices')
     args = parser.parse_args(argv)
     if args.list_sources:
         for name in SOURCES:
@@ -56,3 +56,7 @@ def main(argv=None):
             if acquired:
                 lock.unlink(missing_ok=True)
     return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

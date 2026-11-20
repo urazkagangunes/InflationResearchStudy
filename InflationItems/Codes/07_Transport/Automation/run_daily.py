@@ -31,7 +31,7 @@ def jobs():
                for name in ['Toyota', 'Renault', 'Hyundai', 'Honda', 'Mondial', 'Decathlon', 'Salcano', 'Lastikcim', 'Euromaster']]
     result += [dict(id=name, kind='marketplace', source=name, timeout=600) for name in ['Akakce', 'Arabam']]
     result += [dict(id=name, kind='additional_tariff', source=name, timeout=600)
-               for name in ['PetrolOfisi', 'IsikSurucu', 'TUVTURK', 'YurticiKargo']]
+               for name in ['PetrolOfisi', 'Opet', 'IsikSurucu', 'TUVTURK', 'YurticiKargo']]
     result += [dict(id=name, kind='additional_service', source=name, timeout=900)
                for name in ['IKEA', 'EtasNakliyat', 'MetroTurizm', 'EnuygunDomestic', 'EnuygunInternational', 'EnuygunWindyCar']]
     return result

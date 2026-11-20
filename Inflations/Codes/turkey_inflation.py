@@ -303,7 +303,9 @@ _SECTOR_CONFIG: dict[str, tuple[str, str, str]] = {
     "05_Furnishings/ConstructionSuppliesMarkets": ("05", "construction", "daily"),
     "06_Health":                              ("06", "health",       "monthly"),
     "07_Transport/PublicTransportation":      ("07", "transport",    "daily"),
-    "07_Transport/motor_bicyle_car":          ("07", "vehicle",      "daily"),
+    "07_Transport/VehiclePrices":             ("07", "vehicle",      "daily"),
+    "07_Transport/FuelAndTariffs":            ("07", "transport",    "daily"),
+    "07_Transport/Services":                  ("07", "transport",    "daily"),
     "08_Communication":                       ("08", "tech",         "daily"),
     "09_Recreation":                          ("09", "recreation",   "daily"),
     "11_Restaurants/TravelTourism":           ("11", "tourism",      "daily"),
@@ -325,7 +327,19 @@ def _load_sector(
 ) -> list[pd.DataFrame]:
     date_token = date_str[:7] if date_granularity == "monthly" else date_str
     frames = []
-    for store_dir in sorted(sector_dir.iterdir()):
+    store_dirs = sorted(sector_dir.iterdir())
+    if sector_dir.parent.name == "07_Transport" and sector_dir.name == "PublicTransportation":
+        # These are grouping folders; each child remains an independent source.
+        # Do not pass both the group and its children to the recursive CSV finder.
+        expanded = []
+        for path in store_dirs:
+            if path.is_dir() and path.name in {"Flights", "IntercityBus"}:
+                expanded.extend(child for child in sorted(path.iterdir())
+                                if child.name not in _SKIP_SUBDIRS)
+            else:
+                expanded.append(path)
+        store_dirs = expanded
+    for store_dir in store_dirs:
         if not store_dir.is_dir():
             continue
         if store_dir.name in _SKIP_STORES:
