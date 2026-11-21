@@ -67,7 +67,10 @@ SERVICES_SCRAPERS = [
     ("Inspection - TÜVTÜRK Official (1390902)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Services/Tuvturk/tuvturk_scraper.py"),
     ("Appraisal - Dynobil Network (1390902)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Services/Dynobil/dynobil_scraper.py"),
 
-    # 6. Childcare & Daycare Services (1330101)
+    # 6. Valuable Papers & Miscellaneous Services (1390906)
+    ("Valuable Papers & Misc Services (1390906)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Services/ValuablePapers/valuable_papers_scraper.py"),
+
+    # 7. Childcare & Daycare Services (1330101)
     ("Daycare - Metropolitan Index (1330101)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Daycare/Daycare/daycare_scraper.py"),
     ("Daycare - Regional Preschools (1330101)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Daycare/KreslerCom/kresler_com_scraper.py"),
     ("Daycare - Infant & Toddler Care (1330101)", PROJECT_ROOT / "InflationItems/Codes/13_Personal_Care/Daycare/ChildcareServices/childcare_services_scraper.py"),

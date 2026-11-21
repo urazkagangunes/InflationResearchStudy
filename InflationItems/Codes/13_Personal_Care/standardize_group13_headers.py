@@ -47,6 +47,7 @@ STATIC_STORE_MAPPING = {
     "NotaryRealEstate": ("13", "1390901"),
     "NotaryVehicle": ("13", "1390901"),
     "DiyanetHac": ("13", "1390208"),
+    "ValuablePapers": ("13", "1390906"),
 }
 
 
