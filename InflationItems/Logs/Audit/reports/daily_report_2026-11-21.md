@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-21` | **Updated At:** `2026-11-21 20:58:45` | **Overall Success:** `228/317` (**71.9%**) | **Total Items Collected:** `541,764`
+> **Audit Date:** `2026-11-21` | **Updated At:** `2026-11-22 03:40:23` | **Overall Success:** `229/317` (**72.2%**) | **Total Items Collected:** `572,885`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -9,8 +9,8 @@
 | **`01_Food`** | 17 / 22 | 77.3% | 77,959 rows | 🟡 **Partial Success** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 16 / 16 | 100.0% | 4,146 rows | 🟢 **Complete (100%)** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 23 / 23 | 100.0% | 142,613 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
-| **`04_Housing`** | 1 / 21 | 4.8% | 17,342 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 29 / 30 | 96.7% | 147,293 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`04_Housing`** | 1 / 21 | 4.8% | 17,389 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
+| **`05_Furnishings`** | 30 / 30 | 100.0% | 178,367 rows | 🟢 **Complete (100%)** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 19 / 20 | 95.0% | 23,849 rows | 🟡 **Partial Success** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 33 / 35 | 94.3% | 21,539 rows | 🟡 **Partial Success** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
@@ -124,7 +124,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `Baskentgaz` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ❌ MISSING | ❌ MISSING |
 | `EPDK` | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) | ✅ (16) | ❌ MISSING | ❌ MISSING |
 | `Emlakjet` | ✅ (49,492) | ✅ (49,997) | ✅ (50,442) | ✅ (50,111) | ✅ (50,223) | ❌ MISSING | ❌ MISSING |
-| `Hepsiemlak` | ✅ (17,183) | ✅ (17,096) | ✅ (17,212) | ✅ (17,333) | ✅ (17,167) | ✅ (17,203) | ✅ (17,342) |
+| `Hepsiemlak` | ✅ (17,183) | ✅ (17,096) | ✅ (17,212) | ✅ (17,333) | ✅ (17,167) | ✅ (17,203) | ✅ (17,389) |
 | `IGDAS` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ❌ MISSING | ❌ MISSING |
 | `ISKI` | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ❌ MISSING | ❌ MISSING |
 | `IZSU` | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ❌ MISSING | ❌ MISSING |
@@ -143,13 +143,13 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (29/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (30/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-15` | `2026-11-16` | `2026-11-17` | `2026-11-18` | `2026-11-19` | `2026-11-20` | `2026-11-21` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `ConstructionSuppliesMarkets/AfeksYapiMarket` | ✅ (12,538) | ✅ (12,538) | ✅ (12,539) | ✅ (12,543) | ✅ (12,543) | ✅ (12,543) | ✅ (12,543) |
-| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (30,909) | ✅ (31,065) | ✅ (30,984) | ✅ (30,629) | ❌ MISSING | ✅ (31,292) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/Bauhaus` | ✅ (30,909) | ✅ (31,065) | ✅ (30,984) | ✅ (30,629) | ❌ MISSING | ✅ (31,292) | ✅ (31,074) |
 | `ConstructionSuppliesMarkets/Ereyon` | ✅ (1,353) | ✅ (1,352) | ✅ (1,344) | ✅ (1,344) | ✅ (1,334) | ✅ (1,329) | ✅ (1,330) |
 | `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) |
 | `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,050) | ✅ (1,050) | ✅ (1,050) | ✅ (1,050) | ✅ (1,052) | ✅ (1,057) | ✅ (1,058) |
@@ -492,7 +492,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Tetik` | ❌ MISSING |
 | `04_Housing` | `Ulusoy` | ❌ MISSING |
 | `04_Housing` | `Yakgelsin` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
 | `06_Health` | `Diagnostic&Surgical Services` | ❌ MISSING |
 | `07_Transport` | `Services/EnuygunWindyCar` | ❌ MISSING |
 | `07_Transport` | `VehiclePrices/Decathlon` | ❌ MISSING |
