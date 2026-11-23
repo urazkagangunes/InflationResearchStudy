@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-23` | **Updated At:** `2026-11-23 19:16:51` | **Overall Success:** `98/317` (**30.9%**) | **Total Items Collected:** `319,989`
+> **Audit Date:** `2026-11-23` | **Updated At:** `2026-11-23 19:26:29` | **Overall Success:** `99/317` (**31.2%**) | **Total Items Collected:** `326,182`
 
 📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
 
@@ -10,7 +10,7 @@
 | **`02_Alcohol_Tobacco`** | 0 / 16 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 23 / 23 | 100.0% | 142,011 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
-| **`05_Furnishings`** | 0 / 30 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
+| **`05_Furnishings`** | 1 / 30 | 3.3% | 6,193 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 0 / 20 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 0 / 35 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
@@ -143,7 +143,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (0/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 05_Furnishings — 7-Day CSV Matrix (1/30 Active)</b> — <a href='./categories/05_Furnishings_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-17` | `2026-11-18` | `2026-11-19` | `2026-11-20` | `2026-11-21` | `2026-11-22` | `2026-11-23` |
@@ -154,7 +154,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `ConstructionSuppliesMarkets/FiltasYapi` | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ✅ (299) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/HanCivata` | ✅ (1,050) | ✅ (1,050) | ✅ (1,052) | ✅ (1,057) | ✅ (1,058) | ✅ (1,058) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/Hausmart` | ✅ (250) | ✅ (249) | ✅ (249) | ✅ (252) | ✅ (250) | ✅ (253) | ❌ MISSING |
-| `ConstructionSuppliesMarkets/Koctas` | ✅ (6,358) | ✅ (6,823) | ✅ (6,369) | ✅ (5,984) | ✅ (6,263) | ✅ (5,785) | ❌ MISSING |
+| `ConstructionSuppliesMarkets/Koctas` | ✅ (6,358) | ✅ (6,823) | ✅ (6,369) | ✅ (5,984) | ✅ (6,263) | ✅ (5,785) | ✅ (6,193) |
 | `ConstructionSuppliesMarkets/LoyaMakina` | ✅ (1,608) | ✅ (1,608) | ✅ (1,608) | ✅ (1,608) | ✅ (1,608) | ✅ (1,608) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/Nalburadam` | ✅ (2,323) | ✅ (2,321) | ✅ (2,323) | ✅ (2,325) | ✅ (2,328) | ✅ (2,334) | ❌ MISSING |
 | `ConstructionSuppliesMarkets/Nalburcuk` | ✅ (19,065) | ✅ (19,048) | ✅ (19,032) | ✅ (19,035) | ✅ (19,032) | ✅ (19,054) | ❌ MISSING |
@@ -515,7 +515,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `05_Furnishings` | `ConstructionSuppliesMarkets/FiltasYapi` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/HanCivata` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Hausmart` | ❌ MISSING |
-| `05_Furnishings` | `ConstructionSuppliesMarkets/Koctas` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/LoyaMakina` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburadam` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Nalburcuk` | ❌ MISSING |
