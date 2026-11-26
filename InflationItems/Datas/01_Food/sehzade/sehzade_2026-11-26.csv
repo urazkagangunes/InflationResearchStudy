@@ -212,6 +212,7 @@ BIOMEN WAX 100ML ULTRA,109.40,13,1312025
 DERBY LADY 3BICAK 4LU BLISTER PLATINIUM,131.40,0,0
 COLGATE DIS MACUNU 50ML TOTAL NANE + FIRCA HEDIYE,137.50,13,1312016
 TWHITE DIS BEYAZLATICI MACUN 50ML JEL,218.90,05,0561101
+Pınar Kido Kakao Aromalı 180 ml,18.40,01,0118512
 Nestle Nesquik Kakaolu Süt 180 ml,22.80,01,0114703
 Alpimilk Çikolatalı Süt 180 ml 6 Adet,115.50,01,0114703
 Nesquik Kakaolu Süt 180 ml 6'Lı,131.70,01,0114703
@@ -276,7 +277,6 @@ Eti Burçak 131 g,31.30,01,0111393
 Eti Burçak Yulaflı 399 g,76.70,01,0111393
 Ruffles Ketçap Çeşnili Patates Cipsi Süper Boy 104 g,82.50,01,0117998
 Ruffles Frıtolay Ketçaplı Parti Boy 150 g,101.20,01,0119396
-LAY'S SUPER BAKED YOG.&MEVSIM YES.110GR FRITOLAY,82.50,01,0117998
 Lays Baharatlı Süper 107 g,82.50,01,0117998
 Ruffles Originals Patates Cipsi Parti Boy 150 g,101.20,01,0117998
 Ülker Kraker Çubuk 80 g,14.80,01,0111394
@@ -463,6 +463,7 @@ Torku Gofret Çilekli Bol Kremalı 142 g,42.90,01,0111396
 Ülker Olala Sufle Frambuazlı 70 g,41.20,01,0111392
 Cheetos Peynir Aromalı Mısır Çerezi 41 g,38.50,01,0117998
 Toybox Oyuncaklı Sakız 3'lü,71.20,09,0921204
+Ülker Fınger Sütlü Çikolata 6 g,7.40,01,0118512
 Eti Crax Peynir Soğan 50 g,26.90,01,0111394
 Torku Turtacık Mini Portakallı 282 g X 3 Adet,46.20,01,0111392
 Torku Tam Çikolatam Bisküvi 83 g X 3 Adet,67.60,01,0111393
@@ -537,7 +538,6 @@ Eti Brownı Fındıklı Kek 40 g,18.50,01,0111392
 Eti Karam Bitter 60 g,73.70,01,0118512
 Milka Bonıbon Tüp 24.3 g,53.90,01,0118512
 Sarelle Duo Gofret 33 g,27.20,01,0111396
-Çerezza Aile Boy 72 g,49.50,01,0117998
 Eti Süt Burger 35 g,25.00,01,0114111
 7 Days Croissant Kakao Kremalı Kruvasan 60 g,35.70,01,0111392
 Oneo Slims Yeşil Nane Aromalı Sakız 14 g,24.70,01,0118994
@@ -669,6 +669,7 @@ Eti Petibör Çifte Kavrulmuş Bisküvi 400 g,76.70,01,0111393
 Özdanacı Siyah Ayçekirdek Tuzlu 1 kg,185.30,0,0
 Özdanacı Siyah Ayçekirdek Tuzlu 300 g,57.70,0,0
 Özdanacı Siyah Ayçekirdek Sade 300 g,57.70,0,0
+Özdanacı Fıstık İçi Sade 400 g,105.00,01,0116886
 Özdanacı Antep Ana Çıtlak 200 g,381.70,0,0
 Özdanacı Badem İçi Sade 200 g,239.80,01,0116811
 Özdanacı Fındık İçi Çiğ 200 g,163.30,01,0116843
@@ -774,7 +775,6 @@ Eti Wanted Bumba 32 g,21.70,0,0
 Mars Çikolata 51 g,48.90,01,0118512
 "Mentos Stıck 37,5 g Fresh Kola",19.20,01,0126003
 Mentos Defensive Clean Breath Vişne Ferhalığı 2 g,53.90,01,0118995
-Frıtolay Ruffles Süper Mangalda Et Tadında,82.50,01,0117998
 First Sensations 60 Dakika Yeşil Nane Aromalı Sakız,49.50,01,0118994
 Ülker Dankek Magma Kek Karamelli 65 g,20.90,01,0111392
 Ülker Dankek Magma Çikolata 65 g,20.90,01,0111392
@@ -1197,7 +1197,6 @@ Eti Hoşbeş 142 g Sütlü Kakaolu,61.60,01,0111392
 Eti Brownı Gold 45 g Çikolata Soslu Hindistan,18.10,01,0111392
 Şölen Luppo 189 g Extra Marsmallow,87.40,0,0
 Beyoğlu 1968 İstiklal Bar 95 g,109.70,01,0118512
-Doritos Süper Twist 115 g Cheddar Peynir Aromalı,82.50,01,0117998
 Mentos Pure Fresh 22 g Çilek,27.50,01,0118995
 Mentos Pure Fresh 22 g Nane,27.50,01,0118995
 Haribo 475 g Tropi Mix,131.40,01,0118995
@@ -1580,7 +1579,7 @@ Karatoprak Sıra Fasülye 1 kg,126.50,01,0126002
 Karatoprak Kırmızı Yerli Mercimek 2 kg,230.70,01,0117643
 Ala Çiftçi Köftelik Bulgur 1 kg,41.80,0,0
 Ala Çiftçi Pilavlık Bulgur 1 kg,41.80,01,0111192
-Ala Çiftçi Pirinç 2 kg Baldo,175.40,01,0111121
+Ala Çiftçi Pirinç 2 kg Baldo,192.50,01,0111121
 Ala Çiftçi Fasülye 1 kg Dermason 8 Mm,97.90,01,0117611
 "Ala Çiftçi Nohut 1 kg Koçbaşı 8,5 Mm",68.70,01,0117632
 Ala Çiftçi Pirinç 1 kg Osmancık,76.40,01,0111121
@@ -2020,7 +2019,6 @@ Balon Türk Bayrağı,59.90,09,0921204
 Balon Düdüklü,59.90,09,0921204
 Balon Sosis,59.90,01,0112511
 Eser Oyun Kağıdı,21.40,0,0
-Eser Kervan Ahşap Okey Takımı,879.40,09,0921204
 Dalin Hassas Ciltler İçin Bebek Sabunu 100 g,60.20,0,0
 Dalin Klasik Şampuan 200 ml,76.40,13,1312025
 Dalin Sıvı Çamaşır Yumuşatıcısı Bahar Ninnisi 1500 ml,197.40,05,0561101
@@ -2414,6 +2412,7 @@ Lipton Kuşburnu Poşet Çay 50 g,75.90,01,0123021
 Doğuş Kuşburnu Bitki Çayı 50 g,74.80,01,0123021
 Doğuş Adaçayı Bitki Çayı 26 g,74.80,01,0123021
 Doğuş Nane Limon Bitki Çayı 40 g,74.80,01,0123021
+Doğuş Papatya Bitki Çayı 30 g,74.80,01,0123021
 Doğuş Böğürtlenli Bitki Çayı 40 g,74.80,01,0123021
 Doğuş Form Maydonoz Limon Bitki Çayı 40 g,74.80,01,0123021
 Lipton Yeşil Limonlu Çay 30 g,75.90,01,0123021
@@ -2686,6 +2685,8 @@ Hypo Çamaşır Suyu 1 kg Klasik,37.90,05,0561101
 Hypo Çamaşır Suyu 4 L Klasik,98.40,05,0561101
 Hypo Köpük Çamaşır Suyu 750 ml,76.40,05,0561101
 "Hypo Ultra Çamaşır Suyu 3,5 kg Çam",115.50,05,0561101
+"Hypo Ultra Çamaşır Suyu 3,5 kg Okaliptüs",115.50,05,0561101
+Süper Matik Sıvı Çamaşır Deterjanı 1500 ml,108.90,05,0561101
 Detax Çamaşır Suyu 20 kg Klasik,434.50,05,0561101
 Porçöz Çamaşır Mak.Temizleyicisi 250 ml,104.20,05,0561101
 Vatan Yumuşatıcı 1440 ml Komşu Çatlatan,109.40,05,0561101
@@ -2825,8 +2826,10 @@ Doğuş Black Label Bardak Poşet Çay 25 + 25'li,125.40,01,0123021
 Lipton Bardak Poşet Çay 25'li 50 g,106.70,01,0123021
 Tirebolu 42 Çay 1 kg 12 Adet,4471.00,01,0123021
 Çaykur Bardak Poşet Altınbaş 100'lü 200 g,323.40,01,0123021
+Çaykur Tirebolu 500 Gr*2 Adet,440.00,01,0123021
 Beta Tea Yüksek Tepeler 1 kg 4'lü,1318.00,0,0
 Çaykur Tiryaki 1 kg 10'lü Koli,3850.00,01,0123021
+Lipton Yellow Label 1 kg 4'lü Dökme Çay,1582.00,01,0123021
 Çaykur Tomurcuk 125 g 4 Adet,453.20,01,0123021
 El Roza 500 g Opa,247.50,0,0
 Lipton Demlik Poşet Lyl 120'li 384 g,319.00,01,0123021
@@ -2880,6 +2883,7 @@ Evimila Tarhana 500 g Acı,120.40,0,0
 Nebizade 500 g Erişte Beypazarı,93.20,01,0125002
 Nebizade Tarhana 500 g Beypazarı,93.20,01,0125002
 Çotanak 5 L Teneke Fındık Yağı,1094.00,01,0115112
+Sunar Mısır Yağı 5 L Dar Pet,537.90,01,0115112
 Ülker Pastil Okaliptüs Nane Mentol 22.4 g,68.70,0,0
 Ülker Pastil Ihlamur Limon Propolis 22.4 g,68.70,01,0123021
 "Ülker Pastil Zencefil Zerdeçal Propolis 22,4 g",68.70,01,0119402
@@ -2889,7 +2893,6 @@ Auran Esansiyel Yağ 10 ml Amber Romantik,87.40,05,0561915
 Auran Esansiyel Yağ 10 ml Lavanta,87.40,05,0561915
 Auran Esansiyel Yağ 10 ml Sandal Ağacı,87.40,05,0561915
 Auran Esansiyel Yağ 10 ml Lotus,87.40,05,0561915
-Balık D.Halka Kalamar 500 g,328.90,01,0113191
 Balık D.Sardalya Temizlenmis 500 g,163.90,01,0113191
 Balık D.Hamsi Temizlenmis 500 g,214.50,01,0113191
 Balık D.Türk Somonu Dilim 500 g,302.50,01,0113121
@@ -3215,11 +3218,11 @@ Hobby Saç Kremı 500 ml Argan Papatya,65.40,13,1312025
 Hobby Şampuan 500 ml İsırgan,65.40,13,1312025
 Hobby Şampuan 500 ml Badem Yasemin,65.40,13,1312025
 Hobby Şampuan 500 ml Sarımsak,65.40,13,1312025
-Dermokil Tonık Anti Acne 200 ml,93.20,01,0126002
-Dermokil Aloe Vera Jel 300 ml,74.60,0,0
-Dermokil Ağız Bakım Suyu 500 ml Nane,65.70,13,1312022
-Dermokil Hyaluron Yüz Temizleme Köpüğü 150 ml,153.70,13,1312023
-Dermokil Hyaluron Tonık 200 ml,142.70,01,0126002
+Dermokil Tonık Anti Acne 200 ml,186.40,01,0126002
+Dermokil Aloe Vera Jel 300 ml,149.30,0,0
+Dermokil Ağız Bakım Suyu 500 ml Nane,131.40,13,1312022
+Dermokil Hyaluron Yüz Temizleme Köpüğü 150 ml,307.40,13,1312023
+Dermokil Hyaluron Tonık 200 ml,285.40,01,0126002
 Urban Şampuan 350 ml Monoi Oıl,107.20,13,1312025
 Gliss Saç Maskesi 300 ml Aqua,328.90,13,1312025
 Evissa Güzellik Sabunu 6 X 75 g Rose,74.20,0,0
@@ -3291,14 +3294,15 @@ Naturix Sabun Süngerli Çocuk 150 g Tavşan,126.50,13,1312018
 Palmolive Duş Jeli 250 ml Men Citrus Fresh,164.40,13,1312018
 Palmolive Duş Jeli 250 ml Men Cedarwood,164.40,13,1312018
 Dermokil El&Yüz Kremı 300 ml Aloevera,87.40,13,1312023
-Dermokil Kıl Maskesi 30 g Pirinç Mayası Stıck,131.70,01,0119902
-Dermokil Stıck Sun Tone Up Glowy Spf50,233.70,0,0
-Dermokil Stıck Ç Vitamini Leke Karşıtı Spf50,233.70,0,0
-Dermokil Maske 8 g Dudak Dongunlastirici Nemlendiri,39.80,13,1312023
-Dermokil Gül Suyu 150 ml %100 Doğal,93.20,13,1312023
-Dermokil Stıck Face&Body Bronze Shimmer Spf30,233.70,03,0312304
-Dermokil Vücut Losyonu 200 ml Leke Karşıtı,108.60,13,1312023
-Dermokil Vücut Losyonu 200 ml Canlandırıcı Yoğun Ne,108.60,13,1312023
+Dermokil Kıl Maskesi 30 g Pirinç Mayası Stıck,263.40,01,0119902
+Dermokil Stıck Sun Tone Up Glowy Spf50,467.50,0,0
+Dermokil Stıck Ç Vitamini Leke Karşıtı Spf50,467.50,0,0
+Dermokil Maske 8 g Dudak Dongunlastirici Nemlendiri,79.70,13,1312023
+Dermokil Gül Suyu 150 ml %100 Doğal,186.40,13,1312023
+Dermokil Stıck Face&Body Bronze Shimmer Spf30,467.50,03,0312304
+Dermokil Vücut Losyonu 200 ml Leke Karşıtı,217.20,13,1312023
+Dermokil Vücut Losyonu 200 ml Canlandırıcı Yoğun Ne,217.20,13,1312023
+Dermokil Sabun 100 g Gül Özlü Gözenek Sikilas.,63.20,13,1312018
 Duru Sıvı Sabun 1500 ml Zeytinyağlı,284.90,13,1312017
 Duru Sıvı Sabun Okyanus 500 ml,141.90,13,1312017
 Duru Sıvı Sabun K.Çiçeği 500 ml,141.90,13,1312017
@@ -3336,14 +3340,14 @@ Sinbo El Blender Seti 3147,1539.00,05,0532101
 Subzero And Hasır Cable,65.70,04,0431109
 "Fujika Gece Lambası 1,5 Watt Karışık Renkler",26.90,05,0552203
 Sinbo El Mikseri 2733,912.40,05,0532101
-Sinbo Elektrikli Cezve İnox 2957 2967,878.90,05,0540301
+Sinbo Elektrikli Cezve İnox 2957 2967,746.90,05,0540301
 Sinbo Çok Fonksiyonlu Pişirici 5043,929.50,05,0532102
 Fujika Lamba Gece 15 W Sarı,37.90,05,0552203
 Fujika 15 W Gece Lambası Kırmızı,37.90,05,0552203
 Arzum Profon Neo Saç Kurutma Makinesi Ar5047,1999.00,13,1311103
 Fujika Led Ampül 9 W Eko,32.40,05,0552203
 Sinbo 2960 Elektrikli Cezve İnox,813.40,05,0540301
-Sinbo Scm 2938 Filtre Kahve Makinesi,1098.00,05,0532201
+Sinbo Scm 2938 Filtre Kahve Makinesi,1291.00,05,0532201
 Sinbo Sk 8022 Kablosuz Çelik Kettle,629.70,04,0431109
 Cvs Dn 7315 2 İn1 Saç Masası,466.90,13,1311103
 Sinbo 7204 French Press 720 ml,208.40,05,0540102
@@ -3412,6 +3416,7 @@ Avesta 1502 Bale Dikey Süpürge Kablolu,1649.00,04,0431109
 Avesta Avi1150 Opal Çay Makinesi 60 Bardak 6 L,2199.00,05,0532201
 Kiwi 4309 Yumurta Pişirme Makinesi 7'li,879.40,04,0431109
 Kiwi 3334 Su İsıtıcı Metal,989.40,01,0125001
+Kiwi 2405 Walff Makinesi,1319.00,04,0431109
 Kiwi 7627 Fan Vantilatör Elektirikli Fan Soğutucu,1649.00,05,0531301
 Kiwi 4040 Kablosuz Dik Süpürge,4399.00,04,0431109
 Cvs 19806 Kahve Makinesi Filitre,741.90,05,0532201
@@ -3423,9 +3428,8 @@ Fidobay Labubu Yazı Tableti Dh9662,164.40,04,0431109
 Sinbo 4526 Sks Mutfak Terazisi,365.70,04,0431109
 Sinbo 5065 Teklı Ocak İzgaralı,692.40,05,0531108
 Sinbo Shd 1728 Saç Şekillendirme Cihazı,790.00,04,0431109
-Sinbo Shd 7053 Saç Kurutma Makinesi,603.90,13,1311103
+Sinbo Shd 7053 Saç Kurutma Makinesi,631.90,13,1311103
 Sinbo 9038 Elektirikli Cezve İnox,697.90,05,0540301
-Cvs Dn 7511 Tras Makinesi,576.90,04,0431109
 KIWI KVC 4040BLF KABLOSUZ DIK SUPURGE,4398.00,04,0431109
 BI HAYAL ELEKTIRIKLI ISITICI 2800W 3+1,1924.00,05,0531303
 MINISAN MAXIMUS ELEKTRIKLI MINI SOBA 2043,527.40,05,0531303
@@ -3486,6 +3490,7 @@ Pınar Salam Acı Bitir 50 g Hindı Fıstık,45.60,01,0112392
 Pınar Sucuk Kangal 225 g Klasik,406.70,01,0112311
 Aytaç Sucuk 400 g Piliç,225.50,01,0112311
 Şehzade Özel Paket 500 g Acılı Sucuk + 500 g Acısız Suc..,2750.00,01,0112311
+Namet Sosis Uzun 210 g Hindı,108.30,01,0112511
 Lezita Piliç Salam 500 g,96.20,01,0112392
 Pınar Salam 900 g Piliç,107.20,01,0112392
 Pınar Sosis 460 g Uzun Piliç,72.00,01,0112511
@@ -3957,12 +3962,12 @@ Letra Çanta Spor Büyük Boy 45713,439.40,13,1329101
 Vichy Sıcak Su Torbası 2 L Klasik Termofor,109.40,01,0125001
 Letra Erkek Cüzdan Kartlık 288 Stn288,109.40,13,1329104
 "Letra Erkek Kemer Karma 4,5 cm",164.40,03,0313108
-Letra Kadın Kemer 252 Stn252,97.90,03,0313108
+Letra Kadın Kemer 252 Stn252,109.40,03,0313108
 Sera Strech Film 33 m 6291 01,70.90,0,0
 Has Havlu Peçete 30 X 50 Kadife Baskılı,54.40,05,0561903
 Has Havlu 50 X 90 Bukle,65.40,05,0521307
 Has Paspas 40 X 60,55.00,05,0511401
-Has Yastık Kılıfı 50 X 70 Örme,54.40,05,0521208
+Brillant 18893 Nevresim Takımı Ranforge Poşet,741.90,05,0521208
 Brillant 18732 Nevresim Takımı Soft Kutulu,741.90,05,0521208
 Has Bornoz Tek Kişilik 1441,659.40,05,0521307
 Parex Buzdolabı Poşeti 4'lü Büyük 20'li,96.50,05,0561902
@@ -3988,6 +3993,7 @@ Ece Çöp Torbası Büyük 10'lu 65 X 80 cm,21.80,05,0561915
 Merinos Paspas 60 X 100,164.40,05,0511401
 Sera Streç Film 99 m,153.40,05,0561902
 Merinos Paspas 50 X 80 Oval,142.40,05,0511401
+Ccl 103 M Erkek Şemsiye Manuel 8 Tel Mini,202.90,13,1329101
 Ccl 013 Çocuk Şemsiye Bardaklı Düdüklü 8 Tel,290.90,13,1329101
 Me Plastik Elbise Askısı 6'lı Çocuk Model,54.40,05,0540301
 Me Plastik Elbise Askısı 10'lu Büyük Model,110.00,05,0540301
@@ -4078,7 +4084,6 @@ Redbull 355 ml Ed 24'lü Koli,2105.00,01,0126002
 You Can Enerji İçeçegi 250 ml 24'lü Koli,514.80,01,0126002
 Avşar Cplus 200 ml Tuzlu Erik 24'lü Koli,349.80,05,0540301
 Sarıyer Mandalina 330 ml,26.40,05,0561915
-Coca Cola 2 L,81.90,01,0126003
 "Coca Cola 2,5 L Zero",70.90,01,0126003
 Sarıyer Cola 1 L Şekerli,40.70,01,0126003
 Pepsi 1 L Vanil&Cream,62.70,01,0126003
@@ -4202,6 +4207,7 @@ Max Brew Soğuk Kahve 250 ml Latte Tnk,43.70,01,0114703
 Nescafe Xpress 250 ml Vişne Aromalı ve Çikolatalı,76.70,01,0122012
 Nescafe Xpress 250 ml Armut Aromalı ve Kurabiyeli,76.70,01,0122012
 Lavi İçecek 1 L Vişne,44.80,01,0126002
+Lavi Nektarı 200 ml Karışık,10.40,01,0121001
 Lavi Nektar 1 L Şeftali,44.80,01,0121001
 Lavı Nektarı 200 ml Şeftali,10.40,01,0121001
 Lavi Nektarı 200 ml Kayısı,10.40,01,0121001
@@ -4386,6 +4392,7 @@ Viking Lavabo Açıcı 2 X 50 g,59.90,05,0561103
 Fakir Halı Şampuanı 1 L Elde Lavanta,126.50,13,1312025
 Alley Genel Temizleyici 1 L Beyaz Sabun,86.60,05,0561103
 Fakir Ahşap Temizleyici 1 L,90.70,05,0561103
+Fakir Halı Şampuanı 1 L Makina Lavanta,126.50,13,1312025
 Rivola Araç Kokusu 8 ml Mango,41.20,07,0721302
 Rivola Araç Kokusu 8 ml Amber,41.20,07,0721302
 Rivola Araç Kokusu 8 ml Yasemin,41.20,07,0721302
@@ -4529,6 +4536,7 @@ Bizim Margarin Kase 250 g 6085,76.40,01,0115301
 Burcu Domates Salçası 830 g,66.00,01,0117995
 Tukaş Garnitür Çam 560 g,47.80,01,0117923
 Olca Domates Salçası 1600 g,220.00,01,0117995
+Öncü Biber Salçası Tatlı 1650 g,335.50,01,0117995
 Burcu Garnitür 570 g,50.30,01,0117923
 Ankara Makarna Yıldız Şehriye 500 g.,31.60,01,0111502
 Ankara Makarna Kelebek 500 g,31.60,01,0111501
@@ -4562,6 +4570,7 @@ Tukaş Mısır 3 X 220 g,104.50,0,0
 Tukaş Bezelye Çam 680 g,62.10,01,0117312
 Olca Biber Salçası Acı Pet 1550 g,379.50,01,0117995
 Olca Biber Salçası Tatlı Pet 1550 g,379.50,01,0117995
+Öncü 1650 g Acı Biber Salçası,335.50,01,0117995
 Ankara Makarna Mantı 500 g,31.60,01,0111501
 Sinangil Un Çok Amaçlı 2 kg,101.20,01,0111211
 Nestle Polo Original 33 g,26.90,01,0118995
@@ -4675,6 +4684,7 @@ Indomie Noodle Et Bardak Noodle 60 g,39.60,01,0119195
 Haribo Ekşili Solucan 70 g,43.40,01,0118995
 Ülker Yupo Çokojelo Portakal 20 g,14.00,01,0118995
 Ülker Yupo Böğürtlen Aromalı 20 g,14.00,01,0118995
+Pakmaya Sade Krem Şanti 3 X 75 g,119.90,01,0119904
 Dr. Oetker Gümüş İnci Pasta Süsü 10 g,29.40,01,0111392
 Ankara Makarna Burgu Sebzeli 350 g,36.80,01,0111501
 Ankara Makarna Nuhun Gemisi Sebzeli 350 g,36.80,01,0111501
@@ -4914,6 +4924,7 @@ Indomie Noodl Tavuklu 5'li Paket 75 g,84.70,0,0
 Indomie Noodl Körili 5'li Paket 75 g,84.70,0,0
 Melis Turşu 370 ml Biberiye,75.30,01,0117992
 Melis Turşu 680 g Kornişon,96.20,01,0117992
+Melis Turşu 720 ml Jalapeno,78.10,01,0117992
 Ancora % 100 Nar Ekşisi 350 g.,109.70,01,0119393
 Melis Turşu 720 ml Salatalık,75.30,01,0117992
 Melis Turşu 720 ml Karışık,63.80,01,0117992
@@ -4986,6 +4997,7 @@ Naturello Sıvı Sos 350 g Çikolatalı,89.60,01,0119396
 Tat Patlıcan Salatası 520 g,124.80,01,0119195
 Baklatürk Pasta Süsü 75 g,51.10,01,0111392
 Baklatürk Karbonat 250 g,26.90,01,0119902
+Tatküpü 1 kg Küp Şeker,63.20,01,0118122
 Yayla Hazır Yemek 200 g Köri Tavuk,132.20,01,0119195
 Heinz 570 g Ketçap Sade,143.00,01,0119396
 Yağızefe Turşu 350 Cc Kornişon No: 0 180 g Çam,74.80,01,0117992
@@ -5420,6 +5432,7 @@ Bado Yetişkin Kedi Yaş Mama Tavuk Etli 85 g,26.40,09,0932201
 Maks Sf85 Makas,52.20,0,0
 Lav Elis 242 Çerez Kasesi 6'lı,175.40,01,0116886
 Lav Elis 262 Kase 6'lı,233.70,05,0540104
+Paşabahçe 159028 Borcam 2'li Kare,329.40,05,0540102
 Lav Duru Çay Bardağı 6'lı,136.90,05,0540102
 Lav Gai Meşrubat Bardağı 3'lü,120.40,05,0540102
 Baca Açar 100 g,26.90,0,0
@@ -5469,7 +5482,7 @@ Tks Kadın Disco Tayt,55.80,0,0
 Mikro Pul,24.70,04,0431109
 Paşabahçe 420755 Gaia Meşrubat Bardağı 3'lü,191.90,05,0540102
 Tks Kadın Fantazi Bikini,25.80,01,0126002
-Erkek Kemer Çeşitleri,108.90,03,0313108
+Erkek Kemer Çeşitleri,109.40,03,0313108
 Çakmak Metal Rüzgarlı,24.70,05,0561915
 Şampiyon Muhabbet Ballı Kuş Krakeri 105 g,30.60,01,0111394
 Şampiyon Muhabbet Meyveli Kuş Krakeri 105 g,30.60,01,0111394
@@ -5726,6 +5739,7 @@ Smile Cat Yetişkin Kedi 400 g Somonlu,78.60,09,0932204
 Jungle Gurme Muhabbet 400 g Kraker Hediyeli,82.50,01,0111394
 Smile Cat Konserve Yetişkin Kedi 400 g Tonbalıklı,88.80,09,0932204
 Jungle Crunch Kedi Ödül 60 g (Deri ve Tüy Bakımı),61.60,09,0932201
+Jungle Zm 4411 Toplu Ahşap Kedi Oltası,98.40,09,0932204
 Jungle Zm 1038 Basmalı Kedi Köpek Tarakı,135.80,09,0932204
 Jungle Çıngıraklı Kedi Oyun Topu 4'lü,84.10,09,0932204
 Jungle Kedi Oyun Topu İpli ve Tüylü,102.80,09,0932204
@@ -5791,6 +5805,7 @@ Silka Pastel 12'li Boya,54.40,04,0431101
 Silka Silgi Fruit,21.40,09,0974009
 Arslan Pls Opal Koltuk,329.40,05,0511116
 Arslan Çocuk Küveti,160.00,04,0431108
+Pets Famıly Kedi Maması Yetişkin 2500 + 700 g Gurme,731.50,09,0932201
 Leva Pencere Bandı 5 m L,19.20,04,0431109
 Leva Kapı Altı Bandı 90 cm,15.90,04,0431109
 Penti Süper Külotlu 51 Beden 4,123.70,03,0312243
@@ -5990,6 +6005,7 @@ Vip Ahmet Vps 020 Rüya Dikdörtgen Saklama Kabı Derin,164.40,05,0540301
 Vip Ahmet Vps 016 Rüya Silindir Saklama Kabı Renkli,68.70,05,0540301
 Qlux Olife Kapaklı Kase Set L957,68.70,05,0540104
 "Özge, Çocuk Külotlu Çorap",70.90,03,0312243
+Rayan Şekerlik Amelia (3 Katlı),63.20,05,0540104
 Renew Antirifiz 3 L Kırmızı 56,400.90,0,0
 Renew Antirifiz 3 L Mavi 56,400.90,0,0
 Fiawax 30 Derece Antifrizli 5 L Oto Çam Suyu,164.40,07,0722401
@@ -6240,7 +6256,6 @@ Setro Bambu Kapaklı Yağdanlık,125.90,0,0
 Simlife Erciyes Plastik Tepsi Lüks As 149,120.40,05,0540301
 Simlife Kodak Led Ampül 9 W A60 E27,70.90,05,0552203
 Stop Forte Yağ ve Kır Çözücü 750 ml 3'lü,317.90,04,0431109
-Fidobay Orman Hayvanları Oyun Hamuru Er571,246.90,09,0921204
 Fidobay Ameri–kan Servi–s Takımı 12 Prc Ex5988,109.40,0,0
 Fidobay Çiftlik Hayvanları Oyun Hamuru Er587,136.90,09,0921204
 Fidobay Tel Sarmasik Yaprak Ky 032,43.40,01,0119195
@@ -6357,7 +6372,7 @@ Polo Chef Clk Çaydanlık Seti Mega Doc 102,961.90,05,0540301
 Babi Home Gülenyüz Pankek Tavası,411.90,01,0111392
 Atc Ultra Kalem Pil 4'lü Aa,21.40,05,0552201
 Polo Chef Acrystal Granit Döküm Tncr Seti· 7 Pr 107,2749.00,01,0118995
-Babi Home 3'lü Döküm Granit Sahan,548.90,05,0540314
+Babi Home 3'lü Döküm Granit Sahan,604.40,05,0540314
 Camsa Bubble Sıvı Sabunluk,54.40,04,0431108
 Camsa Çay Tabağı Sadaf 6'lı,136.90,05,0540104
 Camsa Silikon Tutamac,26.90,04,0431109
@@ -6590,35 +6605,36 @@ Prestij Kelebek Serisi 14 X 20 049,153.40,0,0
 Prestij İstanbul Serisi 14 X 20 047,153.40,0,0
 Prestij Deniz Serisi 14 X 20 050,153.40,0,0
 Prestij Genclik Serisi 14 X 20 051,153.40,0,0
-Çınar Nc098 Yapay Çiçek,82.50,0,0
-Çınar Nc101 Yapay Çiçek,165.00,0,0
-Çınar Nc113 Yapay Çiçek,71.50,0,0
-Çınar Nc032 Yapay Çiçek,82.50,0,0
+Çınar Nc098 Yapay Çiçek,109.40,0,0
+Çınar Nc101 Yapay Çiçek,219.40,0,0
+Çınar Nc113 Yapay Çiçek,98.40,0,0
+Çınar Nc032 Yapay Çiçek,131.40,0,0
 Joker Kase 6'lı,131.40,05,0540104
-Çınar Nc167 W Yapay Çiçek,218.90,0,0
-Çınar Nc094 Yapay Çiçek,82.50,0,0
-Çınar Nc864 Yapay Çiçek,165.00,0,0
+Çınar Nc167 W Yapay Çiçek,329.40,0,0
+Çınar Nc094 Yapay Çiçek,109.40,0,0
+Çınar Nc864 Yapay Çiçek,219.40,0,0
 Mly 265 250 ml Cidarlı Kupa Mly265,136.90,05,0540104
 Sapsan Sap Metal 120 cm Twister,46.70,01,0118601
 İma 6346 Mutfak Makası,43.40,05,0540301
 İma 6360 3'lü Soyacak,74.20,05,0540301
 İma 4724 Duvar 4'lü Yapışkanlı Panel Jm175,147.90,0,0
 İma 6643 Yumurta Fırçası Spatula Büyük,54.40,01,0114811
-Lvn Masterchef 24 Parça Yemek Seti Lvn 48682,1098.00,05,0540104
+Lvn Masterchef 24 Parça Yemek Seti Lvn 48682,1429.00,05,0540104
 Ada Kitap Ayraci Harry Potter,26.90,0,0
 Sapsan Sap Metal 117 cm Kend.Vida,43.40,04,0431109
-Lvn Masterchef 24 Parça Yemek Seti 49559,1098.00,05,0540104
+Lvn Masterchef 24 Parça Yemek Seti 49559,1429.00,05,0540104
 Ada Sticker Space Karma Lisanslı,26.90,0,0
 İma 6759 2'li Ahşap Kesim Panosu,142.40,05,0540301
 "İma Çift Taraflı Köpük Bant 16 X 1,5",10.40,04,0431109
 İma 1525 Nıhale Ahşap,26.90,0,0
-Lvn Masterchef 24 Prc Yemek Seti Yuv. Lvn 43564,1098.00,05,0540104
+Lvn Masterchef 24 Prc Yemek Seti Yuv. Lvn 43564,1352.00,05,0540104
 Masterchef Borcam Oval Teklı,109.40,05,0540102
-Lvn Masterchef 24 Parça Yemek Seti Yuv Lvn 43588,1098.00,05,0540104
+Lvn Masterchef 24 Parça Yemek Seti Yuv Lvn 43588,1352.00,05,0540104
 Masterchef Borcam Yuvarlak Teklı,109.40,05,0540102
 Nokta Cep Ayna Ayn2020,109.40,0,0
 Gokcek 3'lü Borosilikat Kase İsıya Dayanıklı,82.50,05,0540102
-Evim 7 Prc Granit Tencere Set,1375.00,05,0540314
+Evim 7 Prc Granit Tencere Set,1649.00,05,0540314
+Evim Wok 28 cm Granit Essenso,371.20,05,0540314
 Evim Gorgel Düdüklü 7 L Manheim,1099.00,05,0540301
 Evim Rachel Kek Kalıbı Solaris Döküm Dilimli,384.40,05,0540314
 Evim Venüs 26 cm Basık Tencere Granit Bklt,686.90,05,0540314
@@ -6982,7 +6998,7 @@ Qlux Ada Çam 4'lü Saklama Kabı,109.40,05,0540102
 Akinal E491 byn Yazlık Yuvarlak Çift Toka Terlik,439.40,13,1312025
 Peros Tablet Çamaşır Makinesi 26'lı Renkliler 2'li,438.90,05,0561101
 "Qlux Panda Çöp Kovası 1,5 L L00988",65.40,01,0118601
-Akinal E195 m Erkek Terlex Eva Sandalet,218.90,0,0
+Akinal E195 m Erkek Terlex Eva Sandalet,274.40,0,0
 Akinal E014 byn Yazlık Terlex Eva Taşlı Sandalet,274.40,0,0
 Peros Tablet Çamaşır Makinesi 26'lı Siyahlar 2'li,438.90,05,0561101
 Peros Tablet Çamaşır Makinesi 26'lı Beyazlar 2'li,438.90,05,0561101
@@ -7081,11 +7097,11 @@ Penti Fit Soket 51 Ten,57.70,0,0
 Penti Fit Külotlu Soğan K. 129/3,164.40,01,0117431
 Nm Rcb4 Vodaseal Res Cer Cırt Bant 4'lü Paket Fs,74.00,0,0
 Nm Drk002 Vodaseal 2'li Derz Kalem Beyaz,190.00,09,0974003
-Çınar Nc778 Yapay Çiçek,548.90,0,0
-Çınar Nc125 Yapay Çiçek,82.50,0,0
+Çınar Nc778 Yapay Çiçek,659.40,0,0
+Çınar Nc125 Yapay Çiçek,109.40,0,0
 Nm Mp 40 Metal Parlatıcı 40 g,158.90,05,0561102
 Nm Tmr20 Vodabond Tamir Et 20 g.,164.40,01,0112214
-Çınar Nc282 Yapay Çiçek,108.90,0,0
+Çınar Nc282 Yapay Çiçek,131.40,0,0
 "Nm Sz380 Vodaseal Sizdirmazlik Bandı 38 Mmx3,35 M",301.90,04,0431108
 Abka Sunum Dosyası 60 Sf Renkli,92.90,0,0
 Mikro Er 9886 Sürgülü Silgi Engineering Veh,26.90,09,0974009
@@ -7171,6 +7187,7 @@ KNITEX 3499 MUSLUK UCU,109.40,04,0431108
 KNITEX 3176 HORTUM EKı 1/2,26.90,0,0
 KNITEX 3223 HORTUM ADAPTORU 1/2,32.40,0,0
 KNITEX 3531 LAVABO SuZGECı 4 PCS,48.90,05,0540301
+KNITEX MARNU MRN-2674-2198 DUŞ HORTUMU,109.40,04,0431108
 Ulu Eko Sapan Soyacak Ds003,15.90,05,0540301
 KNITEX DOGALGAZ MENFEZI AYARLI 2943,87.40,04,0431109
 KNITEX PERDE DUGMESI PRATIK 2595,16.20,05,0521101
@@ -7179,7 +7196,7 @@ KNITEX MUSLUK CONTASI SIYAH 2901,21.40,04,0431108
 KNITEX KELEPCE CIRT 300MM 2980,54.40,04,0431109
 KNITEX TESTERE SETI 3153,290.90,0,0
 KNITEX LEHIN SETI 5-K 3130,131.40,0,0
-KNITEX 100 BISIKLET IİLIDI 12MMX80MM,123.70,07,0713001
+KNITEX 100 BISIKLET KİLIDI 12MMX80MM,123.70,07,0721302
 KNITEX 3129 MINI KONTROL KALEM,54.40,09,0974003
 KNITEX 103 BAGAJ LASTIGI NORMAL,48.90,0,0
 KNITEX 3246 FIRcALAMA SETı 3 PCS LARGE,123.70,0,0
@@ -7294,10 +7311,10 @@ PANTHER PT893 KARISIK GECE LAMBASI KARE,81.90,05,0552203
 DERYA BAYAN DIKIZSIZ SOKET CORAP,54.40,03,0312243
 PANTHER PT892KARISIK GECE LAMBASI DAIRE,81.90,05,0552203
 PANTHER AVEC AV 7224 USB SARJLI MASA LAMBASI,279.90,05,0552203
-DERYA INTERLOK LANA HOMEWEAR BAYAN PIJAMA TAKIMI,302.50,03,0312235
+DERYA INTERLOK LANA HOMEWEAR BAYAN PIJAMA TAKIMI,329.40,03,0312235
 DERYA BAYAN MODAL PATIK,54.40,03,0321206
 DERYA ERKEK MODAL BOXER,123.70,0,0
-DERYA LINDROS ERKEK PIJAMA TAKIMI RAPORLU,302.50,03,0312122
+DERYA LINDROS ERKEK PIJAMA TAKIMI RAPORLU,329.40,03,0312122
 DERYA ERKEK TERMAL CORAP,32.40,03,0312243
 DERYA BITKE BC4060 BAYAN KIVRIK BOT CORABI,76.40,03,0321102
 DERYA RAPORLU INTERLOK PATLI TAKIM,439.40,0,0
@@ -7382,7 +7399,6 @@ Zuber Granola Bar 25 g Antep Fıstıklı,59.90,01,0111401
 Zuber Meyve Bar 40 g Çilekli Kakao,71.20,01,0111401
 Zuber Lokma 96 g Limonlu Badem Ezmeli,159.20,01,0111392
 Zuber Granola Bar 25 g Yer Fıstıklı,50.60,01,0111401
-Zuber %100 Fıstık Ezmesi 315 g,317.90,01,0118401
 Zuber Kakao Fındık Kreması 315 g,482.90,01,0118593
 Barilla Makarna Glutensiz 400 g Penne,167.70,01,0111501
 Pastavilla Makarna 350 g Veggi Burgu Glutensiz,111.10,01,0111501
@@ -7942,7 +7958,6 @@ Kayseri Cemeni 200 g,131.40,0,0
 W CEMENCI GURME KAHV.SOS 200GR CEMENLI ACISIZ*2LI,173.80,01,0119396
 W CEMENCI GURME KAHV.SOS 200GR CEMENLI ACILI*2LI,173.80,01,0119396
 Tamek Kahvaltılık Sos 300 g Acılı,101.20,01,0119396
-Tamek Kahvaltılık Tatlı Sos 300 g,101.20,01,0119396
 Tamek Sos Pesto 190 g,126.50,01,0119396
 Tamek Biber Salçası 580 g Acı,139.70,01,0117995
 Torku Banada Kakaolu Fındık Kreması 700 g,262.90,01,0118593
@@ -8081,6 +8096,7 @@ Palette Saç Boyası 3 0 Koyu Kahve,219.40,13,1312025
 Palette Deluxe Kahve (4 0) Saç Boyası,219.40,13,1312025
 Palette Deluxe Saç Boyası Sıcak Çikolata 5 60,219.40,13,1312025
 Palette Deluxe Yağ Bakımlı Saç Boyası 6 0 Koyu Kumral,219.40,13,1312025
+Palette Kumral (7.0) Saç Boyası,219.40,13,1312025
 L'Oreal Excellence 6.1 Küllü Açık Kahve Saç Boyası,439.40,13,1312025
 Duru Limon Kolonya 400 ml,120.40,13,1312021
 Blade Deodorant Cool Fresh 150 ml,109.40,13,1312020
@@ -8098,8 +8114,8 @@ Hunca Kadın Caldion Deodarant 150 ml,82.50,0,0
 Hunca Erkek Jagler Deodorant 150 ml,82.50,13,1312020
 Hunca Kadın She Sexy Deodarant 150 ml,82.50,0,0
 Nivea Deodorant Deep Amazonia 150 ml,142.40,13,1312020
-Garnier Çift Fazlı Mucizevi Su 400 ml,384.40,01,0125001
-LOREAL AGE EXPERT 40+GUNDUZ***,422.90,13,1312023
+Garnier Çift Fazlı Mucizevi Su 400 ml,548.90,01,0125001
+LOREAL AGE EXPERT 40+GUNDUZ***,603.90,13,1312023
 Palette Icc Saç Boyası Yoğun Kızıl 6.88,126.50,13,1312025
 Tekay Limon Kolonyası 400 ml,65.40,13,1312021
 Hunca Erkek Jagler Spor Deodorant 150 ml,82.50,13,1312020
@@ -8123,7 +8139,7 @@ Hunca Carmina Edt 100 ml Parfüm Deodorant Köfre,604.40,13,1312020
 Nivea Deodorant Kadın 150 ml. Invisible Fresh,142.40,13,1312020
 Gülşah Aseton Pompalı 175 ml,137.50,0,0
 Shiraz Yoğun Saç Renk Açıcı 25 g,46.70,13,1312025
-Nivea Derma Skin Clear Night Exfoliator Gece Arındırıcı..,180.90,13,1312023
+Nivea Derma Skin Clear Night Exfoliator Gece Arındırıcı..,361.90,13,1312023
 Nascita Duş Lifi,35.70,13,1312022
 Garnier Doğal Ferahlık 150 ml Deo Sprey,136.90,13,1312020
 Garnier Mineral Termal Koruma 150 ml Deo Sprey,136.90,13,1312020
@@ -8157,7 +8173,7 @@ Rebul Scarlet Edt 50 ml Kadın Parfüm + 20 ml,362.40,13,1312019
 Rebul Kadın Edt 100 ml Kadın Parfüm + 20 ml,362.40,13,1312019
 Nivea Deo Erkek 200 ml Invisible B&w,142.40,13,1312020
 Pereja Gül Suyu 400 ml,115.50,13,1312023
-Garnier Saf & Temiz 3 Ü 1 Arada Temizleme Peeling Maske..,430.60,13,1312023
+Garnier Saf & Temiz 3 Ü 1 Arada Temizleme Peeling Maske..,614.90,13,1312023
 Nascita Tırnak Eti Makası,208.40,0,0
 Nascita Dişk Makyaj Pamuğu,54.40,13,1312023
 Nascita Ayak Tırnak Makası,126.50,13,1312022
@@ -8173,15 +8189,15 @@ Hunca Jagler Köfre Black Erkek,632.50,0,0
 Nivea Roll On Kadın Invisible Pure 50 ml,142.40,13,1312020
 Anchor Tırnak Makası,32.40,13,1312022
 Gülşah Aseton 75 Cc,64.30,0,0
-Nivea Günlük Nem.Krem 50 ml N/Kxxx,219.40,13,1312023
-Nivea Beyaz Kıl Maskesi 150 ml,136.90,13,1312023
-Nivea T Bölgesi Temizleyici Bant 6 ml,145.70,05,0561103
+Nivea Günlük Nem.Krem 50 ml N/Kxxx,438.90,13,1312023
+Nivea Beyaz Kıl Maskesi 150 ml,273.90,13,1312023
+Nivea T Bölgesi Temizleyici Bant 6 ml,291.50,05,0561103
 Aromel Emotion Deodorant Natürel Bloom 150 ml,109.40,13,1312020
 Nivea Yüz Temizleyici Yıkama Köpüğü Normal Ciltler 150 ..,291.50,05,0561103
 Nivea Yüz Tem.Köpüğü 150 ml N/K,291.50,13,1312023
-Nivea Tonık Canlandırıcı 200 ml,147.90,01,0126002
-Nivea Canlandırıcı Yüz Yıkama Köpüğü Normal Ciltler 150..,162.20,13,1312023
-Nivea Derma Skin Clear Sivilce Karşıtı Tonık 200 ml,197.40,01,0126002
+Nivea Tonık Canlandırıcı 200 ml,295.90,01,0126002
+Nivea Canlandırıcı Yüz Yıkama Köpüğü Normal Ciltler 150..,324.50,13,1312023
+Nivea Derma Skin Clear Sivilce Karşıtı Tonık 200 ml,394.90,01,0126002
 Nascita Solingen Siyah Cımbız,71.20,13,1312022
 Nascita Krom Yan Ağız Cımbız,76.70,13,1312022
 Nascita Tırnak Eti Sıyırıcısı Saplı,63.60,0,0
@@ -8191,33 +8207,33 @@ Nascita Tırnak Makası,72.00,13,1312022
 Nascita Kıl Alma Yayı,52.20,04,0431109
 Nascita Pratik Epilasyon 0002,103.90,13,1311104
 Nascita Tırnak Törpüsü,81.90,13,1312022
-Nivea Mıcellaır Aqua Rose Gül Suyu Çift Fazlı Makyaj Te..,257.90,13,1312023
-Nivea Mıcellaır Gülsuyu İçeren Makyaj Temizleme Jeli 15..,180.90,13,1312023
+Nivea Mıcellaır Aqua Rose Gül Suyu Çift Fazlı Makyaj Te..,515.90,13,1312023
+Nivea Mıcellaır Gülsuyu İçeren Makyaj Temizleme Jeli 15..,361.90,13,1312023
 Garnier Mineral Ultra Kürü Kadın Roll On 50 ml,136.90,13,1312020
 Garnier Roll On Women Termal Koruma 50 ml,136.90,13,1312020
 Garnier Roll On Women Saf ve Temiz 50 ml,136.90,13,1312020
-Nivea Aqua Rose Nemlendirici Jel Krem,263.70,13,1312023
-Nivea Canlandırıcı Yüz Temizleme Jeli Normal/Karma Cilt..,189.70,13,1312023
-Nivea Yüz Kremı Nemlendirici 100 ml,123.70,13,1312023
-Pastel Daylong Mat Likit Ruj,299.70,13,1312023
-Pastel Profashion Artliner Kalem 01 M0168 0001,213.90,09,0974003
-Pastel Black Styler Waterproof Eyeliner,223.80,13,1312023
-Pastel Waterproof Dıplıner Siyah M0172 0001,321.70,0,0
-Pastel Big N Black Maskara M0176 0001,252.70,13,1312023
-Pastel Express Volume + Lenght Mascara Kalem Set,252.70,09,0974003
-Pastel Profashion Volume Curl Maskara,371.20,13,1312023
-Pastel By Show Göz Kalemı,87.70,13,1312023
-Pastel High Coverage Liquid Foundatıon 401 + Fondöten F..,343.70,13,1312023
-Pastel Hata Ortucu,156.70,0,0
+Nivea Aqua Rose Nemlendirici Jel Krem,527.40,13,1312023
+Nivea Canlandırıcı Yüz Temizleme Jeli Normal/Karma Cilt..,379.50,13,1312023
+Nivea Yüz Kremı Nemlendirici 100 ml,247.50,13,1312023
+Pastel Daylong Mat Likit Ruj,599.50,13,1312023
+Pastel Profashion Artliner Kalem 01 M0168 0001,427.90,09,0974003
+Pastel Black Styler Waterproof Eyeliner,447.70,13,1312023
+Pastel Waterproof Dıplıner Siyah M0172 0001,643.50,0,0
+Pastel Big N Black Maskara M0176 0001,505.40,13,1312023
+Pastel Express Volume + Lenght Mascara Kalem Set,505.40,09,0974003
+Pastel Profashion Volume Curl Maskara,742.50,13,1312023
+Pastel By Show Göz Kalemı,175.40,13,1312023
+Pastel High Coverage Liquid Foundatıon 401 + Fondöten F..,687.50,13,1312023
+Pastel Hata Ortucu,313.50,0,0
 Nivea Q10 Vücut Sıkılaştırıcı Vücut Losyonu 250 ml,219.40,13,1312023
-L'Oreal Paris Hyaluron Uzmanı Cilt Dolgunlaştıran 15 ml..,307.70,13,1312023
+L'Oreal Paris Hyaluron Uzmanı Cilt Dolgunlaştıran 15 ml..,439.40,13,1312023
 Ağıva Apricot Scrub 150 ml,92.90,0,0
 Nivea Body 250 ml Smooth Sensation,219.40,13,1312023
 Nivea Deo Kadın 200 ml Fresh Natürel,142.40,13,1312020
 Nivea Men Black Whıte Roll On Invisible Güçlü 50 ml,142.40,13,1312020
 Nivea Men Invisible Güçlü Etki Erkek Deodorant Sprey 15..,142.40,13,1312020
 Eyüp Sabri Tuncer Okyanus Kolonyası 400 ml,159.50,13,1312021
-Garnier Saf & Temiz Siyah Nokta Karşıtı 3'Ü 1 Arada Köm..,345.90,01,0122012
+Garnier Saf & Temiz Siyah Nokta Karşıtı 3'Ü 1 Arada Köm..,493.90,01,0122012
 Rebul Aqua Kolonyası Çam 250 ml,219.40,13,1312021
 Rebul Bouquet Kolonya 250 ml,219.40,13,1312021
 Verdure Köfre Bronze,428.40,0,0
@@ -8236,7 +8252,7 @@ Nascita Bergama Yuvarlak Saç Fırçası,211.70,13,1312025
 Rebul Ice Kolonya 250 ml,219.40,13,1312021
 L'Oreal İnfaıllıble Fondöten 120 30 ml,1210.00,13,1312023
 Maybelline Lifter Plump Dudak Parlatıcısı 005,900.90,05,0561102
-L'Oreal Paris Nem Terapisi Aloe Vera Suyu Normalden Kar..,666.00,13,1312023
+L'Oreal Paris Nem Terapisi Aloe Vera Suyu Normalden Kar..,951.50,13,1312023
 Maybelline Kapatıcı İar Eraser Concalear 02 Nude,658.90,13,1312023
 Maybelline Lifter Plump Dudak Parlatıcısı 006,900.90,05,0561102
 Maybelline Dudak Kalemı Color Sensations 080,405.90,13,1312023
@@ -8244,24 +8260,24 @@ Verdure Köfre Night Crawler Deodorant Hediyeli,428.40,13,1312020
 Verdure Sunset Safarı Erkek Parfüm 100 ml,428.40,13,1312019
 İxi·r Süper 50 ml Edt,109.70,13,1312019
 Gabrini Eyeliner,65.40,13,1312023
-Pastel Profashion Eyebrow Liğht Brown 22 Kaş Maskarası,148.20,13,1312023
-Pastel Nude Teklı Göz Farı,88.00,0,0
-Show by Pastel Long Lasting Lip Liner Dudak Kalemı,87.70,13,1312023
-Pastel Nude Ruj,162.20,13,1312023
+Pastel Profashion Eyebrow Liğht Brown 22 Kaş Maskarası,296.40,13,1312023
+Pastel Nude Teklı Göz Farı,176.00,0,0
+Show by Pastel Long Lasting Lip Liner Dudak Kalemı,175.40,13,1312023
+Pastel Nude Ruj,324.50,13,1312023
 Excellence CrèMe 2.0 Siyah,439.40,0,0
 Hint Kınası Kahve 10 g,30.20,01,0122011
 Old SpIce Stıck Captain 50 ml,302.50,0,0
-Show by Pastel Maskara Show Your Look,250.20,13,1312023
+Show by Pastel Maskara Show Your Look,500.50,13,1312023
 Nevacolor Tüp Boya 6/66 (Koyu K. Kumral),52.20,04,0431101
-Pastel Prof.Eyematıc Wp Automatıc Kajal Eye Pencıl,137.20,0,0
+Pastel Prof.Eyematıc Wp Automatıc Kajal Eye Pencıl,274.40,0,0
 Nivea Lip Care Med Repair,197.40,13,1312023
 Nascita Erkek Tarak 0016,62.10,13,1312025
 Palette Deluxe 7 3 Küllü Yoğun Kumral,219.40,13,1312025
 Nevacolor Tüp Boya 5/4 (Açık Kestane),52.20,01,0116351
-Pastel Profashion Matte Lipstick,192.20,0,0
-Pastel Profashion Glow 221 Dreamland Likit Far,233.70,13,1312023
-LoréAl Paris Revitalift Filler Gündüz Kremı 50 ml,861.60,13,1312023
-L'Oreal Paris Yaş Uzmanı 50 + Kırışıklık Karşıtı Yenile..,861.60,13,1312023
+Pastel Profashion Matte Lipstick,384.40,0,0
+Pastel Profashion Glow 221 Dreamland Likit Far,467.50,13,1312023
+LoréAl Paris Revitalift Filler Gündüz Kremı 50 ml,1230.00,13,1312023
+L'Oreal Paris Yaş Uzmanı 50 + Kırışıklık Karşıtı Yenile..,1230.00,13,1312023
 Parmex Aseton 200 ml Nar Çiçeği Pembe,120.40,0,0
 Gr Lip Care Cherry (Kiraz),103.90,01,0116351
 GR LIP CARE STRAWBERRY,103.90,0,0
@@ -8274,21 +8290,21 @@ Garnier Deo Erkek Extra Ferahlık 150 ml,136.90,13,1312020
 Aromel Blade Deodorant Self Confidence 150 ml,109.40,13,1312020
 Palette Deluxe 7 77 Yoğun Bakır,219.40,13,1312025
 Palette Deluxe 5 1 Soğuk Kahve,219.40,01,0114703
-Garnier MIcellar Makyaj Temizleme Suyu 200 ml,115.20,13,1312023
+Garnier MIcellar Makyaj Temizleme Suyu 200 ml,164.40,13,1312023
 Palette Deluxe 8 01 Küllü Açık Kumral,219.40,13,1312025
-L'Oreal Paris Nem Terapisi Aloe Vera Suyu Normal ve Kür..,666.00,13,1312023
+L'Oreal Paris Nem Terapisi Aloe Vera Suyu Normal ve Kür..,951.50,13,1312023
 Palette Pnc 8 16 Küllü Sarı,126.50,13,1312025
-Garnier MIcellar Kusursuz Makyaj Temizleme Suyu 400 ml,384.40,13,1312023
+Garnier MIcellar Kusursuz Makyaj Temizleme Suyu 400 ml,548.90,13,1312023
 Palette Pnc 1 1 Gece Mavisi,126.50,13,1312025
 Palette Pnc 10 0 Açık Sarı,126.50,13,1312025
-Garnier Skin Naturals Ç Vitamini Parlak Süper Aydınlatı..,492.80,13,1312023
+Garnier Skin Naturals Ç Vitamini Parlak Süper Aydınlatı..,704.00,13,1312023
 Palette Pnc 7 60 Fındık Kahve,126.50,01,0122011
 Palette Pnc 9 7 Doğal Açık Bakır,126.50,13,1312025
-Garnier Siyah Serum Aha + Bha Kömür Cilt Kusurları,354.20,13,1312023
+Garnier Siyah Serum Aha + Bha Kömür Cilt Kusurları,506.00,13,1312023
 Palette Pnc 7 5 Açık Karamel,126.50,13,1312025
-L'Oreal Paris Revitalift Clinical %12 Saf Ç Vitamini Ay..,642.90,13,1312023
-Garnier MIcellar Kömür Kusursuz Makyaj Temizleme Jeli 4..,276.40,13,1312023
-Garnier MIcellar Ç Vitamini Kusursuz Makyaj Temizleme S..,384.20,13,1312023
+L'Oreal Paris Revitalift Clinical %12 Saf Ç Vitamini Ay..,918.50,13,1312023
+Garnier MIcellar Kömür Kusursuz Makyaj Temizleme Jeli 4..,394.90,13,1312023
+Garnier MIcellar Ç Vitamini Kusursuz Makyaj Temizleme S..,548.90,13,1312023
 Maybelline Lifter Plump Dudak Parlatıcısı 004,900.90,05,0561102
 Palette Pnc 8 77 Tarçın Bakır,126.50,01,0119402
 Maybelline Lifter Plump Dudak Parlatıcısı 001,900.90,05,0561102
@@ -8301,15 +8317,15 @@ Rexona Deo 150 ml Erkek 72 Saat Invisible Ice,134.70,13,1312020
 Emotion Romance Roll On 50 ml.,109.40,13,1312020
 Nivea Deo Kadın 200 ml Invisible B&w,142.40,13,1312020
 Agiss Ojesil Besleyici Bitki Özü 100 ml,71.50,0,0
-Dermokil Ayak Maskesi,51.40,0,0
-LOREAL AGE EXPERT 30+GECE***,422.90,13,1312023
-L'Oreal Paris Revitalift %5 Saf Glikolik Asit Peeling E..,558.20,13,1312023
+Dermokil Ayak Maskesi,102.80,0,0
+LOREAL AGE EXPERT 30+GECE***,603.90,13,1312023
+L'Oreal Paris Revitalift %5 Saf Glikolik Asit Peeling E..,797.50,13,1312023
 Neutrogena Makyaj Temizleme Suyu 400 ml,296.40,13,1312023
-L'Oreal Paris Revitalift Filler Göz Serumu 20 ml,623.40,13,1312023
-L'Oreal Paris Yaşlanma Karşıtı Krem Dermo Expertise Rev..,862.40,13,1312023
-L'Oreal Paris Revitalift Lazer Saf Retinol Gece Serumu ..,723.00,13,1312023
+L'Oreal Paris Revitalift Filler Göz Serumu 20 ml,890.40,13,1312023
+L'Oreal Paris Yaşlanma Karşıtı Krem Dermo Expertise Rev..,1232.00,13,1312023
+L'Oreal Paris Revitalift Lazer Saf Retinol Gece Serumu ..,1032.00,13,1312023
 Urban Care 200 ml Expert Biotin Caffeine Tonık Sprey,357.50,01,0126002
-L'Oreal Paris Revitalift Lazer X3 50 ml Yaşlanma Karşıt..,862.40,13,1312023
+L'Oreal Paris Revitalift Lazer X3 50 ml Yaşlanma Karşıt..,1232.00,13,1312023
 Nascita Profesyonel Yuvarlak Kapatıcı Fırçası 136,233.70,13,1312023
 Nascita Naspro 01 Tarak,296.40,13,1312025
 Nascita Nas100 fs0091 pn Makyaj Süngeri Kutulu,109.40,13,1312023
@@ -8318,7 +8334,7 @@ Maybelline New York İnstant Anti Age Eraser Kapatıcı 00..,658.90,13,1312023
 Maybelline New York İnstant Anti Age Eraser Kapatıcı 07..,658.90,13,1312023
 Maybelline New York İnstant Anti Age Eraser Kapatıcı 06..,658.90,13,1312023
 Gr Lip Care Classic Spf15,103.90,0,0
-Garnier MIcellar Rose Water For Dull Skin 400 ml,384.40,13,1312023
+Garnier MIcellar Rose Water For Dull Skin 400 ml,548.90,13,1312023
 Nascita Bergama Pembe Yuv. Saç Fırçası,195.20,13,1312025
 Nascita Pro Uç Boyutlu Oval Saç Fırçası 02,234.80,13,1312025
 "Nascita Bıyık Makası 4,5 Kutulu",252.40,0,0
@@ -8334,13 +8350,13 @@ Anchor 1015 Sisal Parmaklı Eldiven,186.40,0,0
 Anchor 1030 Sisal Havlulu Sırt Masaj Bandı,197.40,0,0
 Anchor 3030 Poly Cotton Havlulu Sırt Masaj,195.20,0,0
 Anchor 2030 Loofah Havlulu Sırt Masaj Bandı,247.50,0,0
-L'Oreal Paris Nem Terapisi Kürü ve Hassas Ciltler 70 ml..,666.00,13,1312023
+L'Oreal Paris Nem Terapisi Kürü ve Hassas Ciltler 70 ml..,951.50,13,1312023
 Excellence Creme 6.11,439.40,0,0
 Excellence Creme 5.11,439.40,0,0
 Palette Deluxe 9.50 Altın Parıltılı Bal,219.40,01,0118313
-Garnier C Vitamini Parlak Aydınlatıcı Göz Kremı 15 ml,404.20,13,1312023
+Garnier C Vitamini Parlak Aydınlatıcı Göz Kremı 15 ml,577.50,13,1312023
 Maybelline New York Lash Sensational Sky High Black Mas..,1017.00,13,1312023
-Garnier C Vitamini Parlak Günlük Nemlendirici Jel 50 ml,358.00,13,1312023
+Garnier C Vitamini Parlak Günlük Nemlendirici Jel 50 ml,511.50,13,1312023
 W LOREAL DER.AGE EXPERT 30+PO50 TR JOUR GECE+GUNDU,1207.00,13,1312023
 L'Oreal Paris Revitalift Filler Yoğun Dolgunlaştırıcı 5..,2461.00,13,1312023
 L'Oreal Paris Telescopic Maskara Siyah,824.40,13,1312023
@@ -8357,8 +8373,8 @@ Maybelline Perfector Matte Makeup 01 Liğht Fondote,439.40,13,1312023
 Maybelline Süper Stay Vinyl Uzun Süre Kalıcı Ruj,769.40,13,1312023
 Men Perfect 80 Siyah Kahve,438.90,01,0122011
 Men Perfect 90 Siyah,438.90,0,0
-L'Oreal Yaş Uzmanı 50 + Kırışıklık Karşıtı Gece Kremı,422.90,13,1312023
-L'Oreal Paris Wrinkle Expert Kırışıklık Karşıtı Sıkılaş..,250.20,13,1312023
+L'Oreal Yaş Uzmanı 50 + Kırışıklık Karşıtı Gece Kremı,603.90,13,1312023
+L'Oreal Paris Wrinkle Expert Kırışıklık Karşıtı Sıkılaş..,357.50,13,1312023
 "Garnier Nutrisse 4 Kahve 4,3",148.50,01,0122011
 Garnier Nutrisse 8 Koyu Sarı,148.50,13,1312023
 Garnier Nutrisse 9.3 Altın Sarısı,148.50,13,1312023
@@ -8375,32 +8391,32 @@ Garnier Saç Boyası C/N Canlı Renkler 110 Ekstra Açık El..,164.40,13,1312025
 Garnier Saç Boyası C/N Canlı Renkler 111 Ekstra Açık Gü..,164.40,13,1312025
 Garnier Nutrisse 4.26 Patlıcan Moru,148.50,01,0117234
 Garnier Nutrisse 9 Sarı,148.50,13,1312023
-L'Oreal Revitalift Lazer X3 Leke Kırışıklık Karşıtı,862.40,13,1312023
-Garnier Hyaluronik Aloe Yüz Yıkama Köpüğü 150 ml,584.40,13,1312023
-Nivea Mıcellaır Hassas Ciltler Makyaj Temizleme Suyu 40..,219.70,13,1312023
-Garnier Nem Bombası Dinlendirici Kağıt Yüz Maskesi,500.30,13,1312023
-L'Oreal Age Perfect Kolajen Temizleyici Krem,230.40,05,0561103
+L'Oreal Revitalift Lazer X3 Leke Kırışıklık Karşıtı,1232.00,13,1312023
+Garnier Hyaluronik Aloe Yüz Yıkama Köpüğü 150 ml,834.90,13,1312023
+Nivea Mıcellaır Hassas Ciltler Makyaj Temizleme Suyu 40..,439.40,13,1312023
+Garnier Nem Bombası Dinlendirici Kağıt Yüz Maskesi,714.70,13,1312023
+L'Oreal Age Perfect Kolajen Temizleyici Krem,328.90,05,0561103
 Eyüp Sabri Tuncer Vücut Spreyı 250 ml Skyfall,296.80,13,1312023
 Eyüp Sabri Tuncer Vücut Spreyı 250 ml Love Kisses,296.80,13,1312023
 Hunca Jagler Rollon Erkek 50 ml,82.50,0,0
 Wou Kadın Koltuk Altı Stıck 75 ml,192.50,0,0
 Wou Hair Styling Stıck 75 ml,142.40,0,0
-Nivea Luminous630 Leke Karşıtı Serum,701.20,13,1312023
-Nivea MIcellar Makyaj Temizleme Suyu Normal Ciltler 400..,224.90,13,1312023
+Nivea Luminous630 Leke Karşıtı Serum,1402.00,13,1312023
+Nivea MIcellar Makyaj Temizleme Suyu Normal Ciltler 400..,449.90,13,1312023
 Rose Oje Çeşitleri,27.30,13,1312023
-Pastel Prof Plump Up Extra Hydrating Gloss,274.70,0,0
-Nivea Cellular Expert Filler Yoğun Yaşlanma Karşıtı 30 ..,459.20,13,1312023
-Nivea Luminous630 Koyu Halka Karşıtı Göz Bakım Kremı 15..,428.40,13,1312023
-Nivea Q10 Power Kırışık Karşıtı Gece Bakım Kremı 50 ml,439.70,13,1312023
+Pastel Prof Plump Up Extra Hydrating Gloss,549.40,0,0
+Nivea Cellular Expert Filler Yoğun Yaşlanma Karşıtı 30 ..,918.50,13,1312023
+Nivea Luminous630 Koyu Halka Karşıtı Göz Bakım Kremı 15..,856.90,13,1312023
+Nivea Q10 Power Kırışık Karşıtı Gece Bakım Kremı 50 ml,879.40,13,1312023
 Nivea Luminous630 Leke Karşıtı Gündüz Bakım Kremı Spf 5..,900.90,13,1312023
-Nivea Kırışıklık Karşıtı Sıklaştırıcı 45 + Yaş Yüz Bakı..,349.20,13,1312023
-Nivea Cilt Yüz Kremı 100 ml Hydro Jel,123.70,13,1312023
+Nivea Kırışıklık Karşıtı Sıklaştırıcı 45 + Yaş Yüz Bakı..,698.50,13,1312023
+Nivea Cilt Yüz Kremı 100 ml Hydro Jel,247.50,13,1312023
 Nivea Q10 Anında Etkili Kırışıklık Karşıtı Serum 15 ml,549.40,13,1312023
-Nivea Cellular Expert Lift Spf 30 Gelişmiş Yaşlanma Kar..,379.50,13,1312023
-Nivea Luminous 630 Leke Giderici Serum 30 ml,582.40,13,1312023
-Nivea Luminous 630 Leke Karşıtı Gece Yüz Bakım Kremı 50..,428.40,13,1312023
+Nivea Cellular Expert Lift Spf 30 Gelişmiş Yaşlanma Kar..,759.00,13,1312023
+Nivea Luminous 630 Leke Giderici Serum 30 ml,1164.00,13,1312023
+Nivea Luminous 630 Leke Karşıtı Gece Yüz Bakım Kremı 50..,856.90,13,1312023
 Nivea Invisible Black Whıte Clear 150 ml + Roll On 25 m..,164.40,13,1312020
-Pastel Profashion 24 H Non Stop Foundatıon Concealer,376.70,13,1312023
+Pastel Profashion 24 H Non Stop Foundatıon Concealer,753.50,13,1312023
 Nascita Silikon Vücut Temizleme Fırçası Küçük,171.30,13,1312023
 Nascita Profesyonel Tırnak Makası,153.40,13,1312022
 Nascita Silikon Vücut Temizleme Fırçası,217.20,13,1312023
@@ -8412,14 +8428,14 @@ Nascita Kaş Şekillendirme Seti 3'lü,139.40,0,0
 Slazenger Deo Kadın 150 ml Pembe,159.50,13,1312020
 Slazenger Deo Kadın 150 ml Yeşil,159.50,13,1312020
 Slazenger Deo Kadın 150 ml Mor,159.50,13,1312020
-Garnier Yüz Kremı Spf50 Güneş Koruyucu İşıltılı,381.10,13,1312023
-Garnier Temizleyici 250 ml Ç Vitamini,322.80,05,0561103
-Garnier Gece Serumu Ç Vitamini Süper Aydınlatıcı,535.10,13,1312023
-"L'Oreal Paris 30 ml Bright Reveal Sivilce, Güneş, Yaşla..",653.70,13,1312023
-Garnier Yüz Temizleme Jeli 200 ml Ç Vitamini,250.20,13,1312023
-L'Oreal Leke Karşıtı Serum Peeling Etkili,276.60,13,1312023
-Garnier Yüz Kremı Spf50 Güneş Koruyucu Görünm,442.70,13,1312023
-Garnier Süt Bombası Badem Sütü Kağıt Maske,76.80,01,0114201
+Garnier Yüz Kremı Spf50 Güneş Koruyucu İşıltılı,544.50,13,1312023
+Garnier Temizleyici 250 ml Ç Vitamini,460.90,05,0561103
+Garnier Gece Serumu Ç Vitamini Süper Aydınlatıcı,764.50,13,1312023
+"L'Oreal Paris 30 ml Bright Reveal Sivilce, Güneş, Yaşla..",933.90,13,1312023
+Garnier Yüz Temizleme Jeli 200 ml Ç Vitamini,357.50,13,1312023
+L'Oreal Leke Karşıtı Serum Peeling Etkili,395.40,13,1312023
+Garnier Yüz Kremı Spf50 Güneş Koruyucu Görünm,632.50,13,1312023
+Garnier Süt Bombası Badem Sütü Kağıt Maske,109.80,01,0114201
 XO Deodorant Erkek 150 ml Invisible Protect,76.80,13,1312020
 XO Deodorant Kadın 150 ml Invisible Effective,76.80,13,1312020
 Sanibon Çocuk Maskesi 10'lü,5.50,0,0
@@ -8427,7 +8443,7 @@ Asg Yeni Nesil Maske 50'li,48.90,13,1312023
 Old SpIce Deo 150 ml Bearglove,302.50,13,1312020
 Elidor Keratin Bakım Kürü 90 ml,219.40,0,0
 "Nivea Lip Care Şeftali 4,8 g",197.40,01,0116351
-Nivea Cellular Yoğun Yaşlı Cilt Gündüz,196.60,13,1312023
+Nivea Cellular Yoğun Yaşlı Cilt Gündüz,393.20,13,1312023
 Maybelline Lifter Gloss Dudak Parlatıcısı,900.90,05,0561102
 Koleston Tüp 11/1 Açık Kül Sarı,109.40,13,1312025
 Koleston Tüp 2/0 Siyah,109.40,13,1312025
@@ -8462,38 +8478,38 @@ Excellance Creme 7.11 Extra Kül Kumral,439.40,0,0
 Excellance Creme 4.11 Extra Kül Kahve,439.40,01,0122011
 Excellance Creme 3.11 Extra Kül Koyu Kahve,439.40,01,0122011
 Duru Kolonya 400 ml Okyanus Pvc,120.40,13,1312021
-Garnier Ambre Solaire Invisible Serum Güneş Koruyu,345.70,13,1312023
+Garnier Ambre Solaire Invisible Serum Güneş Koruyu,493.90,13,1312023
 Orkid Teklı Platınıum Com Wing Gece Extra 5'li,103.90,13,1312030
-Garnier Ambre Solaire Sens Çocuk Süt 50 +,345.70,01,0114111
+Garnier Ambre Solaire Sens Çocuk Süt 50 +,493.90,01,0114111
 Bioblas Şampuan 360 ml İsırgan 6'lı,658.90,13,1312025
 Wou Ton Eşitleyici Güneş Kremı 50 +,136.90,13,1312023
 Rebul Edt Set For Men Black 50 ml,362.40,13,1312019
 Rebul Edt Set Women Charlotte,362.40,13,1312019
-Nivea Qten Çift Etkili Serum,492.20,13,1312023
-Nivea Cell Expert Filler Dolgunlaştırıcı Serum 30 ml,393.20,13,1312023
+Nivea Qten Çift Etkili Serum,984.50,13,1312023
+Nivea Cell Expert Filler Dolgunlaştırıcı Serum 30 ml,786.50,13,1312023
 Axe Deo 150 ml Apollo,137.50,13,1312020
 Root Touch Up Kapatıcı Sprey 75 ml Kahverengi,175.40,13,1312023
 Root Touch Up Kapatıcı Sprey 75 ml Küllü Kumral,175.40,13,1312023
-Nivea MIcellar 400 ml Aydınlatıcı,296.40,13,1312023
-Nivea MIcellar 400 ml Yenileyici,296.40,13,1312023
-Pastel Show By Transparent Eyebrow Eyelash,186.40,0,0
-Pastel Show Your Joy Liquid Blush 58,178.70,0,0
-Pastel Nude Ruj 547,162.20,13,1312023
-Pastel Waterproof Liquid Eyeshadow Liner,184.20,0,0
+Nivea MIcellar 400 ml Aydınlatıcı,592.90,13,1312023
+Nivea MIcellar 400 ml Yenileyici,592.90,13,1312023
+Pastel Show By Transparent Eyebrow Eyelash,372.90,0,0
+Pastel Show Your Joy Liquid Blush 58,357.50,0,0
+Pastel Nude Ruj 547,324.50,13,1312023
+Pastel Waterproof Liquid Eyeshadow Liner,368.50,0,0
 Nivea Deo Erkek 150 ml Deep Extreme,142.40,13,1312020
-Pastel Magic Milk Spf15 Cc With Smart Pigments 51,412.20,0,0
-Pastel Hydro Glow Primer,368.20,0,0
-Pastel Show By Your Freshness Skin Tint Foundatıon,318.70,0,0
-Pastel Show By Your Purity Powder,192.20,0,0
-Pastel Show By Your Style Far Rosy,307.70,13,1312023
-Pastel Profashion Cream Blush Krem Allık,178.70,13,1312023
-Pastel Monochrome Eyeshadow,189.70,0,0
-Pastel Show By Your Happiness Blush,156.70,0,0
-Pastel Show By Your Game Wp Gel Eye Pencıl,178.70,0,0
-Pastel Magic Milk Spf15 Cc With Smart Pigments 50,494.70,0,0
-Pastel Show By Liquid Matte Lipstick,211.70,0,0
+Pastel Magic Milk Spf15 Cc With Smart Pigments 51,824.40,0,0
+Pastel Hydro Glow Primer,736.40,0,0
+Pastel Show By Your Freshness Skin Tint Foundatıon,637.40,0,0
+Pastel Show By Your Purity Powder,384.40,0,0
+Pastel Show By Your Style Far Rosy,615.40,13,1312023
+Pastel Profashion Cream Blush Krem Allık,357.50,13,1312023
+Pastel Monochrome Eyeshadow,379.50,0,0
+Pastel Show By Your Happiness Blush,313.50,0,0
+Pastel Show By Your Game Wp Gel Eye Pencıl,357.50,0,0
+Pastel Magic Milk Spf15 Cc With Smart Pigments 50,989.40,0,0
+Pastel Show By Liquid Matte Lipstick,423.50,0,0
 L'Oreal Men Exp.Thermic Res Deo 150 ml,153.40,13,1312020
-L'Oreal Revitalift Filler Kırışıklık Karşıtı Serum 30 m..,646.50,13,1312023
+L'Oreal Revitalift Filler Kırışıklık Karşıtı Serum 30 m..,923.40,13,1312023
 L'Oreal Men Exp.İnvicıble Anti Pers Roll On 50 ml,153.40,13,1312020
 L'Oreal Men Exp.Shirt Protect Deo 150 ml,153.40,13,1312020
 Auran Body Mist Sprey 150 ml Glow Purea,159.50,13,1312019
@@ -8511,15 +8527,15 @@ Pereja Kolonya 400 ml Limon,153.40,13,1312021
 Pereja Kolonya 240 ml Kaşmir,313.50,13,1312021
 Pereja Kolonya 240 ml Mimoza,313.50,13,1312021
 Marlett Professional Çorap Tipi Ayak Peeling Maskesi 35..,99.00,13,1312023
-Pastel Mascara Queen,318.70,0,0
-Dermokil Anti Age Krem 50 ml Gündüz,170.20,13,1312023
+Pastel Mascara Queen,637.40,0,0
+Dermokil Anti Age Krem 50 ml Gündüz,340.40,13,1312023
 Snob Deo 150 ml Black,163.90,13,1312020
 Nivea Body Q10 Vücut Sütü Sikilatirici 250 ml 2'li,438.90,13,1312023
-Catherine Arley Dudak Kalemı,74.20,13,1312023
-Catherine Arley Eye Pencıl,74.20,0,0
+Catherine Arley Dudak Kalemı,148.50,13,1312023
+Catherine Arley Eye Pencıl,148.50,0,0
 AKAT GARDI SAC KOPUGU 200ML EXTRA STRONG,137.50,13,1312025
-L'Oreal Brow Micro Tatouage Kaş Kalemı 108,419.30,13,1312023
-Pastel Edt + Deo 50 ml,274.70,13,1312020
+L'Oreal Brow Micro Tatouage Kaş Kalemı 108,598.90,13,1312023
+Pastel Edt + Deo 50 ml,549.40,13,1312020
 Nivea Deo Erkek 150 ml Dry Fresh,142.40,13,1312020
 Gliss Saç Maskesi 400 ml Agua Revive,328.90,13,1312025
 Parlement Parfüm Seti Kadın Liğht Blue 0284,273.90,13,1312019
@@ -8546,7 +8562,7 @@ Root Kapatıcı Sprey 120 ml Kumral,329.40,13,1312023
 Root Kapatıcı Sprey 120 ml Koyu Kahve,329.40,01,0122011
 Root Kapatıcı Sprey 120 ml Siyah,329.40,13,1312023
 Mini Edt 25 ml/35 ml Man Women,59.90,13,1312019
-Dermokil Kağıt Maske 20 g Yumurta Aki,27.40,01,0114811
+Dermokil Kağıt Maske 20 g Yumurta Aki,54.80,01,0114811
 Syoss Saç Sprey 400 ml Volume,406.40,0,0
 Syoss Saç Sprey 400 ml Keratin,406.40,0,0
 Syoss Saç Sprey 400 ml Max Hold,406.40,0,0
@@ -8564,24 +8580,24 @@ Deotak Deo Krem Fresh 35 ml,219.40,13,1312020
 Deotak Deo Krem Plus 35 ml,219.40,13,1312020
 Deotak Deo Krem Klasik 35 ml,219.40,13,1312020
 Deotak Deo Krem Soft 35 ml,219.40,13,1312020
-Nivea Q10 Gündüz + Gece,439.70,13,1312023
-Catherine Arley Lip Balm Strawberry,82.20,0,0
-Catherine Arley Pudra Siyah,178.70,13,1312023
-Catherine Arley Lip Oıl Lipgloss,60.20,0,0
-Catherine Arley Acı Cila,40.90,04,0431101
+Nivea Q10 Gündüz + Gece,879.40,13,1312023
+Catherine Arley Lip Balm Strawberry,164.40,0,0
+Catherine Arley Pudra Siyah,357.50,13,1312023
+Catherine Arley Lip Oıl Lipgloss,120.40,0,0
+Catherine Arley Acı Cila,81.90,04,0431101
 Catherine Arley Parfüm 50 ml Sahra,372.90,13,1312019
 Catherine Arley Oje Polo,65.40,13,1312023
-Catherine Arley Dynamic Mat Fondöten,90.70,13,1312023
-Catherine Arley Liquid Concealer,85.20,13,1312023
-Catherine Arley New Blusher,151.20,0,0
-Catherine Arley Dıplıner,39.80,0,0
+Catherine Arley Dynamic Mat Fondöten,181.50,13,1312023
+Catherine Arley Liquid Concealer,170.50,13,1312023
+Catherine Arley New Blusher,302.50,0,0
+Catherine Arley Dıplıner,79.70,0,0
 Catherine Arley Parfüm 50 ml Demre,372.90,13,1312019
-Catherine Arley Matte Gloss Longlasting,82.20,0,0
-Catherine Arley Lip Balm Cocktail,82.20,0,0
-Catherine Arley Highlihter,80.50,0,0
-Catherine Arley Mat Pudra,80.00,13,1312023
-Catherine Arley Matte Liquid Lipstick,136.10,0,0
-Catherine Arley Mat Lipstick,38.20,0,0
+Catherine Arley Matte Gloss Longlasting,164.40,0,0
+Catherine Arley Lip Balm Cocktail,164.40,0,0
+Catherine Arley Highlihter,161.10,0,0
+Catherine Arley Mat Pudra,160.00,13,1312023
+Catherine Arley Matte Liquid Lipstick,272.20,0,0
+Catherine Arley Mat Lipstick,76.40,0,0
 Trim 2'li Kağıt Torpu Siyah,186.40,0,0
 Promani Far Karistirma Fırçası,200.70,13,1312023
 Promani Tırnak Eti Citciti,106.10,0,0
@@ -8632,11 +8648,11 @@ Vivet İlık Ağda 250 ml,76.40,13,1312022
 Vivet Rollon Ağda Pudralı,69.80,13,1312022
 Eyüp Sabri Tuncer Kolonya 400 ml Manolya,159.50,13,1312021
 Old SpIce Stıck Whıte Water 50 ml,302.50,0,0
-Dermokil Canlandırıcı Yüz Spreyı 50 ml,63.60,0,0
-Garnier Tonık 120 ml Ç Vitamini Parlaklık Etkili,322.80,01,0126002
+Dermokil Canlandırıcı Yüz Spreyı 50 ml,127.30,0,0
+Garnier Tonık 120 ml Ç Vitamini Parlaklık Etkili,460.90,01,0126002
 Garnier Deo Kadın 150 ml Doğal Ferahlık,136.90,13,1312020
-Dermokil Saç Bakım Yağı Biberiye ve Nane 75 ml,96.20,01,0119402
-Garnier Sivilce İzi Karşıtı Peeling Tonık 120 ml,322.80,01,0126002
+Dermokil Saç Bakım Yağı Biberiye ve Nane 75 ml,192.50,01,0119402
+Garnier Sivilce İzi Karşıtı Peeling Tonık 120 ml,460.90,01,0126002
 Garnier Nutrisse 4.15 Buzlu Kahve,148.50,01,0122011
 Propedi Düz Ağız Ayak Tırnak Makası,135.30,13,1312022
 Morfose Ossion Aqua Wax 150 ml Blue,163.90,13,1312025
@@ -8646,7 +8662,7 @@ Viop Gilaburu Yağı Özlü Yüz Tem Jeli 200 ml Tüm Cil,114.90,0,0
 Pereja Vücut Spreyı 200 ml Pudra,185.90,13,1312023
 Vivien Edp + Deo Set Miracle,428.40,13,1312020
 Pereja Vücut Spreyı 200 ml Portakal Çiçeği,185.90,13,1312023
-Catherine Arley Lip Balm Cherry,82.20,0,0
+Catherine Arley Lip Balm Cherry,164.40,0,0
 Rexona Deo 150 ml Erkek 72 Saat Energize,134.70,13,1312020
 Rexona Deo 150 ml Erkek 72 Saat Adv Charc,134.70,13,1312020
 Urban Şampuan 350 ml İntense,121.00,13,1312025
@@ -8656,8 +8672,8 @@ Urban Şampuan 350 ml Biotin Keratin,121.00,13,1312025
 Urban Şampuan 350 ml Hibiscus,131.40,13,1312025
 Elidor Şampuan 400 ml Summer Rescue,131.40,13,1312025
 Elidor 7/24 240 ml Güçlü ve Parlak,262.90,0,0
-Pastel Dolce Koffre 100 ml Bella,349.20,0,0
-Pastel Dolce Koffre 100 ml Luna,349.20,0,0
+Pastel Dolce Koffre 100 ml Bella,698.50,0,0
+Pastel Dolce Koffre 100 ml Luna,698.50,0,0
 Pastel Dolce Deo 150 ml Luna,163.90,13,1312020
 Amour Makyaj Sünger Set 6'lı Yumurta Sr105,43.40,13,1312023
 Amour Makyaj Sünger Set 2'li Sr114,22.00,13,1312023
@@ -8681,9 +8697,9 @@ Maybelline Over Top Maskara + Garnier Tem Suyu,307.40,13,1312023
 Vaseline Lotion Hassas 200 ml,247.50,13,1312023
 Yöresel B.Vera Cure Krem 100 ml Çay Agacli Kükürtlü,345.40,13,1312023
 Yöresel B.Vera Cure Krem 100 ml K.Yağlı Bamya Tohum,345.40,13,1312023
-L'Oreal Revitalift Hyaluronik Asit Dolgunl Spf30,642.90,13,1312023
-L'Oreal Revitalift Ç Vitamini İçeren Renkli Nemlen,642.90,13,1312023
-L'Oreal Revitalift Glassy Skin Çam Cilt Görünüm,715.30,13,1312023
+L'Oreal Revitalift Hyaluronik Asit Dolgunl Spf30,918.50,13,1312023
+L'Oreal Revitalift Ç Vitamini İçeren Renkli Nemlen,918.50,13,1312023
+L'Oreal Revitalift Glassy Skin Çam Cilt Görünüm,1021.00,13,1312023
 Wou Deodorant 150 ml Kadın,131.40,13,1312020
 Wou Deodorant 150 ml Erkek,131.40,13,1312020
 Wou Güneş Koruyucu 50 Spf 150 ml Sprey,236.50,13,1312024
@@ -8718,35 +8734,35 @@ Nascita Sünger 0115,78.60,05,0561106
 Thalia Marjoram Oıl Tea Tree Tonık 200 ml,209.00,01,0126002
 Thalia Body Serum Vitamin Ç 50 ml,235.90,13,1312023
 Thalia After Epilation Body Gel 150 ml,323.40,03,0312304
-Garnier Yüz Temizleme Suyu 400 ml + Pamuk Hediye,269.20,13,1312022
+Garnier Yüz Temizleme Suyu 400 ml + Pamuk Hediye,349.00,13,1312022
 Deotak Roll On For Men Original,219.40,13,1312020
 Deotak Roll On For Men Invisible,219.40,13,1312020
-Catherine Arley Velvety Effect Foundatıon,250.20,0,0
-Catherine Arley Dynamic Blusher,79.70,0,0
-Catherine Arley Teklı Eye Shadow,126.20,0,0
-Catherine Arley Maskara Waterproff Aquawear,119.60,13,1312023
-Catherine Arley Dynamic 3 D Fantastik Mascara,82.20,01,0126002
-Catherine Arley Dynamic Ball Blusher,90.70,0,0
-Catherine Arley Dynamic Vip Leydi Compact Powder,79.70,0,0
-Catherine Arley Dynamic Vip Leydi 2'li Highlighter,79.70,0,0
-Catherine Arley Maskara İntense Volume,206.20,13,1312023
-Catherine Arley Significant Bewilderment Mascara,175.70,0,0
-Catherine Arley Water Lip Tint,107.50,0,0
-Catherine Arley Dynamic Lipstick,68.70,0,0
-Catherine Arley Mascara Süper Shock,119.60,0,0
-Catherine Arley Bronzer Pudra,184.20,13,1312023
-Catherine Arley Nude Lipstick,112.70,0,0
-Catherine Arley Eyeliner Long Wear,115.20,13,1312023
-Catherine Arley Stıck Blush,186.70,0,0
-Catherine Arley Velvet Lipstick,151.20,0,0
-Catherine Arley Shiny Lipstick,123.70,0,0
+Catherine Arley Velvety Effect Foundatıon,500.50,0,0
+Catherine Arley Dynamic Blusher,159.50,0,0
+Catherine Arley Teklı Eye Shadow,252.40,0,0
+Catherine Arley Maskara Waterproff Aquawear,239.20,13,1312023
+Catherine Arley Dynamic 3 D Fantastik Mascara,164.40,01,0126002
+Catherine Arley Dynamic Ball Blusher,181.50,0,0
+Catherine Arley Dynamic Vip Leydi Compact Powder,159.50,0,0
+Catherine Arley Dynamic Vip Leydi 2'li Highlighter,159.50,0,0
+Catherine Arley Maskara İntense Volume,412.50,13,1312023
+Catherine Arley Significant Bewilderment Mascara,351.40,0,0
+Catherine Arley Water Lip Tint,215.00,0,0
+Catherine Arley Dynamic Lipstick,137.50,0,0
+Catherine Arley Mascara Süper Shock,239.20,0,0
+Catherine Arley Bronzer Pudra,368.50,13,1312023
+Catherine Arley Nude Lipstick,225.50,0,0
+Catherine Arley Eyeliner Long Wear,230.40,13,1312023
+Catherine Arley Stıck Blush,373.40,0,0
+Catherine Arley Velvet Lipstick,302.50,0,0
+Catherine Arley Shiny Lipstick,247.50,0,0
 Catherine Arley Parfüm 50 ml Hazal,372.90,13,1312019
-Catherine Arley Maskara Süper Sizer Long Lash,119.60,13,1312023
-Catherine Arley Liquid Highliter Glow Touch,175.70,0,0
-Catherine Arley Deep Black Dıplıner,115.20,0,0
-Catherine Arley Stıck Contour,137.20,0,0
-Catherine Arley Significant Mascara,175.70,0,0
-Catherine Arley Day'N'Night Matt Lipgloss,142.70,0,0
+Catherine Arley Maskara Süper Sizer Long Lash,239.20,13,1312023
+Catherine Arley Liquid Highliter Glow Touch,351.40,0,0
+Catherine Arley Deep Black Dıplıner,230.40,0,0
+Catherine Arley Stıck Contour,274.40,0,0
+Catherine Arley Significant Mascara,351.40,0,0
+Catherine Arley Day'N'Night Matt Lipgloss,285.40,0,0
 Duru Saç Maskesi 200 ml Hacim,164.40,13,1312025
 Duru Kolay Tarama Spreyı 190 ml Hacim,236.50,0,0
 Duru Kolay Tarama Spreyı 190 ml Güçlü Parlaklık,236.50,0,0
@@ -8777,23 +8793,23 @@ Amour Makyaj Sünger Seti 5'li Sr 306,70.40,13,1312023
 Style Men 100 ml Edt Polo Pine Tree,549.40,13,1312019
 Duru Şampuan 400 ml Güçlü&Parlak Nem Bombası,87.40,13,1312025
 Clear Şampuan Women 350 ml Bitkisel Sentez,142.70,13,1312025
-L'Oreal Koyu Leke Karşıtı Renkli Güneş Kremı Medıum,635.20,13,1312023
-L'Oreal Koyu Leke Karşıtı Renkli Güneş Kremı Liğht,635.20,13,1312023
-L'Oreal Leke Karşıtı Yüz Güneş Kremı 50 ml,653.70,13,1312023
-L'Oreal Revitalift Ç Vitamini Peeling Etkili Tonık,435.00,01,0126002
-L'Oreal Kolajen Bakımı Günlük Bakım Kremı,250.20,13,1312023
+L'Oreal Koyu Leke Karşıtı Renkli Güneş Kremı Medıum,907.50,13,1312023
+L'Oreal Koyu Leke Karşıtı Renkli Güneş Kremı Liğht,907.50,13,1312023
+L'Oreal Leke Karşıtı Yüz Güneş Kremı 50 ml,933.90,13,1312023
+L'Oreal Revitalift Ç Vitamini Peeling Etkili Tonık,621.50,01,0126002
+L'Oreal Kolajen Bakımı Günlük Bakım Kremı,357.50,13,1312023
 Elseve Şampuan 700 ml Hydra,302.50,13,1312025
 Thalia Şampuan Kepek Kasinti Ardic Çay Ağacı 300 ml,319.00,13,1312025
 Thalia Bubble Soap Ginseng Coffeine Sabun 140 g,125.40,13,1312018
 Thalia Saç Bakım Yağı Güç.Onarıcı 190 g,207.90,13,1312025
 Clear Women Yumuşak Parl.350 ml,142.70,0,0
-Catherine Arley Crayon Pencıl,123.70,0,0
-Catherine Arley Baked Powder,255.70,0,0
-Catherine Arley Day'N'Night Shine Lipgloss,142.70,0,0
-Catherine Arley İntense Lipgloss,151.20,0,0
-Catherine Arley Rich Color Eye Pencıl,46.40,0,0
-Catherine Arley Dynamic Powder,79.70,0,0
-Catherine Arley Lipstick,109.70,0,0
+Catherine Arley Crayon Pencıl,247.50,0,0
+Catherine Arley Baked Powder,511.50,0,0
+Catherine Arley Day'N'Night Shine Lipgloss,285.40,0,0
+Catherine Arley İntense Lipgloss,302.50,0,0
+Catherine Arley Rich Color Eye Pencıl,92.90,0,0
+Catherine Arley Dynamic Powder,159.50,0,0
+Catherine Arley Lipstick,219.40,0,0
 Difas Saç Fırçası Natürel 3012,119.90,13,1312025
 Difas Saç Fırçası Elit 4063,164.40,13,1312025
 Urban Duş Jeli 750 ml Turmeric Honey,131.40,13,1312018
@@ -9124,7 +9140,7 @@ Karlıdağ Tuzlu Tereyağı 750 g Kova,543.90,05,0540301
 Sütaş Tereyağ 750 g,637.70,01,0115211
 Cebel Siyah Zeytin Çok İri Taneli 231 260 500 g,196.90,01,0117476
 Cem Çizik Yeşil Zeytin 291 350 1 kg,218.90,01,0117476
-Cem Kırma Yeşil Zeytin (201 260) 1 kg,264.00,01,0117476
+Cem Kırma Yeşil Zeytin (201 260) 1 kg,218.90,01,0117476
 İçim Tereyağ 450 g Yayık,416.30,01,0114605
 Arb Zeytin Yeşil Kg Yaban Mersinli,328.90,01,0117476
 Arb Zeytin Yeşil Kg Hatay Halhali,405.90,01,0117476
@@ -9132,6 +9148,7 @@ Doğa Ana Tereyağı 1 kg,713.90,01,0115211
 Kebir T.Yağ 400 g Gurme Tuzlu,379.50,0,0
 Tatlı Zeytin 500 g Yeşil İzgara,214.20,01,0117476
 Kaymak Askı Yağ Yoğurdu 375 g,273.90,01,0114331
+Saray Çiftliği Yoğurt 2 kg Y. Yağlı,186.70,01,0114601
 Vivo Probiyotik Yoğurt Mayası 4'lü,71.50,01,0119902
 Vivo Kefir Mayası 4'lü,71.50,01,0119902
 Vivo Peynir Mayası 4'lü,71.50,01,0119902
@@ -9164,7 +9181,6 @@ Aoc Süt 1 L Tam Yağlı %3,74.70,01,0114111
 "Aoc Süt 1 L Yarım Yağlı %1,5",60.40,01,0114201
 İçim Yoğurt 500 g Süzme,98.40,01,0114601
 İçim Yoğurt 2 kg Yarım Yağlı,153.40,01,0114601
-Eker Cirpilmis Yoğurt 850 g,129.20,01,0114601
 ECE SOFA ZEYTIN SIYAH 200GR 351-410,41.20,01,0117476
 Parex Ovma Teli 3'lü,98.40,05,0561106
 Parex Temizlik Bezi 5'li,92.90,05,0561106

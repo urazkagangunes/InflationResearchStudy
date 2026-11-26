@@ -6,6 +6,7 @@ Granny Smith Elma Kg,69.50,01,0116311
 Deveci Armut Kg,69.50,01,0116321
 Starking Elma Kg,59.50,01,0116311
 Santa Maria Armut Kg,89.50,01,0116321
+Yerli Muz Kg,89.50,01,0116121
 Portakal Kg,39.50,01,0116231
 Kivi Kg,99.50,01,0116521
 Avokado Adet,45.90,01,0116121
@@ -987,6 +988,7 @@ Tahsildaroğlu Lor Peyniri 300 G,99.50,01,0114505
 Üstad Grana Padano Peyniri 150 G,249.00,01,0114502
 Peynir Atölyesi Peynir Tabağı 250 G,179.00,05,0540104
 Kaanlar Dilimli Cheddar Peynir 250 G,119.50,01,0114502
+Bahçıvan Mozzarella Top Peynir 125 G,129.00,01,0114505
 Tarabya Tulum Peyniri 250 G,169.00,01,0114503
 Ahir Şerit Peynir 250 G,125.00,01,0114501
 Ahir Misket Peynir 250 G,135.00,01,0114501
@@ -8154,7 +8156,6 @@ Ahşap Çubuklu Ayakkabılık 67x65x18 cm,199.00,05,0561915
 Kadın Ayakkabı Saklama Kutusu,69.50,05,0540301
 Timon Tüy Toplama Rulosu,44.50,04,0431101
 Sitil Hazneli Sünger 4 ml,34.50,05,0561106
-Vakumlu Poşet Seti 3'lü,169.00,05,0540301
 Sitil Temizleme Solüsyonu 100 ml,37.50,0,0
 Sitil Beyaz Spor Ayakkabı Boyası 75 ml,57.50,05,0561915
 Orbus Dekoratif LED Mum,65.00,05,0561915
@@ -8170,12 +8171,9 @@ Deren Yonca Organizer 3 Katlı,189.50,05,0540301
 Tivoli Sıcak Su Torbası 1000 ml,199.50,01,0125001
 Timex Küçük Boy Şeffaf Düzenleyici 3'lü,59.50,05,0540301
 Timex Büyük Boy Şeffaf Düzenleyici 2'li,139.50,05,0540301
-Çift Ayakkabı Rampası,39.50,0,0
-Kalpli Takı Kutusu,99.50,05,0540301
 Porgold Dekoratif Şarjlı Masa Lambası,399.00,05,0552203
 "Qlux Erzak Kabı 3,6 L",149.50,05,0540301
 Cam Sıvı Sabunluk Kare 500 ml,89.50,04,0431108
-Bambu Kapak Cam Sıvı Sabunluk 500 ml,99.50,04,0431108
 Ütü Masası Midi 33x110 cm,799.00,05,0532901
 Metal Ayaklı Peluş Puf,1299.00,05,0511116
 2 Katlı Modüler Raf,199.00,0,0
@@ -8186,13 +8184,11 @@ Koltuk Yanı Düzenleyici Sehpa,249.00,05,0540301
 Katlanır 6 Katlı Ayakkabılık,799.00,05,0511116
 Mob Tutucu,49.50,0,0
 Ahşap Çubuklu Dekoratif Raf,109.00,05,0561915
-Vialex 3 Çekmeceli Mini Organizer,59.50,05,0540301
 Işıklı Kar Küresi,179.50,09,0921204
 Kardan Adam Süsü 4'lü,199.50,0,0
 Kapı Süsü 45 cm,189.50,04,0431106
 Işıklı Seramik Dekoratif Ev,299.00,04,0431102
 4 Katlı Ayakkabı Rafı,349.00,0,0
-Makyaj Organizeri,199.00,13,1312023
 3 Katlı Çok Amaçlı Metal Raf,299.00,05,0511116
 Kiwi 9870 LED Işıklı Fanlı Ayna,599.00,05,0552203
 3 Raflı Bebek ve Çocuk Odası Kitaplığı 60x90 cm,699.00,05,0511115
@@ -8292,12 +8288,9 @@ Esda Bambu Tepsi ve 3'lü Sunumluk,149.50,05,0540301
 Paşabahçe Dunes Meşrubat Bardağı 3'lü 410 cc,199.50,05,0540102
 Paşabahçe Dunes Su Bardağı 3'lü 335 cc,179.50,05,0540102
 Tivoli Çelik Pipet Seti 6'lı,79.50,05,0540301
-Boncuklu Hasır Tepsi,249.00,05,0540301
-Bambu Kapaklı Porselen Kupa 400 ml,199.00,05,0540104
 Karin Kulplu Cam Kesim Panosu 25x35 cm,199.50,05,0540301
 Dünya 3 Bölmeli Saklama Kabı 1700 ml,49.50,05,0540301
 Dünya Kare Kilitli Saklama Kabı 4'lü,299.00,05,0540301
-3 Bölmeli Buzdolabı Organizeri,139.00,05,0540301
 Vip Ahmet Pirinç Süzgeci,39.50,01,0111121
 Vip Ahmet Mini Kare Saklama Kabı 3'lü,39.50,13,1329129
 Vip Ahmet Ayaklı Lokumluk Boncuklu 6'lı,49.50,01,0118991
@@ -8306,42 +8299,28 @@ Cambu Bal Kabağı Kulplu Bardak 450 cc,79.50,01,0118313
 Hascevher Çelik Derin Tencere 28 cm,999.00,05,0540301
 Nehir Hazneli Rende,249.00,05,0540301
 Porgol Deniz Kabuk Sedefli Desenli Tepsi,399.00,05,0540301
-3 Bölmeli Oval Çerezlik,119.00,05,0540104
 Solingen Simli Meyve Bıçağı 3'lü,149.50,05,0540201
 Hascevher Tatlı Kasesi ve Kaşık Seti,579.00,05,0540201
 Hascevher Çelik Sunumluk Çerezlik 3'lü,249.00,05,0540104
 Hascevher Çelik Wok Tava 28 cm,699.00,05,0540314
 Nehir Çelik Çeyiz Seti,6999.00,05,0521208
-Dikdörtgen Kulplu Tepsi,149.00,05,0540301
 Akay Çift Cidarlı Pipetli Bardak 480 ml,99.50,05,0540102
 Ardacam Cam Ayaklı Sunum Tabağı 28 cm,199.50,05,0540102
 Ardacam Major Cam Tabak 21 cm,59.50,05,0540102
 Ardacam Major Cam Gondol Tabak 21 cm,59.50,05,0540102
 Nehir Mini Tencere Seti 12 -14 - 16 cm,1699.00,05,0540301
-Nehir Çelik Termos 2 L,799.00,05,0540316
-Lav Valeria Rimli Meşrubat Bardağı 3'lü 460 cc,229.00,05,0540102
-Lav Valeria Rimli Su Bardağı 3'lü 400 cc,219.00,05,0540102
-Saklama Kabı Seti 3x1000 ml,199.00,05,0540301
-Çift Renkli Salata Servis Seti 2'li,49.50,05,0540104
-Çift Renkli Maxi Kase 3 L,99.50,05,0540104
-Çift Renkli Kase 400 ml,39.50,05,0540104
 Amboss Döküm Sahan 20 cm,449.00,05,0540314
 Amboss Mini Döküm Tava 14 cm,189.00,05,0540314
 Akay Aynalı Yuvarlak Tepsi 30 cm,199.50,05,0540301
-Ayaklı Aynalı Sunumluk 25 cm,249.00,05,0540104
-Ahşap Ayaklı Cam Sunumluk 22 cm,199.00,05,0540301
 Tefal Selection Serisi Döküm Izgara Tava 26x26 cm,2299.00,05,0540314
 Sarkap Yuvarlak Metal Kutu 19x8 cm,79.50,05,0540301
 Tivoli Cam Kare Kavanoz,189.50,05,0540102
-Tivoli Rimli Kahve Yanı Bardak 6'lı,199.00,01,0122011
-Tivoli Kurdele Detaylı Cam Şekerlik,149.00,09,0974009
 2 Bölmeli Çerezlik,79.50,05,0540104
 3 Bölmeli Çerezlik,119.50,05,0540104
 Bager Kristal Ayaklı Bardak 350 ml,29.50,05,0540102
 Bager Kristal Kase 850 ml,29.50,05,0540102
 Bager Kristal Bardak 350 ml,19.50,05,0540102
 Bager Kristal Sürahi 2 L,99.50,05,0540102
-Dikdörtgen Contalı Saklama Kabı 3'lü,249.00,05,0540301
 Nehir Yemek Bıçağı 6'lı,499.00,05,0540201
 Seramik Makarna Tabağı 26 cm,129.50,05,0540104
 Luminarc Marbre Kase 12 cm,84.50,05,0540104
@@ -8362,9 +8341,6 @@ Hascevher Octavia Orta Boy Çelik Çaydanlık,1199.00,05,0540301
 Hascevher Cezve,229.00,05,0540301
 Hascevher Krep Tavası 26 cm,399.00,05,0540314
 Cambu Lüsterli Borosilikat Brunch Kupa 2'li,149.50,05,0540102
-"Erzak Kabı 3,4 L",49.50,05,0540301
-"Erzak Kabı 1,35 L",24.50,05,0540301
-Erzak Kabı 2 L,39.50,05,0540301
 Borosilikat Ayaklı Kahve Yanı Bardağı 2'li,229.00,05,0540102
 Nehir Süzgeçli Maşa,199.50,05,0540301
 Hascevher Rendeli Metal Kase Set,899.00,05,0540104
@@ -8423,7 +8399,6 @@ Vivaldi Çelik Tencere 30 cm,799.00,05,0540301
 Cem Döküm Krep Tava 26 cm,349.00,05,0540314
 Cem Meyve Emojili Döküm Pancake Tava 26 cm,349.00,0,0
 Hascevher Metal Çaydanlık,1199.00,05,0540301
-Şelale Çay Bardağı 6'lı 140 Cc,149.00,05,0540102
 Hascevher Cemile Sahan Set 6 Parça,1699.00,05,0540301
 Hascevher Gelincik Sütlük 16 cm,299.00,05,0540301
 Paşabahçe Leia 12 Parça Bardak Takımı,249.00,05,0540102
@@ -8549,7 +8524,6 @@ Duo Aile Kart Oyunu,129.50,0,0
 Oyuncak Tamir Çantası,219.00,09,0921204
 Oyuncak Bisiklet,159.50,09,0921204
 Oyuncak Doktor Seti,159.50,09,0921204
-Oyuncak 3D Steam Matkaplı Çiftlik Yapma,599.00,0,0
 Oyuncak Mini İş Araçları 8'li,349.00,13,1329129
 Oyuncak Esnek Manyetik Çubuk 45'li,849.00,09,0921204
 Oyuncak Bebek ve Spor Arabası,369.00,09,0921204
@@ -8561,9 +8535,6 @@ Oyuncak Doktor Valizi,429.00,09,0921204
 Türkiye Haritası Puzzle,129.50,09,0921204
 Oyuncak Hot Wheels Hot Ones Oyun Seti,1399.00,09,0921204
 Oyuncak Barbie Fındıkkıran Balesi,269.00,09,0921204
-Tetris Kutu Oyunu,169.00,09,0921204
-Çek Bırak Dönen Yarış Oyunu 2'li,179.00,0,0
-Mikro Blok Oyuncak 440 Parça,499.00,09,0921204
 Oyuncak Sprey Boyama Kalemi 12 Kalemli,599.00,09,0921204
 Oyuncak Sesli Işıklı Yazarkasa,569.00,09,0921204
 Oyuncak Sesli Işıklı Standlı Süpürge,699.00,09,0921204
@@ -8580,7 +8551,6 @@ Oyuncak Pretty Bebekli Pırpır Uçak,199.50,09,0921204
 Oyuncak Bi Block Kaydırak Blok Seti 53 Parça,389.00,09,0921204
 Oyuncak Pelüş Koala 35 cm,549.00,09,0921204
 Kutu Oyunu Stick Game,189.50,09,0921204
-Oyuncak Almira Seyahat Seti,229.00,09,0921204
 Oyuncak Elly's Bebek ve Sevimli Atı,399.00,09,0921204
 Oyuncak Kesilebilen Meyve ve Sebze Seti 16 Parça,299.00,09,0921204
 Oyuncak Aksesuarlı Alet Çantası 34 Parça,469.00,0,0
