@@ -49,6 +49,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pandas as pd
 import requests
@@ -56,7 +57,7 @@ from tqdm import tqdm
 
 import config
 from category_fetcher import fetch_categories
-from product_fetcher import fetch_products_for_category
+from product_fetcher import CategoryMoved, fetch_products_for_category
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
 import coicop  # noqa: E402
@@ -364,6 +365,8 @@ def run_scraper(args: argparse.Namespace) -> None:
         args.workers,
     )
 
+    scraped_paths = {urlsplit(c["url"]).path for c in categories}
+
     # 5. Parallel scraping with ThreadPoolExecutor
     def scrape_batch(batch: list[dict]) -> list[tuple[dict, str]]:
         nonlocal total_products
@@ -382,6 +385,18 @@ def run_scraper(args: argparse.Namespace) -> None:
                     pbar.set_postfix_str(cat["name"])
                     try:
                         cat_products = future.result()
+                    except CategoryMoved as exc:
+                        if urlsplit(exc.target).path in scraped_paths:
+                            logger.warning(
+                                "Category '%s' now redirects to %s, which is "
+                                "scraped on its own; skipped.",
+                                cat["name"], exc.target,
+                            )
+                            cat_products = []
+                        else:
+                            logger.error("Category '%s' failed: %r", cat["name"], exc)
+                            failed.append((cat, repr(exc)))
+                            cat_products = None
                     except Exception as exc:
                         logger.exception(
                             "Category '%s' failed: %r", cat["name"], exc,

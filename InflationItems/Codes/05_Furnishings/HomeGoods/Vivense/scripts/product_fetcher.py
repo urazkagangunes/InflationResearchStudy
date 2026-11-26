@@ -57,6 +57,7 @@ import random
 import re
 import time
 from typing import Optional
+from urllib.parse import urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -64,6 +65,14 @@ from bs4 import BeautifulSoup
 import config
 
 logger = logging.getLogger(__name__)
+
+
+class CategoryMoved(RuntimeError):
+    """Page 1 of a category redirected to a different category page."""
+
+    def __init__(self, target: str):
+        super().__init__(f"redirected to {target}")
+        self.target = target
 
 
 # ── Session / HTTP helpers ──────────────────────────────────────────────────
@@ -422,6 +431,12 @@ def fetch_products_for_category(
 
     while page <= hard_limit:
         soup, cards, moved_to = _fetch_page_cards(session, cat_url, page)
+
+        # Since 2026-11-26 a retired subcategory redirects to its parent
+        # (banyo-tekstili -> ev-tekstili); main.py checks whether the target
+        # is scraped on its own.
+        if page == 1 and moved_to and urlsplit(moved_to).path != urlsplit(cat_url).path:
+            raise CategoryMoved(moved_to)
 
         # Past the last page the site redirects to page 1 of the category.
         # Since 2026-10-24 it also serves page 1 for a real page now and then,
