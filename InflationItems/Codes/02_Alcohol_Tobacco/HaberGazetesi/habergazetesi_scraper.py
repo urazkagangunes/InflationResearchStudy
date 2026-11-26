@@ -4,10 +4,14 @@
 Çıktı: InflationItems/Datas/02_Alcohol_Tobacco/HaberGazetesi/habergazetesi_YYYY-MM-DD.csv
 Bağımlılıklar: requests, beautifulsoup4
 
-Kullanıcı tercihiyle yaklaşık fiyatlar doğrudan price alanına yazılır.
+Kullanıcı tercihiyle yaklaşık fiyatlar doğrudan price alanına yazılır;
+aralık olarak verilen fiyatın ("1.050–1.080 TL") ortası alınır.
 Bir fiyatla birlikte listelenen ayrı çeşitler aynı fiyatla ayrı satırlara
-ayrılır. Özet tablosu ve yazı içindeki fiyat tekrarları alınmaz. Hacimler
-ml, fiyatlar TRY cinsindedir; depozito ürün fiyatına eklenmez.
+ayrılır. Özet tablosu, 24'lü kasa hesabı, "önceki fiyat referansı" tablosu
+ve yazı içindeki fiyat tekrarları alınmaz. Marka tablolarındaki şişe boyları
+(ör. "Metro Jack Daniel's Fiyatları") üstteki kategori tablosundaki ürünün
+adıyla yazılır. Hacimler ml, fiyatlar TRY cinsindedir; depozito ürün
+fiyatına eklenmez.
 price_date, satırda fiyatın yürürlük günü belirtilmediği için boş kalır;
 makalenin güncelleme tarihi fiyatın yürürlük tarihi olarak kullanılmaz.
 Kodlar 02'nin coicop paketinden, ürün adı ve tablonun kategorisine göre.
@@ -37,19 +41,22 @@ SOURCE_URL = "https://www.habergazetesi.com.tr/metro-alkol-fiyatlari"
 STORE = "HaberGazetesi"
 OUTPUT_DIR = daily.data_dir(__file__)
 FIELDS = coicop.FIELDS
-TABLE_CATEGORIES = {
-    "rakı": "Rakı", "bira": "Bira", "viski": "Viski", "votka": "Votka",
-    "tekila": "Tekila", "cin": "Cin", "likör / aperitif": "Likör",
-    "şampanya / köpüklü şarap": "Şampanya / Köpüklü Şarap", "şarap": "Şarap",
-    "rom": "Rom", "konyak": "Konyak", "vermut": "Vermut",
-}
-REQUIRED_CATEGORIES = {"Rakı", "Bira", "Viski", "Votka", "Tekila", "Cin", "Likör",
-                       "Şampanya / Köpüklü Şarap", "Şarap"}
+# Since the November 2026 rewrite the first header names the brand column
+# ("Rakı markası ve çeşidi"), so the category is read from the header and the
+# section heading. Sparkling wine comes before wine because both say "şarap".
+CATEGORY_WORDS = [
+    (r"şampanya|prosecco|köpüklü", "Şampanya / Köpüklü Şarap"),
+    (r"rakı", "Rakı"), (r"bira", "Bira"), (r"viski", "Viski"), (r"votka", "Votka"),
+    (r"tekila", "Tekila"), (r"cin|gin", "Cin"), (r"likör|aperitif", "Likör"),
+    (r"şarap", "Şarap"), (r"rom", "Rom"), (r"konyak", "Konyak"), (r"vermut", "Vermut"),
+]
+REQUIRED_CATEGORIES = {"Rakı", "Bira", "Viski", "Votka", "Tekila", "Cin", "Likör", "Şarap"}
 NUMBER = r"(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?"
 PRICE_RE = re.compile(
-    rf"(?:yaklaşık\s+)?({NUMBER})\s*(?:TL|₺)"
+    rf"(?:yaklaşık\s+)?({NUMBER})(?:\s*[–-]\s*({NUMBER}))?\s*(?:TL|₺)"
     rf"(?:\s*\+\s*(?:{NUMBER}\s*(?:TL|₺)\s*)?depozito)?", re.I,
 )
+BRAND_HEADING_RE = re.compile(r"^metro\s+(.+?)\s+fiyatları\b", re.I)
 VOLUME_RE = re.compile(r"(\d+(?:[,.]\d+)?)\s*(ml|cl|lt|l)", re.I)
 PACK_RE = re.compile(r"\b(\d+)\s*(?:['’]\s*l[ıiuü]|adet(?:li)?|l[ıiuü])\b", re.I)
 CHOICE = (
@@ -73,7 +80,8 @@ def parse_price(raw):
     match = PRICE_RE.fullmatch(normalize(raw))
     if not match:
         raise ValueError(f"Fiyat biçimi tanınmadı: {raw!r}")
-    value = Decimal(match[1].replace(".", "").replace(",", "."))
+    numbers = [Decimal(n.replace(".", "").replace(",", ".")) for n in (match[1], match[2]) if n]
+    value = sum(numbers) / len(numbers)
     if value <= 0:
         raise ValueError(f"Fiyat pozitif olmalı: {raw!r}")
     return f"{value:.2f}"
@@ -126,57 +134,98 @@ def packaging_attributes(name, raw_price):
             "deposit_status": deposit}
 
 
+def table_category(*texts):
+    for text in texts:
+        for pattern, category in CATEGORY_WORDS:
+            if re.search(rf"\b(?:{pattern})\b", text):
+                return category
+    return None
+
+
+def brand_name(heading, names):
+    """'Metro Jack Daniel's Fiyatları' -> the one listed product of that brand."""
+    match = BRAND_HEADING_RE.match(normalize(heading))
+    if match is None:
+        raise ValueError(f"Marka tablosunun başlığı tanınmadı: {heading!r}")
+    brand = match[1]
+    listed = sorted({n for n in names if key(n).startswith(key(brand))})
+    return listed[0] if len(listed) == 1 else brand
+
+
 def parse_page(html, collected_at):
     soup = BeautifulSoup(html, "html.parser")
     article = soup.select_one(".article-text")
     if article is None:
         raise ValueError("Makale içeriği bulunamadı; sayfa yapısı değişmiş olabilir")
-    rows, seen, counts = [], {}, Counter()
-    summary_count = 0
+    rows, seen, counts, skipped = [], {}, Counter(), Counter()
+    category, names = None, []
+
+    def add(name, raw_volume, raw_price, category):
+        price, volume = parse_price(raw_price), parse_volume(raw_volume)
+        full_name = normalize(f"{name} {raw_volume}")
+        category_number, sub_category_number = coicop.codes(full_name, category, STORE)
+        row = {
+            "product_name": full_name, "price": price,
+            "category_number": category_number, "sub_category_number": sub_category_number,
+            "volume_ml": volume, **packaging_attributes(name, raw_price),
+            "category": category, "source_url": SOURCE_URL,
+            "collected_at": collected_at, "price_date": "",
+        }
+        identity = (key(full_name), category)
+        if identity in seen:
+            if seen[identity] != {k: row[k] for k in row if k != "collected_at"}:
+                raise ValueError(f"Çelişen ürün kaydı: {full_name}")
+            return
+        seen[identity] = {k: row[k] for k in row if k != "collected_at"}
+        counts[category] += 1
+        rows.append(row)
+
     for table in article.find_all("table"):
         table_rows = table.find_all("tr")
         if not table_rows:
             raise ValueError("Boş fiyat tablosu bulundu")
         headers = [key(c.get_text(" ", strip=True)) for c in table_rows[0].find_all(["th", "td"], recursive=False)]
         heading = table.find_previous(["h2", "h3"])
-        heading_text = key(heading.get_text(" ", strip=True)) if heading else ""
-        if "özet" in heading_text and headers and headers[0] == "ürün":
-            summary_count += len(table_rows) - 1
+        heading_raw = heading.get_text(" ", strip=True) if heading else ""
+        heading_text = key(heading_raw)
+        body = [[normalize(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
+                for tr in table_rows[1:]]
+        if not body:
+            raise ValueError(f"Boş tablo: {heading_raw!r}")
+        if headers and (headers[0] == "alkollü içecek" or ("özet" in heading_text and headers[0] == "ürün")):
+            skipped["özet"] += len(body)
+            continue
+        if len(headers) == 3 and "hesaplanan" in headers[2]:
+            skipped["kasa hesabı"] += len(body)
+            continue
+        if len(headers) == 3 and "önceki" in headers[2]:
+            skipped["önceki fiyat"] += len(body)
+            continue
+        if len(headers) == 2 and re.search(r"hacim|hacmi", headers[0]) and "fiyat" in headers[1]:
+            if category is None:
+                raise ValueError(f"Marka tablosundan önce kategori tablosu yok: {heading_raw!r}")
+            name = brand_name(heading_raw, names)
+            for cells in body:
+                if len(cells) != 2 or not all(cells):
+                    raise ValueError(f"Eksik hacim/fiyat satırı: {cells}")
+                add(name, cells[0], cells[1], category)
             continue
         if len(headers) != 3 or "hacim" not in headers[1] or "fiyat" not in headers[2]:
             raise ValueError(f"Fiyat tablosu sütunları değişmiş: {headers}")
-        category = TABLE_CATEGORIES.get(headers[0])
+        category = table_category(headers[0], heading_text)
         if category is None:
-            raise ValueError(f"Tanınmayan ürün kategorisi: {headers[0]}")
-        if len(table_rows) < 2:
-            raise ValueError(f"{category} tablosu boş")
-        for tr in table_rows[1:]:
-            cells = [normalize(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
+            raise ValueError(f"Tanınmayan ürün kategorisi: {headers[0]} / {heading_raw}")
+        names = []
+        for cells in body:
             if len(cells) != 3 or not all(cells):
                 raise ValueError(f"Eksik ürün/fiyat satırı: {cells}")
             raw_name, raw_volume, raw_price = cells
-            price, volume = parse_price(raw_price), parse_volume(raw_volume)
             for name in split_products(raw_name):
-                full_name = normalize(f"{name} {raw_volume}")
-                category_number, sub_category_number = coicop.codes(full_name, category, STORE)
-                row = {
-                    "product_name": full_name, "price": price,
-                    "category_number": category_number, "sub_category_number": sub_category_number,
-                    "volume_ml": volume, **packaging_attributes(name, raw_price),
-                    "category": category, "source_url": SOURCE_URL,
-                    "collected_at": collected_at, "price_date": "",
-                }
-                identity = (key(full_name), category)
-                if identity in seen:
-                    if seen[identity] != {k: row[k] for k in row if k != "collected_at"}:
-                        raise ValueError(f"Çelişen ürün kaydı: {full_name}")
-                    continue
-                seen[identity] = {k: row[k] for k in row if k != "collected_at"}
-                counts[category] += 1
-                rows.append(row)
+                names.append(name)
+                add(name, raw_volume, raw_price, category)
     if missing := REQUIRED_CATEGORIES - counts.keys():
         raise ValueError(f"Beklenen kategoriler eksik: {sorted(missing)}")
-    LOGGER.info("Kategoriler: %s; atlanan özet satırı: %d", dict(counts), summary_count)
+    LOGGER.info("Kategoriler: %s; atlanan satırlar: %s", dict(counts), dict(skipped))
     return sorted(rows, key=lambda row: (row["sub_category_number"], key(row["product_name"])))
 
 
