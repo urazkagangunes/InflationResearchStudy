@@ -2,8 +2,8 @@ name: Daily TÜİK Scraping Audit
 
 on:
   schedule:
-    # Run every night at 20:30 UTC (23:30 Istanbul time TSI)
-    - cron: '30 20 * * *'
+    # Run every night at 20:00 UTC (23:00 Istanbul time TSI)
+    - cron: '0 20 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI anytime
 
 jobs:

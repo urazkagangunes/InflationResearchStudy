@@ -425,8 +425,76 @@ def detect_data_loss_warnings(
     return warnings
 
 
-def compute_daily_inflation(target_date: str, compare_date: str) -> dict | None:
-    """Computes day-over-day inflation metrics via Inflations/Codes/turkey_inflation.py."""
+def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare_date: str) -> dict | None:
+    """Computes inflation metrics for a single (target_date, compare_date) pair."""
+    from tuik_config import TUIK_WEIGHTS, normalised_weights
+
+    df_past, _, _ = ti._load_all_stores(compare_date)
+    if df_past.empty:
+        return None
+
+    product_deduped, basic_idx, avg_inf, median_inf, tuik_w_products, sector_metrics, dist_stats = ti._compute_metrics(df_cur, df_past)
+    if product_deduped.empty:
+        return None
+
+    cpi = ti._tuik_cpi(product_deduped)
+    rent_inf = ti._rent_relative(rent_cities, compare_date)
+    cpi_full = ti._tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+
+    tuik_w_full = tuik_w_products
+    if rent_inf is not None and tuik_w_products is not None:
+        cat_rel = product_deduped.groupby("tuik_category")["relative"].mean()
+        cat_rel_full = cat_rel.copy()
+        if ti.pd.notna(cat_rel_full.get("04")):
+            cat_rel_full["04"] = ti._RENT_SHARE_OF_04 * rent_inf + (1 - ti._RENT_SHARE_OF_04) * cat_rel_full["04"]
+        else:
+            cat_rel_full["04"] = rent_inf
+        present_all = list(cat_rel_full.dropna().index)
+        norm_w_all = normalised_weights(present_all)
+        if norm_w_all:
+            tuik_w_full = float(sum(
+                cat_rel_full[c] * norm_w_all[c] / 100.0
+                for c in norm_w_all
+                if ti.pd.notna(cat_rel_full.get(c))
+            ))
+
+    categories = {}
+    for code in sorted(TUIK_WEIGHTS.keys()):
+        cpi_val = cpi_full["nodes"].get(code)
+        sec = sector_metrics.get(code, {})
+        if cpi_val is None and not sec and not (code == "04" and rent_inf is not None):
+            continue
+        categories[code] = {
+            "name": TUIK_WEIGHTS[code].get("name", code),
+            "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
+            "cpi": cpi_val,
+            "avg": sec.get("avg_inflation"),
+            "dutot": sec.get("basic_index"),
+            "n_products": int((product_deduped["tuik_category"] == code).sum()),
+        }
+
+    return {
+        "compare_date": compare_date,
+        "n_products_matched": int(len(product_deduped)),
+        "tuik_cpi_full": cpi_full["headline"],
+        "tuik_cpi": cpi["headline"],
+        "tuik_weighted_full": tuik_w_full,
+        "tuik_weighted_products": tuik_w_products,
+        "avg_inflation": avg_inf,
+        "basic_index": basic_idx,
+        "median_inflation": median_inf,
+        "median_inflation_nonzero": dist_stats.get("median_nonzero"),
+        "pct_increased": dist_stats.get("pct_increased"),
+        "pct_decreased": dist_stats.get("pct_decreased"),
+        "pct_unchanged": dist_stats.get("pct_unchanged"),
+        "rent_inflation_04": rent_inf,
+        "coverage_pct": round(cpi_full["coverage_pct"], 2),
+        "categories": categories,
+    }
+
+
+def compute_daily_inflation(target_date: str, compare_date: str | None = None) -> dict | None:
+    """Computes daily (1d), weekly (7d), and monthly (30d) inflation metrics via turkey_inflation.py."""
     codes_dir = BASE_DIR / "Inflations" / "Codes"
     if not codes_dir.exists():
         return None
@@ -435,10 +503,16 @@ def compute_daily_inflation(target_date: str, compare_date: str) -> dict | None:
         if str(codes_dir) not in sys.path:
             sys.path.insert(0, str(codes_dir))
         import turkey_inflation as ti
-        from tuik_config import TUIK_WEIGHTS
     except Exception as exc:
         print(f"  [inflation] Skipping inflation calculation (engine unavailable: {exc})", file=sys.stderr)
         return None
+
+    base_dt = datetime.strptime(target_date, "%Y-%m-%d")
+    intervals_spec = {
+        "1d": compare_date or (base_dt - timedelta(days=1)).strftime("%Y-%m-%d"),
+        "7d": (base_dt - timedelta(days=7)).strftime("%Y-%m-%d"),
+        "30d": (base_dt - timedelta(days=30)).strftime("%Y-%m-%d"),
+    }
 
     prev_level = ti.logger.level
     ti.logger.setLevel(logging.WARNING)
@@ -446,130 +520,83 @@ def compute_daily_inflation(target_date: str, compare_date: str) -> dict | None:
         df_cur, stores_cur, _ = ti._load_all_stores(target_date)
         if df_cur.empty:
             return None
-        df_past, _, _ = ti._load_all_stores(compare_date)
-        if df_past.empty:
-            return None
-
-        product_deduped, basic_idx, avg_inf, median_inf, tuik_w_products, sector_metrics, dist_stats = ti._compute_metrics(df_cur, df_past)
-        if product_deduped.empty:
-            return None
-
-        cpi = ti._tuik_cpi(product_deduped)
         rent_cities = ti._rent_city_prices(target_date)
-        rent_inf = ti._rent_relative(rent_cities, compare_date)
-        cpi_full = ti._tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
 
-        # Compute tuik_weighted_full
-        tuik_w_full = tuik_w_products
-        if rent_inf is not None and tuik_w_products is not None:
-            from tuik_config import normalised_weights
-            cat_rel = product_deduped.groupby("tuik_category")["relative"].mean()
-            cat_rel_full = cat_rel.copy()
-            if ti.pd.notna(cat_rel_full.get("04")):
-                cat_rel_full["04"] = ti._RENT_SHARE_OF_04 * rent_inf + (1 - ti._RENT_SHARE_OF_04) * cat_rel_full["04"]
-            else:
-                cat_rel_full["04"] = rent_inf
-            present_all = list(cat_rel_full.dropna().index)
-            norm_w_all = normalised_weights(present_all)
-            if norm_w_all:
-                tuik_w_full = float(sum(
-                    cat_rel_full[c] * norm_w_all[c] / 100.0
-                    for c in norm_w_all
-                    if ti.pd.notna(cat_rel_full.get(c))
-                ))
+        computed = {}
+        for label, past_str in intervals_spec.items():
+            res = _compute_interval_metrics(ti, df_cur, rent_cities, target_date, past_str)
+            if res is not None:
+                computed[label] = res
 
-        categories = {}
-        for code in sorted(TUIK_WEIGHTS.keys()):
-            cpi_val = cpi_full["nodes"].get(code)
-            sec = sector_metrics.get(code, {})
-            if cpi_val is None and not sec and not (code == "04" and rent_inf is not None):
-                continue
-            categories[code] = {
-                "name": TUIK_WEIGHTS[code].get("name", code),
-                "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
-                "cpi": cpi_val,
-                "avg": sec.get("avg_inflation"),
-                "dutot": sec.get("basic_index"),
-                "n_products": int((product_deduped["tuik_category"] == code).sum()),
-            }
+        if not computed:
+            return None
 
         return {
             "date": target_date,
-            "compare_date": compare_date,
             "n_stores": len(stores_cur),
-            "n_products_matched": int(len(product_deduped)),
-            "tuik_cpi_full": cpi_full["headline"],
-            "tuik_cpi": cpi["headline"],
-            "tuik_weighted_full": tuik_w_full,
-            "tuik_weighted_products": tuik_w_products,
-            "avg_inflation": avg_inf,
-            "basic_index": basic_idx,
-            "median_inflation": median_inf,
-            "median_inflation_nonzero": dist_stats.get("median_nonzero"),
-            "pct_increased": dist_stats.get("pct_increased"),
-            "pct_decreased": dist_stats.get("pct_decreased"),
-            "pct_unchanged": dist_stats.get("pct_unchanged"),
-            "rent_inflation_04": rent_inf,
-            "coverage_pct": round(cpi_full["coverage_pct"], 2),
-            "categories": categories,
+            "intervals": computed,
         }
     except Exception as exc:
-        print(f"  [inflation] Failed to compute inflation for {target_date} vs {compare_date}: {exc}", file=sys.stderr)
+        print(f"  [inflation] Failed to compute inflation for {target_date}: {exc}", file=sys.stderr)
         return None
     finally:
         ti.logger.setLevel(prev_level)
 
 
 def save_daily_inflation_summary(inflation_data: dict) -> None:
-    """Upserts a row into InflationItems/Logs/Audit/daily_inflation_summary.csv."""
-    if not inflation_data:
+    """Upserts a row (1d, 7d, 30d metrics) into InflationItems/Logs/Audit/daily_inflation_summary.csv."""
+    if not inflation_data or not inflation_data.get("intervals"):
         return
 
     def _fmt(val):
         return "" if val is None else round(float(val), 4)
 
+    interval_labels = ["1d", "7d", "30d"]
     cat_codes = [f"{i:02d}" for i in range(1, 14)]
-    fieldnames = [
-        "date", "compare_date", "n_stores", "n_products_matched", "coverage_pct",
+    interval_metrics = [
+        "compare_date", "n_products_matched", "coverage_pct",
         "tuik_cpi_full", "tuik_cpi", "tuik_weighted_full", "tuik_weighted_products",
         "avg_inflation", "basic_index", "median_inflation", "median_inflation_nonzero",
         "pct_increased", "pct_decreased", "pct_unchanged", "rent_inflation_04",
-    ] + [f"cpi_{c}" for c in cat_codes]
+    ]
+    fieldnames = ["date", "n_stores"]
+    for lbl in interval_labels:
+        fieldnames.extend(f"{m}_{lbl}" for m in interval_metrics)
+    for lbl in interval_labels:
+        fieldnames.extend(f"cpi_{c}_{lbl}" for c in cat_codes)
 
     row = {
         "date": inflation_data["date"],
-        "compare_date": inflation_data["compare_date"],
         "n_stores": inflation_data["n_stores"],
-        "n_products_matched": inflation_data["n_products_matched"],
-        "coverage_pct": inflation_data["coverage_pct"],
-        "tuik_cpi_full": _fmt(inflation_data.get("tuik_cpi_full")),
-        "tuik_cpi": _fmt(inflation_data.get("tuik_cpi")),
-        "tuik_weighted_full": _fmt(inflation_data.get("tuik_weighted_full")),
-        "tuik_weighted_products": _fmt(inflation_data.get("tuik_weighted_products")),
-        "avg_inflation": _fmt(inflation_data.get("avg_inflation")),
-        "basic_index": _fmt(inflation_data.get("basic_index")),
-        "median_inflation": _fmt(inflation_data.get("median_inflation")),
-        "median_inflation_nonzero": _fmt(inflation_data.get("median_inflation_nonzero")),
-        "pct_increased": _fmt(inflation_data.get("pct_increased")),
-        "pct_decreased": _fmt(inflation_data.get("pct_decreased")),
-        "pct_unchanged": _fmt(inflation_data.get("pct_unchanged")),
-        "rent_inflation_04": _fmt(inflation_data.get("rent_inflation_04")),
     }
-    for c in cat_codes:
-        row[f"cpi_{c}"] = _fmt(inflation_data.get("categories", {}).get(c, {}).get("cpi"))
+    for lbl in interval_labels:
+        idata = inflation_data["intervals"].get(lbl)
+        if not idata:
+            for m in interval_metrics:
+                row[f"{m}_{lbl}"] = ""
+            for c in cat_codes:
+                row[f"cpi_{c}_{lbl}"] = ""
+            continue
+        row[f"compare_date_{lbl}"] = idata["compare_date"]
+        row[f"n_products_matched_{lbl}"] = idata["n_products_matched"]
+        row[f"coverage_pct_{lbl}"] = idata["coverage_pct"]
+        for m in interval_metrics[3:]:
+            row[f"{m}_{lbl}"] = _fmt(idata.get(m))
+        for c in cat_codes:
+            row[f"cpi_{c}_{lbl}"] = _fmt(idata.get("categories", {}).get(c, {}).get("cpi"))
 
     existing = []
     if DAILY_INFLATION_CSV.exists():
         try:
             with open(DAILY_INFLATION_CSV, "r", encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
-                    if not (r.get("date") == row["date"] and r.get("compare_date") == row["compare_date"]):
+                    if r.get("date") != row["date"]:
                         existing.append(r)
         except Exception:
             existing = []
 
     existing.append(row)
-    existing.sort(key=lambda r: (r.get("date", ""), r.get("compare_date", "")))
+    existing.sort(key=lambda r: r.get("date", ""))
 
     with open(DAILY_INFLATION_CSV, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -852,44 +879,72 @@ def generate_report_markdown(
     elif ref_date:
         md.append(f"### ✅ 4. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
 
-    # 5. Daily Inflation Summary (vs. ref_date)
-    if inflation_data:
+    # 5. Daily / Weekly / Monthly Inflation Summary
+    intervals = (inflation_data or {}).get("intervals", {})
+    if intervals:
         def _fpct(v):
             return "N/A" if v is None else f"{v:+.2f}%"
 
-        cmp_d = inflation_data["compare_date"]
-        md.append("\n---\n")
-        md.append(f"## 5. 💹 Daily Inflation Summary (`{target_date}` vs. `{cmp_d}`)\n")
-        md.append(
-            f"> **Matched Products:** `{inflation_data['n_products_matched']:,}` | "
-            f"**Basket Coverage:** `{inflation_data['coverage_pct']:.1f}%` | "
-            f"**History CSV:** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n"
-        )
-        md.append("| Metric | Value | Description |")
-        md.append("| :--- | :---: | :--- |")
-        md.append(f"| **TÜİK-Weighted CPI (Full)** | **{_fpct(inflation_data.get('tuik_cpi_full'))}** | COICOP 2026 subclass-weighted (incl. rent) |")
-        md.append(f"| **TÜİK-Weighted CPI (Products)** | {_fpct(inflation_data.get('tuik_cpi'))} | COICOP 2026 subclass-weighted (products only) |")
-        md.append(f"| **Carli (Unweighted Avg)** | {_fpct(inflation_data.get('avg_inflation'))} | Equal-weighted arithmetic mean of relatives |")
-        md.append(f"| **Dutot (Basket Index)** | {_fpct(inflation_data.get('basic_index'))} | Ratio of matched basket price sums |")
-        if inflation_data.get("rent_inflation_04") is not None:
-            md.append(f"| **Rent (0411)** | {_fpct(inflation_data.get('rent_inflation_04'))} | City-level rental listings (Carli) |")
-        if inflation_data.get("pct_increased") is not None:
-            md.append(
-                f"| **Price Movement** | 🔺 {inflation_data['pct_increased']:.1f}% / "
-                f"🔻 {inflation_data['pct_decreased']:.1f}% / "
-                f"➖ {inflation_data['pct_unchanged']:.1f}% | Increased / Decreased / Unchanged |"
-            )
+        lbl_titles = {"1d": "Daily (1d)", "7d": "Weekly (7d)", "30d": "Monthly (30d)"}
+        avail = [lbl for lbl in ["1d", "7d", "30d"] if lbl in intervals]
 
-        cats = inflation_data.get("categories", {})
-        if cats:
-            md.append("\n<details open><summary><b>📊 Per-Category Daily Inflation Breakdown (Click to collapse)</b></summary>\n\n")
-            md.append("| Code | Category | Weight | Matched | TÜİK CPI | Carli (Avg) | Dutot |")
-            md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: |")
-            for code, info in sorted(cats.items()):
-                md.append(
-                    f"| `{code}` | {info['name']} | {info['weight']:.2f}% | {info['n_products']:,} | "
-                    f"**{_fpct(info.get('cpi'))}** | {_fpct(info.get('avg'))} | {_fpct(info.get('dutot'))} |"
-                )
+        md.append("\n---\n")
+        md.append(f"## 5. 💹 Inflation Summary (`{target_date}`)\n")
+        md.append(f"> **History CSV (accumulated daily / weekly / monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
+
+        header_cols = " | ".join(
+            f"{lbl_titles[l]}<br>`vs {intervals[l]['compare_date']}`" for l in avail
+        )
+        sep_cols = " | ".join(":---:" for _ in avail)
+        md.append(f"| Metric | {header_cols} |")
+        md.append(f"| :--- | {sep_cols} |")
+
+        metric_rows = [
+            ("**TÜİK-Weighted CPI (Full)**", "tuik_cpi_full", True),
+            ("**TÜİK-Weighted CPI (Products)**", "tuik_cpi", False),
+            ("**Carli (Unweighted Avg)**", "avg_inflation", False),
+            ("**Dutot (Basket Index)**", "basic_index", False),
+            ("**Rent (0411)**", "rent_inflation_04", False),
+        ]
+        for label_md, key, bold in metric_rows:
+            vals = []
+            for l in avail:
+                s = _fpct(intervals[l].get(key))
+                vals.append(f"**{s}**" if bold and s != "N/A" else s)
+            md.append(f"| {label_md} | " + " | ".join(vals) + " |")
+
+        md.append("| **Matched Products** | " + " | ".join(f"{intervals[l]['n_products_matched']:,}" for l in avail) + " |")
+        md.append("| **Basket Coverage** | " + " | ".join(f"{intervals[l]['coverage_pct']:.1f}%" for l in avail) + " |")
+        md.append(
+            "| **Price Movement (Inc / Dec / Unch)** | "
+            + " | ".join(
+                f"🔺{intervals[l]['pct_increased']:.1f}% / 🔻{intervals[l]['pct_decreased']:.1f}% / ➖{intervals[l]['pct_unchanged']:.1f}%"
+                if intervals[l].get("pct_increased") is not None else "N/A"
+                for l in avail
+            )
+            + " |"
+        )
+
+        # Collect all category codes across intervals
+        all_cats = {}
+        for l in avail:
+            for code, info in intervals[l].get("categories", {}).items():
+                if code not in all_cats:
+                    all_cats[code] = (info["name"], info["weight"])
+
+        if all_cats:
+            cat_hdr = " | ".join(f"{lbl_titles[l]}" for l in avail)
+            cat_sep = " | ".join(":---:" for _ in avail)
+            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (Click to collapse)</b></summary>\n\n")
+            md.append(f"| Code | Category | Weight | {cat_hdr} |")
+            md.append(f"| :---: | :--- | :---: | {cat_sep} |")
+            for code in sorted(all_cats.keys()):
+                cname, cweight = all_cats[code]
+                cvals = []
+                for l in avail:
+                    v = intervals[l].get("categories", {}).get(code, {}).get("cpi")
+                    cvals.append(f"**{_fpct(v)}**" if v is not None else "N/A")
+                md.append(f"| `{code}` | {cname} | {cweight:.2f}% | " + " | ".join(cvals) + " |")
             md.append("\n</details>\n")
 
     return "\n".join(md)
@@ -989,17 +1044,21 @@ def generate_report_text(
     if ref_date:
         threshold_str = f"{loss_threshold_pct:g}"
         lines.append(f"  Data Loss Warnings     : {len(loss_warnings)} scraper(s) dropped >= {threshold_str}%")
-    if inflation_data:
-        cpi_f = inflation_data.get("tuik_cpi_full")
-        avg_i = inflation_data.get("avg_inflation")
-        dut_i = inflation_data.get("basic_index")
-        lines.append(
-            f"  Daily Inflation (vs {inflation_data['compare_date']}) : "
-            f"TÜİK CPI={cpi_f:+.2f}% | Carli={avg_i:+.2f}% | Dutot={dut_i:+.2f}% "
-            f"({inflation_data['n_products_matched']:,} matched, {inflation_data['coverage_pct']:.1f}% cov)"
-            if cpi_f is not None else
-            f"  Daily Inflation (vs {inflation_data['compare_date']}) : N/A"
-        )
+    if inflation_data and inflation_data.get("intervals"):
+        for lbl in ["1d", "7d", "30d"]:
+            idata = inflation_data["intervals"].get(lbl)
+            if not idata:
+                continue
+            cpi_f = idata.get("tuik_cpi_full")
+            avg_i = idata.get("avg_inflation")
+            dut_i = idata.get("basic_index")
+            lines.append(
+                f"  Inflation [{lbl:>3} vs {idata['compare_date']}] : "
+                f"TÜİK CPI={cpi_f:+.2f}% | Carli={avg_i:+.2f}% | Dutot={dut_i:+.2f}% "
+                f"({idata['n_products_matched']:,} matched, {idata['coverage_pct']:.1f}% cov)"
+                if cpi_f is not None else
+                f"  Inflation [{lbl:>3} vs {idata['compare_date']}] : N/A"
+            )
     lines.append(f"  Total Product Rows     : {total_rows:,}")
     lines.append(f"  Per-Category Matrices  : {CATEGORIES_LOG_DIR}/<category>_daily_status.csv")
     lines.append(f"  Master Matrix CSV      : {ALL_CATEGORIES_MATRIX_CSV}")
@@ -1044,8 +1103,8 @@ def run_audit_for_date(
     )
 
     inflation_data = None
-    if compute_inflation and ref_date and not category_filter:
-        inflation_data = compute_daily_inflation(target_date, ref_date)
+    if compute_inflation and not category_filter:
+        inflation_data = compute_daily_inflation(target_date, compare_date=compare_date)
 
     record_audit_results(
         target_date,
