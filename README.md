@@ -7,6 +7,7 @@ A web-based price index for Türkiye. Every day the project collects prices from
 The research project started in February 2026 and is ongoing, with prices collected daily. Its methodology and findings are published in the IEEE conference paper:
 - 📄 **Paper:** [*A CPI-Weighted Web-Based Price Index for Monitoring Inflation and Cost of Living in Türkiye*](asyu2026/cpi_weighted_inflation.pdf) (ASYU 2026)
 - 📊 **Presentation:** [Conference Presentation Slides](asyu2026/A_CPI_Weighted_Web_Based_Price_Index_Presentation.pdf)
+- 💹 **Live Daily Inflation & Audit Dashboard:** [**View Daily (1d), Weekly (7d) & Monthly (30d) Inflation + Scraping Audit →**](InflationItems/Logs/Audit/README.md) ([`daily_inflation_summary.csv`](InflationItems/Logs/Audit/daily_inflation_summary.csv))
 
 ## What is collected
 

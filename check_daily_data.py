@@ -462,8 +462,8 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
     for code in sorted(TUIK_WEIGHTS.keys()):
         cpi_val = cpi_full["nodes"].get(code)
         sec = sector_metrics.get(code, {})
-        if cpi_val is None and not sec and not (code == "04" and rent_inf is not None):
-            continue
+        if cpi_val is None and sec.get("avg_inflation") is not None:
+            cpi_val = sec.get("avg_inflation")
         categories[code] = {
             "name": TUIK_WEIGHTS[code].get("name", code),
             "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
@@ -602,6 +602,75 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(existing)
+
+
+def load_cached_daily_inflation(target_date: str) -> dict | None:
+    """Loads previously computed 1d/7d/30d inflation row for target_date from daily_inflation_summary.csv."""
+    if not DAILY_INFLATION_CSV.exists():
+        return None
+    try:
+        from tuik_config import TUIK_WEIGHTS
+    except Exception:
+        try:
+            codes_dir = BASE_DIR / "Inflations" / "Codes"
+            if str(codes_dir) not in sys.path:
+                sys.path.insert(0, str(codes_dir))
+            from tuik_config import TUIK_WEIGHTS
+        except Exception:
+            return None
+
+    def _fval(v):
+        if v is None or str(v).strip() == "":
+            return None
+        try:
+            return float(v)
+        except Exception:
+            return None
+
+    try:
+        with open(DAILY_INFLATION_CSV, "r", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                if r.get("date") != target_date:
+                    continue
+                intervals = {}
+                for lbl in ["1d", "7d", "30d"]:
+                    cmp_d = (r.get(f"compare_date_{lbl}") or "").strip()
+                    if not cmp_d:
+                        continue
+                    cats = {}
+                    for code in sorted(TUIK_WEIGHTS.keys()):
+                        cats[code] = {
+                            "name": TUIK_WEIGHTS[code].get("name", code),
+                            "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
+                            "cpi": _fval(r.get(f"cpi_{code}_{lbl}")),
+                        }
+                    intervals[lbl] = {
+                        "compare_date": cmp_d,
+                        "n_products_matched": int(float(r.get(f"n_products_matched_{lbl}") or 0)),
+                        "coverage_pct": float(r.get(f"coverage_pct_{lbl}") or 0.0),
+                        "tuik_cpi_full": _fval(r.get(f"tuik_cpi_full_{lbl}")),
+                        "tuik_cpi": _fval(r.get(f"tuik_cpi_{lbl}")),
+                        "tuik_weighted_full": _fval(r.get(f"tuik_weighted_full_{lbl}")),
+                        "tuik_weighted_products": _fval(r.get(f"tuik_weighted_products_{lbl}")),
+                        "avg_inflation": _fval(r.get(f"avg_inflation_{lbl}")),
+                        "basic_index": _fval(r.get(f"basic_index_{lbl}")),
+                        "median_inflation": _fval(r.get(f"median_inflation_{lbl}")),
+                        "median_inflation_nonzero": _fval(r.get(f"median_inflation_nonzero_{lbl}")),
+                        "pct_increased": _fval(r.get(f"pct_increased_{lbl}")),
+                        "pct_decreased": _fval(r.get(f"pct_decreased_{lbl}")),
+                        "pct_unchanged": _fval(r.get(f"pct_unchanged_{lbl}")),
+                        "rent_inflation_04": _fval(r.get(f"rent_inflation_04_{lbl}")),
+                        "categories": cats,
+                    }
+                if intervals:
+                    return {
+                        "date": target_date,
+                        "n_stores": int(float(r.get("n_stores") or 0)),
+                        "intervals": intervals,
+                    }
+    except Exception:
+        return None
+    return None
 
 
 def record_audit_results(
@@ -803,83 +872,16 @@ def generate_report_markdown(
     md = []
     md.append(f"# 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard")
     md.append(f"> **Audit Date:** `{target_date}` | **Updated At:** `{checked_at}` | **Overall Success:** `{total_success}/{total_checked}` (**{overall_pct:.1f}%**) | **Total Items Collected:** `{total_rows:,}`\n")
-    md.append(f"📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)\n")
+    md.append(
+        f"🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-{target_date}) | "
+        f"[📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | "
+        f"[🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)\n\n"
+        f"📁 **Data Files:** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv) | "
+        f"[`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | "
+        f"[`daily_audit_history.csv`](./daily_audit_history.csv)\n"
+    )
 
-    # 1. Overview table
-    md.append("## 1. 📈 13 Categories Daily Status Table")
-    md.append("| Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |")
-    md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
-
-    for cat in ALL_13_CATEGORIES:
-        cat_results = by_category.get(cat, [])
-        if not cat_results:
-            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |")
-            continue
-        cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
-        cat_rows = sum(r["row_count"] for r in cat_results)
-        pct = (cat_success / len(cat_results)) * 100 if cat_results else 0.0
-
-        if pct == 100.0:
-            badge = "🟢 **Complete (100%)**"
-        elif pct >= 60.0:
-            badge = "🟡 **Partial Success**"
-        else:
-            badge = "🔴 **Critical Missing**"
-
-        csv_link = f"[📄 `{cat}_daily_status.csv`](./categories/{cat}_daily_status.csv)"
-        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | {pct:.1f}% | {cat_rows:,} rows | {badge} | {csv_link} |")
-
-    md.append("\n---\n")
-
-    # 2. Embedded 7-Day CSV Matrices per Category
-    md.append("## 2. 🗓️ 7-Day CSV Tracking Matrices")
-    md.append("The tables below directly display the current contents of `categories/*_daily_status.csv` files:\n")
-
-    for cat in ALL_13_CATEGORIES:
-        cat_results = by_category.get(cat, [])
-        if not cat_results:
-            continue
-        cat_csv = CATEGORIES_LOG_DIR / f"{cat}_daily_status.csv"
-        cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
-        is_open = " open" if cat == "13_Personal_Care" or cat_success > 0 else ""
-        md.append(f"<details{is_open}><summary><b>📂 {cat} — 7-Day CSV Matrix ({cat_success}/{len(cat_results)} Active)</b> — <a href='./categories/{cat}_daily_status.csv'>CSV File</a></summary>\n\n")
-        md.append(render_csv_matrix_as_markdown(cat_csv, max_days=7))
-        md.append("\n</details>\n")
-
-    md.append("\n---\n")
-
-    # 3. Missing Scrapers list
-    missing_results = [r for r in results if r["status"] != "SUCCESS"]
-    if missing_results:
-        md.append("<details><summary><b>⚠️ 3. Sources Missing Data Today (Click to expand)</b></summary>\n\n")
-        md.append("| Category | Scraper / Store | Status |")
-        md.append("| :--- | :--- | :---: |")
-        for r in sorted(missing_results, key=lambda x: (x["category"], x["relative_dir"])):
-            store_name = r["relative_dir"].replace(f"{r['category']}/", "")
-            md.append(f"| `{r['category']}` | `{store_name}` | ❌ {r['status']} |")
-        md.append("\n</details>\n")
-    else:
-        md.append("### 🎉 Congratulations! Data collection is fully complete across all categories.\n")
-
-    # 4. Significant Data Loss Warnings (Data collected but dropped vs last day)
-    md.append("\n---\n")
-    loss_warnings = loss_warnings or []
-    threshold_str = f"{loss_threshold_pct:g}"
-    if ref_date and loss_warnings:
-        md.append(f"<details open><summary><b>⚠️ 4. Significant Data Loss Warnings (Data Collected but Dropped &ge; {threshold_str}% vs. {ref_date})</b></summary>\n\n")
-        md.append("| Category | Scraper / Store | Last Day Rows | Today Rows | Lost Rows | Drop % | Status |")
-        md.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: |")
-        for w in loss_warnings:
-            store_name = w["relative_dir"].replace(f"{w['category']}/", "")
-            severity = "⚠️ Severe Loss" if w["drop_pct"] >= 50.0 else "⚠️ Partial Loss"
-            md.append(
-                f"| `{w['category']}` | `{store_name}` | {w['prev_rows']:,} | {w['curr_rows']:,} | -{w['loss_rows']:,} | **-{w['drop_pct']:.1f}%** | {severity} |"
-            )
-        md.append("\n</details>\n")
-    elif ref_date:
-        md.append(f"### ✅ 4. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
-
-    # 5. Daily / Weekly / Monthly Inflation Summary
+    # 1. Daily / Weekly / Monthly Inflation Summary (Placed at the very top for immediate visibility)
     intervals = (inflation_data or {}).get("intervals", {})
     if intervals:
         def _fpct(v):
@@ -889,8 +891,8 @@ def generate_report_markdown(
         avail = [lbl for lbl in ["1d", "7d", "30d"] if lbl in intervals]
 
         md.append("\n---\n")
-        md.append(f"## 5. 💹 Inflation Summary (`{target_date}`)\n")
-        md.append(f"> **History CSV (accumulated daily / weekly / monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
+        md.append(f"## 1. 💹 Inflation Summary (`{target_date}`)\n")
+        md.append(f"> 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
 
         header_cols = " | ".join(
             f"{lbl_titles[l]}<br>`vs {intervals[l]['compare_date']}`" for l in avail
@@ -925,7 +927,6 @@ def generate_report_markdown(
             + " |"
         )
 
-        # Collect all category codes across intervals
         all_cats = {}
         for l in avail:
             for code, info in intervals[l].get("categories", {}).items():
@@ -935,7 +936,7 @@ def generate_report_markdown(
         if all_cats:
             cat_hdr = " | ".join(f"{lbl_titles[l]}" for l in avail)
             cat_sep = " | ".join(":---:" for _ in avail)
-            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (Click to collapse)</b></summary>\n\n")
+            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (01–13) (Click to collapse)</b></summary>\n\n")
             md.append(f"| Code | Category | Weight | {cat_hdr} |")
             md.append(f"| :---: | :--- | :---: | {cat_sep} |")
             for code in sorted(all_cats.keys()):
@@ -946,6 +947,82 @@ def generate_report_markdown(
                     cvals.append(f"**{_fpct(v)}**" if v is not None else "N/A")
                 md.append(f"| `{code}` | {cname} | {cweight:.2f}% | " + " | ".join(cvals) + " |")
             md.append("\n</details>\n")
+
+    md.append("\n---\n")
+
+    # 2. Overview table
+    md.append("## 2. 📈 13 Categories Daily Status Table")
+    md.append("| Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |")
+    md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+
+    for cat in ALL_13_CATEGORIES:
+        cat_results = by_category.get(cat, [])
+        if not cat_results:
+            md.append(f"| **`{cat}`** | 0 / 0 | — | 0 rows | ⚪ **Not Yet Defined** | — |")
+            continue
+        cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
+        cat_rows = sum(r["row_count"] for r in cat_results)
+        pct = (cat_success / len(cat_results)) * 100 if cat_results else 0.0
+
+        if pct == 100.0:
+            badge = "🟢 **Complete (100%)**"
+        elif pct >= 60.0:
+            badge = "🟡 **Partial Success**"
+        else:
+            badge = "🔴 **Critical Missing**"
+
+        csv_link = f"[📄 `{cat}_daily_status.csv`](./categories/{cat}_daily_status.csv)"
+        md.append(f"| **`{cat}`** | {cat_success} / {len(cat_results)} | {pct:.1f}% | {cat_rows:,} rows | {badge} | {csv_link} |")
+
+    md.append("\n---\n")
+
+    # 3. Embedded 7-Day CSV Matrices per Category
+    md.append("## 3. 🗓️ 7-Day CSV Tracking Matrices")
+    md.append("The tables below directly display the current contents of `categories/*_daily_status.csv` files:\n")
+
+    for cat in ALL_13_CATEGORIES:
+        cat_results = by_category.get(cat, [])
+        if not cat_results:
+            continue
+        cat_csv = CATEGORIES_LOG_DIR / f"{cat}_daily_status.csv"
+        cat_success = sum(1 for r in cat_results if r["status"] == "SUCCESS")
+        is_open = " open" if cat == "13_Personal_Care" or cat_success > 0 else ""
+        md.append(f"<details{is_open}><summary><b>📂 {cat} — 7-Day CSV Matrix ({cat_success}/{len(cat_results)} Active)</b> — <a href='./categories/{cat}_daily_status.csv'>CSV File</a></summary>\n\n")
+        md.append(render_csv_matrix_as_markdown(cat_csv, max_days=7))
+        md.append("\n</details>\n")
+
+    md.append("\n---\n")
+
+    # 4. Missing Scrapers list
+    missing_results = [r for r in results if r["status"] != "SUCCESS"]
+    if missing_results:
+        md.append("<details><summary><b>⚠️ 4. Sources Missing Data Today (Click to expand)</b></summary>\n\n")
+        md.append("| Category | Scraper / Store | Status |")
+        md.append("| :--- | :--- | :---: |")
+        for r in sorted(missing_results, key=lambda x: (x["category"], x["relative_dir"])):
+            store_name = r["relative_dir"].replace(f"{r['category']}/", "")
+            md.append(f"| `{r['category']}` | `{store_name}` | ❌ {r['status']} |")
+        md.append("\n</details>\n")
+    else:
+        md.append("### 🎉 Congratulations! Data collection is fully complete across all categories.\n")
+
+    # 5. Significant Data Loss Warnings (Data collected but dropped vs last day)
+    md.append("\n---\n")
+    loss_warnings = loss_warnings or []
+    threshold_str = f"{loss_threshold_pct:g}"
+    if ref_date and loss_warnings:
+        md.append(f"<details open><summary><b>⚠️ 5. Significant Data Loss Warnings (Data Collected but Dropped &ge; {threshold_str}% vs. {ref_date})</b></summary>\n\n")
+        md.append("| Category | Scraper / Store | Last Day Rows | Today Rows | Lost Rows | Drop % | Status |")
+        md.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: |")
+        for w in loss_warnings:
+            store_name = w["relative_dir"].replace(f"{w['category']}/", "")
+            severity = "⚠️ Severe Loss" if w["drop_pct"] >= 50.0 else "⚠️ Partial Loss"
+            md.append(
+                f"| `{w['category']}` | `{store_name}` | {w['prev_rows']:,} | {w['curr_rows']:,} | -{w['loss_rows']:,} | **-{w['drop_pct']:.1f}%** | {severity} |"
+            )
+        md.append("\n</details>\n")
+    elif ref_date:
+        md.append(f"### ✅ 5. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
 
     return "\n".join(md)
 
@@ -1105,6 +1182,8 @@ def run_audit_for_date(
     inflation_data = None
     if compute_inflation and not category_filter:
         inflation_data = compute_daily_inflation(target_date, compare_date=compare_date)
+    if inflation_data is None and not category_filter:
+        inflation_data = load_cached_daily_inflation(target_date)
 
     record_audit_results(
         target_date,

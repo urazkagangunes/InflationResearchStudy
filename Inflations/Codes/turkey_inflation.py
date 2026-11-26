@@ -302,6 +302,7 @@ _SKIP_STORES: set[str] = {"EnglishHome"}
 # date_granularity: "daily" matches *YYYY-MM-DD*, "monthly" matches *YYYY-MM*
 _SECTOR_CONFIG: dict[str, tuple[str, str, str]] = {
     "01_Food":                                ("01", "market",       "daily"),
+    "02_Alcohol_Tobacco":                     ("02", "alcohol_tobacco", "daily"),
     "03_Clothing":                            ("03", "clothing",     "daily"),
     "04_Housing":                             ("04", "housing",      "daily"),  # rent rows (0411) excluded, see _rent_city_prices
     "05_Furnishings/HomeGoods":               ("05", "homegoods",    "daily"),
@@ -313,11 +314,24 @@ _SECTOR_CONFIG: dict[str, tuple[str, str, str]] = {
     "07_Transport/Services":                  ("07", "transport",    "daily"),
     "08_Communication":                       ("08", "tech",         "daily"),
     "09_Recreation":                          ("09", "recreation",   "daily"),
+    "10_Education":                           ("10", "education",    "daily"),
+    "11_Restaurants/Accommodations/Dormitories": ("11", "dormitory", "daily"),
+    "11_Restaurants/Accommodations/Hotels/Enuygun": ("11", "hotel",  "daily"),
+    "11_Restaurants/Canteens":                ("11", "canteen",      "daily"),
+    "11_Restaurants/Restaurants":             ("11", "restaurant",   "daily"),
     "11_Restaurants/TravelTourism":           ("11", "tourism",      "daily"),
     "11_Restaurants/RestaurantMealPricesVenueHallRentalFees": ("11", "restaurant",  "flat_daily"),
+    "12_Insurance/AnnualCreditCardFees":      ("12", "banking",      "daily"),
+    "12_Insurance/EarthquakeInsurance":       ("12", "insurance",    "daily"),
+    "12_Insurance/HealthInsurance":           ("12", "insurance",    "daily"),
+    "12_Insurance/HomeInsurance":             ("12", "insurance",    "daily"),
+    "12_Insurance/MoneyTransferFees":         ("12", "banking",      "daily"),
+    "12_Insurance/MotorVehicleInsurance":     ("12", "insurance",    "daily"),
+    "12_Insurance/OtherBankingFees":          ("12", "banking",      "daily"),
     "13_Personal_Care/Cosmetics":             ("13", "cosmetics",    "daily"),
     "13_Personal_Care/Jewelry":               ("13", "jewelry",      "daily"),
     "13_Personal_Care/Hairdresser":           ("13", "hairdresser",  "daily"),
+    "13_Personal_Care/PersonalEffects":       ("13", "personal_effects", "daily"),
     "13_Personal_Care/Services":              ("13", "services",     "daily"),
     "13_Personal_Care/Daycare":               ("13", "daycare",      "daily"),
 }

@@ -1,9 +1,53 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-26` | **Updated At:** `2026-11-26 22:07:16` | **Overall Success:** `307/317` (**96.8%**) | **Total Items Collected:** `755,334`
+> **Audit Date:** `2026-11-26` | **Updated At:** `2026-11-26 22:22:25` | **Overall Success:** `307/317` (**96.8%**) | **Total Items Collected:** `755,334`
 
-📁 **Master CSV Matrix:** [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | **Audit History:** [`daily_audit_history.csv`](./daily_audit_history.csv)
+🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-11-26) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
-## 1. 📈 13 Categories Daily Status Table
+📁 **Data Files:** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv) | [`all_categories_daily_status.csv`](./all_categories_daily_status.csv) | [`daily_audit_history.csv`](./daily_audit_history.csv)
+
+
+---
+
+## 1. 💹 Inflation Summary (`2026-11-26`)
+
+> 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)
+
+| Metric | Daily (1d)<br>`vs 2026-11-25` | Weekly (7d)<br>`vs 2026-11-19` | Monthly (30d)<br>`vs 2026-10-27` |
+| :--- | :---: | :---: | :---: |
+| **TÜİK-Weighted CPI (Full)** | **-0.15%** | **-0.24%** | **+0.84%** |
+| **TÜİK-Weighted CPI (Products)** | -0.13% | -0.37% | -0.10% |
+| **Carli (Unweighted Avg)** | -0.07% | -0.46% | -0.42% |
+| **Dutot (Basket Index)** | -0.09% | -0.61% | -1.23% |
+| **Rent (0411)** | -0.22% | +1.88% | +15.84% |
+| **Matched Products** | 566,392 | 542,872 | 407,036 |
+| **Basket Coverage** | 94.0% | 91.1% | 78.3% |
+| **Price Movement (Inc / Dec / Unch)** | 🔺1.2% / 🔻1.7% / ➖97.1% | 🔺3.9% / 🔻6.4% / ➖89.7% | 🔺15.1% / 🔻14.5% / ➖70.3% |
+
+<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (01–13) (Click to collapse)</b></summary>
+
+
+| Code | Category | Weight | Daily (1d) | Weekly (7d) | Monthly (30d) |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.03%** | **+0.00%** | **+1.14%** |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.00%** | **+0.02%** | **+0.18%** |
+| `03` | Giyim ve ayakkabı | 7.90% | **-0.51%** | **-1.84%** | **-5.43%** |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **-0.14%** | **+1.10%** | **+10.21%** |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.44%** | **-2.48%** | **-2.64%** |
+| `06` | Sağlık | 2.79% | **-0.01%** | **+0.28%** | **+0.35%** |
+| `07` | Ulaştırma | 16.62% | **-0.40%** | **-0.04%** | **+0.09%** |
+| `08` | Bilgi ve iletişim | 3.10% | **-0.02%** | **-0.21%** | **-1.05%** |
+| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **+0.35%** | **-0.06%** | **+1.60%** |
+| `10` | Eğitim hizmetleri | 2.02% | **+0.00%** | **+0.00%** | **+0.00%** |
+| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | **+0.00%** | **+0.00%** | **+0.00%** |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%** | **+0.00%** | N/A |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **+0.08%** | **-0.36%** | **-0.81%** |
+
+</details>
+
+
+---
+
+## 2. 📈 13 Categories Daily Status Table
 | Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`01_Food`** | 17 / 22 | 77.3% | 74,667 rows | 🟡 **Partial Success** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
@@ -22,7 +66,7 @@
 
 ---
 
-## 2. 🗓️ 7-Day CSV Tracking Matrices
+## 3. 🗓️ 7-Day CSV Tracking Matrices
 The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
 <details open><summary><b>📂 01_Food — 7-Day CSV Matrix (17/22 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
@@ -462,7 +506,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 ---
 
-<details><summary><b>⚠️ 3. Sources Missing Data Today (Click to expand)</b></summary>
+<details><summary><b>⚠️ 4. Sources Missing Data Today (Click to expand)</b></summary>
 
 
 | Category | Scraper / Store | Status |
@@ -483,7 +527,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 ---
 
-<details open><summary><b>⚠️ 4. Significant Data Loss Warnings (Data Collected but Dropped &ge; 10% vs. 2026-11-25)</b></summary>
+<details open><summary><b>⚠️ 5. Significant Data Loss Warnings (Data Collected but Dropped &ge; 10% vs. 2026-11-25)</b></summary>
 
 
 | Category | Scraper / Store | Last Day Rows | Today Rows | Lost Rows | Drop % | Status |
@@ -491,41 +535,5 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `03_Clothing` | `Defacto` | 7,908 | 6,590 | -1,318 | **-16.7%** | ⚠️ Partial Loss |
 | `03_Clothing` | `Mudo` | 2,030 | 1,765 | -265 | **-13.1%** | ⚠️ Partial Loss |
 | `07_Transport` | `PublicTransportation/Flights/EnuygunDomestic` | 44 | 39 | -5 | **-11.4%** | ⚠️ Partial Loss |
-
-</details>
-
-
----
-
-## 5. 💹 Inflation Summary (`2026-11-26`)
-
-> **History CSV (accumulated daily / weekly / monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)
-
-| Metric | Daily (1d)<br>`vs 2026-11-25` | Weekly (7d)<br>`vs 2026-11-19` | Monthly (30d)<br>`vs 2026-10-27` |
-| :--- | :---: | :---: | :---: |
-| **TÜİK-Weighted CPI (Full)** | **-0.17%** | **-0.29%** | **+1.03%** |
-| **TÜİK-Weighted CPI (Products)** | -0.16% | -0.44% | -0.07% |
-| **Carli (Unweighted Avg)** | -0.07% | -0.48% | -0.43% |
-| **Dutot (Basket Index)** | -0.18% | -1.23% | -2.36% |
-| **Rent (0411)** | -0.22% | +1.88% | +15.84% |
-| **Matched Products** | 553,957 | 530,583 | 403,212 |
-| **Basket Coverage** | 83.1% | 79.8% | 76.7% |
-| **Price Movement (Inc / Dec / Unch)** | 🔺1.2% / 🔻1.7% / ➖97.1% | 🔺4.0% / 🔻6.6% / ➖89.5% | 🔺15.3% / 🔻14.7% / ➖70.1% |
-
-<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (Click to collapse)</b></summary>
-
-
-| Code | Category | Weight | Daily (1d) | Weekly (7d) | Monthly (30d) |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.03%** | **+0.00%** | **+1.13%** |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.00%** | **+0.07%** | **+1.88%** |
-| `03` | Giyim ve ayakkabı | 7.90% | **-0.51%** | **-1.84%** | **-5.43%** |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **-0.14%** | **+1.10%** | **+10.21%** |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.44%** | **-2.48%** | **-2.64%** |
-| `06` | Sağlık | 2.79% | **-0.01%** | **+0.28%** | **+0.35%** |
-| `07` | Ulaştırma | 16.62% | **-0.40%** | **-0.04%** | **+0.09%** |
-| `08` | Bilgi ve iletişim | 3.10% | **-0.02%** | **-0.21%** | **-1.05%** |
-| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **+0.35%** | **-0.06%** | **+1.60%** |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **+0.08%** | **-0.56%** | **-0.81%** |
 
 </details>
