@@ -50,6 +50,7 @@ AUDIT_LOG_DIR = BASE_DIR / "InflationItems" / "Logs" / "Audit"
 CATEGORIES_LOG_DIR = AUDIT_LOG_DIR / "categories"
 AUDIT_HISTORY_CSV = AUDIT_LOG_DIR / "daily_audit_history.csv"
 ALL_CATEGORIES_MATRIX_CSV = AUDIT_LOG_DIR / "all_categories_daily_status.csv"
+DAILY_INFLATION_CSV = AUDIT_LOG_DIR / "daily_inflation_summary.csv"
 
 
 ALL_13_CATEGORIES = [
@@ -424,6 +425,158 @@ def detect_data_loss_warnings(
     return warnings
 
 
+def compute_daily_inflation(target_date: str, compare_date: str) -> dict | None:
+    """Computes day-over-day inflation metrics via Inflations/Codes/turkey_inflation.py."""
+    codes_dir = BASE_DIR / "Inflations" / "Codes"
+    if not codes_dir.exists():
+        return None
+    try:
+        import logging
+        if str(codes_dir) not in sys.path:
+            sys.path.insert(0, str(codes_dir))
+        import turkey_inflation as ti
+        from tuik_config import TUIK_WEIGHTS
+    except Exception as exc:
+        print(f"  [inflation] Skipping inflation calculation (engine unavailable: {exc})", file=sys.stderr)
+        return None
+
+    prev_level = ti.logger.level
+    ti.logger.setLevel(logging.WARNING)
+    try:
+        df_cur, stores_cur, _ = ti._load_all_stores(target_date)
+        if df_cur.empty:
+            return None
+        df_past, _, _ = ti._load_all_stores(compare_date)
+        if df_past.empty:
+            return None
+
+        product_deduped, basic_idx, avg_inf, median_inf, tuik_w_products, sector_metrics, dist_stats = ti._compute_metrics(df_cur, df_past)
+        if product_deduped.empty:
+            return None
+
+        cpi = ti._tuik_cpi(product_deduped)
+        rent_cities = ti._rent_city_prices(target_date)
+        rent_inf = ti._rent_relative(rent_cities, compare_date)
+        cpi_full = ti._tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+
+        # Compute tuik_weighted_full
+        tuik_w_full = tuik_w_products
+        if rent_inf is not None and tuik_w_products is not None:
+            from tuik_config import normalised_weights
+            cat_rel = product_deduped.groupby("tuik_category")["relative"].mean()
+            cat_rel_full = cat_rel.copy()
+            if ti.pd.notna(cat_rel_full.get("04")):
+                cat_rel_full["04"] = ti._RENT_SHARE_OF_04 * rent_inf + (1 - ti._RENT_SHARE_OF_04) * cat_rel_full["04"]
+            else:
+                cat_rel_full["04"] = rent_inf
+            present_all = list(cat_rel_full.dropna().index)
+            norm_w_all = normalised_weights(present_all)
+            if norm_w_all:
+                tuik_w_full = float(sum(
+                    cat_rel_full[c] * norm_w_all[c] / 100.0
+                    for c in norm_w_all
+                    if ti.pd.notna(cat_rel_full.get(c))
+                ))
+
+        categories = {}
+        for code in sorted(TUIK_WEIGHTS.keys()):
+            cpi_val = cpi_full["nodes"].get(code)
+            sec = sector_metrics.get(code, {})
+            if cpi_val is None and not sec and not (code == "04" and rent_inf is not None):
+                continue
+            categories[code] = {
+                "name": TUIK_WEIGHTS[code].get("name", code),
+                "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
+                "cpi": cpi_val,
+                "avg": sec.get("avg_inflation"),
+                "dutot": sec.get("basic_index"),
+                "n_products": int((product_deduped["tuik_category"] == code).sum()),
+            }
+
+        return {
+            "date": target_date,
+            "compare_date": compare_date,
+            "n_stores": len(stores_cur),
+            "n_products_matched": int(len(product_deduped)),
+            "tuik_cpi_full": cpi_full["headline"],
+            "tuik_cpi": cpi["headline"],
+            "tuik_weighted_full": tuik_w_full,
+            "tuik_weighted_products": tuik_w_products,
+            "avg_inflation": avg_inf,
+            "basic_index": basic_idx,
+            "median_inflation": median_inf,
+            "median_inflation_nonzero": dist_stats.get("median_nonzero"),
+            "pct_increased": dist_stats.get("pct_increased"),
+            "pct_decreased": dist_stats.get("pct_decreased"),
+            "pct_unchanged": dist_stats.get("pct_unchanged"),
+            "rent_inflation_04": rent_inf,
+            "coverage_pct": round(cpi_full["coverage_pct"], 2),
+            "categories": categories,
+        }
+    except Exception as exc:
+        print(f"  [inflation] Failed to compute inflation for {target_date} vs {compare_date}: {exc}", file=sys.stderr)
+        return None
+    finally:
+        ti.logger.setLevel(prev_level)
+
+
+def save_daily_inflation_summary(inflation_data: dict) -> None:
+    """Upserts a row into InflationItems/Logs/Audit/daily_inflation_summary.csv."""
+    if not inflation_data:
+        return
+
+    def _fmt(val):
+        return "" if val is None else round(float(val), 4)
+
+    cat_codes = [f"{i:02d}" for i in range(1, 14)]
+    fieldnames = [
+        "date", "compare_date", "n_stores", "n_products_matched", "coverage_pct",
+        "tuik_cpi_full", "tuik_cpi", "tuik_weighted_full", "tuik_weighted_products",
+        "avg_inflation", "basic_index", "median_inflation", "median_inflation_nonzero",
+        "pct_increased", "pct_decreased", "pct_unchanged", "rent_inflation_04",
+    ] + [f"cpi_{c}" for c in cat_codes]
+
+    row = {
+        "date": inflation_data["date"],
+        "compare_date": inflation_data["compare_date"],
+        "n_stores": inflation_data["n_stores"],
+        "n_products_matched": inflation_data["n_products_matched"],
+        "coverage_pct": inflation_data["coverage_pct"],
+        "tuik_cpi_full": _fmt(inflation_data.get("tuik_cpi_full")),
+        "tuik_cpi": _fmt(inflation_data.get("tuik_cpi")),
+        "tuik_weighted_full": _fmt(inflation_data.get("tuik_weighted_full")),
+        "tuik_weighted_products": _fmt(inflation_data.get("tuik_weighted_products")),
+        "avg_inflation": _fmt(inflation_data.get("avg_inflation")),
+        "basic_index": _fmt(inflation_data.get("basic_index")),
+        "median_inflation": _fmt(inflation_data.get("median_inflation")),
+        "median_inflation_nonzero": _fmt(inflation_data.get("median_inflation_nonzero")),
+        "pct_increased": _fmt(inflation_data.get("pct_increased")),
+        "pct_decreased": _fmt(inflation_data.get("pct_decreased")),
+        "pct_unchanged": _fmt(inflation_data.get("pct_unchanged")),
+        "rent_inflation_04": _fmt(inflation_data.get("rent_inflation_04")),
+    }
+    for c in cat_codes:
+        row[f"cpi_{c}"] = _fmt(inflation_data.get("categories", {}).get(c, {}).get("cpi"))
+
+    existing = []
+    if DAILY_INFLATION_CSV.exists():
+        try:
+            with open(DAILY_INFLATION_CSV, "r", encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    if not (r.get("date") == row["date"] and r.get("compare_date") == row["compare_date"]):
+                        existing.append(r)
+        except Exception:
+            existing = []
+
+    existing.append(row)
+    existing.sort(key=lambda r: (r.get("date", ""), r.get("compare_date", "")))
+
+    with open(DAILY_INFLATION_CSV, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(existing)
+
+
 def record_audit_results(
     target_date: str,
     results: list[dict],
@@ -431,6 +584,7 @@ def record_audit_results(
     loss_warnings: list[dict] | None = None,
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
+    inflation_data: dict | None = None,
 ) -> None:
     """
     Records audit results:
@@ -515,6 +669,9 @@ def record_audit_results(
     update_matrix_file(ALL_CATEGORIES_MATRIX_CSV, target_date, master_matrix_map, row_header="category_scraper")
 
     # 4. Write Daily Markdown Report in reports/ subfolder (single unified report format)
+    if inflation_data:
+        save_daily_inflation_summary(inflation_data)
+
     reports_dir = AUDIT_LOG_DIR / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     daily_md_file = reports_dir / f"daily_report_{target_date}.md"
@@ -527,6 +684,7 @@ def record_audit_results(
         loss_warnings=loss_warnings,
         ref_date=ref_date,
         loss_threshold_pct=loss_threshold_pct,
+        inflation_data=inflation_data,
     )
     with open(daily_md_file, "w", encoding="utf-8") as f:
         f.write(md_content)
@@ -594,6 +752,7 @@ def generate_report_markdown(
     loss_warnings: list[dict] | None = None,
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
+    inflation_data: dict | None = None,
 ) -> str:
     """Formats audit results and 7-day CSV matrices into a rich GitHub Flavored Markdown dashboard."""
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
@@ -693,6 +852,46 @@ def generate_report_markdown(
     elif ref_date:
         md.append(f"### ✅ 4. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
 
+    # 5. Daily Inflation Summary (vs. ref_date)
+    if inflation_data:
+        def _fpct(v):
+            return "N/A" if v is None else f"{v:+.2f}%"
+
+        cmp_d = inflation_data["compare_date"]
+        md.append("\n---\n")
+        md.append(f"## 5. 💹 Daily Inflation Summary (`{target_date}` vs. `{cmp_d}`)\n")
+        md.append(
+            f"> **Matched Products:** `{inflation_data['n_products_matched']:,}` | "
+            f"**Basket Coverage:** `{inflation_data['coverage_pct']:.1f}%` | "
+            f"**History CSV:** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n"
+        )
+        md.append("| Metric | Value | Description |")
+        md.append("| :--- | :---: | :--- |")
+        md.append(f"| **TÜİK-Weighted CPI (Full)** | **{_fpct(inflation_data.get('tuik_cpi_full'))}** | COICOP 2026 subclass-weighted (incl. rent) |")
+        md.append(f"| **TÜİK-Weighted CPI (Products)** | {_fpct(inflation_data.get('tuik_cpi'))} | COICOP 2026 subclass-weighted (products only) |")
+        md.append(f"| **Carli (Unweighted Avg)** | {_fpct(inflation_data.get('avg_inflation'))} | Equal-weighted arithmetic mean of relatives |")
+        md.append(f"| **Dutot (Basket Index)** | {_fpct(inflation_data.get('basic_index'))} | Ratio of matched basket price sums |")
+        if inflation_data.get("rent_inflation_04") is not None:
+            md.append(f"| **Rent (0411)** | {_fpct(inflation_data.get('rent_inflation_04'))} | City-level rental listings (Carli) |")
+        if inflation_data.get("pct_increased") is not None:
+            md.append(
+                f"| **Price Movement** | 🔺 {inflation_data['pct_increased']:.1f}% / "
+                f"🔻 {inflation_data['pct_decreased']:.1f}% / "
+                f"➖ {inflation_data['pct_unchanged']:.1f}% | Increased / Decreased / Unchanged |"
+            )
+
+        cats = inflation_data.get("categories", {})
+        if cats:
+            md.append("\n<details open><summary><b>📊 Per-Category Daily Inflation Breakdown (Click to collapse)</b></summary>\n\n")
+            md.append("| Code | Category | Weight | Matched | TÜİK CPI | Carli (Avg) | Dutot |")
+            md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: |")
+            for code, info in sorted(cats.items()):
+                md.append(
+                    f"| `{code}` | {info['name']} | {info['weight']:.2f}% | {info['n_products']:,} | "
+                    f"**{_fpct(info.get('cpi'))}** | {_fpct(info.get('avg'))} | {_fpct(info.get('dutot'))} |"
+                )
+            md.append("\n</details>\n")
+
     return "\n".join(md)
 
 
@@ -703,6 +902,7 @@ def generate_report_text(
     loss_warnings: list[dict] | None = None,
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
+    inflation_data: dict | None = None,
 ) -> str:
     """Formats audit results into a readable text report covering all 13 categories."""
     lines = []
@@ -789,6 +989,17 @@ def generate_report_text(
     if ref_date:
         threshold_str = f"{loss_threshold_pct:g}"
         lines.append(f"  Data Loss Warnings     : {len(loss_warnings)} scraper(s) dropped >= {threshold_str}%")
+    if inflation_data:
+        cpi_f = inflation_data.get("tuik_cpi_full")
+        avg_i = inflation_data.get("avg_inflation")
+        dut_i = inflation_data.get("basic_index")
+        lines.append(
+            f"  Daily Inflation (vs {inflation_data['compare_date']}) : "
+            f"TÜİK CPI={cpi_f:+.2f}% | Carli={avg_i:+.2f}% | Dutot={dut_i:+.2f}% "
+            f"({inflation_data['n_products_matched']:,} matched, {inflation_data['coverage_pct']:.1f}% cov)"
+            if cpi_f is not None else
+            f"  Daily Inflation (vs {inflation_data['compare_date']}) : N/A"
+        )
     lines.append(f"  Total Product Rows     : {total_rows:,}")
     lines.append(f"  Per-Category Matrices  : {CATEGORIES_LOG_DIR}/<category>_daily_status.csv")
     lines.append(f"  Master Matrix CSV      : {ALL_CATEGORIES_MATRIX_CSV}")
@@ -805,6 +1016,7 @@ def run_audit_for_date(
     compare_date: str | None = None,
     loss_threshold_pct: float = 10.0,
     min_rows: int = 10,
+    compute_inflation: bool = True,
 ) -> tuple[int, int, int]:
     """Runs a single audit pass for target_date across all 13 categories and records all outputs."""
     checked_at = get_istanbul_now().strftime("%Y-%m-%d %H:%M:%S")
@@ -831,6 +1043,10 @@ def run_audit_for_date(
         min_rows=min_rows,
     )
 
+    inflation_data = None
+    if compute_inflation and ref_date and not category_filter:
+        inflation_data = compute_daily_inflation(target_date, ref_date)
+
     record_audit_results(
         target_date,
         results,
@@ -838,6 +1054,7 @@ def run_audit_for_date(
         loss_warnings=loss_warnings,
         ref_date=ref_date,
         loss_threshold_pct=loss_threshold_pct,
+        inflation_data=inflation_data,
     )
 
     if not quiet:
@@ -848,6 +1065,7 @@ def run_audit_for_date(
             loss_warnings=loss_warnings,
             ref_date=ref_date,
             loss_threshold_pct=loss_threshold_pct,
+            inflation_data=inflation_data,
         )
         print(report_text)
 
@@ -870,6 +1088,7 @@ def main():
     parser.add_argument("--min-rows", type=int, default=10, help="Minimum baseline rows to check for data loss (default: 10)")
     parser.add_argument("--compare-date", type=str, default=None, help="Explicit reference date YYYY-MM-DD for comparison (default: previous day)")
     parser.add_argument("--fail-on-loss", action="store_true", help="Exit with 1 if any data loss warning is detected")
+    parser.add_argument("--no-inflation", action="store_true", help="Skip daily inflation calculation")
     args = parser.parse_args()
 
     # Backfill mode
@@ -885,6 +1104,7 @@ def main():
                 quiet=True,
                 loss_threshold_pct=args.loss_threshold,
                 min_rows=args.min_rows,
+                compute_inflation=not args.no_inflation,
             )
             print(f"  Day {day_str}: {s} collected, {m} missing, {l} data loss warnings.")
         print(f"✅ Backfill complete! Matrices updated in {CATEGORIES_LOG_DIR}/")
@@ -900,6 +1120,7 @@ def main():
         compare_date=args.compare_date,
         loss_threshold_pct=args.loss_threshold,
         min_rows=args.min_rows,
+        compute_inflation=not args.no_inflation,
     )
 
     if args.fail_on_loss and loss_count > 0:

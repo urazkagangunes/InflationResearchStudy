@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install dependencies
+        run: pip install "pandas>=2.0.0" numpy
+
       - name: Run Daily Audit
         env:
           TZ: Europe/Istanbul

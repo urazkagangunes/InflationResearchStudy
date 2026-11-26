@@ -1,0 +1,3 @@
+﻿date,compare_date,n_stores,n_products_matched,coverage_pct,tuik_cpi_full,tuik_cpi,tuik_weighted_full,tuik_weighted_products,avg_inflation,basic_index,median_inflation,median_inflation_nonzero,pct_increased,pct_decreased,pct_unchanged,rent_inflation_04,cpi_01,cpi_02,cpi_03,cpi_04,cpi_05,cpi_06,cpi_07,cpi_08,cpi_09,cpi_10,cpi_11,cpi_12,cpi_13
+2026-11-25,2026-11-24,234,582204,84.55,-0.0081,-0.1185,0.1244,0.0115,0.0039,-0.0975,0.0,0.0504,1.4617,1.3128,97.2255,1.3977,-0.1078,-0.2029,-0.4662,0.828,-0.0534,-0.0017,0.0046,-0.2227,-0.3608,,,,-0.1438
+2026-11-26,2026-11-25,174,375849,80.78,-0.0859,-0.0709,-0.0292,-0.009,-0.0589,-0.1967,0.0,-2.5089,1.4139,1.611,96.9751,-0.2202,-0.0304,0.0,0.5346,-0.1428,-0.4366,-0.0103,-0.3961,-0.0177,0.3545,,,,-0.1415

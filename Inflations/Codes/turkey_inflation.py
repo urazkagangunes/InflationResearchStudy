@@ -108,6 +108,8 @@ Usage:
     python turkey_inflation.py --date 2026-05-01 --compare 2026-04-01
 """
 
+from __future__ import annotations
+
 import logging
 import re
 import sys
