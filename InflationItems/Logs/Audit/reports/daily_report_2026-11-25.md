@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-25` | **Updated At:** `2026-11-26 22:28:16` | **Overall Success:** `309/317` (**97.5%**) | **Total Items Collected:** `787,352`
+> **Audit Date:** `2026-11-25` | **Updated At:** `2026-11-26 22:36:37` | **Overall Success:** `309/317` (**97.5%**) | **Total Items Collected:** `787,352`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-11-25) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -21,26 +21,27 @@
 | **Rent (0411)** | +1.40% | +1.69% | +14.24% |
 | **Matched Products** | 594,668 | 581,343 | 457,818 |
 | **Basket Coverage** | 95.5% | 92.2% | 79.7% |
+| **7-Digit COICOP Items** | 418/428 (97.7%) | 408/428 (95.3%) | 376/428 (87.9%) |
 | **Price Movement (Inc / Dec / Unch)** | 🔺1.4% / 🔻1.3% / ➖97.3% | 🔺4.9% / 🔻5.4% / ➖89.7% | 🔺15.0% / 🔻14.9% / ➖70.1% |
 
-<details open><summary><b>📊 Per-Category TÜİK CPI & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
+<details open><summary><b>📊 Per-Category TÜİK CPI, Subclass & 7-Digit Item Coverage (01–13) (Click to collapse)</b></summary>
 
 
-| Code | Category | Weight | Daily (1d)<br><sub>CPI / Subcat Cov</sub> | Weekly (7d)<br><sub>CPI / Subcat Cov</sub> | Monthly (30d)<br><sub>CPI / Subcat Cov</sub> |
+| Code | Category | Weight | Daily (1d)<br><sub>CPI / Subclass / Items</sub> | Weekly (7d)<br><sub>CPI / Subclass / Items</sub> | Monthly (30d)<br><sub>CPI / Subclass / Items</sub> |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.11%**<br><sub>100.0% (51/51)</sub> | **+0.25%**<br><sub>100.0% (51/51)</sub> | **+1.40%**<br><sub>100.0% (51/51)</sub> |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **-0.00%**<br><sub>100.0% (4/4)</sub> | **+0.02%**<br><sub>100.0% (4/4)</sub> | **+0.12%**<br><sub>100.0% (4/4)</sub> |
-| `03` | Giyim ve ayakkabı | 7.90% | **-0.47%**<br><sub>100.0% (10/10)</sub> | **-1.70%**<br><sub>100.0% (10/10)</sub> | **-5.40%**<br><sub>98.8% (8/10)</sub> |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **+0.83%**<br><sub>100.0% (9/9)</sub> | **+1.01%**<br><sub>100.0% (9/9)</sub> | **+9.15%**<br><sub>96.1% (8/9)</sub> |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.05%**<br><sub>100.0% (21/21)</sub> | **-1.82%**<br><sub>100.0% (21/21)</sub> | **-1.96%**<br><sub>100.0% (21/21)</sub> |
-| `06` | Sağlık | 2.79% | **-0.00%**<br><sub>100.0% (7/7)</sub> | **+0.28%**<br><sub>100.0% (7/7)</sub> | **+0.36%**<br><sub>100.0% (7/7)</sub> |
-| `07` | Ulaştırma | 16.62% | **+0.00%**<br><sub>94.3% (22/25)</sub> | **-0.02%**<br><sub>74.4% (16/25)</sub> | **+0.07%**<br><sub>73.9% (15/25)</sub> |
-| `08` | Bilgi ve iletişim | 3.10% | **-0.22%**<br><sub>100.0% (10/10)</sub> | **-0.18%**<br><sub>100.0% (10/10)</sub> | **-0.93%**<br><sub>100.0% (10/10)</sub> |
-| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **-0.36%**<br><sub>100.0% (14/14)</sub> | **-0.04%**<br><sub>100.0% (14/14)</sub> | **+1.80%**<br><sub>51.6% (10/14)</sub> |
-| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% (4/4)</sub> | **+0.00%**<br><sub>100.0% (4/4)</sub> | **+0.00%**<br><sub>61.0% (2/4)</sub> |
-| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | **+0.00%**<br><sub>76.7% (4/5)</sub> | **+0.00%**<br><sub>76.7% (4/5)</sub> | **+0.00%**<br><sub>1.0% (1/5)</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>6.9% (2/5)</sub> | **+0.00%**<br><sub>6.9% (2/5)</sub> | N/A<br><sub>0.0% (0/5)</sub> |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **-0.10%**<br><sub>100.0% (9/9)</sub> | **-0.25%**<br><sub>100.0% (9/9)</sub> | **-0.17%**<br><sub>91.0% (8/9)</sub> |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.11%**<br><sub>100.0% (51/51) · 130/130 items</sub> | **+0.25%**<br><sub>100.0% (51/51) · 130/130 items</sub> | **+1.40%**<br><sub>100.0% (51/51) · 130/130 items</sub> |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **-0.00%**<br><sub>100.0% (4/4) · 6/6 items</sub> | **+0.02%**<br><sub>100.0% (4/4) · 6/6 items</sub> | **+0.12%**<br><sub>100.0% (4/4) · 6/6 items</sub> |
+| `03` | Giyim ve ayakkabı | 7.90% | **-0.47%**<br><sub>100.0% (10/10) · 62/62 items</sub> | **-1.70%**<br><sub>100.0% (10/10) · 62/62 items</sub> | **-5.40%**<br><sub>98.8% (8/10) · 60/62 items</sub> |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **+0.83%**<br><sub>100.0% (9/9) · 14/14 items</sub> | **+1.01%**<br><sub>100.0% (9/9) · 14/14 items</sub> | **+9.15%**<br><sub>96.1% (8/9) · 13/14 items</sub> |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.05%**<br><sub>100.0% (21/21) · 54/54 items</sub> | **-1.82%**<br><sub>100.0% (21/21) · 54/54 items</sub> | **-1.96%**<br><sub>100.0% (21/21) · 54/54 items</sub> |
+| `06` | Sağlık | 2.79% | **-0.00%**<br><sub>100.0% (7/7) · 19/19 items</sub> | **+0.28%**<br><sub>100.0% (7/7) · 19/19 items</sub> | **+0.36%**<br><sub>100.0% (7/7) · 19/19 items</sub> |
+| `07` | Ulaştırma | 16.62% | **+0.00%**<br><sub>94.3% (22/25) · 29/34 items</sub> | **-0.02%**<br><sub>74.4% (16/25) · 22/34 items</sub> | **+0.07%**<br><sub>73.9% (15/25) · 21/34 items</sub> |
+| `08` | Bilgi ve iletişim | 3.10% | **-0.22%**<br><sub>100.0% (10/10) · 11/11 items</sub> | **-0.18%**<br><sub>100.0% (10/10) · 11/11 items</sub> | **-0.93%**<br><sub>100.0% (10/10) · 11/11 items</sub> |
+| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **-0.36%**<br><sub>100.0% (14/14) · 30/30 items</sub> | **-0.04%**<br><sub>100.0% (14/14) · 30/30 items</sub> | **+1.80%**<br><sub>51.6% (10/14) · 23/30 items</sub> |
+| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% (4/4) · 6/6 items</sub> | **+0.00%**<br><sub>100.0% (4/4) · 6/6 items</sub> | **+0.00%**<br><sub>61.0% (2/4) · 3/6 items</sub> |
+| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | **+0.00%**<br><sub>76.7% (4/5) · 19/20 items</sub> | **+0.00%**<br><sub>76.7% (4/5) · 16/20 items</sub> | **+0.00%**<br><sub>1.0% (1/5) · 2/20 items</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>6.9% (2/5) · 3/7 items</sub> | **+0.00%**<br><sub>6.9% (2/5) · 3/7 items</sub> | N/A<br><sub>0.0% (0/5) · 0/7 items</sub> |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **-0.10%**<br><sub>100.0% (9/9) · 35/35 items</sub> | **-0.25%**<br><sub>100.0% (9/9) · 35/35 items</sub> | **-0.17%**<br><sub>91.0% (8/9) · 34/35 items</sub> |
 
 </details>
 

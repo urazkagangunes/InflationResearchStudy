@@ -427,7 +427,7 @@ def detect_data_loss_warnings(
 
 def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare_date: str) -> dict | None:
     """Computes inflation metrics for a single (target_date, compare_date) pair."""
-    from tuik_config import SUBCLASS_WEIGHTS, TUIK_WEIGHTS, normalised_weights
+    from tuik_config import ITEM_CODES, SUBCLASS_WEIGHTS, TUIK_WEIGHTS, normalised_weights
 
     df_past, _, _ = ti._load_all_stores(compare_date)
     if df_past.empty:
@@ -458,7 +458,13 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
                 if ti.pd.notna(cat_rel_full.get(c))
             ))
 
+    matched_items = set(product_deduped.loc[product_deduped["relative"].notna(), "item_code"].astype(str)) - {""}
+    if rent_inf is not None:
+        matched_items.add("0411001")
+
     categories = {}
+    total_cov_items = 0
+    total_all_items = 0
     for code in sorted(TUIK_WEIGHTS.keys()):
         cpi_val = cpi_full["nodes"].get(code)
         sec = sector_metrics.get(code, {})
@@ -469,6 +475,10 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
         total_sub_w = sum(SUBCLASS_WEIGHTS[s] for s in all_subs)
         cov_sub_w = sum(SUBCLASS_WEIGHTS[s] for s in cov_subs)
         subcat_cov_pct = (cov_sub_w / total_sub_w * 100.0) if total_sub_w > 0 else 0.0
+        all_items = [i for i in ITEM_CODES if i.startswith(code)]
+        cov_items = [i for i in all_items if i in matched_items]
+        total_cov_items += len(cov_items)
+        total_all_items += len(all_items)
         categories[code] = {
             "name": TUIK_WEIGHTS[code].get("name", code),
             "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
@@ -479,11 +489,15 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
             "subcat_cov_pct": round(subcat_cov_pct, 1),
             "subcat_cov_count": len(cov_subs),
             "subcat_total_count": len(all_subs),
+            "item_cov_count": len(cov_items),
+            "item_total_count": len(all_items),
         }
 
     return {
         "compare_date": compare_date,
         "n_products_matched": int(len(product_deduped)),
+        "item_cov_count": total_cov_items,
+        "item_total_count": total_all_items,
         "tuik_cpi_full": cpi_full["headline"],
         "tuik_cpi": cpi["headline"],
         "tuik_weighted_full": tuik_w_full,
@@ -906,6 +920,14 @@ def generate_report_markdown(
 
         md.append("\n---\n")
         md.append(f"## 1. 💹 Inflation Summary (`{target_date}`)\n")
+        glance_parts = []
+        for l in avail:
+            lbl_short = {"1d": "today (`1d`)", "7d": "this week (`7d`)", "30d": "over 30 days (`30d`)"}[l]
+            v = intervals[l].get("tuik_cpi_full")
+            if v is not None:
+                glance_parts.append(f"**{v:+.2f}%** {lbl_short}")
+        if glance_parts:
+            md.append(f"> **At a Glance:** TÜİK-weighted headline inflation is {', '.join(glance_parts)}.\n")
         md.append(f"> 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
 
         header_cols = " | ".join(
@@ -916,11 +938,11 @@ def generate_report_markdown(
         md.append(f"| :--- | {sep_cols} |")
 
         metric_rows = [
-            ("**TÜİK-Weighted CPI (Full)**", "tuik_cpi_full", True),
-            ("**TÜİK-Weighted CPI (Products)**", "tuik_cpi", False),
-            ("**Carli (Unweighted Avg)**", "avg_inflation", False),
-            ("**Dutot (Basket Index)**", "basic_index", False),
-            ("**Rent (0411)**", "rent_inflation_04", False),
+            ("**Headline CPI** *(TÜİK-Weighted, incl. Rent)*", "tuik_cpi_full", True),
+            ("**Product CPI** *(TÜİK-Weighted, excl. Rent)*", "tuik_cpi", False),
+            ("**Simple Average** *(Carli — equal product weight)*", "avg_inflation", False),
+            ("**Basket Total Change** *(Dutot — sum of prices)*", "basic_index", False),
+            ("**Rent Only** *(Housing `0411`)*", "rent_inflation_04", False),
         ]
         for label_md, key, bold in metric_rows:
             vals = []
@@ -929,12 +951,22 @@ def generate_report_markdown(
                 vals.append(f"**{s}**" if bold and s != "N/A" else s)
             md.append(f"| {label_md} | " + " | ".join(vals) + " |")
 
-        md.append("| **Matched Products** | " + " | ".join(f"{intervals[l]['n_products_matched']:,}" for l in avail) + " |")
-        md.append("| **Basket Coverage** | " + " | ".join(f"{intervals[l]['coverage_pct']:.1f}%" for l in avail) + " |")
+        md.append("| **Matched Products** *(same item on both dates)* | " + " | ".join(f"{intervals[l]['n_products_matched']:,}" for l in avail) + " |")
+        md.append("| **TÜİK Basket Coverage** *(share of CPI weight)* | " + " | ".join(f"{intervals[l]['coverage_pct']:.1f}%" for l in avail) + " |")
+        if any(intervals[l].get("item_total_count") for l in avail):
+            md.append(
+                "| **Subcategory Coverage** *(COICOP subcategories)* | "
+                + " | ".join(
+                    f"{intervals[l]['item_cov_count']}/{intervals[l]['item_total_count']} ({intervals[l]['item_cov_count']/intervals[l]['item_total_count']*100:.1f}%)"
+                    if intervals[l].get("item_total_count") else "N/A"
+                    for l in avail
+                )
+                + " |"
+            )
         md.append(
-            "| **Price Movement (Inc / Dec / Unch)** | "
+            "| **Price Changes** *(Up / Down / Same)* | "
             + " | ".join(
-                f"🔺{intervals[l]['pct_increased']:.1f}% / 🔻{intervals[l]['pct_decreased']:.1f}% / ➖{intervals[l]['pct_unchanged']:.1f}%"
+                f"🔺 {intervals[l]['pct_increased']:.1f}% Up · 🔻 {intervals[l]['pct_decreased']:.1f}% Down · ➖ {intervals[l]['pct_unchanged']:.1f}% Same"
                 if intervals[l].get("pct_increased") is not None else "N/A"
                 for l in avail
             )
@@ -948,9 +980,10 @@ def generate_report_markdown(
                     all_cats[code] = (info["name"], info["weight"])
 
         if all_cats:
-            cat_hdr = " | ".join(f"{lbl_titles[l]}<br><sub>CPI / Subcat Cov</sub>" for l in avail)
+            cat_hdr = " | ".join(f"{lbl_titles[l]}<br><sub>Inflation · Weight Cov · Subcategories</sub>" for l in avail)
             cat_sep = " | ".join(":---:" for _ in avail)
-            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI & Subcategory Coverage (01–13) (Click to collapse)</b></summary>\n\n")
+            md.append("\n<details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>\n\n")
+            md.append("_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**._\n\n")
             md.append(f"| Code | Category | Weight | {cat_hdr} |")
             md.append(f"| :---: | :--- | :---: | {cat_sep} |")
             for code in sorted(all_cats.keys()):
@@ -960,15 +993,15 @@ def generate_report_markdown(
                     cinfo = intervals[l].get("categories", {}).get(code, {})
                     v = cinfo.get("cpi")
                     cov_pct = cinfo.get("subcat_cov_pct")
-                    cov_n = cinfo.get("subcat_cov_count")
-                    cov_tot = cinfo.get("subcat_total_count")
+                    it_n = cinfo.get("item_cov_count")
+                    it_tot = cinfo.get("item_total_count")
                     cpi_str = f"**{_fpct(v)}**" if v is not None else "N/A"
-                    if cov_pct is not None and cov_tot:
-                        cov_str = f"<br><sub>{cov_pct:.1f}% ({cov_n}/{cov_tot})</sub>"
-                    elif cov_pct is not None:
-                        cov_str = f"<br><sub>{cov_pct:.1f}%</sub>"
-                    else:
-                        cov_str = ""
+                    sub_parts = []
+                    if cov_pct is not None:
+                        sub_parts.append(f"{cov_pct:.1f}% wt")
+                    if it_tot:
+                        sub_parts.append(f"{it_n}/{it_tot} subcats")
+                    cov_str = f"<br><sub>{' · '.join(sub_parts)}</sub>" if sub_parts else ""
                     cvals.append(f"{cpi_str}{cov_str}")
                 md.append(f"| `{code}` | {cname} | {cweight:.2f}% | " + " | ".join(cvals) + " |")
             md.append("\n</details>\n")

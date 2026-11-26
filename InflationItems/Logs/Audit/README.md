@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-26` | **Updated At:** `2026-11-26 22:29:38` | **Overall Success:** `307/317` (**96.8%**) | **Total Items Collected:** `755,334`
+> **Audit Date:** `2026-11-26` | **Updated At:** `2026-11-26 22:39:33` | **Overall Success:** `307/317` (**96.8%**) | **Total Items Collected:** `755,334`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-11-26) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -10,37 +10,43 @@
 
 ## 1. 💹 Inflation Summary (`2026-11-26`)
 
+> **At a Glance:** TÜİK-weighted headline inflation is **-0.15%** today (`1d`), **-0.24%** this week (`7d`), **+0.84%** over 30 days (`30d`).
+
 > 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)
 
 | Metric | Daily (1d)<br>`vs 2026-11-25` | Weekly (7d)<br>`vs 2026-11-19` | Monthly (30d)<br>`vs 2026-10-27` |
 | :--- | :---: | :---: | :---: |
-| **TÜİK-Weighted CPI (Full)** | **-0.15%** | **-0.24%** | **+0.84%** |
-| **TÜİK-Weighted CPI (Products)** | -0.13% | -0.37% | -0.10% |
-| **Carli (Unweighted Avg)** | -0.07% | -0.46% | -0.42% |
-| **Dutot (Basket Index)** | -0.09% | -0.61% | -1.23% |
-| **Rent (0411)** | -0.22% | +1.88% | +15.84% |
-| **Matched Products** | 566,392 | 542,872 | 407,036 |
-| **Basket Coverage** | 94.0% | 91.1% | 78.3% |
-| **Price Movement (Inc / Dec / Unch)** | 🔺1.2% / 🔻1.7% / ➖97.1% | 🔺3.9% / 🔻6.4% / ➖89.7% | 🔺15.1% / 🔻14.5% / ➖70.3% |
+| **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **-0.15%** | **-0.24%** | **+0.84%** |
+| **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -0.13% | -0.37% | -0.10% |
+| **Simple Average** *(Carli — equal product weight)* | -0.07% | -0.46% | -0.42% |
+| **Basket Total Change** *(Dutot — sum of prices)* | -0.09% | -0.61% | -1.23% |
+| **Rent Only** *(Housing `0411`)* | -0.22% | +1.88% | +15.84% |
+| **Matched Products** *(same item on both dates)* | 566,392 | 542,872 | 407,036 |
+| **TÜİK Basket Coverage** *(share of CPI weight)* | 94.0% | 91.1% | 78.3% |
+| **Subcategory Coverage** *(COICOP subcategories)* | 416/428 (97.2%) | 407/428 (95.1%) | 374/428 (87.4%) |
+| **Price Changes** *(Up / Down / Same)* | 🔺 1.2% Up · 🔻 1.7% Down · ➖ 97.1% Same | 🔺 3.9% Up · 🔻 6.4% Down · ➖ 89.7% Same | 🔺 15.1% Up · 🔻 14.5% Down · ➖ 70.3% Same |
 
-<details open><summary><b>📊 Per-Category TÜİK CPI & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
+<details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
 
 
-| Code | Category | Weight | Daily (1d)<br><sub>CPI / Subcat Cov</sub> | Weekly (7d)<br><sub>CPI / Subcat Cov</sub> | Monthly (30d)<br><sub>CPI / Subcat Cov</sub> |
+_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**._
+
+
+| Code | Category | Weight | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.03%**<br><sub>100.0% (51/51)</sub> | **+0.00%**<br><sub>100.0% (51/51)</sub> | **+1.13%**<br><sub>100.0% (51/51)</sub> |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.00%**<br><sub>100.0% (4/4)</sub> | **+0.02%**<br><sub>100.0% (4/4)</sub> | **+0.18%**<br><sub>100.0% (4/4)</sub> |
-| `03` | Giyim ve ayakkabı | 7.90% | **-0.51%**<br><sub>100.0% (10/10)</sub> | **-1.84%**<br><sub>100.0% (10/10)</sub> | **-5.43%**<br><sub>98.8% (8/10)</sub> |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **-0.14%**<br><sub>100.0% (9/9)</sub> | **+1.10%**<br><sub>100.0% (9/9)</sub> | **+10.21%**<br><sub>96.1% (8/9)</sub> |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.44%**<br><sub>100.0% (21/21)</sub> | **-2.48%**<br><sub>100.0% (21/21)</sub> | **-2.64%**<br><sub>100.0% (21/21)</sub> |
-| `06` | Sağlık | 2.79% | **-0.01%**<br><sub>100.0% (7/7)</sub> | **+0.28%**<br><sub>100.0% (7/7)</sub> | **+0.35%**<br><sub>100.0% (7/7)</sub> |
-| `07` | Ulaştırma | 16.62% | **-0.40%**<br><sub>85.6% (20/25)</sub> | **-0.04%**<br><sub>65.7% (14/25)</sub> | **+0.09%**<br><sub>65.1% (13/25)</sub> |
-| `08` | Bilgi ve iletişim | 3.10% | **-0.02%**<br><sub>100.0% (10/10)</sub> | **-0.21%**<br><sub>100.0% (10/10)</sub> | **-1.05%**<br><sub>100.0% (10/10)</sub> |
-| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **+0.35%**<br><sub>100.0% (14/14)</sub> | **-0.06%**<br><sub>100.0% (14/14)</sub> | **+1.60%**<br><sub>51.6% (10/14)</sub> |
-| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% (4/4)</sub> | **+0.00%**<br><sub>100.0% (4/4)</sub> | **+0.00%**<br><sub>61.0% (2/4)</sub> |
-| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | **+0.00%**<br><sub>76.7% (4/5)</sub> | **+0.00%**<br><sub>76.7% (4/5)</sub> | **+0.00%**<br><sub>1.0% (1/5)</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>6.9% (2/5)</sub> | **+0.00%**<br><sub>39.9% (3/5)</sub> | N/A<br><sub>0.0% (0/5)</sub> |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **+0.08%**<br><sub>100.0% (9/9)</sub> | **-0.36%**<br><sub>100.0% (9/9)</sub> | **-0.81%**<br><sub>91.0% (8/9)</sub> |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | **-0.03%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+1.13%**<br><sub>100.0% wt · 130/130 subcats</sub> |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.02%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.18%**<br><sub>100.0% wt · 6/6 subcats</sub> |
+| `03` | Giyim ve ayakkabı | 7.90% | **-0.51%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-1.84%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-5.43%**<br><sub>98.8% wt · 60/62 subcats</sub> |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **-0.14%**<br><sub>100.0% wt · 14/14 subcats</sub> | **+1.10%**<br><sub>100.0% wt · 14/14 subcats</sub> | **+10.21%**<br><sub>96.1% wt · 13/14 subcats</sub> |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.44%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-2.48%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-2.64%**<br><sub>100.0% wt · 54/54 subcats</sub> |
+| `06` | Sağlık | 2.79% | **-0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.28%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.35%**<br><sub>100.0% wt · 19/19 subcats</sub> |
+| `07` | Ulaştırma | 16.62% | **-0.40%**<br><sub>85.6% wt · 27/34 subcats</sub> | **-0.04%**<br><sub>65.7% wt · 20/34 subcats</sub> | **+0.09%**<br><sub>65.1% wt · 19/34 subcats</sub> |
+| `08` | Bilgi ve iletişim | 3.10% | **-0.02%**<br><sub>100.0% wt · 11/11 subcats</sub> | **-0.21%**<br><sub>100.0% wt · 11/11 subcats</sub> | **-1.05%**<br><sub>100.0% wt · 11/11 subcats</sub> |
+| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **+0.35%**<br><sub>100.0% wt · 30/30 subcats</sub> | **-0.06%**<br><sub>100.0% wt · 30/30 subcats</sub> | **+1.60%**<br><sub>51.6% wt · 23/30 subcats</sub> |
+| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>61.0% wt · 3/6 subcats</sub> |
+| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | **+0.00%**<br><sub>76.7% wt · 19/20 subcats</sub> | **+0.00%**<br><sub>76.7% wt · 16/20 subcats</sub> | **+0.00%**<br><sub>1.0% wt · 2/20 subcats</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>6.9% wt · 3/7 subcats</sub> | **+0.00%**<br><sub>39.9% wt · 4/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **+0.08%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.36%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.81%**<br><sub>91.0% wt · 34/35 subcats</sub> |
 
 </details>
 
