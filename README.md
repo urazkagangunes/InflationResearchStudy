@@ -65,6 +65,9 @@ Some categories also keep a daily server script at the repository root, for exam
 | Increased / decreased / unchanged | Share of matched products in each group |
 | TÜİK weighted (products) | Category changes weighted by the COICOP 2026 basket |
 | TÜİK weighted (full) | The same with rent (group 04) added from the housing data |
+| TÜİK CPI (`tuik_cpi*`) | TÜİK's own method on the full 2026 weight tree: Jevons per 7-digit item, then the 174 subclass weights up to the headline |
+
+**Monthly CPI.** `python turkey_inflation.py --monthly` computes TÜİK-style monthly figures. It takes monthly average prices, computes month-over-month changes, chains them into an index (Feb 2026 = 100), and derives year-over-year and year-to-date changes from that index. The workflow `.github/workflows/monthly_inflation.yml` runs it after each nightly audit and writes `Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv`. The weights come from TÜİK's *CPI methodological notes*, Appendix 1.
 
 Price changes larger than 80% within one interval are treated as scraping errors and left out. The same product seen in several stores or categories is averaged so it counts once. Results go to `Inflations/Datas/Final_Reports/`. The full method, with the deduplication steps and known limitations, is in `Inflations/Codes/turkey_inflation_methodology.md`.
 

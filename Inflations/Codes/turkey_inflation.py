@@ -114,6 +114,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 # ── Path setup ────────────────────────────────────────────────────────────────
@@ -121,7 +122,8 @@ _THIS_DIR = Path(__file__).resolve().parent
 _PROJECT_ROOT = _THIS_DIR.parent.parent          # InflationResearchStudy/
 
 sys.path.insert(0, str(_THIS_DIR))
-from tuik_config import normalised_weights, TUIK_WEIGHTS
+from tuik_config import (normalised_weights, TUIK_WEIGHTS, WEIGHT_TREE, CODE_NAMES,
+                         SUBCLASS_WEIGHTS, normalise_item_code, subclass_of)
 
 _DATA_ROOT = _PROJECT_ROOT / "InflationItems" / "Datas"
 _OUT_DIR = _PROJECT_ROOT / "Inflations" / "Datas" / "Final_Reports"
@@ -211,7 +213,7 @@ def _parse_price(x) -> float | None:
 # ── File header validation ────────────────────────────────────────────────────
 
 _SKIP_SUBDIRS = {"InflationData", "output", "reports", "archive"}
-_STANDARD_COLS = ["canonical_key", "product_key", "price", "store", "sector", "tuik_category"]
+_STANDARD_COLS = ["canonical_key", "product_key", "price", "store", "sector", "tuik_category", "item_code"]
 
 
 _NAME_ALIASES  = {"product_name", "product name", "isim"}
@@ -276,10 +278,11 @@ def _load_store_csv(fpath: Path, store: str, sector: str, tuik_code: str) -> pd.
         out["sector"] = sector
         out["tuik_category"] = tuik_code
         sub_col = next((c for c in df.columns if c.lower() in ("sub_category_number", "subcategory_number")), None)
-        out["sub_category"] = df[sub_col].fillna("").astype(str).str.strip() if sub_col else ""
+        # 7-digit COICOP item code of the product ("" when missing/invalid); drives the
+        # subclass-weighted TÜİK CPI (see _tuik_cpi).
+        out["item_code"] = df[sub_col].map(normalise_item_code) if sub_col else ""
         if tuik_code == "04":  # rent listings are handled by _rent_city_prices, not as products
-            out = out[~out["sub_category"].str.startswith(_RENT_PREFIX)]
-        out = out.drop(columns="sub_category")
+            out = out[~out["item_code"].str.startswith(_RENT_PREFIX)]
         out = out[out["canonical_key"] != ""].dropna(subset=["price"])
         out = out[out["price"] > 0].reset_index(drop=True)
         return out if not out.empty else None
@@ -344,7 +347,11 @@ def _load_sector(
             continue
         if store_dir.name in _SKIP_STORES:
             continue
-        fpath = _find_date_csv(store_dir, date_token)
+        # Monthly sectors (health) now mostly publish daily files: prefer the exact
+        # day's file and fall back to any file of the month.
+        fpath = _find_date_csv(store_dir, date_str) if date_granularity == "monthly" else None
+        if fpath is None:
+            fpath = _find_date_csv(store_dir, date_token)
         if fpath is None:
             continue
         df = _load_store_csv(fpath, store_dir.name, sector_label, tuik_code)
@@ -411,6 +418,7 @@ def _load_all_stores(date_str: str) -> tuple[pd.DataFrame, list[str], int]:
         .groupby(["store", "canonical_key", "tuik_category", "sector"], as_index=False)
         .agg(
             product_key=("product_key", "first"),
+            item_code=("item_code", "first"),
             price=("price", "mean"),
         )
     )
@@ -466,7 +474,11 @@ _RENT_MIN_COMMON_CITIES = 3
 
 def _rent_relative(cur_city: dict[str, float], past_str: str) -> float | None:
     """Compare pre-loaded current city prices against past city prices."""
-    past_city = _rent_city_prices(past_str)
+    return _rent_change(cur_city, _rent_city_prices(past_str), past_str)
+
+
+def _rent_change(cur_city: dict[str, float], past_city: dict[str, float], past_str: str) -> float | None:
+    """Carli index of rent across (source, city) pairs present in both periods."""
     common = set(cur_city) & set(past_city)
     if not common:
         return None
@@ -556,6 +568,7 @@ def _compute_metrics(
         .agg(
             product_key=("product_key", "first"),
             store=("store", lambda s: ",".join(sorted(s.unique()))),
+            item_code=("item_code", "first"),
             relative=("relative", "mean"),
             price=("price", "mean"),
             past_price=("past_price", "mean"),
@@ -570,6 +583,7 @@ def _compute_metrics(
         .groupby(["canonical_key", "tuik_category"], as_index=False)
         .agg(
             product_key=("product_key", "first"),
+            item_code=("item_code", "first"),
             relative=("relative", "mean"),
             price=("price", "mean"),
             past_price=("past_price", "mean"),
@@ -631,6 +645,88 @@ def _compute_metrics(
         }
 
     return product_deduped, basic_index, avg_inflation, median_inflation, tuik_weighted, sector_metrics, dist_stats
+
+
+# ── TÜİK-method CPI on the full COICOP weight tree ────────────────────────────
+
+_RENT_SUBCLASS = "04110"   # "Actual rental payments made by tenants for main residence"
+
+
+def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None) -> dict:
+    """Subclass-weighted CPI change following TÜİK's index structure.
+
+    products : one row per deduplicated product with `item_code` (7-digit COICOP)
+               and `relative` (% change); output of _compute_metrics.
+    rent_rel : % change of rent; enters as subclass 04110 when given.
+
+    Method
+      1. Elementary aggregate = 7-digit item. Its relative is the Jevons index
+         (geometric mean of product price ratios), as TÜİK uses for elementary
+         aggregates.
+      2. Subclass (5-digit, the most detailed level with published weights) =
+         unweighted mean of its item relatives (TÜİK does not publish item weights).
+      3. Upper levels (class 4 → group 3 → division 2 → all items) = Laspeyres-type
+         weighted mean of child relatives with the 2026 basket weights. Children
+         without data are left out and their weight is redistributed inside the
+         parent, i.e. a missing subclass is imputed with its class's movement,
+         a missing class with its group's, and so on up the tree.
+    Products without a valid code in the 2026 basket are excluded and counted.
+
+    Returns dict with:
+      headline       % change of all items (None when nothing is covered)
+      nodes          {code: % change} for every covered node at levels 2–5
+      coverage_pct   share of basket weight (subclass level) observed directly
+      n_items, n_subclasses, n_products, n_unclassified
+    """
+    empty = {"headline": None, "nodes": {}, "coverage_pct": 0.0, "n_items": 0,
+             "n_subclasses": 0, "n_products": 0, "n_unclassified": 0}
+    if products is None or products.empty or "item_code" not in products:
+        df = pd.DataFrame(columns=["item_code", "relative"])
+    else:
+        df = products[["item_code", "relative"]].dropna(subset=["relative"]).copy()
+    df["item_code"] = df["item_code"].fillna("").astype(str)
+    df["sub"] = df["item_code"].map(subclass_of)
+    n_unclassified = int((df["sub"] == "").sum())
+    df = df[df["sub"] != ""]
+
+    sub_rel: dict[str, float] = {}
+    n_items = 0
+    if not df.empty:
+        df["logr"] = np.log1p(df["relative"].astype(float) / 100.0)
+        item_rel = np.expm1(df.groupby(["sub", "item_code"])["logr"].mean())   # Jevons per item
+        n_items = len(item_rel)
+        sub_rel = item_rel.groupby(level=0).mean().to_dict()                    # fraction
+    if rent_rel is not None and pd.notna(rent_rel):
+        sub_rel[_RENT_SUBCLASS] = rent_rel / 100.0
+    if not sub_rel:
+        return {**empty, "n_unclassified": n_unclassified}
+
+    nodes: dict[str, float] = dict(sub_rel)
+    level_rel = sub_rel
+    for lvl in (4, 3, 2, 0):
+        acc: dict[str, list[float]] = {}
+        for code, r in level_rel.items():
+            w = WEIGHT_TREE.get(code, 0.0)
+            if w <= 0:
+                continue
+            a = acc.setdefault(code[:lvl], [0.0, 0.0])
+            a[0] += w * r
+            a[1] += w
+        level_rel = {code: s / w for code, (s, w) in acc.items() if w > 0}
+        if lvl:
+            nodes.update(level_rel)
+
+    headline = level_rel.get("")
+    coverage = sum(SUBCLASS_WEIGHTS.get(c, 0.0) for c in sub_rel)
+    return {
+        "headline": headline * 100.0 if headline is not None else None,
+        "nodes": {c: r * 100.0 for c, r in nodes.items()},
+        "coverage_pct": coverage / sum(SUBCLASS_WEIGHTS.values()) * 100.0,
+        "n_items": n_items,
+        "n_subclasses": len(sub_rel),
+        "n_products": int(len(df)),
+        "n_unclassified": n_unclassified,
+    }
 
 
 # ── Main calculate function ───────────────────────────────────────────────────
@@ -723,7 +819,8 @@ def calculate_turkey_inflation(
             for key in ["avg_inflation", "median_inflation", "median_inflation_nonzero",
                         "pct_increased", "pct_decreased", "pct_unchanged",
                         "basic_index", "tuik_weighted_products",
-                        "tuik_weighted_full", "n_products_matched"]:
+                        "tuik_weighted_full", "n_products_matched",
+                        "tuik_cpi", "tuik_cpi_full", "tuik_cpi_coverage_pct"]:
                 summary_row[f"{key}_{label}"] = None
             continue
 
@@ -768,6 +865,16 @@ def calculate_turkey_inflation(
             tuik_w_full = tuik_w_products
         summary_row[f"tuik_weighted_full_{label}"] = tuik_w_full
 
+        # Subclass-weighted CPI on the full 2026 COICOP weight tree (TÜİK method).
+        cpi = _tuik_cpi(product_deduped)
+        cpi_full = _tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+        summary_row[f"tuik_cpi_{label}"] = cpi["headline"]
+        summary_row[f"tuik_cpi_full_{label}"] = cpi_full["headline"]
+        summary_row[f"tuik_cpi_coverage_pct_{label}"] = round(cpi_full["coverage_pct"], 2)
+        for code, val in cpi_full["nodes"].items():
+            if len(code) == 2:
+                summary_row[f"tuik_cpi_{code}_{label}"] = val
+
         # Per-category breakdown
         for code, m in sector_metrics.items():
             summary_row[f"avg_inflation_{code}_{label}"] = m["avg_inflation"]
@@ -779,12 +886,14 @@ def calculate_turkey_inflation(
             summary_row[f"rent_inflation_04_{label}"] = rent_inf
 
         logger.info(
-            "  [%s] basic_index=%s  avg=%s  tuik_products=%s  tuik_full=%s",
+            "  [%s] basic_index=%s  avg=%s  tuik_products=%s  tuik_full=%s  tuik_cpi_full=%s (coverage %.1f%%)",
             label,
             f"{basic_idx:.3f}%" if basic_idx is not None else "N/A",
             f"{avg_inf:.3f}%"   if avg_inf is not None else "N/A",
             f"{tuik_w_products:.3f}%" if tuik_w_products is not None else "N/A",
             f"{tuik_w_full:.3f}%"     if tuik_w_full is not None else "N/A",
+            f"{cpi_full['headline']:.3f}%" if cpi_full["headline"] is not None else "N/A",
+            cpi_full["coverage_pct"],
         )
 
     detail_file = _OUT_DIR / f"turkey_inflation_{today_str}.csv"
@@ -811,6 +920,310 @@ def calculate_turkey_inflation(
         logger.error("Failed to write summary: %s", e)
 
 
+# ── Monthly TÜİK-style CPI ────────────────────────────────────────────────────
+#
+# TÜİK collects prices throughout the month and compares monthly average prices.
+# This mode does the same with the daily scrapes:
+#   * monthly price of a (store, product) = mean of its daily prices in the month
+#   * month-over-month (MoM) change = matched-product comparison of month M with
+#     M-1, aggregated with _tuik_cpi (subclass weights, Jevons items)
+#   * MoM changes are chained into an index (first month with data = 100);
+#     year-over-year (YoY) and year-to-date (YTD) are read off that index, as TÜİK
+#     does, instead of matching products twelve months apart.
+# A month stays "provisional" (month-to-date average) until _FINAL_AFTER_DAYS
+# days of the next month have passed, then it is computed once more as "final"
+# and not recomputed afterwards unless --recompute is given.
+
+_MONTHLY_SUMMARY = _OUT_DIR / "turkey_cpi_monthly.csv"
+_FIRST_MONTH = "2026-02"     # first month with scraped data; index base (=100)
+_FINAL_AFTER_DAYS = 3        # late scrapes / the audit's 2-day backfill land by then
+_MONTH_KEYS = ["store", "canonical_key", "tuik_category", "sector"]
+_MAIN_CODES = sorted(TUIK_WEIGHTS)
+
+
+def _month_add(month: str, k: int) -> str:
+    y, m = map(int, month.split("-"))
+    m += k
+    y += (m - 1) // 12
+    m = (m - 1) % 12 + 1
+    return f"{y:04d}-{m:02d}"
+
+
+def _month_end(month: str) -> datetime:
+    return datetime.strptime(_month_add(month, 1) + "-01", "%Y-%m-%d") - timedelta(days=1)
+
+
+def _load_day(date_str: str) -> tuple[str, pd.DataFrame, dict[str, float]]:
+    """Worker: one day's deduplicated product pool and rent city means."""
+    df, _, _ = _load_all_stores(date_str)
+    return date_str, df, _rent_city_prices(date_str)
+
+
+def _load_month_average(month: str, until: datetime, workers: int) -> dict | None:
+    """Average price per (store, product) and rent per (source, city) over the month's days."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    start = datetime.strptime(month + "-01", "%Y-%m-%d")
+    last = min(_month_end(month), until)
+    days = [(start + timedelta(days=i)).strftime("%Y-%m-%d") for i in range((last - start).days + 1)]
+    if not days:
+        return None
+    logger.info("Loading %s: %d days with %d workers …", month, len(days), workers)
+
+    acc: pd.DataFrame | None = None
+    rent_acc: dict[str, list[float]] = {}
+    days_with_data: list[str] = []
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for date_str, df, rent in ex.map(_load_day, days):
+            for city, price in rent.items():
+                rent_acc.setdefault(city, []).append(price)
+            if df.empty:
+                continue
+            days_with_data.append(date_str)
+            part = df[_MONTH_KEYS + ["product_key", "item_code", "price"]].assign(n=1)
+            part = part.rename(columns={"price": "price_sum"})
+            acc = part if acc is None else (
+                pd.concat([acc, part], ignore_index=True)
+                .groupby(_MONTH_KEYS, as_index=False)
+                .agg(product_key=("product_key", "first"), item_code=("item_code", "first"),
+                     price_sum=("price_sum", "sum"), n=("n", "sum"))
+            )
+    if acc is None:
+        return None
+    acc["price"] = acc["price_sum"] / acc["n"]
+    logger.info("  %s: %d days with data, %d (store, product) pairs", month, len(days_with_data), len(acc))
+    return {
+        "prices": acc.drop(columns=["price_sum", "n"]),
+        "rent": {c: sum(v) / len(v) for c, v in rent_acc.items()},
+        "n_days": len(days_with_data),
+        "last_day": max(days_with_data),
+    }
+
+
+def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFrame]:
+    """MoM row for the monthly summary and the per-node detail table."""
+    product_deduped, basic_idx, avg_inf, _, tuik_w, _, dist = _compute_metrics(cur["prices"], prev["prices"])
+    rent_inf = _rent_change(cur["rent"], prev["rent"], _month_add(month, -1))
+    cpi = _tuik_cpi(product_deduped)
+    cpi_full = _tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+
+    row = {
+        "month": month,
+        "compare_month": _month_add(month, -1),
+        "n_days": cur["n_days"],
+        "n_days_compare": prev["n_days"],
+        "data_until": cur["last_day"],
+        "n_products_matched": len(product_deduped),
+        "n_items": cpi_full["n_items"],
+        "n_subclasses": cpi_full["n_subclasses"],
+        "n_products_unclassified": cpi_full["n_unclassified"],
+        "coverage_pct": round(cpi_full["coverage_pct"], 2),
+        "cpi_mom": cpi_full["headline"],
+        "cpi_mom_products": cpi["headline"],
+        "rent_mom": rent_inf,
+        "basic_index_mom": basic_idx,
+        "avg_inflation_mom": avg_inf,
+        "tuik_weighted_products_mom": tuik_w,
+        "median_inflation_nonzero_mom": dist.get("median_nonzero"),
+        "pct_increased": dist.get("pct_increased"),
+        "pct_decreased": dist.get("pct_decreased"),
+    }
+    for code in _MAIN_CODES:
+        row[f"mom_{code}"] = cpi_full["nodes"].get(code)
+
+    detail = pd.DataFrame(
+        [
+            {
+                "code": code,
+                "level": len(code),
+                "name_en": CODE_NAMES.get(code, ("", ""))[1],
+                "name_tr": CODE_NAMES.get(code, ("", ""))[0],
+                "weight": WEIGHT_TREE.get(code),
+                "mom_pct": cpi_full["nodes"].get(code),
+                "mom_products_pct": cpi["nodes"].get(code),
+            }
+            for code in sorted(WEIGHT_TREE)
+        ]
+    )
+    return row, detail
+
+
+def _rebuild_chain(df: pd.DataFrame) -> pd.DataFrame:
+    """Chain MoM changes into index levels (base month = 100) and derive YoY / YTD.
+
+    Missing division changes are imputed with the headline change for that month
+    so division indices stay chained. A month without a headline change breaks
+    the chain (index left empty from there on).
+    """
+    df = df.sort_values("month").reset_index(drop=True)
+    level: float | None = None
+    group_level: dict[str, float | None] = {c: None for c in _MAIN_CODES}
+    idx, gidx = [], {c: [] for c in _MAIN_CODES}
+    for _, r in df.iterrows():
+        mom = r.get("cpi_mom")
+        if r["month"] == _FIRST_MONTH:
+            level = 100.0
+            group_level = {c: 100.0 for c in _MAIN_CODES}
+        elif level is None or mom is None or pd.isna(mom):
+            level = None
+            group_level = {c: None for c in _MAIN_CODES}
+        else:
+            level = level * (1 + mom / 100)
+            for c in _MAIN_CODES:
+                g = r.get(f"mom_{c}")
+                g = mom if g is None or pd.isna(g) else g
+                group_level[c] = group_level[c] * (1 + g / 100) if group_level[c] is not None else None
+        idx.append(level)
+        for c in _MAIN_CODES:
+            gidx[c].append(group_level[c])
+    df["index"] = idx
+    for c in _MAIN_CODES:
+        df[f"index_{c}"] = gidx[c]
+
+    by_month = df.set_index("month")
+
+    def _ratio(col: str, month: str, base_month: str) -> float | None:
+        if base_month not in by_month.index:
+            return None
+        a, b = by_month.at[month, col], by_month.at[base_month, col]
+        if a is None or b is None or pd.isna(a) or pd.isna(b) or b == 0:
+            return None
+        return (a / b - 1) * 100
+
+    df["cpi_yoy"] = [_ratio("index", m, _month_add(m, -12)) for m in df["month"]]
+    df["cpi_ytd"] = [_ratio("index", m, f"{int(m[:4]) - 1}-12") for m in df["month"]]
+    for c in _MAIN_CODES:
+        df[f"yoy_{c}"] = [_ratio(f"index_{c}", m, _month_add(m, -12)) for m in df["month"]]
+    return df
+
+
+def _write_step_summary(df: pd.DataFrame) -> None:
+    """Append a markdown table to the GitHub Actions job summary when available."""
+    import os
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path or df.empty:
+        return
+
+    def f(v, nd=2):
+        return "–" if v is None or pd.isna(v) else f"{v:.{nd}f}"
+
+    def n(v):
+        return "" if v is None or pd.isna(v) else str(int(v))
+
+    lines = [
+        "## Web-based CPI (TÜİK 2026 weights)",
+        "",
+        "| Month | Status | MoM % | YoY % | YTD % | Index | Coverage % | Matched products | Days |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for _, r in df.sort_values("month", ascending=False).head(13).iterrows():
+        lines.append(
+            f"| {r['month']} | {r['status']} | {f(r.get('cpi_mom'))} | {f(r.get('cpi_yoy'))} | "
+            f"{f(r.get('cpi_ytd'))} | {f(r.get('index'))} | {f(r.get('coverage_pct'), 1)} | "
+            f"{n(r.get('n_products_matched'))} | {n(r.get('n_days'))} |"
+        )
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def _monthly_plan(months: list[str] | None, today: str | None, recompute: bool):
+    """Returns (today as datetime, existing monthly summary, months to compute)."""
+    now = datetime.strptime(today, "%Y-%m-%d") if today else datetime.today()
+    now = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    existing = (
+        pd.read_csv(_MONTHLY_SUMMARY, dtype={"month": str, "compare_month": str})
+        if _MONTHLY_SUMMARY.exists() else pd.DataFrame(columns=["month", "status"])
+    )
+    if months:
+        return now, existing, sorted(set(months))
+    final_done = set(existing.loc[existing["status"] == "final", "month"])
+    targets, m = [], _FIRST_MONTH
+    while m <= now.strftime("%Y-%m"):
+        if recompute or m not in final_done:
+            targets.append(m)
+        m = _month_add(m, 1)
+    return now, existing, targets
+
+
+def months_with_data_needed(months: list[str] | None = None, today: str | None = None,
+                            recompute: bool = False) -> list[str]:
+    """Months whose raw files a monthly run reads (targets and the month before each)."""
+    _, _, targets = _monthly_plan(months, today, recompute)
+    need = set(targets) | {_month_add(m, -1) for m in targets if m > _FIRST_MONTH}
+    return sorted(need)
+
+
+def calculate_monthly_cpi(
+    months: list[str] | None = None,
+    today: str | None = None,
+    recompute: bool = False,
+    workers: int | None = None,
+) -> pd.DataFrame:
+    """Compute (or refresh) monthly CPI rows and rewrite the monthly summary.
+
+    Without `months`, every month from _FIRST_MONTH up to the current one that is
+    not yet final is computed; the current month is provisional.
+    """
+    import os
+    workers = workers or min(os.cpu_count() or 2, 8)
+    now, existing, targets = _monthly_plan(months, today, recompute)
+    current_month = now.strftime("%Y-%m")
+    if not targets:
+        logger.info("All months up to %s are final — nothing to do.", current_month)
+        _write_step_summary(existing)
+        return existing
+
+    _OUT_DIR.mkdir(parents=True, exist_ok=True)
+    cache: dict[str, dict | None] = {}
+
+    def month_avg(month: str) -> dict | None:
+        if month not in cache:
+            cache[month] = _load_month_average(month, now, workers)
+        return cache[month]
+
+    new_rows = []
+    for month in targets:
+        status = "final" if now >= _month_end(month) + timedelta(days=_FINAL_AFTER_DAYS) else "provisional"
+        if month == _FIRST_MONTH:
+            cur = month_avg(month)
+            new_rows.append({"month": month, "status": status, "n_days": cur["n_days"] if cur else 0,
+                             "data_until": cur["last_day"] if cur else None})
+            continue
+        prev, cur = month_avg(_month_add(month, -1)), month_avg(month)
+        # Keep the cache to the two months a sequential backfill needs.
+        for k in [k for k in cache if k < _month_add(month, -1)]:
+            del cache[k]
+        if not cur or not prev:
+            logger.warning("%s: no data for %s — MoM not computed.", month,
+                           month if not cur else _month_add(month, -1))
+            new_rows.append({"month": month, "status": status, "n_days": cur["n_days"] if cur else 0})
+            continue
+        row, detail = _monthly_change(month, cur, prev)
+        row["status"] = status
+        new_rows.append(row)
+        detail.to_csv(_OUT_DIR / f"turkey_cpi_monthly_{month}.csv", index=False, encoding="utf-8")
+        logger.info(
+            "%s [%s]: CPI MoM %s (products only %s, rent %s), coverage %.1f%%, %d products matched",
+            month, status,
+            f"{row['cpi_mom']:.2f}%" if row["cpi_mom"] is not None else "N/A",
+            f"{row['cpi_mom_products']:.2f}%" if row["cpi_mom_products"] is not None else "N/A",
+            f"{row['rent_mom']:.2f}%" if row["rent_mom"] is not None else "N/A",
+            row["coverage_pct"], row["n_products_matched"],
+        )
+
+    new_df = pd.DataFrame(new_rows)
+    keep = existing[~existing["month"].isin(new_df["month"])] if not existing.empty else existing
+    out = pd.concat([keep, new_df], ignore_index=True) if not keep.empty else new_df
+    derived = (["index", "cpi_yoy", "cpi_ytd"] + [f"index_{c}" for c in _MAIN_CODES]
+               + [f"yoy_{c}" for c in _MAIN_CODES])
+    out = _rebuild_chain(out.drop(columns=[c for c in derived if c in out.columns]))
+    lead = ["month", "status", "cpi_mom", "cpi_yoy", "cpi_ytd", "index", "coverage_pct"]
+    out = out[[c for c in lead if c in out.columns] + [c for c in out.columns if c not in lead]]
+    out.to_csv(_MONTHLY_SUMMARY, index=False, encoding="utf-8")
+    logger.info("Updated monthly summary: %s", _MONTHLY_SUMMARY)
+    _write_step_summary(out)
+    return out
+
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -825,10 +1238,38 @@ if __name__ == "__main__":
         "--compare", default=None,
         help="Comparison (past) date in YYYY-MM-DD format for a single arbitrary interval",
     )
+    parser.add_argument(
+        "--monthly", action="store_true",
+        help="TÜİK-style monthly CPI (monthly average prices, MoM chained into YoY/YTD); "
+             "computes every month that is not final yet",
+    )
+    parser.add_argument(
+        "--month", action="append", default=None, metavar="YYYY-MM",
+        help="With --monthly: compute only this month (repeatable)",
+    )
+    parser.add_argument(
+        "--recompute", action="store_true",
+        help="With --monthly: recompute months already marked final",
+    )
+    parser.add_argument(
+        "--workers", type=int, default=None,
+        help="With --monthly: processes used to load days in parallel",
+    )
+    parser.add_argument(
+        "--list-months", action="store_true",
+        help="With --monthly: only print the months whose raw data the run needs (for CI sparse checkout)",
+    )
     args = parser.parse_args()
+
+    if args.list_months:
+        print(" ".join(months_with_data_needed(args.month, today=args.date, recompute=args.recompute)))
+        sys.exit(0)
 
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
-    calculate_turkey_inflation(args.date, args.compare)
+    if args.monthly or args.month:
+        calculate_monthly_cpi(args.month, today=args.date, recompute=args.recompute, workers=args.workers)
+    else:
+        calculate_turkey_inflation(args.date, args.compare)

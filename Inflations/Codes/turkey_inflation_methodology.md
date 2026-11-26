@@ -357,6 +357,70 @@ Interval-suffixed columns use `{label}` = `15d`/`30d` in default mode, or `compa
 | **Product counts per category** | `n_products_01`, `n_products_03`, …                                                                                  |
 | **Overall metrics per interval** | `avg_inflation_{label}`, `median_inflation_{label}`, `median_inflation_nonzero_{label}`, `pct_increased_{label}`, `pct_decreased_{label}`, `pct_unchanged_{label}`, `basic_index_{label}`, `tuik_weighted_products_{label}`, `tuik_weighted_full_{label}`, `n_products_matched_{label}` |
 | **Per-category metrics**        | `avg_inflation_{code}_{label}`, `median_inflation_{code}_{label}`, `median_inflation_nonzero_{code}_{label}`, `basic_index_{code}_{label}` for each covered TÜİK code; `rent_inflation_04_{label}` when rent data is available |
+| **TÜİK-method CPI (subclass weights)** | `tuik_cpi_{label}` (products only), `tuik_cpi_full_{label}` (rent as subclass 04110), `tuik_cpi_coverage_pct_{label}`, `tuik_cpi_{code}_{label}` per division. See the section below |
+
+---
+
+## TÜİK-Method CPI on the Full Weight Tree
+
+`tuik_weighted_*` weights only the 13 divisions. The `tuik_cpi*` metrics and the
+monthly mode use the whole 2026 basket from TÜİK's *CPI methodological notes*,
+Appendix 1 (2025=100), transcribed in `product-to-ctagory/tuik_cpi_categories_comma.csv`
+and loaded by `tuik_config.py` (`WEIGHT_TREE`, `SUBCLASS_WEIGHTS`). The 174 subclass
+(5-digit) weights add up exactly to every class, group and division total and to 100.
+
+Each product is placed by its own `sub_category_number` (7-digit COICOP item), not by
+the folder it was scraped from. A toothbrush in a supermarket file counts under 13120.
+
+1. **Item (elementary aggregate, 7-digit).** Jevons index: geometric mean of the
+   matched products' price ratios, as TÜİK does for elementary aggregates.
+2. **Subclass (5-digit).** Unweighted mean of its item relatives. TÜİK does not
+   publish item weights.
+3. **Class → group → division → all items.** Weighted mean of the children with
+   data, using the basket weights. A child without data drops out and its weight
+   goes to its siblings inside the same parent. In effect a missing subclass is
+   imputed with its class's movement, a missing class with its group's, and so on.
+4. **Rent** (`tuik_cpi_full`, monthly `cpi_mom`) enters as subclass 04110 with the
+   rent change described above.
+
+Products whose code is missing or not in the 2026 basket (e.g. `0`) are left out of
+these metrics. They are counted in `n_products_unclassified` (monthly summary).
+`coverage_pct` is the share of the basket weight whose subclass was observed directly.
+
+## Monthly Mode (TÜİK-Style Monthly, Annual and Year-to-Date CPI)
+
+`python turkey_inflation.py --monthly` follows TÜİK's monthly publication:
+
+* **Monthly price** of a (store, product) = mean of its daily prices over all days
+  of the month with data. Rent per (source, city) is averaged the same way.
+* **MoM change** (`cpi_mom`) = month M vs month M−1, matched by (store, product),
+  with the outlier filter and deduplication above, aggregated as in the previous
+  section.
+* **Index**: MoM changes are chained, with February 2026 (the first month with
+  data) = 100. Division indices are chained the same way. When a division has no
+  data in a month it takes the headline change for that month.
+* **YoY** (`cpi_yoy`) = index(M) / index(M−12) − 1, and **YTD** (`cpi_ytd`) =
+  index(M) / index(December of the previous year) − 1, read off the chained index,
+  as TÜİK does. They appear once those base months exist (YTD from January 2027,
+  YoY from February 2027).
+* **Status**: the current month is `provisional` (month-to-date averages, recomputed
+  every run). It becomes `final` once 3 days of the next month have passed, so late
+  scrapes are included, and is then not recomputed unless `--recompute` is given.
+
+Outputs in `Inflations/Datas/Final_Reports/`:
+
+| File | Content |
+|---|---|
+| `turkey_cpi_monthly.csv` | One row per month: `status`, `cpi_mom`, `cpi_yoy`, `cpi_ytd`, `index`, `coverage_pct`, `cpi_mom_products` (without rent), `rent_mom`, `mom_XX` / `index_XX` / `yoy_XX` per division, day and product counts, and the older metrics on monthly averages (`basic_index_mom`, `avg_inflation_mom`, `tuik_weighted_products_mom`, …) |
+| `turkey_cpi_monthly_{YYYY-MM}.csv` | Every node of the weight tree (division to subclass) with name, weight and `mom_pct` (`mom_products_pct` without rent); empty where no data |
+
+The GitHub workflow `.github/workflows/monthly_inflation.yml` runs this after every
+nightly scraping audit and commits the two report files. It checks out only the
+months it needs (`--list-months`), because the raw data is several GB.
+
+**Note on weights:** TÜİK updates the basket every January. The 2027 weights must
+replace `tuik_cpi_categories_comma.csv` before January 2027 is computed. Until then
+the 2026 weights are applied to every month.
 
 ---
 
@@ -371,6 +435,13 @@ python turkey_inflation.py --date 2026-05-01
 
 # Specific target date with a custom comparison date
 python turkey_inflation.py --date 2026-05-01 --compare 2026-04-01
+
+# Monthly CPI: every month that is not final yet (what the workflow runs)
+python turkey_inflation.py --monthly
+
+# Monthly CPI for chosen months only, or recompute final months too
+python turkey_inflation.py --monthly --month 2026-10 --month 2026-11
+python turkey_inflation.py --monthly --recompute --workers 8
 ```
 
 ---

@@ -3,8 +3,9 @@ tuik_config.py  —  TÜİK TUFE 2026 Basket Weights
 Reads the official TÜİK COICOP 2018 weight table and exposes weights
 at every level (2-digit main, 3-digit sub, 4-digit group, 7-digit item).
 
-If the XLS file is not available, falls back to hardcoded values from
-the published 2026 basket (2025=100 base).
+Full weight tree (2- to 5-digit) comes from product-to-ctagory/tuik_cpi_categories_comma.csv,
+a transcription of Appendix 1 of TÜİK's CPI methodological notes (2026 basket, 2025=100).
+Main-group weights are also hardcoded as a fallback.
 
 Usage:
     from tuik_config import get_weight, get_category_weights, MAIN_CATEGORIES
@@ -44,33 +45,6 @@ _HARDCODED_MAIN = {
     '13': ('Kişisel bakım, sosyal koruma ve diğer',       'Personal care and miscellaneous',           4.4935),
 }
 
-# Sub-categories that are directly relevant to tracked datasets
-# Key: COICOP code, Value: (Turkish name, weight %)
-_HARDCODED_SUB = {
-    '011':    ('Gıda',                                    22.1040),
-    '0111':   ('Tahıllar ve tahıl ürünleri',               4.4505),
-    '0112':   ('Et ve et ürünleri',                        4.6082),
-    '0113':   ('Balıklar ve su ürünleri',                  0.3777),
-    '0114':   ('Süt, diğer süt ürünleri ve yumurtalar',    3.2758),
-    '0115':   ('Yağlar ve bitkisel yağlar',                1.0000),  # approx
-    '0116':   ('Meyve',                                    1.5000),  # approx
-    '0117':   ('Sebzeler',                                 2.5000),  # approx
-    '012':    ('Alkolsüz içecekler',                       2.3404),
-    '031':    ('Giyim',                                    5.8000),  # approx
-    '032':    ('Ayakkabı',                                 2.1038),  # approx
-    '041':    ('Gerçek kira',                              6.5000),  # approx
-    '042':    ('Hesabi kira',                              0.0),
-    '043':    ('Bakım ve onarım hizmetleri',               0.8000),
-    '044':    ('Su temini ve diğer hizmetler',             1.5000),
-    '045':    ('Elektrik, gaz ve diğer yakıtlar',          2.6020),
-    '051':    ('Mobilya ve mefruşat',                      3.0000),
-    '052':    ('Ev tekstili',                              1.0000),
-    '053':    ('Ev aletleri',                              1.5000),
-    '054':    ('Cam ve çini eşya',                         0.5000),
-    '055':    ('Ev bakım aletleri',                        0.5000),
-    '056':    ('Ev için mal ve hizmetler',                 1.4201),
-}
-
 # Map dataset types → recommended COICOP weight
 DATASET_COICOP_MAP = {
     'market':       '01',   # Food & non-alcoholic beverages
@@ -88,13 +62,73 @@ DATASET_COICOP_MAP = {
 # Public API
 # ─────────────────────────────────────────────────────────────────────────────
 
+# ── Full COICOP 2018 weight tree (TÜİK CPI methodological notes, Appendix 1) ──
+# Source of truth: product-to-ctagory/tuik_cpi_categories_comma.csv, a transcription
+# of "Basket of goods and services and weights of CPI for 2026 [2025=100]".
+# Levels: 2-digit division, 3-digit group, 4-digit class, 5-digit subclass (the most
+# detailed level TÜİK publishes weights for), 7-digit item (no published weight).
+# Subclass weights sum exactly to their parents and to 100 overall.
+_WEIGHTS_CSV = Path(_THIS_DIR) / 'product-to-ctagory' / 'tuik_cpi_categories_comma.csv'
+
+
+def _load_weight_tree() -> tuple[dict, dict, set]:
+    """Returns (weights {code: %}, names {code: (tr, en)}, item_codes {7-digit})."""
+    import csv
+    weights, names, items = {}, {}, set()
+    try:
+        with open(_WEIGHTS_CSV, encoding='utf-8-sig', newline='') as fh:
+            for row in csv.DictReader(fh):
+                code = (row.get('code') or '').strip()
+                if not code.isdigit():
+                    continue
+                names[code] = ((row.get('turkish_name') or '').strip(),
+                               (row.get('english_name') or '').strip())
+                w = (row.get('weight') or '').strip().replace(',', '.')
+                if w:
+                    weights[code] = float(w)
+                elif len(code) == 7:
+                    items.add(code)
+    except FileNotFoundError:
+        pass
+    return weights, names, items
+
+
+WEIGHT_TREE, CODE_NAMES, ITEM_CODES = _load_weight_tree()
+# 5-digit subclass → weight (%). These are the leaves of the weighting structure.
+SUBCLASS_WEIGHTS = {c: w for c, w in WEIGHT_TREE.items() if len(c) == 5}
+if not SUBCLASS_WEIGHTS:  # CSV missing: keep the module importable with main weights only
+    WEIGHT_TREE = {c: d[2] for c, d in _HARDCODED_MAIN.items()}
+
+
+def normalise_item_code(raw) -> str:
+    """Clean a sub_category_number value into a 7-digit COICOP item code string.
+
+    Handles values that lost their leading zero ("312117" → "0312117") or were
+    written as floats ("312117.0"). Returns "" when the value is not a 7-digit code.
+    """
+    s = str(raw).strip() if raw is not None else ''
+    if s.endswith('.0'):
+        s = s[:-2]
+    if not s.isdigit():
+        return ''
+    if len(s) == 6:
+        s = '0' + s
+    return s if len(s) == 7 else ''
+
+
+def subclass_of(item_code: str) -> str:
+    """5-digit subclass for a 7-digit item code, or "" if it is not in the 2026 basket."""
+    sub = item_code[:5] if item_code else ''
+    return sub if sub in SUBCLASS_WEIGHTS else ''
+
+
 def get_weight(coicop_code: str) -> float:
-    """Returns the TÜİK weight (%) for a given COICOP code."""
+    """Returns the TÜİK weight (%) for a COICOP code at any weighted level (2–5 digits)."""
     code = str(coicop_code).strip()
+    if code in WEIGHT_TREE:
+        return WEIGHT_TREE[code]
     if code in _HARDCODED_MAIN:
         return _HARDCODED_MAIN[code][2]
-    if code in _HARDCODED_SUB:
-        return _HARDCODED_SUB[code][1]
     return 0.0
 
 
@@ -112,15 +146,12 @@ def get_category_weights(level: int = 2) -> dict:
     level=2: main categories (01–13)
     level=3: sub-categories (011, 012, ...)
     level=4: groups (0111, 0112, ...)
+    level=5: subclasses (01111, 01112, ...)
     """
     if level == 2:
         return {code: data[2] for code, data in _HARDCODED_MAIN.items()}
-    elif level == 3:
-        return {code: data[1] for code, data in _HARDCODED_SUB.items()
-                if len(code) == 3}
-    elif level == 4:
-        return {code: data[1] for code, data in _HARDCODED_SUB.items()
-                if len(code) == 4}
+    if level in (3, 4, 5):
+        return {code: w for code, w in WEIGHT_TREE.items() if len(code) == level}
     return {}
 
 

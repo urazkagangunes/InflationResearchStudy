@@ -1,0 +1,103 @@
+name: Monthly TÜİK-Weighted Inflation
+
+# Runs after the nightly scraping audit and refreshes the monthly CPI:
+#   - the current month as "provisional" (month-to-date average prices)
+#   - any past month that is not "final" yet (finalised 3 days after month end)
+# Engine and method: Inflations/Codes/turkey_inflation.py --monthly
+# Weights: TÜİK 2026 basket (CPI methodological notes, Appendix 1),
+#          Inflations/Codes/product-to-ctagory/tuik_cpi_categories_comma.csv
+
+on:
+  # Automatic nightly run is deactivated for now. To re-enable, uncomment:
+  # workflow_run:
+  #   workflows: ["Daily TÜİK Scraping Audit"]
+  #   types: [completed]
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Only these months, space separated (e.g. '2026-10 2026-11'). Empty = all non-final months."
+        required: false
+        default: ""
+      recompute:
+        description: "Recompute months already marked final"
+        type: boolean
+        default: false
+
+concurrency:
+  group: monthly-inflation
+  cancel-in-progress: false
+
+jobs:
+  inflation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+
+    steps:
+      # The price data is several GB, so start from a blobless sparse checkout with
+      # only the engine and the reports, then fetch just the months the run reads.
+      - name: Checkout engine and reports
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Inflations/Codes/
+            /Inflations/Datas/Final_Reports/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install "pandas>=2.0.0" numpy
+
+      - name: Build engine arguments
+        id: args
+        env:
+          MONTHS: ${{ github.event.inputs.months }}
+          RECOMPUTE: ${{ github.event.inputs.recompute }}
+        run: |
+          ARGS="--monthly"
+          for m in $MONTHS; do ARGS="$ARGS --month $m"; done
+          if [ "$RECOMPUTE" = "true" ]; then ARGS="$ARGS --recompute"; fi
+          echo "args=$ARGS" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch price data for the needed months
+        env:
+          TZ: Europe/Istanbul
+        run: |
+          NEEDED=$(cd Inflations/Codes && python turkey_inflation.py ${{ steps.args.outputs.args }} --list-months)
+          echo "Months needed: $NEEDED"
+          if [ -z "$NEEDED" ]; then exit 0; fi
+          set -f  # patterns are for git, not for shell globbing
+          PATTERNS=""
+          for m in $NEEDED; do PATTERNS="$PATTERNS /InflationItems/Datas/**/*${m}*"; done
+          git sparse-checkout add $PATTERNS
+          echo "Price files checked out: $(git ls-files -t InflationItems/Datas | grep -c '^H ')"
+
+      - name: Calculate monthly CPI
+        env:
+          TZ: Europe/Istanbul
+        run: |
+          cd Inflations/Codes
+          python turkey_inflation.py ${{ steps.args.outputs.args }} --workers 4
+
+      - name: Commit and push reports
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add Inflations/Datas/Final_Reports/turkey_cpi_monthly*.csv
+          if git diff --staged --quiet; then
+            echo "No changes in monthly CPI reports."
+          else
+            git commit -m "Auto-inflation: update monthly TÜİK-weighted CPI [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin master && git push origin master && break
+              sleep 5
+            done
+          fi
