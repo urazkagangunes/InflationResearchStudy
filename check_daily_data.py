@@ -427,7 +427,7 @@ def detect_data_loss_warnings(
 
 def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare_date: str) -> dict | None:
     """Computes inflation metrics for a single (target_date, compare_date) pair."""
-    from tuik_config import TUIK_WEIGHTS, normalised_weights
+    from tuik_config import SUBCLASS_WEIGHTS, TUIK_WEIGHTS, normalised_weights
 
     df_past, _, _ = ti._load_all_stores(compare_date)
     if df_past.empty:
@@ -464,6 +464,11 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
         sec = sector_metrics.get(code, {})
         if cpi_val is None and sec.get("avg_inflation") is not None:
             cpi_val = sec.get("avg_inflation")
+        all_subs = [s for s in SUBCLASS_WEIGHTS if s.startswith(code)]
+        cov_subs = [s for s in all_subs if s in cpi_full["nodes"]]
+        total_sub_w = sum(SUBCLASS_WEIGHTS[s] for s in all_subs)
+        cov_sub_w = sum(SUBCLASS_WEIGHTS[s] for s in cov_subs)
+        subcat_cov_pct = (cov_sub_w / total_sub_w * 100.0) if total_sub_w > 0 else 0.0
         categories[code] = {
             "name": TUIK_WEIGHTS[code].get("name", code),
             "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
@@ -471,6 +476,9 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
             "avg": sec.get("avg_inflation"),
             "dutot": sec.get("basic_index"),
             "n_products": int((product_deduped["tuik_category"] == code).sum()),
+            "subcat_cov_pct": round(subcat_cov_pct, 1),
+            "subcat_cov_count": len(cov_subs),
+            "subcat_total_count": len(all_subs),
         }
 
     return {
@@ -564,6 +572,8 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
         fieldnames.extend(f"{m}_{lbl}" for m in interval_metrics)
     for lbl in interval_labels:
         fieldnames.extend(f"cpi_{c}_{lbl}" for c in cat_codes)
+    for lbl in interval_labels:
+        fieldnames.extend(f"cov_{c}_{lbl}" for c in cat_codes)
 
     row = {
         "date": inflation_data["date"],
@@ -576,6 +586,7 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
                 row[f"{m}_{lbl}"] = ""
             for c in cat_codes:
                 row[f"cpi_{c}_{lbl}"] = ""
+                row[f"cov_{c}_{lbl}"] = ""
             continue
         row[f"compare_date_{lbl}"] = idata["compare_date"]
         row[f"n_products_matched_{lbl}"] = idata["n_products_matched"]
@@ -583,7 +594,9 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
         for m in interval_metrics[3:]:
             row[f"{m}_{lbl}"] = _fmt(idata.get(m))
         for c in cat_codes:
-            row[f"cpi_{c}_{lbl}"] = _fmt(idata.get("categories", {}).get(c, {}).get("cpi"))
+            cinfo = idata.get("categories", {}).get(c, {})
+            row[f"cpi_{c}_{lbl}"] = _fmt(cinfo.get("cpi"))
+            row[f"cov_{c}_{lbl}"] = _fmt(cinfo.get("subcat_cov_pct"))
 
     existing = []
     if DAILY_INFLATION_CSV.exists():
@@ -643,6 +656,7 @@ def load_cached_daily_inflation(target_date: str) -> dict | None:
                             "name": TUIK_WEIGHTS[code].get("name", code),
                             "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
                             "cpi": _fval(r.get(f"cpi_{code}_{lbl}")),
+                            "subcat_cov_pct": _fval(r.get(f"cov_{code}_{lbl}")),
                         }
                     intervals[lbl] = {
                         "compare_date": cmp_d,
@@ -934,17 +948,28 @@ def generate_report_markdown(
                     all_cats[code] = (info["name"], info["weight"])
 
         if all_cats:
-            cat_hdr = " | ".join(f"{lbl_titles[l]}" for l in avail)
+            cat_hdr = " | ".join(f"{lbl_titles[l]}<br><sub>CPI / Subcat Cov</sub>" for l in avail)
             cat_sep = " | ".join(":---:" for _ in avail)
-            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI Breakdown (01–13) (Click to collapse)</b></summary>\n\n")
+            md.append("\n<details open><summary><b>📊 Per-Category TÜİK CPI & Subcategory Coverage (01–13) (Click to collapse)</b></summary>\n\n")
             md.append(f"| Code | Category | Weight | {cat_hdr} |")
             md.append(f"| :---: | :--- | :---: | {cat_sep} |")
             for code in sorted(all_cats.keys()):
                 cname, cweight = all_cats[code]
                 cvals = []
                 for l in avail:
-                    v = intervals[l].get("categories", {}).get(code, {}).get("cpi")
-                    cvals.append(f"**{_fpct(v)}**" if v is not None else "N/A")
+                    cinfo = intervals[l].get("categories", {}).get(code, {})
+                    v = cinfo.get("cpi")
+                    cov_pct = cinfo.get("subcat_cov_pct")
+                    cov_n = cinfo.get("subcat_cov_count")
+                    cov_tot = cinfo.get("subcat_total_count")
+                    cpi_str = f"**{_fpct(v)}**" if v is not None else "N/A"
+                    if cov_pct is not None and cov_tot:
+                        cov_str = f"<br><sub>{cov_pct:.1f}% ({cov_n}/{cov_tot})</sub>"
+                    elif cov_pct is not None:
+                        cov_str = f"<br><sub>{cov_pct:.1f}%</sub>"
+                    else:
+                        cov_str = ""
+                    cvals.append(f"{cpi_str}{cov_str}")
                 md.append(f"| `{code}` | {cname} | {cweight:.2f}% | " + " | ".join(cvals) + " |")
             md.append("\n</details>\n")
 
