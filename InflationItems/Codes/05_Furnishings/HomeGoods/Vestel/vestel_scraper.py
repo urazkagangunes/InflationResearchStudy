@@ -58,7 +58,9 @@ NAME_RE = re.compile(r'class="product-title[^"]*"[^>]*>\s*<span>([^<]+)</span>')
 # The card's main price; the separate "Vestel Üyelerine Özel" price needs an
 # account, so the price any buyer pays is the one kept.
 PRICE_RE = re.compile(r'<span class="discounted[^"]*">\s*([\d.,]+)')
-TOTAL_RE = re.compile(r'data-total="(\d+)"')
+# Since the November 2026 redesign the count is only in the header text
+# ("127 Ürün Gösteriliyor"); the old attribute is kept in case it returns.
+TOTAL_RE = re.compile(r'data-total="(\d+)"|class="plp-product-count"[^>]*>\s*([\d.]+)\s*Ürün')
 
 
 def make_session():
@@ -99,7 +101,7 @@ def site_total(session, slug, category_id, delay):
     match = TOTAL_RE.search(page)
     if not match:
         raise ValueError(f"no product count on {slug}-c-{category_id}")
-    return int(match.group(1))
+    return int((match.group(1) or match.group(2)).replace(".", ""))
 
 
 def parse_price(text):
