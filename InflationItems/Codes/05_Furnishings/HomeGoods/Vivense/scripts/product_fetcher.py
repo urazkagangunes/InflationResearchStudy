@@ -67,14 +67,6 @@ import config
 logger = logging.getLogger(__name__)
 
 
-class CategoryMoved(RuntimeError):
-    """Page 1 of a category redirected to a different category page."""
-
-    def __init__(self, target: str):
-        super().__init__(f"redirected to {target}")
-        self.target = target
-
-
 # ── Session / HTTP helpers ──────────────────────────────────────────────────
 
 def _make_session() -> requests.Session:
@@ -378,6 +370,7 @@ def fetch_products_for_category(
     session: Optional[requests.Session] = None,
     delay: float = config.REQUEST_DELAY,
     page_limit: int = 0,
+    scraped_paths: frozenset[str] = frozenset(),
 ) -> list[dict]:
     """Return every product in ``category`` by iterating ``?page=N`` pages.
 
@@ -433,10 +426,13 @@ def fetch_products_for_category(
         soup, cards, moved_to = _fetch_page_cards(session, cat_url, page)
 
         # Since 2026-11-26 a retired subcategory redirects to its parent
-        # (banyo-tekstili -> ev-tekstili); main.py checks whether the target
-        # is scraped on its own.
-        if page == 1 and moved_to and urlsplit(moved_to).path != urlsplit(cat_url).path:
-            raise CategoryMoved(moved_to)
+        # (banyo-tekstili -> ev-tekstili), whose products are scraped on their
+        # own. Other redirects (help and landing pages) keep the old handling.
+        target = urlsplit(moved_to).path if moved_to else None
+        if page == 1 and target and target != urlsplit(cat_url).path and target in scraped_paths:
+            logger.warning("[%s] Now redirects to %s, which is scraped on its own; skipped.",
+                           cat_name, moved_to)
+            return []
 
         # Past the last page the site redirects to page 1 of the category.
         # Since 2026-10-24 it also serves page 1 for a real page now and then,
