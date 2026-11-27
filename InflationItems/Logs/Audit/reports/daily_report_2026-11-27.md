@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-27` | **Updated At:** `2026-11-27 05:40:25` | **Overall Success:** `0/317` (**0.0%**) | **Total Items Collected:** `0`
+> **Audit Date:** `2026-11-27` | **Updated At:** `2026-11-27 12:06:08` | **Overall Success:** `81/317` (**25.6%**) | **Total Items Collected:** `252,511`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-11-27) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -10,21 +10,21 @@
 
 ## 1. 💹 Inflation Summary (`2026-11-27`)
 
-> **At a Glance:** TÜİK-weighted headline inflation is **-0.32%** today (`1d`), **-0.08%** this week (`7d`), **+0.01%** over 30 days (`30d`).
+> **At a Glance:** TÜİK-weighted headline inflation is **-0.03%** today (`1d`), **-0.11%** this week (`7d`), **-2.13%** over 30 days (`30d`).
 
 > 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)
 
 | Metric | Daily (1d)<br>`vs 2026-11-26` | Weekly (7d)<br>`vs 2026-11-20` | Monthly (30d)<br>`vs 2026-10-28` |
 | :--- | :---: | :---: | :---: |
-| **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **-0.32%** | **-0.08%** | **+0.01%** |
-| **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -0.32% | -0.08% | +0.01% |
-| **Simple Average** *(Carli — equal product weight)* | -0.13% | -0.12% | +0.02% |
-| **Basket Total Change** *(Dutot — sum of prices)* | -0.36% | -0.36% | +0.03% |
+| **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **-0.03%** | **-0.11%** | **-2.13%** |
+| **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -0.03% | -0.11% | -2.13% |
+| **Simple Average** *(Carli — equal product weight)* | -0.29% | -0.34% | -0.51% |
+| **Basket Total Change** *(Dutot — sum of prices)* | -0.11% | -0.17% | -0.70% |
 | **Rent Only** *(Housing `0411`)* | N/A | N/A | N/A |
-| **Matched Products** *(same item on both dates)* | 22,972 | 22,973 | 23,164 |
-| **TÜİK Basket Coverage** *(share of CPI weight)* | 2.8% | 2.8% | 2.8% |
-| **Subcategory Coverage** *(COICOP subcategories)* | 19/428 (4.4%) | 19/428 (4.4%) | 19/428 (4.4%) |
-| **Price Changes** *(Up / Down / Same)* | 🔺 0.7% Up · 🔻 2.8% Down · ➖ 96.5% Same | 🔺 0.6% Up · 🔻 2.7% Down · ➖ 96.7% Same | 🔺 0.5% Up · 🔻 0.0% Down · ➖ 99.5% Same |
+| **Matched Products** *(same item on both dates)* | 217,678 | 210,825 | 176,432 |
+| **TÜİK Basket Coverage** *(share of CPI weight)* | 42.8% | 42.8% | 34.9% |
+| **Subcategory Coverage** *(COICOP subcategories)* | 250/428 (58.4%) | 248/428 (57.9%) | 172/428 (40.2%) |
+| **Price Changes** *(Up / Down / Same)* | 🔺 1.5% Up · 🔻 3.3% Down · ➖ 95.1% Same | 🔺 4.1% Up · 🔻 7.2% Down · ➖ 88.6% Same | 🔺 11.9% Up · 🔻 15.4% Down · ➖ 72.7% Same |
 
 <details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
 
@@ -34,19 +34,19 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 
 | Code | Category | Weight | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | N/A<br><sub>0.0% wt · 0/130 subcats</sub> | N/A<br><sub>0.0% wt · 0/130 subcats</sub> | N/A<br><sub>0.0% wt · 0/130 subcats</sub> |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> |
-| `03` | Giyim ve ayakkabı | 7.90% | N/A<br><sub>0.0% wt · 0/62 subcats</sub> | N/A<br><sub>0.0% wt · 0/62 subcats</sub> | N/A<br><sub>0.0% wt · 0/62 subcats</sub> |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | **+0.06%**<br><sub>100.0% wt · 126/130 subcats</sub> | **+0.24%**<br><sub>100.0% wt · 124/130 subcats</sub> | **-2.91%**<br><sub>72.9% wt · 55/130 subcats</sub> |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.00%**<br><sub>10.1% wt · 1/6 subcats</sub> | **+0.00%**<br><sub>10.1% wt · 1/6 subcats</sub> | **+0.00%**<br><sub>10.1% wt · 1/6 subcats</sub> |
+| `03` | Giyim ve ayakkabı | 7.90% | **-0.19%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-1.86%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-4.99%**<br><sub>98.8% wt · 60/62 subcats</sub> |
 | `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | N/A<br><sub>0.0% wt · 0/14 subcats</sub> | N/A<br><sub>0.0% wt · 0/14 subcats</sub> | N/A<br><sub>0.0% wt · 0/14 subcats</sub> |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | N/A<br><sub>0.0% wt · 0/54 subcats</sub> | N/A<br><sub>0.0% wt · 0/54 subcats</sub> | N/A<br><sub>0.0% wt · 0/54 subcats</sub> |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **+0.00%**<br><sub>10.6% wt · 1/54 subcats</sub> | **+0.00%**<br><sub>10.6% wt · 1/54 subcats</sub> | **+0.00%**<br><sub>10.6% wt · 1/54 subcats</sub> |
 | `06` | Sağlık | 2.79% | **-0.32%**<br><sub>100.0% wt · 19/19 subcats</sub> | **-0.08%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> |
 | `07` | Ulaştırma | 16.62% | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> |
 | `08` | Bilgi ve iletişim | 3.10% | N/A<br><sub>0.0% wt · 0/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> |
 | `09` | Eğlence, dinlence, spor ve kültür | 4.34% | N/A<br><sub>0.0% wt · 0/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> |
-| `10` | Eğitim hizmetleri | 2.02% | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> |
+| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>61.0% wt · 3/6 subcats</sub> |
 | `11` | Lokantalar ve konaklama hizmetleri | 11.13% | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | N/A<br><sub>0.0% wt · 0/35 subcats</sub> | N/A<br><sub>0.0% wt · 0/35 subcats</sub> | N/A<br><sub>0.0% wt · 0/35 subcats</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>0.0% wt · 0/7 subcats</sub> | **+0.00%**<br><sub>0.0% wt · 0/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **-0.13%**<br><sub>100.0% wt · 35/35 subcats</sub> | **+0.67%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.23%**<br><sub>91.0% wt · 33/35 subcats</sub> |
 
 </details>
 
@@ -56,43 +56,43 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 ## 2. 📈 13 Categories Daily Status Table
 | Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 0 / 22 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`01_Food`** | 4 / 22 | 18.2% | 14,081 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 0 / 16 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
-| **`03_Clothing`** | 0 / 23 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
+| **`03_Clothing`** | 23 / 23 | 100.0% | 134,267 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
 | **`05_Furnishings`** | 0 / 30 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
 | **`06_Health`** | 0 / 20 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 0 / 35 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
 | **`09_Recreation`** | 0 / 29 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
-| **`10_Education`** | 0 / 12 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
+| **`10_Education`** | 12 / 12 | 100.0% | 3,709 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 33 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
-| **`12_Insurance`** | 0 / 9 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
-| **`13_Personal_Care`** | 0 / 38 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
+| **`12_Insurance`** | 4 / 9 | 44.4% | 635 rows | 🔴 **Critical Missing** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
+| **`13_Personal_Care`** | 38 / 38 | 100.0% | 99,819 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
 
 ## 3. 🗓️ 7-Day CSV Tracking Matrices
 The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
-<details><summary><b>📂 01_Food — 7-Day CSV Matrix (0/22 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (4/22 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-21` | `2026-11-22` | `2026-11-23` | `2026-11-24` | `2026-11-25` | `2026-11-26` | `2026-11-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `A101` | ✅ (8,603) | ✅ (8,603) | ✅ (8,603) | ✅ (8,610) | ✅ (8,636) | ✅ (8,610) | ❌ MISSING |
 | `Arden` | ✅ (6,623) | ✅ (3,346) | ✅ (3,346) | ✅ (3,346) | ✅ (3,346) | ✅ (3,346) | ❌ MISSING |
-| `Basdas` | ✅ (2,753) | ✅ (2,753) | ✅ (2,753) | ✅ (2,761) | ✅ (2,772) | ✅ (2,771) | ❌ MISSING |
+| `Basdas` | ✅ (2,753) | ✅ (2,753) | ✅ (2,753) | ✅ (2,761) | ✅ (2,772) | ✅ (2,771) | ✅ (2,770) |
 | `Baskent` | ✅ (100) | ✅ (100) | ✅ (100) | ✅ (100) | ✅ (99) | ✅ (94) | ❌ MISSING |
 | `BizimMarket` | ✅ (1,619) | ✅ (1,651) | ✅ (1,628) | ✅ (1,622) | ✅ (1,608) | ✅ (1,631) | ❌ MISSING |
 | `Cagri` | ✅ (6,994) | ✅ (6,995) | ✅ (6,991) | ✅ (6,971) | ✅ (6,990) | ✅ (6,989) | ❌ MISSING |
-| `CarrefourSA` | ✅ (5,120) | ✅ (5,005) | ✅ (5,040) | ✅ (4,091) | ✅ (4,862) | ✅ (5,012) | ❌ MISSING |
-| `Gurmar` | ✅ (3,354) | ✅ (3,373) | ✅ (3,353) | ✅ (3,352) | ✅ (3,294) | ✅ (3,301) | ❌ MISSING |
+| `CarrefourSA` | ✅ (5,120) | ✅ (5,005) | ✅ (5,040) | ✅ (4,091) | ✅ (4,862) | ✅ (5,012) | ✅ (4,811) |
+| `Gurmar` | ✅ (3,354) | ✅ (3,373) | ✅ (3,353) | ✅ (3,352) | ✅ (3,294) | ✅ (3,301) | ✅ (3,225) |
 | `Hakmar` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Hapeloglu` | ✅ (5,038) | ✅ (5,044) | ✅ (4,989) | ✅ (5,050) | ✅ (5,064) | ✅ (5,157) | ❌ MISSING |
 | `HappyCenter` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Ideal` | ✅ (2,731) | ✅ (2,723) | ✅ (2,710) | ✅ (2,711) | ✅ (2,707) | ✅ (2,723) | ❌ MISSING |
-| `Kale` | ✅ (3,004) | ✅ (3,037) | ✅ (2,974) | ✅ (3,030) | ✅ (2,892) | ✅ (2,974) | ❌ MISSING |
+| `Kale` | ✅ (3,004) | ✅ (3,037) | ✅ (2,974) | ✅ (3,030) | ✅ (2,892) | ✅ (2,974) | ✅ (3,275) |
 | `Kim` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Macrocenter` | ✅ (7,948) | ✅ (8,331) | ✅ (7,939) | ✅ (7,863) | ✅ (7,598) | ✅ (7,999) | ❌ MISSING |
 | `Marketzade` | ✅ (2,757) | ✅ (2,757) | ✅ (2,757) | ✅ (2,757) | ✅ (2,738) | ✅ (2,738) | ❌ MISSING |
@@ -131,34 +131,34 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 03_Clothing — 7-Day CSV Matrix (0/23 Active)</b> — <a href='./categories/03_Clothing_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 03_Clothing — 7-Day CSV Matrix (23/23 Active)</b> — <a href='./categories/03_Clothing_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-21` | `2026-11-22` | `2026-11-23` | `2026-11-24` | `2026-11-25` | `2026-11-26` | `2026-11-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Altınyıldız` | ✅ (3,395) | ✅ (3,397) | ✅ (3,286) | ✅ (3,304) | ✅ (3,280) | ✅ (3,299) | ❌ MISSING |
-| `Avva` | ✅ (1,583) | ✅ (1,573) | ✅ (1,546) | ✅ (1,564) | ✅ (1,552) | ✅ (1,557) | ❌ MISSING |
-| `Bershka/ProductData` | ✅ (5,326) | ✅ (5,221) | ✅ (5,201) | ✅ (5,898) | ✅ (5,446) | ✅ (5,493) | ❌ MISSING |
-| `Civil` | ✅ (10,554) | ✅ (10,472) | ✅ (10,341) | ✅ (10,326) | ✅ (9,399) | ✅ (9,505) | ❌ MISSING |
-| `Colins` | ✅ (5,950) | ✅ (5,924) | ✅ (5,888) | ✅ (5,878) | ✅ (5,898) | ✅ (5,957) | ❌ MISSING |
-| `Defacto` | ✅ (9,131) | ✅ (10,106) | ✅ (9,631) | ✅ (9,383) | ✅ (7,908) | ✅ (6,590) | ❌ MISSING |
-| `DryCenter` | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ❌ MISSING |
-| `DryCleanExpress` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `H&M` | ✅ (18,876) | ✅ (18,872) | ✅ (18,772) | ✅ (18,956) | ✅ (18,979) | ✅ (18,982) | ❌ MISSING |
-| `Koton` | ✅ (31,537) | ✅ (32,438) | ✅ (31,365) | ✅ (30,891) | ✅ (29,785) | ✅ (29,532) | ❌ MISSING |
-| `LCWaikiki` | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ❌ MISSING |
-| `Loft` | ✅ (4,825) | ✅ (4,816) | ✅ (4,804) | ✅ (4,865) | ✅ (4,851) | ✅ (4,848) | ❌ MISSING |
-| `Lufian` | ✅ (2,412) | ✅ (2,455) | ✅ (2,439) | ✅ (2,491) | ✅ (2,580) | ✅ (2,644) | ❌ MISSING |
-| `Mudo` | ✅ (2,209) | ✅ (1,979) | ✅ (2,065) | ✅ (1,989) | ✅ (2,030) | ✅ (1,765) | ❌ MISSING |
-| `PullandBear` | ✅ (2,260) | ✅ (2,260) | ✅ (2,299) | ✅ (2,255) | ✅ (2,381) | ✅ (2,276) | ❌ MISSING |
-| `Stradivarius` | ✅ (4,174) | ✅ (4,153) | ✅ (4,143) | ✅ (4,178) | ✅ (4,199) | ✅ (4,193) | ❌ MISSING |
-| `Temiz` | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ❌ MISSING |
-| `TerzilerOdasi` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `Vakko` | ✅ (7,171) | ✅ (7,161) | ✅ (7,144) | ✅ (7,148) | ✅ (7,169) | ✅ (7,144) | ❌ MISSING |
-| `Zara` | ✅ (6,999) | ✅ (6,960) | ✅ (6,932) | ✅ (6,955) | ✅ (6,953) | ✅ (6,955) | ❌ MISSING |
-| `adL` | ✅ (2,646) | ✅ (2,624) | ✅ (2,593) | ✅ (2,621) | ✅ (2,620) | ✅ (2,688) | ❌ MISSING |
-| `addax` | ✅ (1,639) | ✅ (1,633) | ✅ (1,635) | ✅ (1,597) | ✅ (1,629) | ✅ (1,673) | ❌ MISSING |
-| `beymenclub` | ✅ (1,852) | ✅ (1,854) | ✅ (1,853) | ✅ (1,854) | ✅ (1,859) | ✅ (1,856) | ❌ MISSING |
+| `Altınyıldız` | ✅ (3,395) | ✅ (3,397) | ✅ (3,286) | ✅ (3,304) | ✅ (3,280) | ✅ (3,299) | ✅ (3,357) |
+| `Avva` | ✅ (1,583) | ✅ (1,573) | ✅ (1,546) | ✅ (1,564) | ✅ (1,552) | ✅ (1,557) | ✅ (1,582) |
+| `Bershka/ProductData` | ✅ (5,326) | ✅ (5,221) | ✅ (5,201) | ✅ (5,898) | ✅ (5,446) | ✅ (5,493) | ✅ (5,120) |
+| `Civil` | ✅ (10,554) | ✅ (10,472) | ✅ (10,341) | ✅ (10,326) | ✅ (9,399) | ✅ (9,505) | ✅ (8,946) |
+| `Colins` | ✅ (5,950) | ✅ (5,924) | ✅ (5,888) | ✅ (5,878) | ✅ (5,898) | ✅ (5,957) | ✅ (5,847) |
+| `Defacto` | ✅ (9,131) | ✅ (10,106) | ✅ (9,631) | ✅ (9,383) | ✅ (7,908) | ✅ (6,590) | ✅ (6,523) |
+| `DryCenter` | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) |
+| `DryCleanExpress` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `H&M` | ✅ (18,876) | ✅ (18,872) | ✅ (18,772) | ✅ (18,956) | ✅ (18,979) | ✅ (18,982) | ✅ (18,552) |
+| `Koton` | ✅ (31,537) | ✅ (32,438) | ✅ (31,365) | ✅ (30,891) | ✅ (29,785) | ✅ (29,532) | ✅ (28,627) |
+| `LCWaikiki` | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) | ✅ (20,000) |
+| `Loft` | ✅ (4,825) | ✅ (4,816) | ✅ (4,804) | ✅ (4,865) | ✅ (4,851) | ✅ (4,848) | ✅ (4,831) |
+| `Lufian` | ✅ (2,412) | ✅ (2,455) | ✅ (2,439) | ✅ (2,491) | ✅ (2,580) | ✅ (2,644) | ✅ (2,636) |
+| `Mudo` | ✅ (2,209) | ✅ (1,979) | ✅ (2,065) | ✅ (1,989) | ✅ (2,030) | ✅ (1,765) | ✅ (1,964) |
+| `PullandBear` | ✅ (2,260) | ✅ (2,260) | ✅ (2,299) | ✅ (2,255) | ✅ (2,381) | ✅ (2,276) | ✅ (2,266) |
+| `Stradivarius` | ✅ (4,174) | ✅ (4,153) | ✅ (4,143) | ✅ (4,178) | ✅ (4,199) | ✅ (4,193) | ✅ (3,881) |
+| `Temiz` | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) | ✅ (22) |
+| `TerzilerOdasi` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `Vakko` | ✅ (7,171) | ✅ (7,161) | ✅ (7,144) | ✅ (7,148) | ✅ (7,169) | ✅ (7,144) | ✅ (7,148) |
+| `Zara` | ✅ (6,999) | ✅ (6,960) | ✅ (6,932) | ✅ (6,955) | ✅ (6,953) | ✅ (6,955) | ✅ (6,679) |
+| `adL` | ✅ (2,646) | ✅ (2,624) | ✅ (2,593) | ✅ (2,621) | ✅ (2,620) | ✅ (2,688) | ✅ (2,704) |
+| `addax` | ✅ (1,639) | ✅ (1,633) | ✅ (1,635) | ✅ (1,597) | ✅ (1,629) | ✅ (1,673) | ✅ (1,671) |
+| `beymenclub` | ✅ (1,852) | ✅ (1,854) | ✅ (1,853) | ✅ (1,854) | ✅ (1,859) | ✅ (1,856) | ✅ (1,859) |
 
 
 </details>
@@ -381,23 +381,23 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 10_Education — 7-Day CSV Matrix (0/12 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 10_Education — 7-Day CSV Matrix (12/12 Active)</b> — <a href='./categories/10_Education_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-21` | `2026-11-22` | `2026-11-23` | `2026-11-24` | `2026-11-25` | `2026-11-26` | `2026-11-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Kolejo` | ✅ (610) | ✅ (610) | ✅ (610) | ✅ (620) | ✅ (620) | ✅ (620) | ❌ MISSING |
-| `MajorChains_Primary` | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ❌ MISSING |
-| `OkulComTr_Lise` | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ❌ MISSING |
-| `OkulComTr_Ortaokul` | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ❌ MISSING |
-| `OkulComTr_Preschool` | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ❌ MISSING |
-| `Open_Education` | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ❌ MISSING |
-| `Preschool_Education` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ❌ MISSING |
-| `Prestigious_HighSchools` | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ❌ MISSING |
-| `Primary_Education` | ✅ (44) | ✅ (44) | ✅ (44) | ✅ (60) | ✅ (60) | ✅ (60) | ❌ MISSING |
-| `Private_Primary_School` | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ❌ MISSING |
-| `Private_University` | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ❌ MISSING |
-| `Top_Foundation_Universities` | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ❌ MISSING |
+| `Kolejo` | ✅ (610) | ✅ (610) | ✅ (610) | ✅ (620) | ✅ (620) | ✅ (620) | ✅ (620) |
+| `MajorChains_Primary` | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) |
+| `OkulComTr_Lise` | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) | ✅ (182) |
+| `OkulComTr_Ortaokul` | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) | ✅ (112) |
+| `OkulComTr_Preschool` | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) | ✅ (73) |
+| `Open_Education` | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) | ✅ (116) |
+| `Preschool_Education` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) |
+| `Prestigious_HighSchools` | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) | ✅ (25) |
+| `Primary_Education` | ✅ (44) | ✅ (44) | ✅ (44) | ✅ (60) | ✅ (60) | ✅ (60) | ✅ (60) |
+| `Private_Primary_School` | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) | ✅ (133) |
+| `Private_University` | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) | ✅ (2,306) |
+| `Top_Foundation_Universities` | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) | ✅ (40) |
 
 
 </details>
@@ -444,67 +444,67 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 12_Insurance — 7-Day CSV Matrix (0/9 Active)</b> — <a href='./categories/12_Insurance_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 12_Insurance — 7-Day CSV Matrix (4/9 Active)</b> — <a href='./categories/12_Insurance_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-21` | `2026-11-22` | `2026-11-23` | `2026-11-24` | `2026-11-25` | `2026-11-26` | `2026-11-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `AnnualCreditCardFees/DenizBank` | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ❌ MISSING |
+| `AnnualCreditCardFees/DenizBank` | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) |
 | `EarthquakeInsurance/DASK` | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ❌ MISSING |
 | `HealthInsurance/TamamlayiciSaglik` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
 | `HealthInsurance/TurkiyeFinans` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ❌ MISSING |
 | `HomeInsurance/TurkiyeFinans` | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ❌ MISSING |
-| `MoneyTransferFees/DenizBank` | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ❌ MISSING |
-| `MoneyTransferFees/YapiKredi` | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ❌ MISSING |
+| `MoneyTransferFees/DenizBank` | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) |
+| `MoneyTransferFees/YapiKredi` | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) |
 | `MotorVehicleInsurance/EnuygunSigorta` | ❌ MISSING | ✅ (9) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (9) | ❌ MISSING |
-| `OtherBankingFees/DenizBank` | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ❌ MISSING |
+| `OtherBankingFees/DenizBank` | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) |
 
 
 </details>
 
-<details open><summary><b>📂 13_Personal_Care — 7-Day CSV Matrix (0/38 Active)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 13_Personal_Care — 7-Day CSV Matrix (38/38 Active)</b> — <a href='./categories/13_Personal_Care_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-21` | `2026-11-22` | `2026-11-23` | `2026-11-24` | `2026-11-25` | `2026-11-26` | `2026-11-27` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Cosmetics/Avon` | ✅ (496) | ✅ (498) | ✅ (494) | ✅ (486) | ✅ (494) | ✅ (495) | ❌ MISSING |
-| `Cosmetics/BeymenBeauty` | ✅ (19,529) | ✅ (19,477) | ✅ (19,382) | ✅ (19,514) | ✅ (19,506) | ✅ (19,552) | ❌ MISSING |
-| `Cosmetics/Dermoeczanem` | ✅ (11,223) | ✅ (11,222) | ✅ (11,221) | ✅ (11,252) | ✅ (11,262) | ✅ (11,266) | ❌ MISSING |
-| `Cosmetics/Dermomarket` | ✅ (12,764) | ✅ (12,759) | ✅ (12,644) | ✅ (12,751) | ✅ (12,720) | ✅ (12,699) | ❌ MISSING |
-| `Cosmetics/Eveshop` | ✅ (8,226) | ✅ (8,226) | ✅ (8,226) | ✅ (8,226) | ✅ (8,248) | ✅ (8,263) | ❌ MISSING |
-| `Cosmetics/Flormar` | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ❌ MISSING |
-| `Cosmetics/GoldenRose` | ✅ (1,942) | ✅ (1,942) | ✅ (1,942) | ✅ (1,942) | ✅ (1,941) | ✅ (1,941) | ❌ MISSING |
-| `Cosmetics/Gratis` | ✅ (13,209) | ✅ (13,198) | ✅ (13,202) | ✅ (13,358) | ✅ (13,254) | ✅ (12,326) | ❌ MISSING |
-| `Cosmetics/Kozmela` | ✅ (7,819) | ✅ (7,819) | ✅ (7,819) | ✅ (7,841) | ✅ (7,827) | ✅ (7,785) | ❌ MISSING |
-| `Cosmetics/LOccitane` | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ❌ MISSING |
-| `Cosmetics/M&S` | ✅ (81) | ✅ (81) | ✅ (81) | ✅ (80) | ✅ (82) | ✅ (93) | ❌ MISSING |
-| `Cosmetics/Pazarium` | ✅ (459) | ✅ (458) | ✅ (457) | ✅ (455) | ✅ (450) | ✅ (453) | ❌ MISSING |
-| `Cosmetics/Rossmann` | ✅ (9,100) | ✅ (9,109) | ✅ (9,095) | ✅ (9,109) | ✅ (9,074) | ✅ (9,080) | ❌ MISSING |
-| `Cosmetics/Watsons` | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ❌ MISSING |
-| `Daycare/ChildcareServices` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Daycare/Daycare` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
-| `Daycare/KreslerCom` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ❌ MISSING |
-| `Hairdresser/BerberlerOdasi` | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ❌ MISSING |
-| `Hairdresser/KolayRandevu` | ✅ (61) | ✅ (61) | ✅ (61) | ✅ (67) | ✅ (67) | ✅ (69) | ❌ MISSING |
-| `Hairdresser/KuaforlerOdasi` | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ❌ MISSING |
-| `Jewelry/Altinbas` | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ❌ MISSING |
-| `Jewelry/Gold` | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ❌ MISSING |
-| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ❌ MISSING |
-| `PersonalEffects/AtasunOptik` | ✅ (169) | ✅ (169) | ✅ (171) | ✅ (169) | ✅ (169) | ✅ (169) | ❌ MISSING |
-| `PersonalEffects/Bagmori` | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ❌ MISSING |
-| `PersonalEffects/CivilBaby` | ✅ (230) | ✅ (232) | ✅ (227) | ✅ (218) | ✅ (198) | ✅ (200) | ❌ MISSING |
-| `PersonalEffects/Derimod` | ✅ (501) | ✅ (497) | ✅ (488) | ✅ (525) | ✅ (521) | ✅ (519) | ❌ MISSING |
-| `Services/AutoExpertise` | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ❌ MISSING |
-| `Services/DiyanetHac` | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ❌ MISSING |
-| `Services/Dynobil` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ❌ MISSING |
-| `Services/IstanbulBarosu` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `Services/Legal` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ❌ MISSING |
-| `Services/Mediation` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Services/Notary` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
-| `Services/NotaryRealEstate` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ❌ MISSING |
-| `Services/NotaryVehicle` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ❌ MISSING |
-| `Services/Tuvturk` | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ❌ MISSING |
-| `Services/ValuablePapers` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
+| `Cosmetics/Avon` | ✅ (496) | ✅ (498) | ✅ (494) | ✅ (486) | ✅ (494) | ✅ (495) | ✅ (492) |
+| `Cosmetics/BeymenBeauty` | ✅ (19,529) | ✅ (19,477) | ✅ (19,382) | ✅ (19,514) | ✅ (19,506) | ✅ (19,552) | ✅ (19,560) |
+| `Cosmetics/Dermoeczanem` | ✅ (11,223) | ✅ (11,222) | ✅ (11,221) | ✅ (11,252) | ✅ (11,262) | ✅ (11,266) | ✅ (11,273) |
+| `Cosmetics/Dermomarket` | ✅ (12,764) | ✅ (12,759) | ✅ (12,644) | ✅ (12,751) | ✅ (12,720) | ✅ (12,699) | ✅ (12,676) |
+| `Cosmetics/Eveshop` | ✅ (8,226) | ✅ (8,226) | ✅ (8,226) | ✅ (8,226) | ✅ (8,248) | ✅ (8,263) | ✅ (8,270) |
+| `Cosmetics/Flormar` | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) | ✅ (354) |
+| `Cosmetics/GoldenRose` | ✅ (1,942) | ✅ (1,942) | ✅ (1,942) | ✅ (1,942) | ✅ (1,941) | ✅ (1,941) | ✅ (1,941) |
+| `Cosmetics/Gratis` | ✅ (13,209) | ✅ (13,198) | ✅ (13,202) | ✅ (13,358) | ✅ (13,254) | ✅ (12,326) | ✅ (13,347) |
+| `Cosmetics/Kozmela` | ✅ (7,819) | ✅ (7,819) | ✅ (7,819) | ✅ (7,841) | ✅ (7,827) | ✅ (7,785) | ✅ (7,905) |
+| `Cosmetics/LOccitane` | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) | ✅ (435) |
+| `Cosmetics/M&S` | ✅ (81) | ✅ (81) | ✅ (81) | ✅ (80) | ✅ (82) | ✅ (93) | ✅ (88) |
+| `Cosmetics/Pazarium` | ✅ (459) | ✅ (458) | ✅ (457) | ✅ (455) | ✅ (450) | ✅ (453) | ✅ (451) |
+| `Cosmetics/Rossmann` | ✅ (9,100) | ✅ (9,109) | ✅ (9,095) | ✅ (9,109) | ✅ (9,074) | ✅ (9,080) | ✅ (9,101) |
+| `Cosmetics/Watsons` | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) | ✅ (9,553) |
+| `Daycare/ChildcareServices` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Daycare/Daycare` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
+| `Daycare/KreslerCom` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) |
+| `Hairdresser/BerberlerOdasi` | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) | ✅ (18) |
+| `Hairdresser/KolayRandevu` | ✅ (61) | ✅ (61) | ✅ (61) | ✅ (67) | ✅ (67) | ✅ (69) | ✅ (67) |
+| `Hairdresser/KuaforlerOdasi` | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) | ✅ (21) |
+| `Jewelry/Altinbas` | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) | ✅ (32) |
+| `Jewelry/Gold` | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) | ✅ (24) |
+| `Jewelry/SaatVeSaat` | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) | ✅ (300) |
+| `PersonalEffects/AtasunOptik` | ✅ (169) | ✅ (169) | ✅ (171) | ✅ (169) | ✅ (169) | ✅ (169) | ✅ (170) |
+| `PersonalEffects/Bagmori` | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) | ✅ (2,898) |
+| `PersonalEffects/CivilBaby` | ✅ (230) | ✅ (232) | ✅ (227) | ✅ (218) | ✅ (198) | ✅ (200) | ✅ (183) |
+| `PersonalEffects/Derimod` | ✅ (501) | ✅ (497) | ✅ (488) | ✅ (525) | ✅ (521) | ✅ (519) | ✅ (519) |
+| `Services/AutoExpertise` | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) | ✅ (11) |
+| `Services/DiyanetHac` | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) | ✅ (4) |
+| `Services/Dynobil` | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) | ✅ (10) |
+| `Services/IstanbulBarosu` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `Services/Legal` | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) | ✅ (15) |
+| `Services/Mediation` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Services/Notary` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
+| `Services/NotaryRealEstate` | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) | ✅ (8) |
+| `Services/NotaryVehicle` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) |
+| `Services/Tuvturk` | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) | ✅ (7) |
+| `Services/ValuablePapers` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
 
 
 </details>
@@ -519,17 +519,13 @@ The tables below directly display the current contents of `categories/*_daily_st
 | :--- | :--- | :---: |
 | `01_Food` | `A101` | ❌ MISSING |
 | `01_Food` | `Arden` | ❌ MISSING |
-| `01_Food` | `Basdas` | ❌ MISSING |
 | `01_Food` | `Baskent` | ❌ MISSING |
 | `01_Food` | `BizimMarket` | ❌ MISSING |
 | `01_Food` | `Cagri` | ❌ MISSING |
-| `01_Food` | `CarrefourSA` | ❌ MISSING |
-| `01_Food` | `Gurmar` | ❌ MISSING |
 | `01_Food` | `Hakmar` | ❌ MISSING |
 | `01_Food` | `Hapeloglu` | ❌ MISSING |
 | `01_Food` | `HappyCenter` | ❌ MISSING |
 | `01_Food` | `Ideal` | ❌ MISSING |
-| `01_Food` | `Kale` | ❌ MISSING |
 | `01_Food` | `Kim` | ❌ MISSING |
 | `01_Food` | `Macrocenter` | ❌ MISSING |
 | `01_Food` | `Marketzade` | ❌ MISSING |
@@ -555,29 +551,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `02_Alcohol_Tobacco` | `RizeTakip` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `TekelList` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `WOWTURKEY` | ❌ MISSING |
-| `03_Clothing` | `Altınyıldız` | ❌ MISSING |
-| `03_Clothing` | `Avva` | ❌ MISSING |
-| `03_Clothing` | `Bershka/ProductData` | ❌ MISSING |
-| `03_Clothing` | `Civil` | ❌ MISSING |
-| `03_Clothing` | `Colins` | ❌ MISSING |
-| `03_Clothing` | `Defacto` | ❌ MISSING |
-| `03_Clothing` | `DryCenter` | ❌ MISSING |
-| `03_Clothing` | `DryCleanExpress` | ❌ MISSING |
-| `03_Clothing` | `H&M` | ❌ MISSING |
-| `03_Clothing` | `Koton` | ❌ MISSING |
-| `03_Clothing` | `LCWaikiki` | ❌ MISSING |
-| `03_Clothing` | `Loft` | ❌ MISSING |
-| `03_Clothing` | `Lufian` | ❌ MISSING |
-| `03_Clothing` | `Mudo` | ❌ MISSING |
-| `03_Clothing` | `PullandBear` | ❌ MISSING |
-| `03_Clothing` | `Stradivarius` | ❌ MISSING |
-| `03_Clothing` | `Temiz` | ❌ MISSING |
-| `03_Clothing` | `TerzilerOdasi` | ❌ MISSING |
-| `03_Clothing` | `Vakko` | ❌ MISSING |
-| `03_Clothing` | `Zara` | ❌ MISSING |
-| `03_Clothing` | `adL` | ❌ MISSING |
-| `03_Clothing` | `addax` | ❌ MISSING |
-| `03_Clothing` | `beymenclub` | ❌ MISSING |
 | `04_Housing` | `ASKI` | ❌ MISSING |
 | `04_Housing` | `Armut` | ❌ MISSING |
 | `04_Housing` | `Aygaz` | ❌ MISSING |
@@ -742,18 +715,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `09_Recreation` | `ToyzzShop` | ❌ MISSING |
 | `09_Recreation` | `VetArt` | ❌ MISSING |
 | `09_Recreation` | `Zuhal_Muzik` | ❌ MISSING |
-| `10_Education` | `Kolejo` | ❌ MISSING |
-| `10_Education` | `MajorChains_Primary` | ❌ MISSING |
-| `10_Education` | `OkulComTr_Lise` | ❌ MISSING |
-| `10_Education` | `OkulComTr_Ortaokul` | ❌ MISSING |
-| `10_Education` | `OkulComTr_Preschool` | ❌ MISSING |
-| `10_Education` | `Open_Education` | ❌ MISSING |
-| `10_Education` | `Preschool_Education` | ❌ MISSING |
-| `10_Education` | `Prestigious_HighSchools` | ❌ MISSING |
-| `10_Education` | `Primary_Education` | ❌ MISSING |
-| `10_Education` | `Private_Primary_School` | ❌ MISSING |
-| `10_Education` | `Private_University` | ❌ MISSING |
-| `10_Education` | `Top_Foundation_Universities` | ❌ MISSING |
 | `11_Restaurants` | `Accommodations/Dormitories/Ankara Üniversitesi` | ❌ MISSING |
 | `11_Restaurants` | `Accommodations/Dormitories/Başkent Üniversitesi` | ❌ MISSING |
 | `11_Restaurants` | `Accommodations/Dormitories/Bilkent Üniversitesi` | ❌ MISSING |
@@ -787,53 +748,11 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `11_Restaurants` | `Restaurants/Starbucks` | ❌ MISSING |
 | `11_Restaurants` | `Restaurants/Tavuk Dünyası` | ❌ MISSING |
 | `11_Restaurants` | `Restaurants/Terra Pizza` | ❌ MISSING |
-| `12_Insurance` | `AnnualCreditCardFees/DenizBank` | ❌ MISSING |
 | `12_Insurance` | `EarthquakeInsurance/DASK` | ❌ MISSING |
 | `12_Insurance` | `HealthInsurance/TamamlayiciSaglik` | ❌ MISSING |
 | `12_Insurance` | `HealthInsurance/TurkiyeFinans` | ❌ MISSING |
 | `12_Insurance` | `HomeInsurance/TurkiyeFinans` | ❌ MISSING |
-| `12_Insurance` | `MoneyTransferFees/DenizBank` | ❌ MISSING |
-| `12_Insurance` | `MoneyTransferFees/YapiKredi` | ❌ MISSING |
 | `12_Insurance` | `MotorVehicleInsurance/EnuygunSigorta` | ❌ MISSING |
-| `12_Insurance` | `OtherBankingFees/DenizBank` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Avon` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/BeymenBeauty` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Dermoeczanem` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Dermomarket` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Eveshop` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Flormar` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/GoldenRose` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Gratis` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Kozmela` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/LOccitane` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/M&S` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Pazarium` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Rossmann` | ❌ MISSING |
-| `13_Personal_Care` | `Cosmetics/Watsons` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/ChildcareServices` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/Daycare` | ❌ MISSING |
-| `13_Personal_Care` | `Daycare/KreslerCom` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/BerberlerOdasi` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/KolayRandevu` | ❌ MISSING |
-| `13_Personal_Care` | `Hairdresser/KuaforlerOdasi` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/Altinbas` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/Gold` | ❌ MISSING |
-| `13_Personal_Care` | `Jewelry/SaatVeSaat` | ❌ MISSING |
-| `13_Personal_Care` | `PersonalEffects/AtasunOptik` | ❌ MISSING |
-| `13_Personal_Care` | `PersonalEffects/Bagmori` | ❌ MISSING |
-| `13_Personal_Care` | `PersonalEffects/CivilBaby` | ❌ MISSING |
-| `13_Personal_Care` | `PersonalEffects/Derimod` | ❌ MISSING |
-| `13_Personal_Care` | `Services/AutoExpertise` | ❌ MISSING |
-| `13_Personal_Care` | `Services/DiyanetHac` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Dynobil` | ❌ MISSING |
-| `13_Personal_Care` | `Services/IstanbulBarosu` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Legal` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Mediation` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Notary` | ❌ MISSING |
-| `13_Personal_Care` | `Services/NotaryRealEstate` | ❌ MISSING |
-| `13_Personal_Care` | `Services/NotaryVehicle` | ❌ MISSING |
-| `13_Personal_Care` | `Services/Tuvturk` | ❌ MISSING |
-| `13_Personal_Care` | `Services/ValuablePapers` | ❌ MISSING |
 
 </details>
 
