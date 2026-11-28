@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-11-28` | **Updated At:** `2026-11-28 11:22:35` | **Overall Success:** `162/317` (**51.1%**) | **Total Items Collected:** `484,988`
+> **Audit Date:** `2026-11-28` | **Updated At:** `2026-11-28 11:34:38` | **Overall Success:** `162/317` (**51.1%**) | **Total Items Collected:** `484,988`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-11-28) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -29,24 +29,24 @@
 <details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
 
 
-_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**._
+_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**. Categories with `0/N` own scrapers pushed may still show partial coverage from cross-category items (e.g., pet food or paint in supermarkets/hardware stores)._
 
 
-| Code | Category | Weight | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | **+0.08%**<br><sub>100.0% wt · 125/130 subcats</sub> | **+0.61%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+0.75%**<br><sub>100.0% wt · 130/130 subcats</sub> |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | **+0.45%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.46%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.61%**<br><sub>100.0% wt · 6/6 subcats</sub> |
-| `03` | Giyim ve ayakkabı | 7.90% | **+0.38%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-1.77%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-4.23%**<br><sub>100.0% wt · 62/62 subcats</sub> |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | **-0.00%**<br><sub>10.3% wt · 8/14 subcats</sub> | **+0.02%**<br><sub>10.3% wt · 8/14 subcats</sub> | **+0.33%**<br><sub>10.3% wt · 8/14 subcats</sub> |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | **-0.13%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-2.46%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-3.04%**<br><sub>100.0% wt · 54/54 subcats</sub> |
-| `06` | Sağlık | 2.79% | **+0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.36%**<br><sub>100.0% wt · 19/19 subcats</sub> |
-| `07` | Ulaştırma | 16.62% | **+0.00%**<br><sub>1.5% wt · 4/34 subcats</sub> | **-4.24%**<br><sub>1.5% wt · 4/34 subcats</sub> | **-2.31%**<br><sub>1.5% wt · 4/34 subcats</sub> |
-| `08` | Bilgi ve iletişim | 3.10% | **+0.00%**<br><sub>19.4% wt · 6/11 subcats</sub> | **-0.38%**<br><sub>19.4% wt · 6/11 subcats</sub> | **-0.87%**<br><sub>13.6% wt · 5/11 subcats</sub> |
-| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | **-0.01%**<br><sub>24.2% wt · 12/30 subcats</sub> | **-1.05%**<br><sub>24.2% wt · 12/30 subcats</sub> | **-2.09%**<br><sub>24.2% wt · 12/30 subcats</sub> |
-| `10` | Eğitim hizmetleri | 2.02% | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>61.0% wt · 3/6 subcats</sub> |
-| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | **+0.00%**<br><sub>0.0% wt · 0/7 subcats</sub> | **+0.00%**<br><sub>6.9% wt · 3/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | **-0.03%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.08%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.64%**<br><sub>91.0% wt · 34/35 subcats</sub> |
+| Code | Category | Weight | Scrapers | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | 17/22 | **+0.08%**<br><sub>100.0% wt · 125/130 subcats</sub> | **+0.61%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+0.75%**<br><sub>100.0% wt · 130/130 subcats</sub> |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | 16/16 | **+0.45%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.46%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.61%**<br><sub>100.0% wt · 6/6 subcats</sub> |
+| `03` | Giyim ve ayakkabı | 7.90% | 23/23 | **+0.38%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-1.77%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-4.23%**<br><sub>100.0% wt · 62/62 subcats</sub> |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | 0/21 | **-0.00%**<br><sub>10.3% wt *(cross-store)* · 8/14 subcats</sub> | **+0.02%**<br><sub>10.3% wt · 8/14 subcats</sub> | **+0.33%**<br><sub>10.3% wt · 8/14 subcats</sub> |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | 28/30 | **-0.13%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-2.46%**<br><sub>100.0% wt · 54/54 subcats</sub> | **-3.04%**<br><sub>100.0% wt · 54/54 subcats</sub> |
+| `06` | Sağlık | 2.79% | 19/20 | **+0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.01%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.36%**<br><sub>100.0% wt · 19/19 subcats</sub> |
+| `07` | Ulaştırma | 16.62% | 0/35 | **+0.00%**<br><sub>1.5% wt *(cross-store)* · 4/34 subcats</sub> | **-4.24%**<br><sub>1.5% wt · 4/34 subcats</sub> | **-2.31%**<br><sub>1.5% wt · 4/34 subcats</sub> |
+| `08` | Bilgi ve iletişim | 3.10% | 0/29 | **+0.00%**<br><sub>19.4% wt *(cross-store)* · 6/11 subcats</sub> | **-0.38%**<br><sub>19.4% wt · 6/11 subcats</sub> | **-0.87%**<br><sub>13.6% wt · 5/11 subcats</sub> |
+| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | 0/29 | **-0.01%**<br><sub>24.2% wt *(cross-store)* · 12/30 subcats</sub> | **-1.05%**<br><sub>24.2% wt · 12/30 subcats</sub> | **-2.09%**<br><sub>24.2% wt · 12/30 subcats</sub> |
+| `10` | Eğitim hizmetleri | 2.02% | 12/12 | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>61.0% wt · 3/6 subcats</sub> |
+| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | 0/33 | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | 9/9 | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | **+0.00%**<br><sub>6.9% wt · 3/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | 38/38 | **-0.03%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.08%**<br><sub>100.0% wt · 35/35 subcats</sub> | **-0.64%**<br><sub>91.0% wt · 34/35 subcats</sub> |
 
 </details>
 

@@ -468,8 +468,6 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
     for code in sorted(TUIK_WEIGHTS.keys()):
         cpi_val = cpi_full["nodes"].get(code)
         sec = sector_metrics.get(code, {})
-        if cpi_val is None and sec.get("avg_inflation") is not None:
-            cpi_val = sec.get("avg_inflation")
         all_subs = [s for s in SUBCLASS_WEIGHTS if s.startswith(code)]
         cov_subs = [s for s in all_subs if s in cpi_full["nodes"]]
         total_sub_w = sum(SUBCLASS_WEIGHTS[s] for s in all_subs)
@@ -980,14 +978,28 @@ def generate_report_markdown(
                     all_cats[code] = (info["name"], info["weight"])
 
         if all_cats:
+            scraper_counts = {}
+            for cat_name in ALL_13_CATEGORIES:
+                c_res = by_category.get(cat_name, [])
+                c_code = cat_name.split("_", 1)[0]
+                scraper_counts[c_code] = (
+                    sum(1 for r in c_res if r["status"] == "SUCCESS"),
+                    len(c_res),
+                )
+
             cat_hdr = " | ".join(f"{lbl_titles[l]}<br><sub>Inflation · Weight Cov · Subcategories</sub>" for l in avail)
             cat_sep = " | ".join(":---:" for _ in avail)
             md.append("\n<details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>\n\n")
-            md.append("_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**._\n\n")
-            md.append(f"| Code | Category | Weight | {cat_hdr} |")
-            md.append(f"| :---: | :--- | :---: | {cat_sep} |")
+            md.append(
+                "_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**. "
+                "Categories with `0/N` own scrapers pushed may still show partial coverage from cross-category items (e.g., pet food or paint in supermarkets/hardware stores)._\n\n"
+            )
+            md.append(f"| Code | Category | Weight | Scrapers | {cat_hdr} |")
+            md.append(f"| :---: | :--- | :---: | :---: | {cat_sep} |")
             for code in sorted(all_cats.keys()):
                 cname, cweight = all_cats[code]
+                s_ok, s_tot = scraper_counts.get(code, (0, 0))
+                scr_str = f"{s_ok}/{s_tot}" if s_tot else "—"
                 cvals = []
                 for l in avail:
                     cinfo = intervals[l].get("categories", {}).get(code, {})
@@ -998,12 +1010,15 @@ def generate_report_markdown(
                     cpi_str = f"**{_fpct(v)}**" if v is not None else "N/A"
                     sub_parts = []
                     if cov_pct is not None:
-                        sub_parts.append(f"{cov_pct:.1f}% wt")
+                        wt_str = f"{cov_pct:.1f}% wt"
+                        if l == "1d" and s_ok == 0 and cov_pct > 0:
+                            wt_str += " *(cross-store)*"
+                        sub_parts.append(wt_str)
                     if it_tot:
                         sub_parts.append(f"{it_n}/{it_tot} subcats")
                     cov_str = f"<br><sub>{' · '.join(sub_parts)}</sub>" if sub_parts else ""
                     cvals.append(f"{cpi_str}{cov_str}")
-                md.append(f"| `{code}` | {cname} | {cweight:.2f}% | " + " | ".join(cvals) + " |")
+                md.append(f"| `{code}` | {cname} | {cweight:.2f}% | {scr_str} | " + " | ".join(cvals) + " |")
             md.append("\n</details>\n")
 
     md.append("\n---\n")
