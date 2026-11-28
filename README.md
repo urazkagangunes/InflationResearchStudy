@@ -9,6 +9,12 @@ The research project started in February 2026 and is ongoing, with prices collec
 - 📊 **Presentation:** [Conference Presentation Slides](asyu2026/A_CPI_Weighted_Web_Based_Price_Index_Presentation.pdf)
 - 💹 **Live Daily Inflation & Audit Dashboard:** [**View Daily (1d), Weekly (7d) & Monthly (30d) Inflation + Scraping Audit →**](InflationItems/Logs/Audit/README.md) ([`daily_inflation_summary.csv`](InflationItems/Logs/Audit/daily_inflation_summary.csv))
 
+<!-- MONTHLY_INFLATION_START -->
+## Monthly Inflation (TÜİK-Weighted CPI)
+
+_Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml). Results are written to [`Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)._
+<!-- MONTHLY_INFLATION_END -->
+
 ## What is collected
 
 Scrapers cover about 110 retailers and service providers in 13 categories, plus rental listings for 46 city groups. Each category maps to a TÜİK COICOP 2026 group, which decides its weight in the index.

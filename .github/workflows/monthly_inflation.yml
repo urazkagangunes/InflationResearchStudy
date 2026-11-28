@@ -8,10 +8,9 @@ name: Monthly TÜİK-Weighted Inflation
 #          Inflations/Codes/product-to-ctagory/tuik_cpi_categories_comma.csv
 
 on:
-  # Automatic nightly run is deactivated for now. To re-enable, uncomment:
-  # workflow_run:
-  #   workflows: ["Daily TÜİK Scraping Audit"]
-  #   types: [completed]
+  schedule:
+    # Run on the 1st of every month at 01:00 UTC (04:00 Istanbul time TSI)
+    - cron: '0 1 1 * *'
   workflow_dispatch:
     inputs:
       months:
@@ -47,6 +46,7 @@ jobs:
           sparse-checkout: |
             /Inflations/Codes/
             /Inflations/Datas/Final_Reports/
+            /README.md
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -85,13 +85,13 @@ jobs:
           TZ: Europe/Istanbul
         run: |
           cd Inflations/Codes
-          python turkey_inflation.py ${{ steps.args.outputs.args }} --workers 4
+          python turkey_inflation.py ${{ steps.args.outputs.args }} --workers 4 --update-readme
 
       - name: Commit and push reports
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add Inflations/Datas/Final_Reports/turkey_cpi_monthly*.csv
+          git add Inflations/Datas/Final_Reports/turkey_cpi_monthly*.csv README.md
           if git diff --staged --quiet; then
             echo "No changes in monthly CPI reports."
           else
