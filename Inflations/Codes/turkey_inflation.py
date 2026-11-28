@@ -1113,6 +1113,51 @@ def _rebuild_chain(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _update_main_readme(df: pd.DataFrame) -> None:
+    """Update the Monthly Inflation section in the root README.md."""
+    readme_path = _PROJECT_ROOT / "README.md"
+    if not readme_path.exists() or df.empty:
+        return
+    start_marker = "<!-- MONTHLY_INFLATION_START -->"
+    end_marker = "<!-- MONTHLY_INFLATION_END -->"
+    text = readme_path.read_text(encoding="utf-8")
+    if start_marker not in text or end_marker not in text:
+        return
+
+    def _f(v, nd=2, signed=False):
+        if v is None or pd.isna(v):
+            return "–"
+        return f"{float(v):+.{nd}f}%" if signed else f"{float(v):.{nd}f}"
+
+    def _n(v):
+        return "–" if v is None or pd.isna(v) else f"{int(v):,}"
+
+    lines = [
+        start_marker,
+        "## Monthly Inflation (TÜİK-Weighted CPI)",
+        "",
+        "> Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml) | "
+        "CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)",
+        "",
+        "| Month | Status | MoM % | YoY % | YTD % | Index (`2026-02=100`) | Coverage % | Matched Products | Days |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for _, r in df.sort_values("month", ascending=False).head(13).iterrows():
+        lines.append(
+            f"| `{r['month']}` | {r.get('status', '–')} | **{_f(r.get('cpi_mom'), signed=True)}** | "
+            f"{_f(r.get('cpi_yoy'), signed=True)} | {_f(r.get('cpi_ytd'), signed=True)} | "
+            f"{_f(r.get('index'))} | {_f(r.get('coverage_pct'), 1)}% | "
+            f"{_n(r.get('n_products_matched'))} | {_n(r.get('n_days'))} |"
+        )
+    lines.append(end_marker)
+    block = "\n".join(lines)
+
+    before = text.split(start_marker, 1)[0]
+    after = text.split(end_marker, 1)[1]
+    readme_path.write_text(before + block + after, encoding="utf-8")
+    logger.info("Updated root README.md with monthly CPI table")
+
+
 def _write_step_summary(df: pd.DataFrame) -> None:
     """Append a markdown table to the GitHub Actions job summary when available."""
     import os
@@ -1174,6 +1219,7 @@ def calculate_monthly_cpi(
     today: str | None = None,
     recompute: bool = False,
     workers: int | None = None,
+    update_readme: bool = False,
 ) -> pd.DataFrame:
     """Compute (or refresh) monthly CPI rows and rewrite the monthly summary.
 
@@ -1187,6 +1233,8 @@ def calculate_monthly_cpi(
     if not targets:
         logger.info("All months up to %s are final — nothing to do.", current_month)
         _write_step_summary(existing)
+        if update_readme:
+            _update_main_readme(existing)
         return existing
 
     _OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1238,6 +1286,8 @@ def calculate_monthly_cpi(
     out.to_csv(_MONTHLY_SUMMARY, index=False, encoding="utf-8")
     logger.info("Updated monthly summary: %s", _MONTHLY_SUMMARY)
     _write_step_summary(out)
+    if update_readme:
+        _update_main_readme(out)
     return out
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
@@ -1275,6 +1325,10 @@ if __name__ == "__main__":
         "--list-months", action="store_true",
         help="With --monthly: only print the months whose raw data the run needs (for CI sparse checkout)",
     )
+    parser.add_argument(
+        "--update-readme", action="store_true",
+        help="With --monthly: update the Monthly Inflation table in root README.md",
+    )
     args = parser.parse_args()
 
     if args.list_months:
@@ -1286,6 +1340,6 @@ if __name__ == "__main__":
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
     if args.monthly or args.month:
-        calculate_monthly_cpi(args.month, today=args.date, recompute=args.recompute, workers=args.workers)
+        calculate_monthly_cpi(args.month, today=args.date, recompute=args.recompute, workers=args.workers, update_readme=args.update_readme)
     else:
         calculate_turkey_inflation(args.date, args.compare)

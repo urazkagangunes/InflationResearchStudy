@@ -1,0 +1,58 @@
+name: Weekly Backfill Audit (7-Day Refresh)
+
+on:
+  schedule:
+    # Run every Friday at 10:30 UTC (13:30 Istanbul time TSI) to catch late/past-day uploads
+    - cron: '30 10 * * 5'
+  workflow_dispatch:
+
+concurrency:
+  group: daily-audit
+  cancel-in-progress: false
+
+jobs:
+  backfill-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install "pandas>=2.0.0" numpy
+
+      - name: Run 7-Day Backfill Audit
+        env:
+          TZ: Europe/Istanbul
+        run: |
+          python check_daily_data.py --backfill 7 --allow-missing --markdown-summary
+
+      - name: Display Summary in GitHub Actions
+        run: |
+          if [ -f "InflationItems/Logs/Audit/README.md" ]; then
+            cat InflationItems/Logs/Audit/README.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Commit and Push Updated Audit Matrices
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add InflationItems/Logs/Audit/
+          if git diff --staged --quiet; then
+            echo "No changes in audit matrices to commit."
+          else
+            git commit -m "Auto-audit: 7-day backfill audit update [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin master && git push origin master && break
+              sleep 5
+            done
+          fi

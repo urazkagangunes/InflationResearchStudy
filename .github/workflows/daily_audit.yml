@@ -6,6 +6,10 @@ on:
     - cron: '0 20 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI anytime
 
+concurrency:
+  group: daily-audit
+  cancel-in-progress: false
+
 jobs:
   audit:
     runs-on: ubuntu-latest
