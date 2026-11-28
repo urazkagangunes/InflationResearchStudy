@@ -9,8 +9,8 @@ name: Monthly TÜİK-Weighted Inflation
 
 on:
   schedule:
-    # Run on the 1st of every month at 01:00 UTC (04:00 Istanbul time TSI)
-    - cron: '0 1 1 * *'
+    # Run on the 1st of every month at 20:00 UTC (23:00 Istanbul time TSI)
+    - cron: '0 20 1 * *'
   workflow_dispatch:
     inputs:
       months:
