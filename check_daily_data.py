@@ -437,9 +437,14 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
     if product_deduped.empty:
         return None
 
-    cpi = ti._tuik_cpi(product_deduped)
+    # Restrict COICOP CPI & subcategory coverage to each category's own folder (no cross-store spillover)
+    own_folder_products = product_deduped[
+        product_deduped["item_code"].astype(str).str[:2] == product_deduped["tuik_category"].astype(str)
+    ]
+
+    cpi = ti._tuik_cpi(own_folder_products)
     rent_inf = ti._rent_relative(rent_cities, compare_date)
-    cpi_full = ti._tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+    cpi_full = ti._tuik_cpi(own_folder_products, rent_inf) if rent_inf is not None else cpi
 
     tuik_w_full = tuik_w_products
     if rent_inf is not None and tuik_w_products is not None:
@@ -458,7 +463,7 @@ def _compute_interval_metrics(ti, df_cur, rent_cities, target_date: str, compare
                 if ti.pd.notna(cat_rel_full.get(c))
             ))
 
-    matched_items = set(product_deduped.loc[product_deduped["relative"].notna(), "item_code"].astype(str)) - {""}
+    matched_items = set(own_folder_products.loc[own_folder_products["relative"].notna(), "item_code"].astype(str)) - {""}
     if rent_inf is not None:
         matched_items.add("0411001")
 
@@ -991,8 +996,7 @@ def generate_report_markdown(
             cat_sep = " | ".join(":---:" for _ in avail)
             md.append("\n<details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>\n\n")
             md.append(
-                "_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories**. "
-                "Categories with `0/N` own scrapers pushed may still show partial coverage from cross-category items (e.g., pet food or paint in supermarkets/hardware stores)._\n\n"
+                "_Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage %** and **covered / total subcategories** (from each category's own folder)._\n\n"
             )
             md.append(f"| Code | Category | Weight | Scrapers | {cat_hdr} |")
             md.append(f"| :---: | :--- | :---: | :---: | {cat_sep} |")
@@ -1010,10 +1014,7 @@ def generate_report_markdown(
                     cpi_str = f"**{_fpct(v)}**" if v is not None else "N/A"
                     sub_parts = []
                     if cov_pct is not None:
-                        wt_str = f"{cov_pct:.1f}% wt"
-                        if l == "1d" and s_ok == 0 and cov_pct > 0:
-                            wt_str += " *(cross-store)*"
-                        sub_parts.append(wt_str)
+                        sub_parts.append(f"{cov_pct:.1f}% wt")
                     if it_tot:
                         sub_parts.append(f"{it_n}/{it_tot} subcats")
                     cov_str = f"<br><sub>{' · '.join(sub_parts)}</sub>" if sub_parts else ""
