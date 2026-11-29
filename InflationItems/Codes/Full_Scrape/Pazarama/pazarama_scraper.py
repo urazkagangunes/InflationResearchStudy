@@ -137,8 +137,24 @@ def fetch_categories(
     limit: int | None = None,
 ) -> list[CategoryTarget]:
     """Fetch and parse category URLs from Pazarama's category sitemap."""
-    resp = session.get(SITEMAP_URL, timeout=30)
-    resp.raise_for_status()
+    resp: requests.Response | None = None
+    for attempt in range(5):
+        try:
+            resp = session.get(SITEMAP_URL, timeout=30)
+            if resp.status_code == 200:
+                break
+            if resp.status_code in (403, 429, 503):
+                wait_s = 5.0 * (attempt + 1) + random.uniform(0.5, 2.0)
+                log.warning("Sitemap returned HTTP %d; retrying in %.1fs...", resp.status_code, wait_s)
+                time.sleep(wait_s)
+                continue
+            resp.raise_for_status()
+        except requests.RequestException as exc:
+            wait_s = 3.0 * (attempt + 1)
+            log.warning("Sitemap request failed (%s); retrying in %.1fs...", exc, wait_s)
+            time.sleep(wait_s)
+    if resp is None or resp.status_code != 200:
+        raise RuntimeError(f"Failed to fetch sitemap {SITEMAP_URL}: status={getattr(resp, 'status_code', None)}")
     locs = re.findall(r"<loc>(https://www\.pazarama\.com/[^<]+)</loc>", resp.text)
 
     targets: list[CategoryTarget] = []
