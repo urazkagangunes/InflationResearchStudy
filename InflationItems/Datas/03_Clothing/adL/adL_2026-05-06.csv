@@ -71,7 +71,7 @@ Lacivert Kısa Kollu Süet Elbise,4999.95,03,0312213
 Lacivert Etek Ucu Fırfırlı Trıko Elbıse,5999.95,03,0312213
 Yeşil Kısa Büzgülü Elbise,4499.95,03,0312213
 Beyaz Mini Gömlek Elbise,4499.95,03,0312213
-Siyah Jakarlı Kolsuz Elbise ,1999.95,03,0312213
+Siyah Jakarlı Kolsuz Elbise,1999.95,03,0312213
 Kemik Kolsuz Midi Elbise,4499.95,03,0312213
 Siyah Degaje Örme Elbise,5999.95,03,0312213
 Kahverengi Bağlama Detaylı Midi Elbise,4999.95,03,0312213
@@ -192,7 +192,7 @@ Lacivert Toka Detaylı Mini Elbise,1999.95,03,0312213
 Lacivert Gömlek Yakalı Kısa Kollu Elbise,1999.95,03,0312213
 Siyah V Yaka Süet Detaylı Elbise,1999.95,03,0312213
 Saks Mert Aslan Aksesuarlı Drapeli Tafta Elbise,2999.95,03,0312213
-Yeşil Kolsuz  Önü Dügmeli Elbise ,2999.95,03,0312213
+Yeşil Kolsuz  Önü Dügmeli Elbise,2999.95,03,0312213
 Lacivert Yakası ve Cepleri Taşlı Denim Elbise,2799.95,03,0312213
 Kahverengi Desenli Örme Elbise,1999.95,03,0312213
 Siyah Mert Aslan Aksesuarlı Drapeli Tafta Elbise,2999.95,03,0312213
@@ -558,8 +558,7 @@ Siyah Kolsuz Triko Bluz,1999.95,03,0312222
 Siyah Degaje Örme Bluz,2799.95,03,0312222
 Kemik Düğme Detaylı Trıko Bluz,3999.95,03,0312222
 Lacivert Kolsuz Triko Bluz,1999.95,03,0312222
-"Kemik Degaje Yaka Triko Bluz
-",2999.95,03,0312222
+Kemik Degaje Yaka Triko Bluz,2999.95,03,0312222
 Lacivert Kolsuz Trıko Bluz,1999.95,03,0312222
 Yeşil Taş detaylı kolsuz bluz,1499.95,03,0312222
 Lacivert Erkek Yaka Trıko Bluz,2999.95,03,0312222
@@ -571,8 +570,7 @@ Kemik Cepli bluz,1799.95,03,0312222
 Siyah Kısa kol bluz,1499.95,03,0312222
 Beyaz Taş detaylı kolsuz bluz,1499.95,03,0312222
 Siyah V Yaka Triko Bluz,1799.95,03,0312222
-"Siyah Degaje Yaka Triko Bluz
-",2999.95,03,0312222
+Siyah Degaje Yaka Triko Bluz,2999.95,03,0312222
 Yeşil V Yaka Triko Bluz,1799.95,03,0312222
 Kemik Zincir Detaylı Trıko Bluz,2999.95,03,0312222
 Kemik Kolsuz degaje bluz,2499.95,03,0312222
@@ -646,8 +644,8 @@ Saks Erkek Yaka Bluz,2499.95,03,0312222
 Kemik Taslı Kolsuz Trıko Bluz,2999.95,03,0312222
 Siyah Bağlama  Detaylı Kolsuz Triko Bluz,2999.95,03,0312222
 Kemik Taş detaylı cepli bluz,1999.95,03,0312222
-Lacivert Askılı Düğmeli Denim Bluz ,2499.95,03,0312222
-Mor Büzgülü Çapraz Detaylı Büstiyer ,2499.95,03,0312238
+Lacivert Askılı Düğmeli Denim Bluz,2499.95,03,0312222
+Mor Büzgülü Çapraz Detaylı Büstiyer,2499.95,03,0312238
 Kemik İp Askılı Triko Bluz,2999.95,03,0312222
 Kahverengi Yakası Nakışlı bluz,1499.95,03,0312222
 Siyah Büzgü Detaylı Bluz,2999.95,03,0312222
@@ -856,7 +854,7 @@ Siyah Bol Paça Pantolon,3999.95,03,0312216
 Gri Pileli Pantolon,3499.95,03,0312216
 Siyah Geniş Paça Cepli Gabardin Pantolon,3999.95,03,0312216
 Gri Gabardin Bol Pantolon,3999.95,03,0312216
-Siyah Bol Pantolon ,3499.95,03,0312216
+Siyah Bol Pantolon,3499.95,03,0312216
 Kahverengi İspanyol Paça Pantolon,2999.95,03,0312216
 Siyah Cepli Pantolon,2999.95,03,0312216
 Kahverengi Cepli Pantolon,3499.95,03,0312216
@@ -886,10 +884,10 @@ Lacivert Pile Detaylı Pantolon,3999.95,03,0312216
 Siyah Dar Paça Pantolon,2999.95,03,0312216
 Lacivert Beli Lastikli Tayt Pantolon,1999.95,03,0312216
 Kahverengi Cep Detaylı Bağlamalı Kargo Pantolon,3999.95,03,0312216
-Vanilya Pileli Pantolon ,3499.95,03,0312216
+Vanilya Pileli Pantolon,3499.95,03,0312216
 Bej Pileli Pantolon,3999.95,03,0312216
 Siyah Cep Detaylı Gabardin Pantolon,2999.95,03,0312216
-Bej Bol Pantolon ,3499.95,03,0312216
+Bej Bol Pantolon,3499.95,03,0312216
 Vizon Cepli Denim Pantolon,2999.95,03,0312216
 Bej Cepli Pantolon,3999.95,03,0312216
 Haki Cepli Pantolon,2999.95,03,0312216
@@ -919,13 +917,13 @@ Siyah Geniş Paça Pantolon,3499.95,03,0312216
 Lacivert Geniş Paça Modal Pantolon,3499.95,03,0312216
 Siyah Beli Lastikli Tayt Pantolon,1999.95,03,0312216
 Kahverengi Cep Detaylı Geniş Paça Pantolon,2999.95,03,0312216
-Yeşil Bol Paça Pantolon ,3999.95,03,0312216
+Yeşil Bol Paça Pantolon,3999.95,03,0312216
 Mürdüm Geniş Paça Modal Pantolon,3499.95,03,0312216
 Siyah Yandan Cepli Pantolon,3499.95,03,0312216
 Sarı Düğme Detaylı Pileli Pantolon,3999.95,03,0312216
 Siyah Geniş Paça Pantolon,3499.95,03,0312216
-Yeşil Bol Pantolon ,3499.95,03,0312216
-Lila Bol Paça Pantolon ,3999.95,03,0312216
+Yeşil Bol Pantolon,3499.95,03,0312216
+Lila Bol Paça Pantolon,3999.95,03,0312216
 Haki Pileli Geniş Paça Pantolon,3499.95,03,0312216
 Kemik Geniş Paça Cepli Gabardin Pantolon,3999.95,03,0312216
 Lacivert Yandan Cepli Pantolon,3999.95,03,0312216
@@ -1046,13 +1044,13 @@ No Name,3999.95,03,0
 No Name,3499.95,03,0
 No Name,2999.95,03,0
 No Name,4999.95,03,0
-Bej Düğme Detaylı Trençkot ,7999.95,03,0312204
+Bej Düğme Detaylı Trençkot,7999.95,03,0312204
 Lacivert Kemer Detaylı Uzun Trençkot,7999.95,03,0312204
 Yeşil Kemer Detaylı Uzun Trençkot,7999.95,03,0312204
 Gri Süet Trençkot,6999.95,03,0312204
 Bej Kısa Trençkot,5999.95,03,0312204
 Gri Kemer Detaylı Uzun Trençkot,7999.95,03,0312204
-Siyah Düğme Detaylı Trençkot ,7999.95,03,0312204
+Siyah Düğme Detaylı Trençkot,7999.95,03,0312204
 Gri Kapüşonlu Kısa Trençkot,6999.95,03,0312204
 Lacivert Kısa Trençkot,5999.95,03,0312204
 Siyah Kapüşonlu Kısa Trençkot,6999.95,03,0312204
@@ -1243,15 +1241,15 @@ No Name,6999.95,03,0
 Sarı Asimetrik Gömlek,2999.95,03,0312222
 Mavi Desenli Gömlek,4499.95,03,0312222
 Beyaz Cep Detaylı Gömlek,3999.95,03,0312222
-Mavi Çiçek Detaylı Gömlek ,2999.95,03,0312222
+Mavi Çiçek Detaylı Gömlek,2999.95,03,0312222
 Lacivert Düğme Detaylı Gömlek,2499.95,03,0312222
 Lacivert Çizgili Pensli Gömlek,2999.95,03,0312222
 Lacivert Cepli Modal Gömlek,2999.95,03,0312222
 Beyaz Kolu Detaylı Gömlek,2999.95,03,0312222
 Mavi Bağlama Detaylı Gömlek,2499.95,03,0312222
 Lacivert Çizgili Pensli Gömlek,2499.95,03,0312222
-Lacivert Çift Yaka Poplin Gömlek ,2999.95,03,0312222
-Lacivert Asimetrik Çizgili Gömlek ,2999.95,03,0312222
+Lacivert Çift Yaka Poplin Gömlek,2999.95,03,0312222
+Lacivert Asimetrik Çizgili Gömlek,2999.95,03,0312222
 Mavi Büzgü Detaylı Gömlek,2499.95,03,0312222
 Beyaz Şerit Detaylı Gömlek,2499.95,03,0312222
 Lacivert Çizgili Cepli Gömlek,2499.95,03,0312222
@@ -1302,7 +1300,7 @@ Siyah Cepli Gömlek,999.95,03,0312222
 Haki Fit Poplin Gömlek,799.95,03,0312222
 Beyaz İnci Detaylı Gömlek,1999.95,03,0312222
 Beyaz Kısa Gömlek,799.95,03,0312222
-Siyah Süet Detaylı Örme Gömlek ,1499.95,03,0312222
+Siyah Süet Detaylı Örme Gömlek,1499.95,03,0312222
 Siyah 3/4 Kollu Gömlek,1999.95,03,0312222
 Kemik Uzun Kollu Gömlek,1299.95,03,0312222
 Kemik 3/4 Kollu Gömlek,1499.95,03,0312222
@@ -1372,7 +1370,7 @@ Vanilya Cep Detaylı Yelek,3499.95,03,0
 Mavi Önü Düğmeli Denim Yelek,2799.95,03,0
 Yeşil Fleto Cepli Yelek,3999.95,03,0
 Bej Bağlama Detaylı Yelek,3499.95,03,0
-Kahverengi V Yaka Cep Detaylı Yelek ,2999.95,03,0
+Kahverengi V Yaka Cep Detaylı Yelek,2999.95,03,0
 Bej Bağlama Detaylı Yelek,2499.95,03,0
 Lila Fleto Cepli Yelek,3999.95,03,0
 Siyah V Yaka Triko Yelek,1499.95,03,0
@@ -1784,18 +1782,18 @@ Vanilya Deri Arkası Açık Ayakkabı,5999.95,03,0321201
 Camel Süet  Yandan Fermuarlı Kalın Topuklu Bot,7999.95,03,0321202
 Siyah Deri Logo Detaylı Ayakkabı,5999.95,03,0321201
 Camel Deri Dikiş Detay Ayakkabı,5999.95,03,0321201
-Lacivert Deri Rugan Bağlamalı Topuklu Ayakkabı ,5999.95,03,0321201
+Lacivert Deri Rugan Bağlamalı Topuklu Ayakkabı,5999.95,03,0321201
 Siyah Deri Rugan Toka Detaylı Ayakkabı,4999.95,03,0321201
 Kırmızı Süet Deri Topuklu Ayakkabı,5999.95,03,0321201
 Vanilya Deri Küçük Topuklu Ayakkabı,5999.95,03,0321201
 Siyah Deri Logolu Ayakkabı,5999.95,03,0321201
-Siyah Deri Rugan Bağlamalı Topuklu Ayakkabı ,5999.95,03,0321201
+Siyah Deri Rugan Bağlamalı Topuklu Ayakkabı,5999.95,03,0321201
 Mavi Deri Dikiş Detay Ayakkabı,5999.95,03,0321201
 Siyah Deri Terlik,8999.95,03,0321206
 Pembe Deri İki Renkli Ayakkabı,5999.95,03,0321201
 Siyah Deri Rugan Stiletto Ayakkabı,5999.95,03,0321201
 Siyah Kısa Topuklu Sivri Burun Ayakkabısı,2999.95,03,0321201
-Bordo Deri Rugan Bağlamalı Topuklu Ayakkabı ,5999.95,03,0321201
+Bordo Deri Rugan Bağlamalı Topuklu Ayakkabı,5999.95,03,0321201
 Siyah Süs Dikişli Süet Bot,8999.95,03,0321202
 Kahverengi Yuvarlak Burunlu Topuklu Bot,7999.95,03,0321202
 Bordo Deri Rugan Stiletto Ayakkabı,5999.95,03,0321201
@@ -1843,142 +1841,142 @@ Gri Deri Geniş Bantlı  Logolu Sandalet,1999.95,03,0321201
 Siyah Deri Espradil Sandalet,1999.95,03,0321201
 Camel Süet Topuklu Bot,1999.95,03,0321202
 Lacivert Süet Deri Ayakkabı,1499.95,03,0321201
-Camel Çanta,2999.95,03,0
-Camel Örgü Çanta,4999.95,03,0
-Gri Çanta,2999.95,03,0
-Bej Çanta,3499.95,03,0
-Bordo Çanta,2999.95,03,0
-Bej Çanta,2999.95,03,0
-Bordo Çanta,2499.95,03,0
-Haki Çanta,2999.95,03,0
-Ekru Dokulu Küçük Çanta,3499.95,03,0
-Yeşil Çanta,2999.95,03,0
-Siyah Çanta,2499.95,03,0
-Lacivert Çanta,2999.95,03,0
-Gri Çanta,2999.95,03,0
-Siyah Çizgi Detaylı Tokalı Çanta,2999.95,03,0
-Siyah Çizgi Detaylı Çanta,2999.95,03,0
-Siyah Çanta,2999.95,03,0
-Olive Çanta,3499.95,03,0
-Siyah Çanta,3499.95,03,0
-Vanilya Çanta,2999.95,03,0
-Gold Dokulu Küçük Çanta,3499.95,03,0
-Siyah Çanta,3999.95,03,0
-Kahverengi Dokulu Çanta,4999.95,03,0
-Siyah Çanta,2999.95,03,0
-Kahverengi Çanta,3499.95,03,0
-Vanilya Örgü Çanta,4999.95,03,0
-Bordo Parlak Deri Çanta,1999.95,03,0
-Siyah Çanta,2999.95,03,0
-Pembe Çanta,2999.95,03,0
-Gold Çanta,3999.95,03,0
-Pembe Çanta,2999.95,03,0
-Siyah Dokulu Çanta,4999.95,03,0
-Pembe Çanta,3499.95,03,0
-Siyah Dokulu Küçük Çanta,3499.95,03,0
-Pembe Çanta,3499.95,03,0
-Sarı Çanta,3499.95,03,0
-Camel Çanta,2999.95,03,0
-Yeşil Çanta,3499.95,03,0
-Sarı Dokulu Çanta,4999.95,03,0
-Vanilya Çanta,2499.95,03,0
-Siyah Parlak Deri Çanta,1999.95,03,0
-Gri Çanta,2999.95,03,0
-Gri Dokulu Küçük Çanta,3499.95,03,0
-Siyah Pullu Kumaş  Çanta,1999.95,03,0
-Gold Parlak Deri Çanta,1999.95,03,0
-Bej Çanta,2499.95,03,0
-Camel Çanta,1999.95,03,0
-Siyah Çanta,1999.95,03,0
-Siyah Çanta,1999.95,03,0
-Camel Çanta,1999.95,03,0
-Siyah Çizgi Detaylı Tokalı Çanta,2999.95,03,0
-Siyah Çizgi Detaylı Çanta,2999.95,03,0
-Siyah Çanta,2999.95,03,0
-Siyah Geniş Tokalı Kemer,899.95,03,0
-Vanilya Örgü Çanta,4999.95,03,0
-Camel Çanta,2999.95,03,0
-Haki Çanta,2999.95,03,0
-Kırmızı Tokalı Kemer,999.95,03,0
-Bej Çanta,3499.95,03,0
-Bej Kaplama Tokalı Kemer,899.95,03,0
-Camel Çanta,2999.95,03,0
-Ekru Dokulu Küçük Çanta,3499.95,03,0
-Camel Tokalı Kemer,1499.95,03,0
-Camel Geniş Tokalı Kemer,899.95,03,0
-Vanilya Çanta,2999.95,03,0
-Bordo Çanta,2499.95,03,0
-Gri Çanta,2999.95,03,0
-Bordo Çanta,2999.95,03,0
-Siyah Dokulu Küçük Çanta,3499.95,03,0
-Siyah Çanta,3499.95,03,0
-Yeşil Çanta,2999.95,03,0
-Siyah Tokalı Kemer,899.95,03,0
-Gold Çanta,3999.95,03,0
-Bej Çanta,2999.95,03,0
-Kahverengi Çanta,3499.95,03,0
-Bej Tokalı Kemer,1499.95,03,0
-Kahverengi Dokulu Çanta,4999.95,03,0
-Siyah Çanta,2999.95,03,0
-Camel Örgü Çanta,4999.95,03,0
-Siyah Çanta,2499.95,03,0
-Siyah Tokalı Kemer,999.95,03,0
-Siyah Çanta,2999.95,03,0
-Pembe Çanta,3499.95,03,0
-Kahverengi Tokalı Kemer,899.95,03,0
-Bej Çanta,2499.95,03,0
-Siyah Tokalı Kemer,899.95,03,0
+Camel Çanta,2999.95,03,0313100
+Camel Örgü Çanta,4999.95,03,0313100
+Gri Çanta,2999.95,03,0313100
+Bej Çanta,3499.95,03,0313100
+Bordo Çanta,2999.95,03,0313100
+Bej Çanta,2999.95,03,0313100
+Bordo Çanta,2499.95,03,0313100
+Haki Çanta,2999.95,03,0313100
+Ekru Dokulu Küçük Çanta,3499.95,03,0313100
+Yeşil Çanta,2999.95,03,0313100
+Siyah Çanta,2499.95,03,0313100
+Lacivert Çanta,2999.95,03,0313100
+Gri Çanta,2999.95,03,0313100
+Siyah Çizgi Detaylı Tokalı Çanta,2999.95,03,0313100
+Siyah Çizgi Detaylı Çanta,2999.95,03,0313100
+Siyah Çanta,2999.95,03,0313100
+Olive Çanta,3499.95,03,0313100
+Siyah Çanta,3499.95,03,0313100
+Vanilya Çanta,2999.95,03,0313100
+Gold Dokulu Küçük Çanta,3499.95,03,0313100
+Siyah Çanta,3999.95,03,0313100
+Kahverengi Dokulu Çanta,4999.95,03,0313100
+Siyah Çanta,2999.95,03,0313100
+Kahverengi Çanta,3499.95,03,0313100
+Vanilya Örgü Çanta,4999.95,03,0313100
+Bordo Parlak Deri Çanta,1999.95,03,0313100
+Siyah Çanta,2999.95,03,0313100
+Pembe Çanta,2999.95,03,0313100
+Gold Çanta,3999.95,03,0313100
+Pembe Çanta,2999.95,03,0313100
+Siyah Dokulu Çanta,4999.95,03,0313100
+Pembe Çanta,3499.95,03,0313100
+Siyah Dokulu Küçük Çanta,3499.95,03,0313100
+Pembe Çanta,3499.95,03,0313100
+Sarı Çanta,3499.95,03,0313100
+Camel Çanta,2999.95,03,0313100
+Yeşil Çanta,3499.95,03,0313100
+Sarı Dokulu Çanta,4999.95,03,0313100
+Vanilya Çanta,2499.95,03,0313100
+Siyah Parlak Deri Çanta,1999.95,03,0313100
+Gri Çanta,2999.95,03,0313100
+Gri Dokulu Küçük Çanta,3499.95,03,0313100
+Siyah Pullu Kumaş  Çanta,1999.95,03,0313100
+Gold Parlak Deri Çanta,1999.95,03,0313100
+Bej Çanta,2499.95,03,0313100
+Camel Çanta,1999.95,03,0313100
+Siyah Çanta,1999.95,03,0313100
+Siyah Çanta,1999.95,03,0313100
+Camel Çanta,1999.95,03,0313100
+Siyah Çizgi Detaylı Tokalı Çanta,2999.95,03,0313100
+Siyah Çizgi Detaylı Çanta,2999.95,03,0313100
+Siyah Çanta,2999.95,03,0313100
+Siyah Geniş Tokalı Kemer,899.95,03,0313108
+Vanilya Örgü Çanta,4999.95,03,0313100
+Camel Çanta,2999.95,03,0313100
+Haki Çanta,2999.95,03,0313100
+Kırmızı Tokalı Kemer,999.95,03,0313108
+Bej Çanta,3499.95,03,0313100
+Bej Kaplama Tokalı Kemer,899.95,03,0313108
+Camel Çanta,2999.95,03,0313100
+Ekru Dokulu Küçük Çanta,3499.95,03,0313100
+Camel Tokalı Kemer,1499.95,03,0313108
+Camel Geniş Tokalı Kemer,899.95,03,0313108
+Vanilya Çanta,2999.95,03,0313100
+Bordo Çanta,2499.95,03,0313100
+Gri Çanta,2999.95,03,0313100
+Bordo Çanta,2999.95,03,0313100
+Siyah Dokulu Küçük Çanta,3499.95,03,0313100
+Siyah Çanta,3499.95,03,0313100
+Yeşil Çanta,2999.95,03,0313100
+Siyah Tokalı Kemer,899.95,03,0313108
+Gold Çanta,3999.95,03,0313100
+Bej Çanta,2999.95,03,0313100
+Kahverengi Çanta,3499.95,03,0313100
+Bej Tokalı Kemer,1499.95,03,0313108
+Kahverengi Dokulu Çanta,4999.95,03,0313100
+Siyah Çanta,2999.95,03,0313100
+Camel Örgü Çanta,4999.95,03,0313100
+Siyah Çanta,2499.95,03,0313100
+Siyah Tokalı Kemer,999.95,03,0313108
+Siyah Çanta,2999.95,03,0313100
+Pembe Çanta,3499.95,03,0313100
+Kahverengi Tokalı Kemer,899.95,03,0313108
+Bej Çanta,2499.95,03,0313100
+Siyah Tokalı Kemer,899.95,03,0313108
 Turuncu Toçev Baskılı Şal,1999.95,03,0313110
-Kırmızı Tokalı Kemer,899.95,03,0
-Gold Dokulu Küçük Çanta,3499.95,03,0
-Pembe Çanta,2999.95,03,0
-Lacivert Kaplama Tokalı Kemer,899.95,03,0
-Gri Çanta,2999.95,03,0
-Pembe Çanta,3499.95,03,0
-Gold Tokalı Kemer,899.95,03,0
-Gri Dokulu Küçük Çanta,3499.95,03,0
-Pembe Çanta,2999.95,03,0
-Siyah Çanta,3999.95,03,0
-Olive Çanta,3499.95,03,0
-Siyah Dokulu Çanta,4999.95,03,0
-Sarı Dokulu Çanta,4999.95,03,0
-Sarı Çanta,3499.95,03,0
-Yeşil Çanta,3499.95,03,0
-Lacivert Çanta,2999.95,03,0
+Kırmızı Tokalı Kemer,899.95,03,0313108
+Gold Dokulu Küçük Çanta,3499.95,03,0313100
+Pembe Çanta,2999.95,03,0313100
+Lacivert Kaplama Tokalı Kemer,899.95,03,0313108
+Gri Çanta,2999.95,03,0313100
+Pembe Çanta,3499.95,03,0313100
+Gold Tokalı Kemer,899.95,03,0313108
+Gri Dokulu Küçük Çanta,3499.95,03,0313100
+Pembe Çanta,2999.95,03,0313100
+Siyah Çanta,3999.95,03,0313100
+Olive Çanta,3499.95,03,0313100
+Siyah Dokulu Çanta,4999.95,03,0313100
+Sarı Dokulu Çanta,4999.95,03,0313100
+Sarı Çanta,3499.95,03,0313100
+Yeşil Çanta,3499.95,03,0313100
+Lacivert Çanta,2999.95,03,0313100
 Lacivert Deri Büyük Cüzdan,2499.95,03,0
-Lacivert Tokalı Kemer,1499.95,03,0
+Lacivert Tokalı Kemer,1499.95,03,0313108
 Lacivert Deri Kroko Kartlık,1999.95,03,0
-Camel Tokalı Kemer,999.95,03,0
+Camel Tokalı Kemer,999.95,03,0313108
 Siyah Deri Logolu Cüzdan,1999.95,03,0
-Vanilya Çanta,2499.95,03,0
+Vanilya Çanta,2499.95,03,0313100
 Yeşil Toçev Baskılı Şal,1999.95,03,0313110
-Kahverengi Tokalı Kemer,899.95,03,0
+Kahverengi Tokalı Kemer,899.95,03,0313108
 Kahverengi Desenli Şal,699.95,03,0313110
-Bordo Parlak Deri Çanta,1999.95,03,0
+Bordo Parlak Deri Çanta,1999.95,03,0313100
 Bordo Deri Logolu Cüzdan,1999.95,03,0
-Bordo Kroko Deri Kemer,1499.95,03,0
+Bordo Kroko Deri Kemer,1499.95,03,0313108
 Siyah Deri Büyük Cüzdan,2499.95,03,0
-Gri Çanta,2999.95,03,0
+Gri Çanta,2999.95,03,0313100
 Pembe Deri Logolu Cüzdan,1999.95,03,0
-Siyah Pullu Kumaş  Çanta,1999.95,03,0
+Siyah Pullu Kumaş  Çanta,1999.95,03,0313100
 Siyah Deri Fermuarlı Cüzdan,1999.95,03,0
-Gold Parlak Deri Çanta,1999.95,03,0
+Gold Parlak Deri Çanta,1999.95,03,0313100
 Kahverengi Deri Logolu Cüzdan,1999.95,03,0
 Kahverengi Deri Kroko Kartlık,1999.95,03,0
-Siyah Parlak Deri Çanta,1999.95,03,0
+Siyah Parlak Deri Çanta,1999.95,03,0313100
 Mor Toçev Baskılı Şal,1999.95,03,0313110
-Siyah Kroko Deri Kemer,1499.95,03,0
+Siyah Kroko Deri Kemer,1499.95,03,0313108
 Siyah Deri Logolu Cüzdan,1999.95,03,0
 Kahverengi Deri Kroko Kartlık,1999.95,03,0
-Siyah Deri Tokalı Kemer,799.95,03,0
+Siyah Deri Tokalı Kemer,799.95,03,0313108
 Kemik Triko Atkı,699.95,03,0313110
 Camel Deri Fermuarlı Cüzdan,1999.95,03,0
 Lacivert Triko Atkı,699.95,03,0313110
-Camel Deri Tokalı Kemer,799.95,03,0
+Camel Deri Tokalı Kemer,799.95,03,0313108
 Gri Triko Atkı,699.95,03,0313110
-Camel Çanta,1999.95,03,0
-Camel Çanta,1999.95,03,0
-Siyah Çanta,1999.95,03,0
-Siyah Çanta,1999.95,03,0
+Camel Çanta,1999.95,03,0313100
+Camel Çanta,1999.95,03,0313100
+Siyah Çanta,1999.95,03,0313100
+Siyah Çanta,1999.95,03,0313100
 Sarı Toçev 70*70 Desenli Şal,699.95,03,0313110
 Lila Toçev 70*70 Desenli Şal,699.95,03,0313110

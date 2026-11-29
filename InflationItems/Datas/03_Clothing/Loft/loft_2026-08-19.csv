@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Baggy Fit Erkek Pantolon,"2999,90",03,0312110
 Bella Regular Fit Kadın Pantolon,"1999,90",03,0312216
 Justin Skinny Erkek Pantolon,"2599,90",03,0312110
@@ -1153,12 +1153,12 @@ Regular Fit Erkek Yelek,"2309,99",03,0
 Regular Fit Erkek Yelek,"2039,99",03,0
 Slim Fit Kadın Atlet,"1799,90",03,0312224
 Slim Fit Kadın Atlet,"1799,90",03,0312224
-Erkek Bere,"599,90",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"399,90",03,0
-Erkek Bere,"399,90",03,0
-Erkek Bere,"399,90",03,0
+Erkek Bere,"599,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"399,90",03,0313100
+Erkek Bere,"399,90",03,0313100
+Erkek Bere,"399,90",03,0313100
 Erkek Bijuteri,"499,90",03,0
 Erkek Bijuteri,"699,90",03,0
 Erkek Bijuteri,"699,90",03,0
@@ -1172,8 +1172,8 @@ Erkek Cüzdan,"799,90",03,0
 Erkek Cüzdan,"999,90",03,0
 Erkek Cüzdan,"599,90",03,0
 Erkek Cüzdan,"1199,90",03,0
-Kadın Çanta,"699,90",03,0
-Kadın Çanta,"699,90",03,0
+Kadın Çanta,"699,90",03,0313100
+Kadın Çanta,"699,90",03,0313100
 Erkek Edc Parfüm,"899,90",03,0
 Erkek Edc Parfüm,"899,90",03,0
 Erkek Edc Parfüm,"1099,90",03,0
@@ -1186,7 +1186,7 @@ Kadın Edc Parfüm,"899,90",03,0
 Kadın Edc Parfüm,"899,90",03,0
 Kadın Edc Parfüm,"899,90",03,0
 Oversize Kadın Elbise,"1799,99",03,0312213
-Kadın Eldiven,"429,90",03,0
+Kadın Eldiven,"429,90",03,0313100
 Regular Fit Erkek Kaban,"6999,99",03,0312104
 Regular Fit Erkek Kaban,"3499,90",03,0312104
 Regular Fit Erkek Kaban,"3999,90",03,0312104
@@ -1231,10 +1231,10 @@ Relax Fit Kadın Mont,"3499,90",03,0312205
 Fitted Kadın Mont Pu,"2999,90",03,0312205
 Regular Fit Erkek Mont Pu,"3299,90",03,0312105
 Regular Fit Erkek Mont Pu,"3599,90",03,0312105
-Erkek Atkı,"899,90",03,0
-Erkek Atkı,"899,90",03,0
-Erkek Atkı,"799,90",03,0
-Erkek Atkı,"799,90",03,0
+Erkek Atkı,"899,90",03,0313110
+Erkek Atkı,"899,90",03,0313110
+Erkek Atkı,"799,90",03,0313110
+Erkek Atkı,"799,90",03,0313110
 Erkek Kemer,"1199,90",03,0313108
 Erkek Kemer,"1299,90",03,0313108
 Erkek Kemer,"1299,90",03,0313108
@@ -1594,7 +1594,7 @@ Regular Fit Kadın Mont,"2799,99",03,0312205
 Slim Fit Kadın Mont,"1049,97",03,0312205
 Regular Fit Erkek Mont Pu,"1049,97",03,0312105
 Regular Fit Erkek Mont Pu,"2099,99",03,0312105
-Erkek Atkı,"419,97",03,0
+Erkek Atkı,"419,97",03,0313110
 Regular Fit Erkek Pijama,"599,99",03,0312122
 Loose Fit Erkek Polo U.kol,"979,99",03,0312117
 Oversize Kadın Polo U.kol,"979,99",03,0312224
@@ -1644,13 +1644,13 @@ Regular Fit Kadın Gömlek K.kol,"1079,99",03,0312222
 Loose Fit Kadın Mont,"1049,97",03,0312205
 Loose Fit Kadın Mont,"1049,97",03,0312205
 Regular Fit Kadın Salopet,"1199,99",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"459,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
 Erkek İç Giyim,"479,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
@@ -1733,9 +1733,9 @@ Erkek Çorap,"139,90",03,0312131
 Erkek Çorap,"139,90",03,0312131
 Erkek Çorap,"179,90",03,0312131
 Erkek Çorap,"499,90",03,0312131
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek İç Giyim,"459,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126
 Erkek İç Giyim,"249,90",03,0312126
@@ -1751,8 +1751,8 @@ Erkek İç Giyim,"999,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek Çorap,"129,90",03,0312131
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126

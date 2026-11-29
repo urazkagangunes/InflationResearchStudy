@@ -304,5 +304,5 @@ def classify_clothing_product(product_name: str, category: str = "", store: str 
     if code and code != "0":
         return "03", code
 
-    # Fallback: Instead of writing "0", map to "Other articles of clothing and clothing accessories"
-    return "03", "0313100"
+    # Unmatched products get sub_category_number = "0"
+    return "03", "0"

@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Çizgili grafik baskılı oversize Tişört,1290.00,03,0312224
 Grafik ve numara detaylı uzun kollu Tişört,1390.00,03,0312224
 Çizgili grafik Tişört,1290.00,03,0312224
@@ -53,13 +53,13 @@ This is not Floral Parfüm,690.00,03,0
 This is not Citrus Parfüm,690.00,03,0
 Düşük bel baggy jean,2190.00,03,0312216
 Leopar desenli baggy jean,2590.00,03,0312216
-Kemer köprülü balon jean,2590.00,03,0
+Kemer köprülü balon jean,2590.00,03,0313108
 Paçası katlı baggy jean,2190.00,03,0312216
 Yüksek bel balon jean,2190.00,03,0312216
 Orta bel baggy jean,2190.00,03,0312216
 Kuşgözü detaylı baggy jean,2890.00,03,0312216
 Pileli kargo balon pantolon,2590.00,03,0312216
-Kemer köprülü balon baggy jean,2590.00,03,0
+Kemer köprülü balon baggy jean,2590.00,03,0313108
 Körüklü balon fit bol paça jean,2590.00,03,0312216
 Dikiş detaylı baggy balon jean,2190.00,03,0312216
 Çizgili düşük bel baggy jean,2190.00,03,0312216
@@ -351,14 +351,14 @@ Düşük bel straight jean,1990.00,03,0312216
 İnce çizgili boxy blazer,2890.00,03,0312214
 Wide straight yüksek bel jean,1890.00,03,0312216
 Asimetrik oversize Tişört,950.00,03,0312224
-Kemer köprülü süper geniş paça jean,2190.00,03,0
+Kemer köprülü süper geniş paça jean,2190.00,03,0313108
 "Leopar desenli, arkası açık topuklu ayakkabı",1890.00,03,0321201
 Asimetrik yaka kazak,1390.00,03,0312219
 Geniş belli kapri pantolon,1390.00,03,0312216
 Kırmızı grafik baskılı Tişört,1090.00,03,0312224
 Kapüşonlu fermuarlı sweatshirt,2190.00,03,0312223
 Gök mavisi çizgili gömlek,1890.00,03,0312222
-New York grafik şapka,690.00,03,0
+New York grafik şapka,690.00,03,0313100
 Düşük bel denim şort,1890.00,03,0
 Fermuarlı kapüşonlu sweatshirt,1890.00,03,0312223
 Yıldız ve 98 numara detaylı kırmızı kazak,1890.00,03,0312219
@@ -366,7 +366,7 @@ Mumlu görünümlü bomber ceket,2890.00,03,0312205
 Creative grafikli sweatshirt,1890.00,03,0312223
 Düşük bel barrel jean,1990.00,03,0312216
 Kısa suni süet trençkot,2890.00,03,0312204
-Çizgili şehir temalı tote çanta,490.00,03,0
+Çizgili şehir temalı tote çanta,490.00,03,0313100
 Yıldız grafik baskılı kapüşonlu sweatshirt,1990.00,03,0312223
 Bisiklet yaka atlet,550.00,03,0312224
 Oversize çizgili gömlek,1890.00,03,0312222
@@ -391,7 +391,7 @@ Yıldız detaylı düşük bel straight jean,2190.00,03,0312216
 Çizgili düz kesim pantolon,1190.00,03,0312216
 Fitilli triko kar maskesi,950.00,03,0312219
 Fitilli triko miten,690.00,03,0312219
-Fitilli örgü bere,690.00,03,0
+Fitilli örgü bere,690.00,03,0313100
 Püsküllü BASIC atkı,1090.00,03,0313110
 Üçgen ince triko pelerin,1090.00,03,0312219
 3'lü Dickies boxer paketi,1290.00,03,0312126
@@ -546,7 +546,7 @@ Kısa kollu hırka,1890.00,03,0312217
 Metal saç tokası seti,490.00,03,0
 Asimetrik ince triko tişört,1690.00,03,0312224
 Ketenli jogger pantolon,1690.00,03,0312216
-Çizgili toka,490.00,03,0
+Çizgili toka,490.00,03,0313100
 Asimetrik yaka kısa kollu tişört,690.00,03,0312224
 Çizgili örme tişört,1690.00,03,0312224
 Toy Story tişört,1090.00,03,0312224
@@ -578,17 +578,17 @@ Deri düz sandalet,2590.00,03,0321201
 Leopar desenli düz deri sandalet,2590.00,03,0321201
 Leopar desenli deri arkası açık ayakkabı,2890.00,03,0321201
 Tokalı deri topuklu sandalet,2190.00,03,0321201
-STWD çapraz askılı çanta,1190.00,03,0
-Kaplamalı çapraz askılı çanta,990.00,03,0
-Mumlu görünümlü çapraz askılı çanta,1890.00,03,0
-Çapraz askılı çanta,1390.00,03,0
-Eskitilmiş çapraz askılı çanta,1490.00,03,0
-Kaplamalı dokulu çapraz askılı çanta,1390.00,03,0
-Kapaklı çapraz askılı çanta,1890.00,03,0
-Halkalı çapraz askılı çanta,1490.00,03,0
-Örgü çapraz askılı çanta,1690.00,03,0
-Süslemeli çapraz askılı çanta,1490.00,03,0
-Kanvas çapraz çanta,1890.00,03,0
+STWD çapraz askılı çanta,1190.00,03,0313100
+Kaplamalı çapraz askılı çanta,990.00,03,0313100
+Mumlu görünümlü çapraz askılı çanta,1890.00,03,0313100
+Çapraz askılı çanta,1390.00,03,0313100
+Eskitilmiş çapraz askılı çanta,1490.00,03,0313100
+Kaplamalı dokulu çapraz askılı çanta,1390.00,03,0313100
+Kapaklı çapraz askılı çanta,1890.00,03,0313100
+Halkalı çapraz askılı çanta,1490.00,03,0313100
+Örgü çapraz askılı çanta,1690.00,03,0313100
+Süslemeli çapraz askılı çanta,1490.00,03,0313100
+Kanvas çapraz çanta,1890.00,03,0313100
 Rugan arkası açık topuklu ayakkabı,1890.00,03,0321201
 Kare desenli topuklu ayakkabı,1890.00,03,0321201
 Arkası açık topuklu ayakkabı,1890.00,03,0321201
@@ -601,7 +601,7 @@ Tokalı stiletto topuklu ayakkabı,2190.00,03,0321201
 Dolgu topuklu ayakkabı,2190.00,03,0321201
 Rugan topuklu ayakkabı,1890.00,03,0321201
 "Puantiye desenli, arkası açık topuklu ayakkabı",1890.00,03,0321201
-Eskitme efektli omuz çantası,1690.00,03,0
+Eskitme efektli omuz çantası,1690.00,03,0313100
 Kısa sivri topuklu uzun çizmeler,3590.00,03,0321202
 Kare yaka büzgülü top,1290.00,03,0312224
 Yumuşak dokulu boxy kazak,1890.00,03,0312219
@@ -643,22 +643,22 @@ Yumuşak dokulu büzgülü kısa elbise,1690.00,03,0312213
 Yumuşak dokulu düz midi etek,1690.00,03,0312215
 Fitilli fermuarlı hırka,1890.00,03,0312217
 Slim fit henley yaka tişört,1290.00,03,0312224
-Drape detaylı tül body,1390.00,03,0
+Drape detaylı tül body,1390.00,03,0312310
 Aplike detaylı asimetrik top,1390.00,03,0312224
 Suni kürk yakalı parka,3590.00,03,0312205
 "Bisiklet yaka, relaxed fit kazak",1890.00,03,0312219
 Asimetrik yaka düğmeli tişört,1290.00,03,0312224
 Fırfırlı uzun kollu top,1690.00,03,0312224
-Desenli çok cepli omuz çantası,1690.00,03,0
+Desenli çok cepli omuz çantası,1690.00,03,0313100
 Kareli fular,650.00,03,0313110
 3'lü taşlı yüzük seti,690.00,03,0
 Yüksek topuklu bot,2590.00,03,0321202
-Şeritli shopper çanta,1890.00,03,0
+Şeritli shopper çanta,1890.00,03,0313100
 Grafik baskılı tişört,1090.00,03,0312224
 İnce henley yaka kazak,2190.00,03,0312219
 Uzun kollu grafik Tişört,1390.00,03,0312224
 Uzun kollu boxy tişört,950.00,03,0312224
-Boncuk detaylı çanta,2190.00,03,0
+Boncuk detaylı çanta,2190.00,03,0313100
 İnce büzgülü kazak,1690.00,03,0312219
 Hitchcock grafikli oversize Tişört,1690.00,03,0312224
 Alfred Hitchcock uzun kollu tişört,1690.00,03,0312224
@@ -672,7 +672,7 @@ Köpek grafikli sweatshirt,1890.00,03,0312223
 Asimetrik uzun kollu top,1290.00,03,0312224
 Grafik baskılı kapüşonlu sweatshirt,1990.00,03,0312223
 Kapüşonlu yıldız grafik baskılı sweatshirt,1990.00,03,0312223
-Şerit detaylı çapraz askılı çanta,1690.00,03,0
+Şerit detaylı çapraz askılı çanta,1690.00,03,0313100
 Kareli kürk tokası,490.00,03,0312204
 Dikdörtgen çizgili kürk tokası,490.00,03,0312204
 Köpek işlemeli çorap,490.00,03,0312243
@@ -688,12 +688,12 @@ Kapüşon grafik sweatshirt,1990.00,03,0312223
 Çizgili örgü kazak,1890.00,03,0312219
 Kadife görünümlü düz pantolon,2590.00,03,0312216
 Yan dikişli barrel fit jean,2190.00,03,0312216
-Baskılı şapka,950.00,03,0
+Baskılı şapka,950.00,03,0313100
 Kemerli balon kargo pantolon,2590.00,03,0312216
 Desenli kargo pantolon,2890.00,03,0312216
 Düz biker bot,3590.00,03,0321202
 Asimetrik yaka top,1390.00,03,0312224
-Süet cepli kol çantası,1490.00,03,0
+Süet cepli kol çantası,1490.00,03,0313100
 Tokyo grafik oversize tişört,1390.00,03,0312224
 STWD nakışlı örgü kazak,2190.00,03,0312112
 STWD bisiklet yaka kazak,1890.00,03,0312112
@@ -704,30 +704,30 @@ Uzun kollu çizgili triko polo,2190.00,03,0312117
 STWD grafik baskılı kazak,2190.00,03,0312112
 STWD triko süveter,2590.00,03,0312112
 Çizgili işlemeli kazak,2190.00,03,0312112
-Dickies çanta,1690.00,03,0
-Süet mumlu görünümlü shopper çanta,2190.00,03,0
-STWD sırt çantası,1990.00,03,0
-STWD kombine bel çantası,990.00,03,0
-Cepli makyaj çantası,1390.00,03,0
-Çok cepli urban süet sırt çantası,2890.00,03,0
-Dokulu bel çantası,1190.00,03,0
-Teknik shopper çanta,2590.00,03,0
-Kaplamalı sırt çantası,2590.00,03,0
-Kaplamalı kapaklı sırt çantası,2190.00,03,0
-Dokulu askılı el çantası,1190.00,03,0
-Süet dokulu cepli sırt çantası,2190.00,03,0
-Kapaklı casual sırt çantası,2590.00,03,0
-Saplı makyaj çantası,1190.00,03,0
-Kabartmalı el çantası,1390.00,03,0
-Örgü shopper çanta,2590.00,03,0
-Kanvas shopper çanta,1890.00,03,0
-Cepli bel çantası,1390.00,03,0
-Örgü makyaj çantası,1490.00,03,0
-Toyota kanvas shopper çanta,1690.00,03,0
-Çizgili shopper çanta,2490.00,03,0
-Kanvas tote çanta,1390.00,03,0
-urban shopper çanta,2590.00,03,0
-Canvas cepli sırt çantası,2590.00,03,0
+Dickies çanta,1690.00,03,0313100
+Süet mumlu görünümlü shopper çanta,2190.00,03,0313100
+STWD sırt çantası,1990.00,03,0313100
+STWD kombine bel çantası,990.00,03,0313100
+Cepli makyaj çantası,1390.00,03,0313100
+Çok cepli urban süet sırt çantası,2890.00,03,0313100
+Dokulu bel çantası,1190.00,03,0313100
+Teknik shopper çanta,2590.00,03,0313100
+Kaplamalı sırt çantası,2590.00,03,0313100
+Kaplamalı kapaklı sırt çantası,2190.00,03,0313100
+Dokulu askılı el çantası,1190.00,03,0313100
+Süet dokulu cepli sırt çantası,2190.00,03,0313100
+Kapaklı casual sırt çantası,2590.00,03,0313100
+Saplı makyaj çantası,1190.00,03,0313100
+Kabartmalı el çantası,1390.00,03,0313100
+Örgü shopper çanta,2590.00,03,0313100
+Kanvas shopper çanta,1890.00,03,0313100
+Cepli bel çantası,1390.00,03,0313100
+Örgü makyaj çantası,1490.00,03,0313100
+Toyota kanvas shopper çanta,1690.00,03,0313100
+Çizgili shopper çanta,2490.00,03,0313100
+Kanvas tote çanta,1390.00,03,0313100
+urban shopper çanta,2590.00,03,0313100
+Canvas cepli sırt çantası,2590.00,03,0313100
 Kaplamalı cüzdan,750.00,03,0
 STWD Cüzdan,750.00,03,0
 STWD cüzdan,750.00,03,0
@@ -751,81 +751,81 @@ La Placita New York Parfüm,1090.00,03,0
 Mystical Bloom Parfüm,1090.00,03,0
 Scarlet Negroni Parfüm,1090.00,03,0
 Luminous Rush Parfüm,1090.00,03,0
-Ahşap görünümlü boncuk detaylı bucket çanta,2190.00,03,0
-Kare el çantası,2890.00,03,0
-Çiçek desenli el çantası,2190.00,03,0
-Süet boncuklu bombonera çanta,1890.00,03,0
-Bucket çanta,1190.00,03,0
-Boncuk detaylı el çantası,2590.00,03,0
-File çanta,1190.00,03,0
-Tokalı shopper çanta,1890.00,03,0
-Detaylı shopper çanta,1890.00,03,0
-Süet zincirli shopper çanta,1890.00,03,0
-Günlük tote çanta,1290.00,03,0
-Tokalı omuz çantası,1690.00,03,0
-Naylon süslemeli tote çanta,1690.00,03,0
-Bowling omuz çantası,1190.00,03,0
-Toka detaylı omuz çantası,1190.00,03,0
-Perçin detaylı çapraz askılı çanta,990.00,03,0
-Kontrast detaylı shopper çanta,1890.00,03,0
-Tokalı süet shopper çanta,2190.00,03,0
-Çok cepli shopper çanta,2190.00,03,0
-Süslemeli omuz çantası,1190.00,03,0
-Dokulu shopper çanta,1890.00,03,0
-Süet kapitone çizgili makyaj çantası,750.00,03,0
-Kapitone çizgili süet makyaj çantası,990.00,03,0
-Çizgili kapitone kürk düzleştirici çantası,990.00,03,0
-Çapraz askılı shopper çanta,1890.00,03,0
-Fermuarlı çok cepli omuz çantası,990.00,03,0
-"Naylon, süslemeli çapraz askılı çanta",1390.00,03,0
-Puantiye desenli kanvas sırt çantası,1690.00,03,0
-Halka detaylı shopper çanta,2190.00,03,0
-Basic çapraz askılı çanta,750.00,03,0
-Dokulu omuz çantası,1690.00,03,0
-Boncuk detaylı omuz çantası,2190.00,03,0
-Süet pileli omuz çantası,1190.00,03,0
-Halkalı tote çanta,1690.00,03,0
-Mini çapraz askılı çanta,1190.00,03,0
-Zımba detaylı omuz çantası,1290.00,03,0
-Yılan desenli omuz çantası,1390.00,03,0
-Leopar desenli omuz çantası,990.00,03,0
-Zımbalı tote çanta,2190.00,03,0
-Eskitilmiş süet shopper çanta,1890.00,03,0
+Ahşap görünümlü boncuk detaylı bucket çanta,2190.00,03,0313100
+Kare el çantası,2890.00,03,0313100
+Çiçek desenli el çantası,2190.00,03,0313100
+Süet boncuklu bombonera çanta,1890.00,03,0313100
+Bucket çanta,1190.00,03,0313100
+Boncuk detaylı el çantası,2590.00,03,0313100
+File çanta,1190.00,03,0313100
+Tokalı shopper çanta,1890.00,03,0313100
+Detaylı shopper çanta,1890.00,03,0313100
+Süet zincirli shopper çanta,1890.00,03,0313100
+Günlük tote çanta,1290.00,03,0313100
+Tokalı omuz çantası,1690.00,03,0313100
+Naylon süslemeli tote çanta,1690.00,03,0313100
+Bowling omuz çantası,1190.00,03,0313100
+Toka detaylı omuz çantası,1190.00,03,0313100
+Perçin detaylı çapraz askılı çanta,990.00,03,0313100
+Kontrast detaylı shopper çanta,1890.00,03,0313100
+Tokalı süet shopper çanta,2190.00,03,0313100
+Çok cepli shopper çanta,2190.00,03,0313100
+Süslemeli omuz çantası,1190.00,03,0313100
+Dokulu shopper çanta,1890.00,03,0313100
+Süet kapitone çizgili makyaj çantası,750.00,03,0313100
+Kapitone çizgili süet makyaj çantası,990.00,03,0313100
+Çizgili kapitone kürk düzleştirici çantası,990.00,03,0313100
+Çapraz askılı shopper çanta,1890.00,03,0313100
+Fermuarlı çok cepli omuz çantası,990.00,03,0313100
+"Naylon, süslemeli çapraz askılı çanta",1390.00,03,0313100
+Puantiye desenli kanvas sırt çantası,1690.00,03,0313100
+Halka detaylı shopper çanta,2190.00,03,0313100
+Basic çapraz askılı çanta,750.00,03,0313100
+Dokulu omuz çantası,1690.00,03,0313100
+Boncuk detaylı omuz çantası,2190.00,03,0313100
+Süet pileli omuz çantası,1190.00,03,0313100
+Halkalı tote çanta,1690.00,03,0313100
+Mini çapraz askılı çanta,1190.00,03,0313100
+Zımba detaylı omuz çantası,1290.00,03,0313100
+Yılan desenli omuz çantası,1390.00,03,0313100
+Leopar desenli omuz çantası,990.00,03,0313100
+Zımbalı tote çanta,2190.00,03,0313100
+Eskitilmiş süet shopper çanta,1890.00,03,0313100
 Puantiyeli denim kalemlik,750.00,03,0312216
-Puantiye desenli kol çantası,990.00,03,0
-Puantiyeli naylon makyaj çantası,750.00,03,0
-Boncuk detaylı shopper çanta,1690.00,03,0
-Çok cepli omuz çantası,1690.00,03,0
-Aynalı omuz çantası,1490.00,03,0
-Halkalı deri tote çanta,4290.00,03,0
-Zımba detaylı bel çantası,1390.00,03,0
-Ekose tote çanta,1690.00,03,0
-Kare desenli omuz çantası,1690.00,03,0
-Kumaş çapraz askılı çanta,1490.00,03,0
-Büzgülü çanta,1490.00,03,0
-Boncuk işlemeli büzgülü çanta,1690.00,03,0
-Çizgili havlu kumaş shopper çanta,2190.00,03,0
-Halkalı denim tote çanta,1890.00,03,0
-Halka detaylı omuz çantası,1790.00,03,0
-Fiyonklu kapaklı çanta,1690.00,03,0
-Zımba detaylı çapraz askılı çanta,1690.00,03,0
-Günlük omuz çantası,990.00,03,0
-Casual omuz çantası,990.00,03,0
-Hasır çanta,2590.00,03,0
-Çizgili örgü tote çanta,2190.00,03,0
-Tığ işi omuz çantası,1890.00,03,0
-Aynalı shopper çanta,1890.00,03,0
-Pötikareli palmiye desenli shopper çanta,1890.00,03,0
-Çizgili ve çiçek işlemeli tote çanta,1890.00,03,0
-Çizgili örgü omuz çantası,1890.00,03,0
-Kemer tasarımlı bel çantası,1490.00,03,0
-Kontrast detaylı omuz çantası,2190.00,03,0
-Çatlak görünümlü omuz çantası,1390.00,03,0
+Puantiye desenli kol çantası,990.00,03,0313100
+Puantiyeli naylon makyaj çantası,750.00,03,0313100
+Boncuk detaylı shopper çanta,1690.00,03,0313100
+Çok cepli omuz çantası,1690.00,03,0313100
+Aynalı omuz çantası,1490.00,03,0313100
+Halkalı deri tote çanta,4290.00,03,0313100
+Zımba detaylı bel çantası,1390.00,03,0313100
+Ekose tote çanta,1690.00,03,0313100
+Kare desenli omuz çantası,1690.00,03,0313100
+Kumaş çapraz askılı çanta,1490.00,03,0313100
+Büzgülü çanta,1490.00,03,0313100
+Boncuk işlemeli büzgülü çanta,1690.00,03,0313100
+Çizgili havlu kumaş shopper çanta,2190.00,03,0313100
+Halkalı denim tote çanta,1890.00,03,0313100
+Halka detaylı omuz çantası,1790.00,03,0313100
+Fiyonklu kapaklı çanta,1690.00,03,0313100
+Zımba detaylı çapraz askılı çanta,1690.00,03,0313100
+Günlük omuz çantası,990.00,03,0313100
+Casual omuz çantası,990.00,03,0313100
+Hasır çanta,2590.00,03,0313100
+Çizgili örgü tote çanta,2190.00,03,0313100
+Tığ işi omuz çantası,1890.00,03,0313100
+Aynalı shopper çanta,1890.00,03,0313100
+Pötikareli palmiye desenli shopper çanta,1890.00,03,0313100
+Çizgili ve çiçek işlemeli tote çanta,1890.00,03,0313100
+Çizgili örgü omuz çantası,1890.00,03,0313100
+Kemer tasarımlı bel çantası,1490.00,03,0313100
+Kontrast detaylı omuz çantası,2190.00,03,0313100
+Çatlak görünümlü omuz çantası,1390.00,03,0313100
 İç düzenleyici,990.00,03,0
-Leopar bel çantası,1190.00,03,0
-Metal çivili omuz çantası,1890.00,03,0
-Zımbalı omuz çantası,1690.00,03,0
-Eskitme görünümlü tote çanta,1890.00,03,0
+Leopar bel çantası,1190.00,03,0313100
+Metal çivili omuz çantası,1890.00,03,0313100
+Zımbalı omuz çantası,1690.00,03,0313100
+Eskitme görünümlü tote çanta,1890.00,03,0313100
 Tokalı cüzdan,750.00,03,0
 Halkalı cüzdan,750.00,03,0
 Zımbalı cüzdan,750.00,03,0
@@ -841,7 +841,7 @@ Ekose cüzdan,750.00,03,0
 Denim puantiyeli kartlık,690.00,03,0
 Puantiye desenli cüzdan,750.00,03,0
 Timsah efektli cüzdan,750.00,03,0
-Pötikareli meyve desenli makyaj çantası,890.00,03,0
+Pötikareli meyve desenli makyaj çantası,890.00,03,0313100
 Stili keşfet,2590.00,03,0
 Total look,1090.00,03,0
 Kareli uzun kollu overshirt,2490.00,03,0312109
@@ -899,13 +899,13 @@ Kareli oval saç tokası,490.00,03,0
 Jöle görünümlü saç tokası,490.00,03,0
 Stitch iPhone Kılıfı,690.00,03,0
 Dantel iPhone kılıfı,550.00,03,0
-Saten yüzeyli taç,490.00,03,0
+Saten yüzeyli taç,490.00,03,0313100
 Kareli cepli gömlek,1890.00,03,0312222
 Çizgili saten yüzeyli fular,690.00,03,0313110
 Puantiye desenli saten fular,690.00,03,0313110
 Saten çiçekli eşarp,690.00,03,0313110
-Kare tokalı kemer,650.00,03,0
-2'li geniş taç paketi,490.00,03,0
+Kare tokalı kemer,650.00,03,0313108
+2'li geniş taç paketi,490.00,03,0313100
 Büzgülü çizgili gömlek,1890.00,03,0312222
 Cam yüzük seti,550.00,03,0
 "Büzgülü, vücuda oturan poplin gömlek",1690.00,03,0312222
@@ -917,12 +917,12 @@ Fitilli çorap paketi,650.00,03,0312243
 Halter yaka büzgülü top,950.00,03,0312224
 Asimetrik kuşaklı tişört,950.00,03,0312224
 Dantel detaylı atlet,690.00,03,0312224
-Dantelli esnek taç,490.00,03,0
+Dantelli esnek taç,490.00,03,0313100
 Çiçek kolye,950.00,03,0
 Kroşe Başlık,1290.00,03,0
 Halter yaka desenli midi elbise,2190.00,03,0312213
 Panel detaylı kutu kesim t-shirt,1090.00,03,0312224
-Santa Monica grafik şapka,690.00,03,0
+Santa Monica grafik şapka,690.00,03,0313100
 Stitch Çorap,550.00,03,0312243
 Asimetrik triko top,1890.00,03,0312224
 Tam kısa kollu tişört,420.00,03,0312224
@@ -1003,8 +1003,8 @@ Düz uzun bot,3290.00,03,0321202
 Büzgü detaylı arkası açık makosen,1890.00,03,0321201
 Dolgu topuk sandalet,1890.00,03,0321201
 Dickies Makosen,3290.00,03,0321201
-Basic bere,550.00,03,0
-STWD bere,420.00,03,0
+Basic bere,550.00,03,0313100
+STWD bere,420.00,03,0313100
 3'lü çorap paketi,550.00,03,0312131
 Dickies tokalı çizgili kemer,1390.00,03,0313108
 Siyah uzun çorap paketi,550.00,03,0312131
@@ -1015,34 +1015,34 @@ Dikiş detaylı suni deri kemer,690.00,03,0313108
 Mat suni deri kemer,690.00,03,0313108
 Kare tokalı suni deri kemer,690.00,03,0313108
 Siyah STWD tokalı kumaş kemer,550.00,03,0313108
-Çizgili bere,690.00,03,0
-Wax & Wire Records işlemeli şapka,690.00,03,0
-Savoring İşlemeli Şapka,690.00,03,0
-Dickies şeritli bere,1290.00,03,0
-Kırmızı Dickies şapka,1390.00,03,0
-Mavi Dickies şapka,1390.00,03,0
-Dickies çizgili bere,1290.00,03,0
+Çizgili bere,690.00,03,0313100
+Wax & Wire Records işlemeli şapka,690.00,03,0313100
+Savoring İşlemeli Şapka,690.00,03,0313100
+Dickies şeritli bere,1290.00,03,0313100
+Kırmızı Dickies şapka,1390.00,03,0313100
+Mavi Dickies şapka,1390.00,03,0313100
+Dickies çizgili bere,1290.00,03,0313100
 2'li kolye paketi,690.00,03,0
 At charm anahtarlık,950.00,03,0
 2'li boncuklu ve bandana detaylı bileklik paketi,420.00,03,0
 4'lü bileklik seti,490.00,03,0
 4’lü kısa beyaz çorap paketi,550.00,03,0312131
-Paisley desenli bandana,690.00,03,0
-Çizgili kravat,950.00,03,0
+Paisley desenli bandana,690.00,03,0313110
+Çizgili kravat,950.00,03,0313100
 Çivili suni deri kemer,950.00,03,0313108
-Kalın örgü bere,950.00,03,0
+Kalın örgü bere,950.00,03,0313100
 Kahverengi örgü kemer,950.00,03,0313108
-California nakışlı şapka,950.00,03,0
-Outlanes trucker şapka,1090.00,03,0
-New Orleans trucker şapka,1090.00,03,0
-Illinois trucker şapka,1090.00,03,0
-Homeward Bond işlemeli şapka,690.00,03,0
-Denver trucker şapka,1090.00,03,0
-Nakışlı arma detaylı trucker şapka,1090.00,03,0
-Pandale armalı şapka,690.00,03,0
-High Goals nakışlı şapka,690.00,03,0
-Keep Luck Close Today Şapka,690.00,03,0
-Garage'91 trucker şapka,1090.00,03,0
+California nakışlı şapka,950.00,03,0313100
+Outlanes trucker şapka,1090.00,03,0313100
+New Orleans trucker şapka,1090.00,03,0313100
+Illinois trucker şapka,1090.00,03,0313100
+Homeward Bond işlemeli şapka,690.00,03,0313100
+Denver trucker şapka,1090.00,03,0313100
+Nakışlı arma detaylı trucker şapka,1090.00,03,0313100
+Pandale armalı şapka,690.00,03,0313100
+High Goals nakışlı şapka,690.00,03,0313100
+Keep Luck Close Today Şapka,690.00,03,0313100
+Garage'91 trucker şapka,1090.00,03,0313100
 Dikiş detaylı kahverengi suni deri kemer,690.00,03,0313108
 Siyah suni deri kemer,690.00,03,0313108
 Eskitme efektli suni deri kemer,690.00,03,0313108
@@ -1053,62 +1053,62 @@ Spor çorap,690.00,03,0312131
 Çizgili spor çorap,690.00,03,0312131
 3’lü çizgili çorap paketi,550.00,03,0312131
 3'lü orta boy çorap paketi,550.00,03,0312131
-LOCALLY Nakışlı STWD Şapka,950.00,03,0
-Porto Riko Şapkası,950.00,03,0
-STWD Nakışlı Şapka,950.00,03,0
-STWD Şapka,950.00,03,0
-Nakışlı denim şapka,950.00,03,0
+LOCALLY Nakışlı STWD Şapka,950.00,03,0313100
+Porto Riko Şapkası,950.00,03,0313100
+STWD Nakışlı Şapka,950.00,03,0313100
+STWD Şapka,950.00,03,0313100
+Nakışlı denim şapka,950.00,03,0313100
 4'lü boncuklu bileklik seti,490.00,03,0
 4'lü kombin bileklik seti,490.00,03,0
 4'lü boncuklu ve zincir bileklik seti,490.00,03,0
 Örgü kemer,950.00,03,0313108
 3'lü kısa çorap paketi,550.00,03,0312131
 3'lü zincir kolye seti,950.00,03,0
-Golden Coastline Şapka,690.00,03,0
+Golden Coastline Şapka,690.00,03,0313100
 2'li zincir kolye seti,690.00,03,0
-P Nakışlı Şapka,690.00,03,0
+P Nakışlı Şapka,690.00,03,0313100
 3'lü deniz kabuklu ve boncuklu kolye seti,950.00,03,0
 3'lü boncuklu kolye seti,950.00,03,0
-Hometown Hoops Şapka,690.00,03,0
+Hometown Hoops Şapka,690.00,03,0313100
 STWD Eskitme efektli kemer,690.00,03,0313108
-Service Supply trucker şapka,1090.00,03,0
-Café de origen trucker şapka,1090.00,03,0
+Service Supply trucker şapka,1090.00,03,0313100
+Café de origen trucker şapka,1090.00,03,0313100
 3'lü kısa beyaz çorap seti,550.00,03,0312131
 4'lü basic kısa çorap seti,550.00,03,0312131
 3'lü spor çorap paketi,690.00,03,0312131
-Midwest trucker şapka,1090.00,03,0
+Midwest trucker şapka,1090.00,03,0313100
 3'lü siyah kısa çorap seti,550.00,03,0312131
 4’lü kısa çorap paketi,550.00,03,0312131
 4'lü kısa çorap paketi,550.00,03,0312131
 Dikiş detaylı kemer,690.00,03,0313108
 Dickies önlük,3290.00,03,0
 Mavi camlı güneş gözlüğü,690.00,03,0
-Birmingham kontrast şapka,1090.00,03,0
+Birmingham kontrast şapka,1090.00,03,0313100
 2'li bileklik seti,420.00,03,0
 3'lü boncuk ve taşlı kolye seti,690.00,03,0
-Dickies çok cepli geniş kemer,2890.00,03,0
-Dickies çok cepli kemer,2590.00,03,0
-Oval tokalı geniş kemer,950.00,03,0
-Suni süet yuvarlak tokalı kemer,550.00,03,0
-Yıldız ve dalga detaylı geniş kemer,1090.00,03,0
-Zımba detaylı geniş kemer,1090.00,03,0
-Büyük tokalı suni deri kemer,690.00,03,0
-Metalik tokalı kemer,690.00,03,0
-BASIC kemer,690.00,03,0
-Eğimli tokalı kemer,690.00,03,0
-Dikdörtgen tokalı kemer,650.00,03,0
-Suni süet zımbalı kemer,690.00,03,0
-Metal detaylı kemer,1090.00,03,0
-Çiçek detaylı bağcıklı kemer,1090.00,03,0
-İnce tokalı kemer,690.00,03,0
-Asimetrik tokalı kemer,1090.00,03,0
-Basic suni deri kemer,690.00,03,0
-Oval tokalı kemer,690.00,03,0
-Asimetrik tokalı ince kemer,650.00,03,0
-Suni süet geniş kemer,950.00,03,0
-Yuvarlak tokalı kemer,690.00,03,0
-Zımbalı suni deri kemer,1090.00,03,0
-Metalik yuvarlak detaylı kemer,690.00,03,0
+Dickies çok cepli geniş kemer,2890.00,03,0313108
+Dickies çok cepli kemer,2590.00,03,0313108
+Oval tokalı geniş kemer,950.00,03,0313108
+Suni süet yuvarlak tokalı kemer,550.00,03,0313108
+Yıldız ve dalga detaylı geniş kemer,1090.00,03,0313108
+Zımba detaylı geniş kemer,1090.00,03,0313108
+Büyük tokalı suni deri kemer,690.00,03,0313108
+Metalik tokalı kemer,690.00,03,0313108
+BASIC kemer,690.00,03,0313108
+Eğimli tokalı kemer,690.00,03,0313108
+Dikdörtgen tokalı kemer,650.00,03,0313108
+Suni süet zımbalı kemer,690.00,03,0313108
+Metal detaylı kemer,1090.00,03,0313108
+Çiçek detaylı bağcıklı kemer,1090.00,03,0313108
+İnce tokalı kemer,690.00,03,0313108
+Asimetrik tokalı kemer,1090.00,03,0313108
+Basic suni deri kemer,690.00,03,0313108
+Oval tokalı kemer,690.00,03,0313108
+Asimetrik tokalı ince kemer,650.00,03,0313108
+Suni süet geniş kemer,950.00,03,0313108
+Yuvarlak tokalı kemer,690.00,03,0313108
+Zımbalı suni deri kemer,1090.00,03,0313108
+Metalik yuvarlak detaylı kemer,690.00,03,0313108
 Fırfırlı çizgili mini etek,1090.00,03,0312215
 Fırfırlı mini etek,1390.00,03,0312215
 Stoperli teknik mini etek,1690.00,03,0312215
@@ -1123,26 +1123,26 @@ Saten mini etek,1390.00,03,0312215
 Fisto işlemeli mini etek,1690.00,03,0312215
 Fırfırlı crochet mini etek,1390.00,03,0312215
 Metalik örgü choker kolye,1090.00,03,0
-Köpek işlemeli şapka,950.00,03,0
-Kareli geniş saç bandı,490.00,03,0
-Dickies şapka,1390.00,03,0
+Köpek işlemeli şapka,950.00,03,0313100
+Kareli geniş saç bandı,490.00,03,0313100
+Dickies şapka,1390.00,03,0313100
 Leopar desenli iPhone kılıfı,550.00,03,0
 Basic iPhone kılıfı,550.00,03,0
 Aviator güneş gözlüğü,950.00,03,0
 İnce çift halkalı yüzük,650.00,03,0
-Boston nakışlı şapka,690.00,03,0
+Boston nakışlı şapka,690.00,03,0313100
 Metalik choker kolye,650.00,03,0
 Kareli kürk toka,490.00,03,0312204
 Poplin fırfırlı kombin çorap,490.00,03,0312243
 Sticker'lı iPhone kılıfı,550.00,03,0
 Karma küpe seti,650.00,03,0
 3'lü dokulu yüzük paketi,690.00,03,0
-2'li toka paketi,550.00,03,0
+2'li toka paketi,550.00,03,0313100
 Saten yüzeyli çiçekli eşarp,690.00,03,0313110
 Leopar desenli bandana,690.00,03,0313110
 6’lı BASIC halka küpe,650.00,03,0
 6'lı küpe seti,650.00,03,0
-San Diego işlemeli şapka,690.00,03,0
+San Diego işlemeli şapka,690.00,03,0313100
 Kruvasan saç tokası,490.00,03,0
 Zımbalı saç tokası,490.00,03,0
 2'li elastik kürk tacı,490.00,03,0312204
@@ -1154,8 +1154,8 @@ Küçük küpe seti,650.00,03,0
 5'li yüzük paketi,690.00,03,0
 Boncuklu kolye,650.00,03,0
 Geniş bileklik,650.00,03,0
-Kroşe bere,1290.00,03,0
-Basic kep,690.00,03,0
+Kroşe bere,1290.00,03,0313100
+Basic kep,690.00,03,0313100
 5’li parlak yüzük seti,650.00,03,0
 2'li metalik bileklik paketi,650.00,03,0
 6’lı metalik zincirli küpe ve kelepçe küpe seti,690.00,03,0
@@ -1164,11 +1164,11 @@ Geniş spiral yüzük paketi,650.00,03,0
 Kordon metal parça kolye,950.00,03,0
 Acı biber ve ışıltı detaylı iPhone kılıfı,550.00,03,0
 Lariat kolye paketi,650.00,03,0
-Nakışlı çiçekli şapka,950.00,03,0
+Nakışlı çiçekli şapka,950.00,03,0313100
 Zebra desenli bandana,690.00,03,0313110
 Daire detaylı lariat kolye,950.00,03,0
-Michigan zımba detaylı şapka,950.00,03,0
-Zımbalı elastik saç bandı,490.00,03,0
+Michigan zımba detaylı şapka,950.00,03,0313100
+Zımbalı elastik saç bandı,490.00,03,0313100
 Çizgili saç tokası,490.00,03,0
 Kontrast detaylı choker kolye,650.00,03,0
 Dokulu halka küpe,650.00,03,0
@@ -1178,21 +1178,21 @@ Ear cuff küpe paketi,550.00,03,0
 Yuvarlak güneş gözlüğü,950.00,03,0
 Zımba detaylı çorap,650.00,03,0312243
 İşlemeli fular,1090.00,03,0313110
-Montmartre Paris Şapka,690.00,03,0
-Disney x F1 grafikli şapka,950.00,03,0
+Montmartre Paris Şapka,690.00,03,0313100
+Disney x F1 grafikli şapka,950.00,03,0313100
 Disney x F1 damalı çorap,550.00,03,0312243
 3'lü asimetrik yüzük paketi,690.00,03,0
 4'lü deniz kabuklu küpe seti,650.00,03,0
 Deniz kabuğu kolye,690.00,03,0
 İnce bileklik seti,950.00,03,0
-Esnek taç,490.00,03,0
+Esnek taç,490.00,03,0313100
 2'li saç tokası paketi,490.00,03,0
 Balık figürlü şelale kolye,1090.00,03,0
 Sedefli karma küpe,650.00,03,0
 Kroşe çiçekli kürk tokası,490.00,03,0312204
-Lastikli düğmeli taç,490.00,03,0
-2'li esnek saç bandı paketi,490.00,03,0
-Örgü Şapka,1290.00,03,0
+Lastikli düğmeli taç,490.00,03,0313100
+2'li esnek saç bandı paketi,490.00,03,0313100
+Örgü Şapka,1290.00,03,0313100
 Reçine maksi yüzük seti,650.00,03,0
 Sedefli çok şeritli kolye,1390.00,03,0
 Saten yüzeyli çiçekli fular,690.00,03,0313110
@@ -1201,21 +1201,21 @@ Saten yüzeyli çizgili fular,690.00,03,0313110
 3'lü dokulu halka küpe seti,650.00,03,0
 Kroşe kürk tokası,490.00,03,0312204
 Kombine puantiyeli fular,690.00,03,0313110
-Toronto Şapka,690.00,03,0
+Toronto Şapka,690.00,03,0313100
 Güneş küpe,550.00,03,0
 Çizgili bandana,690.00,03,0313110
 3’lü parlak zincir kolye seti,650.00,03,0
 Cat eye güneş gözlüğü,950.00,03,0
 Yılan desenli saten yüzeyli bandana,690.00,03,0313110
-Le Marais Şapka,690.00,03,0
+Le Marais Şapka,690.00,03,0313100
 Meyve desenli şeffaf iPhone kılıfı,550.00,03,0
 Kareli desenli bandana,690.00,03,0313110
-Leopar desenli şapka,950.00,03,0
-Monaco nakışlı şapka,690.00,03,0
+Leopar desenli şapka,950.00,03,0313100
+Monaco nakışlı şapka,690.00,03,0313100
 3’lü çapraz yüzük seti,690.00,03,0
 İnce şeritli bileklik,650.00,03,0
 Kavisli bileklik,690.00,03,0
-Brooklyn Şapka,690.00,03,0
+Brooklyn Şapka,690.00,03,0313100
 6'lı ince yüzük seti,650.00,03,0
 2'li dokulu bileklik paketi,690.00,03,0
 Deniz kabuklu boncuk kolye,1090.00,03,0
@@ -1634,10 +1634,10 @@ Hibiscus çiçekli askılı top,690.00,03,0312224
 Güneş baskılı turuncu top,690.00,03,0312224
 Yazılı askılı top,490.00,03,0312224
 Pencere detaylı kırmızı askılı üst,1290.00,03,0312224
-v yaka body,950.00,03,0
-Uzun kollu pencere detaylı body,1390.00,03,0
-Dantel detaylı uzun kollu body,1290.00,03,0
-Pencere detaylı yaka body,1390.00,03,0
+v yaka body,950.00,03,0312310
+Uzun kollu pencere detaylı body,1390.00,03,0312310
+Dantel detaylı uzun kollu body,1290.00,03,0312310
+Pencere detaylı yaka body,1390.00,03,0312310
 Grafik baskılı baggy relaxed fit jean,2590.00,03,0312110
 Relaxed fit jean,2190.00,03,0312110
 Panelli baggy relaxed fit jean,2590.00,03,0312110
@@ -1692,7 +1692,7 @@ Jakarlı denim bermuda şort,2190.00,03,0
 Denim baggy bermuda şort,1890.00,03,0
 Jakarlı kumaş denim bermuda şort,2190.00,03,0
 Dikiş detaylı baggy jean bermuda,2190.00,03,0
-İnce askılı poliamid body,690.00,03,0
+İnce askılı poliamid body,690.00,03,0312310
 Büzgülü asimetrik top,1090.00,03,0312224
 Yırtık detaylı straight jean,2590.00,03,0312110
 Uzun kollu Newport Sport Club polo yaka tişört,1890.00,03,0312224
@@ -1822,10 +1822,10 @@ STWD dikiş detaylı jogger bermuda,1390.00,03,0
 Yacht Club jogger bermuda şort,1690.00,03,0
 Ekose slim fit gömlek,1690.00,03,0312222
 Kareli askılı top,1390.00,03,0312224
-Büzgü detaylı halter body,1290.00,03,0
-Dantelli askılı body,1090.00,03,0
+Büzgü detaylı halter body,1290.00,03,0312310
+Dantelli askılı body,1090.00,03,0312310
 Metal aplikli atlet,1290.00,03,0312224
-Askılı pencere detaylı aplik body,1290.00,03,0
+Askılı pencere detaylı aplik body,1290.00,03,0312310
 Yaka aplikeli askılı bluz,1290.00,03,0312222
 Yıldız ve zımba detaylı üçgen denim top,1390.00,03,0312224
 Suni deri şişme mont,2890.00,03,0312205
@@ -1836,19 +1836,19 @@ STWD Blue Paradigm parfüm paketi,1090.00,03,0
 Beli büzgülü ceket,1590.00,03,0312214
 Pilili baggy chino pantolon,1890.00,03,0312110
 Pens detaylı barrel pantolon,2590.00,03,0312110
-Taşlı halter body,1290.00,03,0
-Büzgülü halter yaka body,1290.00,03,0
-Parlak taş detaylı body,950.00,03,0
+Taşlı halter body,1290.00,03,0312310
+Büzgülü halter yaka body,1290.00,03,0312310
+Parlak taş detaylı body,950.00,03,0312310
 3'lü tank top paketi,1200.00,03,0312224
 Keten volanlı top,1290.00,03,0312224
 Kısa kollu dar kesim gömlek,1390.00,03,0312222
 Straplez kuşaklı bluz,1090.00,03,0312222
-Halter askılı body,950.00,03,0
+Halter askılı body,950.00,03,0312310
 Çiçekli bandeau top,1090.00,03,0312224
 Asimetrik straplez top,950.00,03,0312224
 Bağcıklı yaka top,1090.00,03,0312224
 Drape detaylı asimetrik top,1390.00,03,0312224
-Kayık yaka body,950.00,03,0
+Kayık yaka body,950.00,03,0312310
 Askılı tığ işi top,1290.00,03,0312224
 Şişme ceket,2190.00,03,0312205
 Geniş paça tailored fit pantolon,2190.00,03,0312110

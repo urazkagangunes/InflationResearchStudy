@@ -49,6 +49,8 @@ def process_csv_file(csv_path: Path) -> bool:
         return False
 
     store_name = csv_path.relative_to(DATAS_DIR).parts[0]
+    if store_name in ("Getir", "Pazarama"):
+        return False
 
     raw = csv_path.read_bytes()
     has_bom = raw.startswith(b"\xef\xbb\xbf")
@@ -92,14 +94,16 @@ def process_csv_file(csv_path: Path) -> bool:
             price = row[1].strip()
             c_no = row[2].strip() or "03"
             s_no = row[3].strip()
-            if not s_no or s_no == "0":
-                _, s_no = classify_clothing_product(p_name, "", store_name)
-                reformatted = True
+            if not s_no or s_no == "0" or s_no == "0313100":
+                _, new_sub = classify_clothing_product(p_name, "", store_name)
+                if new_sub != s_no:
+                    s_no = new_sub
+                    reformatted = True
             elif len(s_no) == 6:
                 s_no = s_no.zfill(7)
                 reformatted = True
-            if s_no == "0":
-                s_no = "0313100"
+            if not s_no:
+                s_no = "0"
                 reformatted = True
             new_rows.append([p_name, price, c_no, s_no])
         if not reformatted and not has_bom:
@@ -128,8 +132,8 @@ def process_csv_file(csv_path: Path) -> bool:
 
             if len(sub_no) == 6 and sub_no != "0":
                 sub_no = sub_no.zfill(7)
-            if not sub_no or sub_no == "0":
-                sub_no = "0313100"
+            if not sub_no:
+                sub_no = "0"
 
             new_rows.append([name, price, cat_no, sub_no])
         rows_to_write = new_rows
