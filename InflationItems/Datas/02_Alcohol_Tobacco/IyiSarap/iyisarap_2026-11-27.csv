@@ -7,11 +7,14 @@ product_name,price,category_number,sub_category_number
 Agridia Merlot | hacim: 75 cl (750 ml),1200.00,02,0212101
 Agridia Syrah | hacim: 75 cl (750 ml),1200.00,02,0212101
 Alamos Chardonnay | hacim: 75 cl (750 ml),1360.00,02,0212101
+Antioche Blend Cabernet Sauvignon & Syrah | hacim: 75 cl (750 ml),890.00,02,0212101
 Antioche Classic Sangiovese & Syrah | hacim: 75 cl (750 ml),1045.00,02,0212101
 Antioche Misket Yarı Tatlı 50 cl | hacim: 50 cl (500 ml),955.00,02,0212101
 Antioche Passito 50 cl | hacim: 50 cl (500 ml),935.00,02,0212101
 Antioche Reserv Cabernet Sauvignon & Merlot | hacim: 75 cl (750 ml),968.00,02,0212101
 Antioche Sauvignon Blanc & Barburi | hacim: 75 cl (750 ml),1248.00,02,0212101
+Antioche Summer Vibes | hacim: 75 cl (750 ml),1055.00,02,0212101
+Antioche Özel Seri Cabernet Sauvignon & Barburi | hacim: 75 cl (750 ml),1124.00,02,0212101
 Arcadia A Blend | hacim: 75 cl (750 ml),1965.00,02,0212101
 Arcadia A Cabernet Franc | hacim: 75 cl (750 ml),1965.00,02,0212101
 Arcadia İlktepe Sauvignon Blanc & Sauvignon Gris | hacim: 75 cl (750 ml),1254.00,02,0212101
@@ -30,7 +33,6 @@ Asmadan Kor Reserve Cabernet Sauvignon | hacim: 75 cl (750 ml),1308.00,02,021210
 Asmadan Kor Reserve Syrah | hacim: 75 cl (750 ml),1544.00,02,0212101
 Asmadan Kor Reserve Öküzgözü & Boğazkere | hacim: 75 cl (750 ml),1284.00,02,0212101
 Barel 15.04 | hacim: 75 cl (750 ml),2070.00,02,0212101
-Barel Ardea | hacim: 75 cl (750 ml),1410.00,02,0212101
 Barel Cabernet Franc | hacim: 75 cl (750 ml),1614.00,02,0212101
 Barel Cabernet Sauvignon & Merlot | hacim: 75 cl (750 ml),972.00,02,0212101
 Barel Cabernet Sauvignon & Syrah | hacim: 75 cl (750 ml),1198.00,02,0212101
@@ -148,7 +150,6 @@ Dacastello Hasta | hacim: 75 cl (750 ml),1646.00,02,0212101
 Dacastello Libero Arbitrio | hacim: 75 cl (750 ml),1310.00,02,0212101
 Dacastello L’angiola Chianti | hacim: 75 cl (750 ml),1646.00,02,0212101
 Dacastello Padron 'Toni Nero d'Avola | hacim: 75 cl (750 ml),1445.00,02,0212101
-Dacastello Pinot Grigio | hacim: 75 cl (750 ml),1345.00,02,0212101
 "Diren ""Mahla"" Karaoğlan | hacim: 75 cl (750 ml)",1120.00,02,0212101
 "Diren ""Mahla"" Kösetevek | hacim: 75 cl (750 ml)",1120.00,02,0212101
 "Diren ""Mahla"" Narince | hacim: 75 cl (750 ml)",1120.00,02,0212101
@@ -156,7 +157,6 @@ Diren Collection Kösetevek | hacim: 75 cl (750 ml),772.00,02,0212101
 Diren Collection Narince | hacim: 75 cl (750 ml),772.00,02,0212101
 Diren Les Muses | hacim: 75 cl (750 ml),1232.00,02,0212101
 Diren Mahlep Şarabı 50 cl | hacim: 50 cl (500 ml),1448.00,02,0212101
-Diren Vadi Rosé | hacim: 75 cl (750 ml),636.00,02,0212101
 Doluca Signium | hacim: 75 cl (750 ml),2760.00,02,0212101
 Dom Pérignon Vintage 2013 Özel Kutulu | hacim: 75 cl (750 ml),17820.00,02,0212101
 Domaene Gobelsburg Grüner Veltliner | hacim: 75 cl (750 ml),2048.00,02,0212101
@@ -175,10 +175,11 @@ Ellez Reserve Cabernet Sauvignon | hacim: 75 cl (750 ml),1300.00,02,0212101
 Ellez Reserve Merlot | hacim: 75 cl (750 ml),1300.00,02,0212101
 Ellez Reserve Paketi,6376.00,0,0
 Ellez Reserve Papaskarası | hacim: 75 cl (750 ml),1300.00,02,0212101
+Ellez Shiraz Rosé | hacim: 75 cl (750 ml),930.00,02,0212101
 Ellez Shiraz | hacim: 75 cl (750 ml),930.00,02,0212101
+Ellez Trio,2445.00,0,0
 Escudo Rojo Gran Reserva | hacim: 75 cl (750 ml),1782.00,02,0212101
 Gaya Çal Karası Rosé | hacim: 75 cl (750 ml),820.00,02,0212101
-Gusbourne Brut Reserve | hacim: 75 cl (750 ml),5143.00,02,0212101
 Gürbüz Blend #1 | hacim: 75 cl (750 ml),2009.00,02,0212101
 Gürbüz Blush | hacim: 75 cl (750 ml),1181.00,02,0212101
 Gürbüz Cinsault | hacim: 75 cl (750 ml),1760.00,02,0212101
@@ -212,9 +213,7 @@ Hus Juan | hacim: 75 cl (750 ml),3360.00,02,0212101
 Hus Kara Sulu | hacim: 75 cl (750 ml),1680.00,02,0212101
 Hus La Zona | hacim: 75 cl (750 ml),1344.00,02,0212101
 Hus Pie Franco | hacim: 75 cl (750 ml),2016.00,02,0212101
-Hus Öküzgözü | hacim: 75 cl (750 ml),1410.00,02,0212101
 Il Bruciato | hacim: 75 cl (750 ml),3900.00,02,0212101
-İtalyan Paket,4289.00,0,0
 Jaffelin Pinot Noir | hacim: 75 cl (750 ml),1425.00,02,0212101
 Jean-Marc Brocard Chablis | hacim: 75 cl (750 ml),2720.00,02,0212101
 KA Winery Blend 211 | hacim: 75 cl (750 ml),1140.00,02,0212101
@@ -293,11 +292,20 @@ Midin Cehennem Deresi Beyaz | hacim: 75 cl (750 ml),1584.00,02,0212101
 Midin Cehennem Deresi | hacim: 75 cl (750 ml),1584.00,02,0212101
 Midin Cudi | hacim: 75 cl (750 ml),2102.00,02,0212101
 Midin Karkuş Rosé | hacim: 75 cl (750 ml),1714.00,02,0212101
+Mistia Anitta Malbec | hacim: 75 cl (750 ml),1248.00,02,0212101
 Mistia Anitta Syrah | hacim: 75 cl (750 ml),1123.00,02,0212101
-Mistia Gafa Beyaz Blend | hacim: 75 cl (750 ml),460.00,02,0212101
-Mistia Gafa Kırmızı Blend | hacim: 75 cl (750 ml),460.00,02,0212101
+Mistia Cinane Ak Üzüm | hacim: 75 cl (750 ml),768.00,02,0212101
+Mistia Cinane Kırmızı Blend | hacim: 75 cl (750 ml),768.00,02,0212101
+Mistia Gafa Beyaz Blend | hacim: 75 cl (750 ml),480.00,02,0212101
+Mistia Gafa Blush | hacim: 75 cl (750 ml),480.00,02,0212101
+Mistia Gafa Kırmızı Blend | hacim: 75 cl (750 ml),480.00,02,0212101
+Mistia Hüyük Beyaz Blend | hacim: 75 cl (750 ml),576.00,02,0212101
+Mistia Hüyük Kırmızı Blend | hacim: 75 cl (750 ml),576.00,02,0212101
 Mistia Murşili Malbec | hacim: 75 cl (750 ml),2132.00,02,0212101
+Mistia Puduhepa Ak Üzüm | hacim: 75 cl (750 ml),1392.00,02,0212101
+Mistia Puduhepa Ten Göynek | hacim: 75 cl (750 ml),1392.00,02,0212101
 Mistia Ten Göynek & Ak Üzüm | hacim: 75 cl (750 ml),1785.00,02,0212101
+Mistia Zale Rosé | hacim: 75 cl (750 ml),720.00,02,0212101
 Moet & Chandon Ice Imperial Rose | hacim: 75 cl (750 ml),6445.00,02,0212101
 Moet & Chandon Ice Imperial | hacim: 75 cl (750 ml),6445.00,02,0212101
 Moet & Chandon Imperial | hacim: 75 cl (750 ml),5184.00,02,0212101
@@ -305,7 +313,6 @@ Moet & Chandon Rose Imperial | hacim: 75 cl (750 ml),6482.00,02,0212101
 Montes Reserva Cabernet Sauvignon | hacim: 75 cl (750 ml),1270.00,02,0212101
 Montina Franciacorta Brut | hacim: 75 cl (750 ml),4320.00,02,0212101
 Montina Franciacorta Extra Brut | hacim: 75 cl (750 ml),4560.00,02,0212101
-Naveran Perles D'Or Vintage Cava Brut | hacim: 75 cl (750 ml),1625.00,02,0212101
 Ni&Ce Cabernet Sauvignon | hacim: 75 cl (750 ml),992.00,02,0212101
 Ni&Ce Horos Karası & Syrah | hacim: 75 cl (750 ml),1162.00,02,0212101
 Ni&Ce Kalecik Karası & Syrah | hacim: 75 cl (750 ml),1124.00,02,0212101
@@ -402,17 +409,14 @@ Tommasi Arele | hacim: 75 cl (750 ml),2640.00,02,0212101
 Tommasi Crearo | hacim: 75 cl (750 ml),4200.00,02,0212101
 Tommasi Le Volpare | hacim: 75 cl (750 ml),2388.00,02,0212101
 Tommasi Rafaèl Valpolicella Classico Superiore DOC | hacim: 75 cl (750 ml),3136.00,02,0212101
-Turasan Blush Kalecik Karası | hacim: 75 cl (750 ml),768.00,02,0212101
 Turasan Grande Reserve | hacim: 75 cl (750 ml),2592.00,02,0212101
 Turasan Misket | hacim: 75 cl (750 ml),768.00,02,0212101
 Turasan Narince | hacim: 75 cl (750 ml),768.00,02,0212101
-Turasan Riesling | hacim: 50 cl (500 ml),1632.00,02,0212101
 Turasan Rose Kalecik Karası | hacim: 75 cl (750 ml),768.00,02,0212101
 Turasan Seneler Blend | hacim: 75 cl (750 ml),1132.00,02,0212101
 Turasan Seneler Chardonnay | hacim: 75 cl (750 ml),1132.00,02,0212101
 Turasan Seneler Narince | hacim: 75 cl (750 ml),1132.00,02,0212101
 Turasan Seneler Sauvignon Blanc | hacim: 75 cl (750 ml),1132.00,02,0212101
-Turasan Seneler Öküzgözü | hacim: 75 cl (750 ml),1132.00,02,0212101
 Umurbey Blush | hacim: 75 cl (750 ml),769.00,02,0212101
 Umurbey Cabernet Sauvignon & Merlot | hacim: 75 cl (750 ml),1215.00,02,0212101
 Umurbey Cabernet Sauvignon | hacim: 75 cl (750 ml),1215.00,02,0212101
@@ -430,14 +434,20 @@ Umurbey Sauvignon Blanc | hacim: 75 cl (750 ml),1379.00,02,0212101
 "Vinkara Atelier ""Blanc de Noir"" Kalecik Karası | hacim: 75 cl (750 ml)",1056.00,02,0212101
 "Vinkara Atelier ""Yarı Tatlı"" Kalecik Karası | hacim: 75 cl (750 ml)",854.00,02,0212101
 Vinkara Atelier Hasandede | hacim: 75 cl (750 ml),1015.00,02,0212101
+Vinkara Atelier Kalecik Karası & Öküzgözü | hacim: 75 cl (750 ml),984.00,02,0212101
 Vinkara Atelier Riesling | hacim: 75 cl (750 ml),1104.00,02,0212101
 Vinkara Atelier Öküzgözü | hacim: 75 cl (750 ml),754.00,02,0212101
+Vinkara Bornova Misketi | hacim: 75 cl (750 ml),990.00,02,0212101
 Vinkara Cabernet Sauvignon | hacim: 75 cl (750 ml),860.00,02,0212101
 Vinkara Grand Reserve Alberello Kalecik Karası | hacim: 75 cl (750 ml),3302.00,02,0212101
+Vinkara Grand Reserve Boğazkere | hacim: 75 cl (750 ml),2520.00,02,0212101
+Vinkara Kalecik Karası | hacim: 75 cl (750 ml),860.00,02,0212101
 Vinkara Merlot | hacim: 75 cl (750 ml),860.00,02,0212101
 Vinkara Minoj | hacim: 75 cl (750 ml),860.00,02,0212101
 Vinkara Narince | hacim: 75 cl (750 ml),860.00,02,0212101
 Vinkara Reserve Blend | hacim: 75 cl (750 ml),1505.00,02,0212101
+Vinkara Reserve Cabernet Sauvignon | hacim: 75 cl (750 ml),1689.00,02,0212101
+Vinkara Reserve Kalecik Karası | hacim: 75 cl (750 ml),1584.00,02,0212101
 Vinkara Reserve Merlot | hacim: 75 cl (750 ml),1505.00,02,0212101
 Vinkara Reserve Narince | hacim: 75 cl (750 ml),1426.00,02,0212101
 Vinkara Sauvignon Blanc | hacim: 75 cl (750 ml),968.00,02,0212101
@@ -457,14 +467,11 @@ Yedi Bilgeler Bias Priene Petit Verdot | hacim: 75 cl (750 ml),2520.00,02,021210
 Yedi Bilgeler Hippokrates | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Khilon Fume Blanc | hacim: 75 cl (750 ml),2260.00,02,0212101
 Yedi Bilgeler Khilon | hacim: 75 cl (750 ml),1785.00,02,0212101
-Yedi Bilgeler Lasos | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Polemos | hacim: 75 cl (750 ml),4920.00,02,0212101
 Yedi Bilgeler Pythagoras | hacim: 75 cl (750 ml),2520.00,02,0212101
 Yedi Bilgeler Solon Attica Malbec | hacim: 75 cl (750 ml),2062.00,02,0212101
-Yedi Bilgeler Vindemia Defne | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Vindemia Göküzüm | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Vindemia Güneş Patkara | hacim: 75 cl (750 ml),1785.00,02,0212101
-Yedi Bilgeler Vindemia Güz | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Vindemia Rüzgar Karasakız Rosé | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Vindemia Rüzgar Karasakız | hacim: 75 cl (750 ml),1785.00,02,0212101
 Yedi Bilgeler Vindemia Toprak | hacim: 75 cl (750 ml),2062.00,02,0212101
