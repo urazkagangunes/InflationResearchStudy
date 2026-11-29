@@ -50,14 +50,16 @@ OPTIONAL_CATEGORIES = {
     "sigara": "Sigara", "rom": "Rom", "likor": "Likör", "mezcal": "Mezcal",
     "konyak": "Konyak", "vermut": "Vermut", "sampanya": "Şampanya / Köpüklü Şarap",
 }
+# On 29 November 2026 the group sections (ithal, paket, premium, uygun ...) were
+# merged into the brand sections, so only brand sections are required.
 REQUIRED_SECTIONS = {
-    "bira": "efes tuborg carlsberg ithal paket ucuz fici",
-    "sarap": "kavaklidere doluca shiluh vinova kale turasan sofralik ekonomik premium",
+    "bira": "efes tuborg carlsberg",
+    "sarap": "kavaklidere doluca shiluh vinova kale turasan sofralik",
     "viski": "johnnie-walker chivas jameson ballantines jack-daniels single-malt amerikan japon-kanada blend",
-    "votka": "absolut smirnoff yerli wyborowa premium grey-goose diger hacim",
-    "cin": "gordons gilbeys tanqueray beefeater malfy wyborowa greenalls bombay stirling premium cork",
-    "tekila": "olmeca don-julio casamigos patron codigo jose-cuervo sierra reserva diger hacim",
-    "raki": "yeni-raki izmir vefa efe tekirdag kulup prototip beylerbeyi beyoglu sari-zeybek saki klasik-gobek uygun",
+    "votka": "absolut smirnoff wyborowa grey-goose",
+    "cin": "gordons gilbeys tanqueray beefeater malfy wyborowa greenalls bombay stirling cork",
+    "tekila": "olmeca don-julio casamigos patron codigo jose-cuervo sierra reserva",
+    "raki": "yeni-raki izmir vefa efe tekirdag kulup prototip beylerbeyi beyoglu sari-zeybek saki klasik-gobek",
 }
 BRANDS = """
 Efes|Bremen|Bomonti|Tuborg|Carlsberg|Miller|Belfast|Bud|Beck's|Stella Artois|
@@ -256,7 +258,8 @@ def parse_page(html, slug, category, url, collected_at):
             if section_id == "hacim":
                 name = SUMMARY_RE.sub("", name)
             accounted += 1
-            if SERVICE_RE.search(name):
+            # Bar/pub prices now sit inside a product section, marked only in the detail.
+            if SERVICE_RE.search(f"{name} {detail}"):
                 excluded += 1
                 continue
             for variant, price in expand_product(name, raw_price, category):
