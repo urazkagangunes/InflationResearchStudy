@@ -11,7 +11,7 @@ Scope:
   category_number, sub_category_number` (`category_number` is `9`). The earlier 17-column files
   (original Nezih store columns) were converted to these four, and rows outside group 09 were dropped. The TÜİK item code
   comes from the site category path (`_coicop_code`); bags, bottles, calculators and musical
-  instruments are dropped as outside group 09. The mapping is `_coicop_code` in `nezih_scraper.py`.
+  instruments are dropped as outside group 09. Mapping table: `docs/site-analysis/recreation/README.md` §11.1.
 
 Run:
 

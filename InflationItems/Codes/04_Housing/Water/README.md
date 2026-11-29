@@ -81,7 +81,7 @@ the water + wastewater = total check. İZSU's konut tiers changed on 05.05.2025 
 
 - Schedule: ASKİ and İZSU daily 09:00 Istanbul on GitHub Actions (`scraper_04_utilities.yml`, `--source aski izsu`).
   İSKİ times out from runner IPs (test run 2026-10-28), so it runs daily at 03:15 Istanbul from the cron server
-  (`deploy/scraper-server` in vinnipukh/08_Communication, `run_scraper.sh iski` = `--source iski`, first run 2026-10-28).
+  (`deploy/scraper-server`, `run_scraper.sh iski` = `--source iski`, first run 2026-10-28).
 - The İSKİ page also has a KSUB "<year> Yılı" link list; the first link per year is the water PDF.
 - ASKİ's page links the PDF with a relative `../Yukle/...` path, and some links on that page use backslashes:
   replace `\` with `/`, then `urljoin`. İZSU's "2a ATIKSU KONUT" rows (own well, wastewater only) are skipped.

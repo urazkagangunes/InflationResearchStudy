@@ -25,7 +25,13 @@ Setup (once):  pip install cloakbrowser   (the ~200 MB Chromium build downloads 
 Shards: four people each run a quarter of the provinces (``shards.json``, balanced by listing count),
 started through ``hepsiemlak_<name>.py`` -> ``launcher.py``, which runs this file in the background.
 
-Output: InflationItems/Datas/04_Housing/Hepsiemlak/YYYY-MM-DD.csv (``YYYY-MM-DD_<shard>.csv`` with --shard)
+Output: one folder per province under InflationItems/Datas/04_Housing/Hepsiemlak/, named with the
+province as the site writes it (``İstanbul/``, ``Ankara/``, ``İzmir/``, ...):
+``<Province>/YYYY-MM-DD.csv``, or ``<Province>/YYYY-MM-DD_<shard>.csv`` with --shard. A row goes to the
+folder of the province on its own card, so a district route (``sile-kiralik``) still lands in ``İstanbul/``.
+Folders appear with their first row; the older single-file days
+(``Hepsiemlak/YYYY-MM-DD_<shard>.csv``) stay where they are and are never appended to.
+``--output`` sets the CSV file name used inside every province folder.
 Columns: product_name ("District / Neighborhood - Rooms"), price (number), category_number (4),
 sub_category_number (0411001), then ilanId, District, Rooms, ListingURL, Province,
 Neighborhood, PropertyType, AreaM2, Currency, ListingDate, CollectedAt.
@@ -66,9 +72,11 @@ SPLIT_PAGES = 60  # a province above this many pages is crawled district by dist
 # per-IP block on a shared (dormitory) connection can last well over the first ~20 min
 BACKOFF = [35, 85, 140, 325, 600, 1200, 1800, 1800, 1800, 1800]
 MAX_WAIT = 1800
+MAX_ROUTE_FAILURES = 3  # unexpected errors on one route before it is parked as "lost" (retried by --resume)
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 DATA_DIR = REPO_ROOT / "InflationItems" / "Datas" / "04_Housing" / "Hepsiemlak"
+UNKNOWN_PROVINCE = "Unknown"  # folder for a card whose location names no province (should not happen)
 CHECKPOINT_DIR = Path(__file__).resolve().parent / "checkpoints"
 SHARDS_FILE = Path(__file__).resolve().parent / "shards.json"
 NOT_TURKIYE = {"kibris"}  # listed among the sitemap's provinces
@@ -82,6 +90,17 @@ COLUMNS = [
 ]
 
 log = logging.getLogger("hepsiemlak")
+
+
+# Windows/POSIX-unfriendly characters in a folder name; Turkish letters stay as they are ("İstanbul")
+BAD_FS_CHARS = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+
+
+def folder_name(province: str) -> str:
+    """Province value of a card -> folder name ("İstanbul", "Ağrı", ...)."""
+    name = BAD_FS_CHARS.sub("-", (province or "").strip()).strip(". ")
+    return name or UNKNOWN_PROVINCE
+
 
 # runs in the page: one dict per listing card
 EXTRACT_JS = """() => [...document.querySelectorAll('li.listingCard article')].map(a => {
@@ -249,24 +268,34 @@ class Session:
 
 
 class Crawler:
-    def __init__(self, args, csv_path: Path, ckpt_path: Path):
-        self.args, self.csv_path, self.ckpt_path = args, csv_path, ckpt_path
+    def __init__(self, args, csv_name: str, ckpt_path: Path):
+        self.args, self.csv_name, self.ckpt_path = args, csv_name, ckpt_path
+        # province folder -> (open file, writer); opened on the first row of that province
+        self.writers: dict[str, tuple] = {}
+        self.rows_by_province: dict[str, int] = {}
+        self.unknown_province_warned = False
         self.seen: set[str] = set()
         self.done: set[str] = set()        # finished routes
         self.progress: dict[str, int] = {}  # route -> last finished page
         self.pages: dict[str, int] = {}     # route -> page count reported by the site (for resuming)
         self.sizes: dict[str, int] = {}     # route -> listing count reported by the site
         self.queue: list[tuple[int, str]] = []  # (priority, route), highest taken first
+        self.failures: dict[str, int] = {}  # route -> unexpected errors in this run
+        self.lost: set[str] = set()         # routes that kept failing; the run is incomplete while any remain
         self.active = 0
         self.blocked_saved = False
         self.challenges = {"passed": 0, "failed": 0}
         self.written = 0      # rows written by this run
         self.capped = False   # --max-listings reached
         self.started = time.monotonic()
-        resuming = args.resume and csv_path.exists()
-        if resuming:
-            with csv_path.open(encoding="utf-8", newline="") as fh:
-                self.seen = {r["ilanId"] for r in csv.DictReader(fh)}
+        previous = self.previous_files()
+        if args.resume and previous:
+            for path in previous:
+                with path.open(encoding="utf-8", newline="") as fh:
+                    self.seen |= {r["ilanId"] for r in csv.DictReader(fh) if r.get("ilanId")}
+            if (DATA_DIR / csv_name).exists():
+                log.info("%s is a single-file day from before the province folders; it is left as it is and "
+                         "the resumed rows go to the province folders", csv_name)
             if ckpt_path.exists():
                 ck = json.loads(ckpt_path.read_text(encoding="utf-8"))
                 self.done, self.progress = set(ck.get("done", [])), ck.get("progress", {})
@@ -274,19 +303,47 @@ class Crawler:
                 self.queue = sorted(tuple(x) for x in ck.get("queue", []))  # saved highest first
                 for route in self.progress:  # routes a stopped session was in the middle of
                     self.push(route, 10**6)
-            log.info("resuming: %d routes done, %d in progress, %d listings in %s",
-                     len(self.done), len(self.progress), len(self.seen), csv_path.name)
-        self.fh = csv_path.open("a" if resuming else "w", encoding="utf-8", newline="")
-        self.writer = csv.DictWriter(self.fh, fieldnames=COLUMNS)
-        if not resuming:
-            self.writer.writeheader()
-            self.fh.flush()
+                for route in ck.get("lost", []):  # routes that failed repeatedly last run: try again
+                    self.push(route, 10**6)
+            log.info("resuming: %d routes done, %d in progress, %d listings in %d province file(s)",
+                     len(self.done), len(self.progress), len(self.seen), len(previous))
+
+    def previous_files(self) -> list[Path]:
+        """This run's CSV files already on disk: province folders first, then a pre-folder single file."""
+        flat = DATA_DIR / self.csv_name
+        return ([flat] if flat.exists() else []) + sorted(DATA_DIR.glob(f"*/{self.csv_name}"))
+
+    def province_writer(self, province: str) -> csv.DictWriter:
+        """Append-only writer for <Province>/<--output or date file>, header written on creation."""
+        got = self.writers.get(province)
+        if got is None:
+            folder = DATA_DIR / province
+            folder.mkdir(parents=True, exist_ok=True)
+            path = folder / self.csv_name
+            fh = path.open("a", encoding="utf-8", newline="")
+            got = self.writers[province] = (fh, csv.DictWriter(fh, fieldnames=COLUMNS))
+            if path.stat().st_size == 0:
+                got[1].writeheader()
+                fh.flush()
+        return got[1]
+
+    def flush(self):
+        for fh, _ in self.writers.values():
+            fh.flush()
+
+    def close(self):
+        for fh, _ in self.writers.values():
+            try:
+                fh.close()
+            except Exception:
+                pass
+        self.writers.clear()
 
     def save_ckpt(self):
         self.ckpt_path.write_text(json.dumps({
             "date": date.today().isoformat(), "done": sorted(self.done), "progress": self.progress,
             "pages": {r: n for r, n in self.pages.items() if r in self.progress},
-            "queue": sorted(self.queue, reverse=True)}), encoding="utf-8")
+            "queue": sorted(self.queue, reverse=True), "lost": sorted(self.lost)}), encoding="utf-8")
 
     def save_block(self, status, html: str):
         if not self.blocked_saved and status:
@@ -309,11 +366,17 @@ class Crawler:
                 break
             row = parse_card(c, stamp)
             if row and row["ilanId"] not in self.seen:
+                province = folder_name(row["Province"])
+                if province == UNKNOWN_PROVINCE and not self.unknown_province_warned:
+                    self.unknown_province_warned = True
+                    log.warning("%s has no province in its location (%r); writing it to %s/",
+                                row["ilanId"], c.get("location", ""), UNKNOWN_PROVINCE)
                 self.seen.add(row["ilanId"])
-                self.writer.writerow(row)
+                self.province_writer(province).writerow(row)
+                self.rows_by_province[province] = self.rows_by_province.get(province, 0) + 1
                 new += 1
                 self.written += 1
-        self.fh.flush()
+        self.flush()
         if self.args.max_listings and self.written >= self.args.max_listings and not self.capped:
             self.capped = True
             log.info("reached --max-listings %d, stopping", self.args.max_listings)
@@ -385,8 +448,18 @@ class Crawler:
                     self.push(route, 10**6)  # hand it to another session first
                     self.save_ckpt()
                     return
-                except Exception as exc:  # one bad route must not kill the crawl
+                except Exception as exc:  # one bad route must not kill the crawl, nor vanish silently
                     log.exception("[%s] %s failed: %s", s.name, route, exc)
+                    n = self.failures[route] = self.failures.get(route, 0) + 1
+                    if n < MAX_ROUTE_FAILURES:
+                        log.warning("[%s] %s: retry %d/%d with a fresh browser", s.name, route, n, MAX_ROUTE_FAILURES - 1)
+                        self.push(route, 10**6)
+                        await s.close()
+                        await asyncio.sleep(60)
+                    else:
+                        log.error("[%s] %s: LOST after %d failures (kept in the checkpoint for --resume)", s.name, route, n)
+                        self.lost.add(route)
+                    self.save_ckpt()
                 finally:
                     self.active -= 1
         finally:
@@ -400,9 +473,11 @@ class Crawler:
         n = len(proxies) or self.args.workers
         log.info("%d session(s) on %s, pause %.1f-%.1f s, %d routes queued",
                  n, "proxies" if proxies else "the local IP", Delay.low, Delay.high, len(self.queue))
-        await asyncio.gather(*(self.worker(i, proxies[i] if proxies else None) for i in range(n)))
-        self.fh.close()
-        return self.capped or (not self.queue and not self.progress)
+        try:
+            await asyncio.gather(*(self.worker(i, proxies[i] if proxies else None) for i in range(n)))
+        finally:
+            self.close()
+        return self.capped or (not self.queue and not self.progress and not self.lost)
 
 
 async def province_seeds() -> list[str]:
@@ -435,9 +510,10 @@ def main():
     ap.add_argument("--delay-min", type=float, default=2.0, help="pause after each page, seconds")
     ap.add_argument("--delay-max", type=float, default=4.0)
     ap.add_argument("--limit", type=int, default=0, help="at most N pages per route (testing)")
-    ap.add_argument("--resume", action="store_true", help="continue today's CSV from the checkpoint")
+    ap.add_argument("--resume", action="store_true", help="continue today's province CSVs from the checkpoint")
     ap.add_argument("--headed", action="store_true", help="show the browser windows")
-    ap.add_argument("--output", default=None, help="CSV file name inside the data dir (default: YYYY-MM-DD.csv)")
+    ap.add_argument("--output", default=None,
+                    help="CSV file name inside every province folder (default: YYYY-MM-DD.csv)")
     args = ap.parse_args()
     args.headless = not args.headed
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -446,22 +522,28 @@ def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     name = args.output or f"{date.today().isoformat()}{'_' + args.shard if args.shard else ''}.csv"
-    csv_path = DATA_DIR / name
+    csv_name = Path(name).name
     ckpt_path = CHECKPOINT_DIR / (Path(name).stem + ".json")
     if args.shard:
-        log.info("shard %s: %d provinces -> %s", args.shard, len(shard_seeds(args.shard)), csv_path.name)
+        log.info("shard %s: %d provinces -> %s/<Province>/%s",
+                 args.shard, len(shard_seeds(args.shard)), DATA_DIR.name, csv_name)
 
     async def go() -> bool:
         if args.shard:
             seeds = shard_seeds(args.shard)
         else:
             seeds = await province_seeds() if args.route == ["all"] else args.route
-        crawler = Crawler(args, csv_path, ckpt_path)
+        crawler = Crawler(args, csv_name, ckpt_path)
         try:
             return await crawler.run(seeds, load_proxies(args.proxies_file))
         finally:
-            log.info("wrote %d rows to %s; Cloudflare challenges passed %d, failed %d", len(crawler.seen), csv_path,
+            log.info("wrote %d rows (%d provinces) to %s/<Province>/%s; Cloudflare challenges passed %d, failed %d",
+                     len(crawler.seen), len(crawler.rows_by_province), DATA_DIR.name, csv_name,
                      crawler.challenges["passed"], crawler.challenges["failed"])
+            for province, rows in sorted(crawler.rows_by_province.items(), key=lambda kv: -kv[1]):
+                log.info("  %s: %d rows", province, rows)
+            if crawler.lost:
+                log.error("routes lost this run: %s", ", ".join(sorted(crawler.lost)))
             for route, count in sorted(crawler.sizes.items()):
                 log.debug("site count %s: %d", route, count)
 

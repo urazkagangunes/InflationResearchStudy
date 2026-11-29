@@ -1,7 +1,9 @@
 # Xiaomi Türkiye scraper
 
-2026-11-02'de tarayıcısız (curl_cffi + sitenin JSON ucu) olarak yeniden yazıldı. Eski Selenium sürümü
-`Kategori, Ürün Adı, Fiyat, URL` yazıyordu; 2026-05 CSV'lerinde sadece `product_name, price` var.
+Upstream `urazkagangunes/InflationResearchStudy` deposundan (`Codes/08_Communication/Xiomi/`) 2026-11-02'de
+alındı ve aynı gün tarayıcısız (curl_cffi + sitenin JSON ucu) olarak yeniden yazıldı. Upstream'in eski
+Selenium sürümü `Kategori, Ürün Adı, Fiyat, URL` yazıyordu. Upstream'den gelen 2026-05 CSV'lerinde ise sadece
+`product_name, price` var ve fiyat metin (`64.999 TL`). Bu dosyalar olduğu gibi bırakıldı.
 
 ## TÜİK 08 kalemleri
 
@@ -42,10 +44,11 @@ Bilinen fark: listeleme sayfası "Tüm Ürünler (302)" diyor, API sayfaları 29
 ## Çalıştırma
 
 ```bash
-python InflationItems/Codes/08_Communication/Xiomi/xiaomi_scraper.py
+python InflationItems/Codes/08_Communication/Xiaomi/xiaomi_scraper.py
 ```
 
-Henüz zamanlanmış değil (GitHub Actions / sunucu cron yok).
+Sunucuda her gün 00:30 kuyruğuyla çalışır (`bin/run_scraper.sh xiaomi`, kuyrukta huawei'den sonra, 15 dk timeout);
+CSV'yi sunucu GitHub'a push'lar. GitHub Actions'ta `scraper_xiaomi.yml` sadece elle çalıştırılır.
 
 ## Çıktı
 

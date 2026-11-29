@@ -10,8 +10,9 @@ arguments are passed through (e.g. ``--max-listings 100`` for a test).
   on the scraper's first launch).
 - Refuses to start a second crawl for the same person while one is still running (pid file).
 - Pressing Run again the same day continues an interrupted crawl (adds ``--resume`` when today's
-  checkpoint exists) and refuses to restart a finished one (today's CSV exists, checkpoint gone), so a
-  second click never overwrites the day's data.
+  checkpoint exists) and refuses to restart a finished one (today's province CSVs exist, checkpoint gone),
+  so a second click never overwrites the day's data.
+- Data: ``Datas/04_Housing/Hepsiemlak/<Province>/YYYY-MM-DD_<name>.csv``, one folder per province.
 - Log: checkpoints/hepsiemlak_<name>_<timestamp>.log (gitignored), next to the scraper checkpoint.
 """
 
@@ -59,6 +60,12 @@ def _has_rows(csv_path: Path) -> bool:
         return len(fh.readlines(64 * 1024)) > 1
 
 
+def _day_files(stem: str) -> list[Path]:
+    """This run's CSVs already on disk: one per province folder, plus a single-file day from before them."""
+    flat = DATA_DIR / f"{stem}.csv"
+    return ([flat] if flat.exists() else []) + sorted(DATA_DIR.glob(f"*/{stem}.csv"))
+
+
 def _ensure_cloakbrowser():
     if importlib.util.find_spec("cloakbrowser") is None:
         print(f"Installing {REQUIREMENT} into {sys.executable} ...")
@@ -90,16 +97,18 @@ def start(shard: str, extra_args: list[str] | None = None) -> int:
         if pid and _alive(pid):
             print(f"Hepsiemlak ({shard}) is already running (pid {pid}); not starting another one.")
             return pid
-    # same file names as scraper.py: <output>.csv in DATA_DIR, <output stem>.json in STATE_DIR
+    # same file names as scraper.py: <output>.csv in every province folder, <output stem>.json in STATE_DIR
     output = args[args.index("--output") + 1] if "--output" in args[:-1] else f"{date.today().isoformat()}_{shard}.csv"
-    csv_path, ckpt_path = DATA_DIR / output, STATE_DIR / (Path(output).stem + ".json")
+    stem = Path(output).stem
+    ckpt_path = STATE_DIR / f"{stem}.json"
+    files = _day_files(stem)
     if "--resume" not in args:
-        if ckpt_path.exists() and csv_path.exists():
-            print(f"Continuing the interrupted crawl in {csv_path.name}.")
+        if ckpt_path.exists() and files:
+            print(f"Continuing the interrupted crawl of {stem}.csv ({len(files)} province file(s)).")
             args = [*args, "--resume"]
-        elif csv_path.exists() and _has_rows(csv_path):  # header-only = killed before the first page
-            print(f"{csv_path.name} is already complete for today; not starting again.")
-            print("(To redo the day on purpose, delete or rename that file first.)")
+        elif any(_has_rows(f) for f in files):  # header-only = killed before the first page
+            print(f"{stem}.csv is already complete for today ({len(files)} province file(s)); not starting again.")
+            print("(To redo the day on purpose, delete or rename those files first.)")
             return 0
     _ensure_cloakbrowser()
     log_path = STATE_DIR / f"hepsiemlak_{shard}_{datetime.now():%Y-%m-%d_%H%M%S}.log"
@@ -109,6 +118,6 @@ def start(shard: str, extra_args: list[str] | None = None) -> int:
     pid_file.write_text(str(proc.pid))
     print(f"Hepsiemlak ({shard}) started in the background (pid {proc.pid}).")
     print(f"Log:    {log_path}")
-    print("Output: InflationItems/Datas/04_Housing/Hepsiemlak/ (today's file for this person)")
+    print("Output: InflationItems/Datas/04_Housing/Hepsiemlak/<Province>/ (today's file for this person)")
     print("You can close this window; the crawl keeps running.")
     return proc.pid

@@ -6,6 +6,11 @@ paket, abonelik planı ya da onarım fiyatı satırıdır.
 
 Her scraper'ın kendi README'sinde hangi kalemleri hangi site kategorisinden topladığı yazıyor.
 
+Klasör düzeni: kendi stoğunu satan perakendeciler bu klasörde `08_Communication/<Mağaza>/` altında.
+Çok satıcılı pazaryerleri sektör klasörünün dışında, `InflationItems/Codes/Marketplace/<Pazaryeri>/`
+(kod) ve `InflationItems/Datas/Marketplace/<Pazaryeri>/` (veri) altında toplanır; üyeler PTT AVM
+ve n11, Hepsiburada eklendiğinde o da oraya girer.
+
 ## Ortak CSV kolonları
 
 2026-10-18'den itibaren her 08 scraper'ının CSV'si aynı dört kolonla başlar, scraper'a özel kolonlar
@@ -35,7 +40,7 @@ bunlardan sonra gelir:
 | `0` | 08 sitesinde ama 08 sepetinde değil |
 
 Kodlar ve sınıflandırma `tuik08.py` içinde. Samsung ve Huawei sitenin kendi kategorisinden birebir
-eşlenir. Beymen, D&R, Pozitif ve Vatan için `tuik08.classify(ürün adı, site kategorisi)`
+eşlenir; Xiaomi de sitenin yaprak kategorisinden (`Xiaomi/README.md`). Beymen, D&R, Pozitif, Vatan ve PTT AVM için `tuik08.classify(ürün adı, site kategorisi)`
 anahtar kelime kurallarını kullanır. Kurallar 2026-10-18 verisinde örneklenerek kontrol edildi ve
 ürün adına dayandığı için birkaç yüz üründe hata payı var. `python tuik08.py` kural sırasını kontrol eder.
 2026-10-18'de eski dosyalar da bu düzene çevrildi (çevrilmeden önceki hali: `export/datas_08_before_tuik_columns_2026-10-18.tar.gz`, gitignore'da).
@@ -44,13 +49,13 @@ anahtar kelime kurallarını kullanır. Kurallar 2026-10-18 verisinde örneklene
 
 | Kalem | Scraper sayısı | Scraper'lar | Günlük ürün (yaklaşık) |
 |---|---|---|---|
-| Cep telefonu | 6 | Vatan, Pozitif, Beymen, Samsung, Huawei, DR | ~840 |
-| Bilgisayar | 5 | Vatan, Beymen, Pozitif, Samsung, Huawei | ~1.300 |
-| Bilgisayar çevre birimleri | 6 | Vatan, Beymen, Pozitif, DR, Samsung, Huawei | ~2.400 |
-| Ses ve görüntü ekipmanı | 6 | Beymen, DR, Vatan, Pozitif, Samsung, Huawei | ~1.900 |
-| Televizyon | 3 | Vatan, Beymen, Samsung | ~320 |
-| Diğer iletişim cihazları | 6 | Vatan, Beymen, Pozitif, DR, Huawei, Samsung | ~460 |
-| Bilgi ve iletişim aksesuarları | 6 | Beymen, Pozitif, Vatan, DR, Samsung, Huawei | ~6.500 |
+| Cep telefonu | 7 | Vatan, Pozitif, Beymen, Samsung, Huawei, DR, PTT AVM | ~1.380 |
+| Bilgisayar | 6 | Vatan, Beymen, Pozitif, Samsung, Huawei, PTT AVM | ~2.000 |
+| Bilgisayar çevre birimleri | 7 | Vatan, Beymen, Pozitif, DR, Samsung, Huawei, PTT AVM | ~6.430 |
+| Ses ve görüntü ekipmanı | 7 | Beymen, DR, Vatan, Pozitif, Samsung, Huawei, PTT AVM | ~4.270 |
+| Televizyon | 4 | Vatan, Beymen, Samsung, PTT AVM | ~675 |
+| Diğer iletişim cihazları | 7 | Vatan, Beymen, Pozitif, DR, Huawei, Samsung, PTT AVM | ~830 |
+| Bilgi ve iletişim aksesuarları | 7 | Beymen, Pozitif, Vatan, DR, Samsung, Huawei, PTT AVM | ~13.000 |
 | Cep telefonu hizmet ücreti | 1 (`Telecom/scraper.py`, 4 operatör) | Turkcell, Türk Telekom, Vodafone, NetGSM | ~760 |
 | İnternet hizmet ücreti | 1 (`Telecom/internet.py`, 7 sağlayıcı) | Türk Telekom, Superonline, Kablonet, TurkNet, Vodafone, Milleni, GIBIRNet | ~380 |
 | Bilgi ve iletişim ekipmanı bakım / onarım ücreti | 1 (`Telecom/repair.py`, 4 kaynak) | GSM İletişim, Huawei, Apple, Samsung | ~5.800 |
@@ -68,12 +73,18 @@ Scraper'lar listede o kalemdeki ürün sayısına göre büyükten küçüğe s�
 | DR | 3 | — | 89 | ~480 | — | 30 | ~370 | ~430 | ~1.400 |
 | Samsung | 61 | 22 | 32 | 16 | 52 | 10 | ~100 | 92 | ~390 |
 | Huawei | 12 | 15 | 9 | 13 | — | 27 | 40 | — | 116 |
+| Xiaomi (2026-11-02, varyant satırı) | 179 | 28 | 39 | 63 | 8 | 37 | 57 | 124 | 535 |
+| PTT AVM (2026-11-27, örneklem) | 545 | 705 | 4.029 | 2.368 | 355 | 367 | 6.505 | 7.668 | 22.542 |
+| n11 (2026-11-28, örneklem) | 220 | 285 | 1.667 | 1.043 | 117 | 253 | 1.840 | 396 | 5.821 |
 
 Nasıl sayıldı:
 
 - **Site kategorisinden** (daha güvenilir): DR (`Category` / `Subcategory`), Huawei (`Category`),
   Samsung (`category`), PozitifTeknoloji (`category`; "Fırsatlar" / "Outlet" gibi karışık
-  kategorilerde ürün adından).
+  kategorilerde ürün adından), PTT AVM (`site_category` = API'nin yaprak kategorisi). PTT AVM
+  satırları **örneklemdir**: varsayılan çalıştırma her yaprak kategorinin her fiyat bandından
+  birer sayfa alır (`Marketplace/PttAvm/README.md`). n11 de `site_category`'den sayıldı ve o da
+  örneklemdir: yaprak kategori başına üç sıralamanın ilk sayfası (`Marketplace/n11/README.md`).
 - **Ürün adındaki anahtar kelimelerden** (daha kaba): Beymen ve VatanComputer. Bu
   CSV'lerde kategori kolonu yok. Kılıf, kordon ve şarj cihazı gibi aksesuarlar önce ayrılır
   (örneğin "iPhone 17 uyumlu kılıf" telefon sayılmaz), sonra telefon, bilgisayar, TV, saat,
