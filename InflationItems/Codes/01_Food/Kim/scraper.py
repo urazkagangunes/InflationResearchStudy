@@ -4,12 +4,49 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # Codes/01_Food
 import coicop_food  # noqa: E402
 
+HOME_URL = "https://www.kimgeldi.com/"
 url = "https://www.kimgeldi.com/Catalog/OBAjaxFilterProducts"
 # Output: InflationItems/Datas/01_Food/Kim/kim_YYYY-MM-DD.csv (coicop_food format)
+
+# kimgeldi.com's certificate expired on 2026-11-19 23:59 UTC and the site kept
+# serving it, so every run failed from 2026-11-20 on (CERTIFICATE_VERIFY_FAILED).
+# Normal verification is still tried first. Only when it fails because the
+# certificate expired is this one certificate accepted (SHA-256 of the leaf,
+# Sectigo DV R36, valid 2026-05-05 to 2026-11-19); any other certificate is
+# still rejected. Once the site installs a new certificate the pin goes unused.
+EXPIRED_CERT_SHA256 = "6d18b798040496db4cacd390df1ffca694d401b81e04047ceb3c2d84263dcaa1"
+
+
+class PinnedCertAdapter(HTTPAdapter):
+    """Accept only the server certificate with the given SHA-256 fingerprint."""
+
+    def __init__(self, fingerprint, **kwargs):
+        self.fingerprint = fingerprint  # set before super(), which builds the pool
+        super().__init__(**kwargs)
+
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["assert_fingerprint"] = self.fingerprint
+        super().init_poolmanager(*args, **kwargs)
+
+
+def open_session():
+    """Return a session for kimgeldi.com and the `verify` value for each request."""
+    session = requests.Session()
+    try:
+        session.get(HOME_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30, stream=True).close()
+        return session, True
+    except requests.exceptions.SSLError as exc:
+        if "certificate has expired" not in str(exc):
+            raise
+    print("UYARI: kimgeldi.com sertifikasının süresi dolmuş; yalnızca bilinen eski sertifika kabul ediliyor.")
+    session.mount(HOME_URL, PinnedCertAdapter(EXPIRED_CERT_SHA256))
+    # verify=False turns off only the CA check; the adapter checks the fingerprint.
+    return session, False
 
 
 def scrapeDaily():
@@ -37,7 +74,7 @@ def scrapeDaily():
                   {"name": "UNLU MAMÜLLER, PASTANE", "cid": 1453},
                   ]
     Marketdata = []
-    session = requests.Session()
+    session, verify = open_session()
     for category in categories:
         for i in range(1, 50000):
 
@@ -60,7 +97,7 @@ def scrapeDaily():
                 "PagingFilteringContext[PageNumber]": i,
                 "PagingFilteringContext[PageSize]": 100
             }
-            response = session.post(url, headers=headers, data=payload)
+            response = session.post(url, headers=headers, data=payload, verify=verify, timeout=60)
             if response.status_code != 200:
                 break
             soup = BeautifulSoup(response.text, "html.parser")
