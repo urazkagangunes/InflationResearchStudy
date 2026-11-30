@@ -224,6 +224,7 @@ def scrape_category(
     mapper: CoicopMapper,
     max_pages: int,
     use_playwright_fallback: bool = False,
+    delay_range: tuple[float, float] = (2.0, 3.5),
 ) -> list[ScrapedProduct]:
     """Scrape up to max_pages of a single Pazarama category."""
     session = requests.Session()
@@ -252,7 +253,7 @@ def scrape_category(
             break
 
         collected.extend(items)
-        time.sleep(random.uniform(0.6, 1.2))
+        time.sleep(random.uniform(*delay_range))
 
     return collected
 
@@ -325,14 +326,26 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-pages",
         type=int,
-        default=3,
-        help="Maximum pagination pages per category (default: 3)",
+        default=2,
+        help="Maximum pagination pages per category (default: 2)",
     )
     parser.add_argument(
         "--workers",
         type=int,
-        default=2,
-        help="Concurrent category worker threads (default: 2)",
+        default=1,
+        help="Concurrent category worker threads (default: 1)",
+    )
+    parser.add_argument(
+        "--delay-min",
+        type=float,
+        default=2.0,
+        help="Minimum delay in seconds between requests (default: 2.0)",
+    )
+    parser.add_argument(
+        "--delay-max",
+        type=float,
+        default=3.5,
+        help="Maximum delay in seconds between requests (default: 3.5)",
     )
     parser.add_argument(
         "--date",
@@ -368,6 +381,7 @@ def main() -> int:
                 mapper,
                 args.max_pages,
                 args.playwright_fallback,
+                (args.delay_min, max(args.delay_min, args.delay_max)),
             ): cat
             for cat in categories
         }
