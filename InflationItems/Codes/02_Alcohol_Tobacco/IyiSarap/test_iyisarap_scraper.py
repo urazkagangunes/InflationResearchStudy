@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import iyisarap_scraper as scraper
 
@@ -90,6 +91,52 @@ class CollectorTests(unittest.TestCase):
                 scraper.save_csv(rows, folder, '2026-10-22')
             self.assertEqual(path.read_bytes(), original)
             self.assertEqual([p.name for p in Path(folder).iterdir()], [path.name])
+
+    def test_verify_currency_reads_homepage(self):
+        seen = []
+        def fake_request(url):
+            seen.append(url)
+            return b'<script>Shopify.currency = {"active":"TRY","rate":"1.0"};</script>'
+        with mock.patch.object(scraper, 'request_bytes', side_effect=fake_request):
+            scraper.verify_currency()
+        self.assertEqual(seen, ['https://iyisarap.plus/'])
+        with mock.patch.object(scraper, 'request_bytes',
+                               return_value=b'<script>Shopify.currency = {"active":"USD"};</script>'):
+            with self.assertRaises(ValueError):
+                scraper.verify_currency()
+
+    def test_retry_after_is_honored_and_clamped_on_429(self):
+        class FakeResponse:
+            def __init__(self, status_code, headers=None, body=b''):
+                self.status_code = status_code
+                self.headers = headers or {}
+                self.url = 'https://iyisarap.plus/products.json?limit=250&page=1'
+                self._body = body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise scraper.requests.HTTPError(f'{self.status_code}')
+
+            def iter_content(self, chunk_size=65536):
+                yield self._body
+
+        calls = [
+            FakeResponse(429, {'Retry-After': '60'}),
+            FakeResponse(429, {'Retry-After': '999'}),
+            FakeResponse(200, body=b'{"products":[]}'),
+        ]
+        sleeps = []
+        with mock.patch.object(scraper.requests, 'get', side_effect=calls), \
+             mock.patch.object(scraper.time, 'sleep', side_effect=sleeps.append):
+            body = scraper.request_bytes('https://iyisarap.plus/products.json?limit=250&page=1')
+        self.assertEqual(body, b'{"products":[]}')
+        self.assertEqual(sleeps, [60.0, float(scraper.MAX_RETRY_AFTER)])
 
 
 if __name__ == '__main__':

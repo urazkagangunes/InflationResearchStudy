@@ -5,12 +5,14 @@
 Kodlar 02'nin coicop paketinden, ürün adı ve ürün türüne göre: tekil şaraplar
 02/0212101, şarap paketleri 0/0. Paket fiyatı şişe fiyatına bölünmez. Stokta
 olmayanlar, aksesuar ve hediye kartları alınmaz. Günün dosyası varsa hiçbir şey
-çekilmez ya da yazılmaz. Rapor/JSON dosyası üretilmez. Python 3.9+, yalnız
-standart kütüphane gerekir.
+çekilmez ya da yazılmaz. Rapor/JSON dosyası üretilmez. Python 3.9+ ve requests
+gerekir.
 """
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -18,9 +20,9 @@ import re
 import sys
 import time
 import unicodedata
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
-from urllib.request import Request, urlopen
+
+import requests
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'coicop').is_dir())))
 import coicop  # noqa: E402
@@ -30,6 +32,8 @@ BASE_URL = 'https://iyisarap.plus'
 STORE = 'IyiSarap'
 FIELDS = coicop.FIELDS
 MAX_RESPONSE_BYTES = 20_000_000
+MAX_RETRY_AFTER = 120
+PAGE_DELAY = 1.0
 WINE_TYPES = {
     'kirmizi sarap', 'beyaz sarap', 'rose sarap', 'roze sarap', 'kopuklu sarap',
     'dogal kopuklu', 'prosecco', 'sampanya', 'natural wine', 'tatli sarap',
@@ -92,27 +96,61 @@ def is_drink(product_type):
     return kind in WINE_TYPES or kind == 'bundle' or kind in OTHER_DRINK_TYPES
 
 
+def retry_delay(response, attempt):
+    """Honor Retry-After on HTTP 429, bounded by MAX_RETRY_AFTER."""
+    if response is not None and response.status_code == 429:
+        header = response.headers.get('Retry-After')
+        if header:
+            header = header.strip()
+            try:
+                return max(1.0, min(float(header), float(MAX_RETRY_AFTER)))
+            except ValueError:
+                try:
+                    dt = parsedate_to_datetime(header)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    seconds = (dt - datetime.now(timezone.utc)).total_seconds()
+                    return max(1.0, min(seconds, float(MAX_RETRY_AFTER)))
+                except (TypeError, ValueError):
+                    pass
+    return float(attempt + 1)
+
+
 def request_bytes(url):
     """Normal public GET, with bounded retries. No login, cookies or challenge bypass."""
+    headers = {
+        'User-Agent': 'InflationResearchStudy-price-collector/1.0',
+        'Accept': 'application/json' if '/products.json?' in url else 'text/html',
+    }
     for attempt in range(3):
+        delay = float(attempt + 1)
         try:
-            request = Request(url, headers={'User-Agent': 'InflationResearchStudy-price-collector/1.0',
-                                            'Accept': 'application/json' if '/products.json?' in url else 'text/html'})
-            with urlopen(request, timeout=40) as response:
-                target = urlparse(response.geturl())
-                if target.scheme != 'https' or target.hostname != 'iyisarap.plus':
-                    raise ValueError('Beklenmeyen kaynak yönlendirmesi')
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
-                if len(raw) > MAX_RESPONSE_BYTES:
-                    raise ValueError('Kaynak yanıtı boyut sınırını aştı')
-                return raw
-        except HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise
-        except (URLError, TimeoutError):
+            with requests.get(url, headers=headers, timeout=40, stream=True) as response:
+                if response.status_code in (429, 500, 502, 503, 504):
+                    if attempt == 2:
+                        response.raise_for_status()
+                    delay = retry_delay(response, attempt)
+                else:
+                    response.raise_for_status()
+                    target = urlparse(response.url)
+                    if target.scheme != 'https' or target.hostname != 'iyisarap.plus':
+                        raise ValueError('Beklenmeyen kaynak yönlendirmesi')
+                    chunks = []
+                    total = 0
+                    for chunk in response.iter_content(chunk_size=65536):
+                        if not chunk:
+                            continue
+                        total += len(chunk)
+                        if total > MAX_RESPONSE_BYTES:
+                            raise ValueError('Kaynak yanıtı boyut sınırını aştı')
+                        chunks.append(chunk)
+                    return b''.join(chunks)
+        except requests.HTTPError:
+            raise
+        except requests.RequestException:
             if attempt == 2:
                 raise
-        time.sleep(attempt + 1)
+        time.sleep(delay)
     raise RuntimeError('Kaynak yanıtı alınamadı')
 
 
@@ -128,7 +166,8 @@ def fetch_page(page, page_size=250):
 
 
 def verify_currency():
-    html = request_bytes(BASE_URL + '/collections/all').decode('utf-8')
+    # Read currency from the homepage; /collections/all is heavily rate-limited (429).
+    html = request_bytes(BASE_URL + '/').decode('utf-8')
     match = re.search(r'Shopify\.currency\s*=\s*(\{[^;]+\})\s*;', html)
     if not match or json.loads(match[1]).get('active') != 'TRY':
         raise ValueError('Kaynak para birimi TRY olarak doğrulanamadı')
@@ -139,15 +178,19 @@ def signature(products):
                            for v in p.get('variants', [])]) for p in products]
 
 
-def collect(fetch=fetch_page, page_size=250, max_pages=100):
+def collect(fetch=fetch_page, page_size=250, max_pages=100, page_delay=None):
     if not 1 <= page_size <= 250 or max_pages < 2:
         raise ValueError('Geçersiz sayfalama sınırı')
+    if page_delay is None:
+        page_delay = PAGE_DELAY if fetch is fetch_page else 0.0
     seen_products, seen_variants, names = set(), set(), set()
     rows = []
     stats = Counter()
     excluded_types = Counter()
     first_page = None
     for page in range(1, max_pages + 1):
+        if page > 1 and page_delay > 0:
+            time.sleep(page_delay)
         products = fetch(page, page_size)
         if first_page is None:
             first_page = signature(products)
@@ -208,6 +251,8 @@ def collect(fetch=fetch_page, page_size=250, max_pages=100):
                     stats['wine_packages'] += 1
     else:
         raise ValueError('Sayfalama sınırına ulaşıldı; eksik katalog yazılmadı')
+    if page_delay > 0:
+        time.sleep(page_delay)
     if signature(fetch(1, page_size)) != first_page:
         raise ValueError('Toplama sırasında ilk katalog sayfası değişti; yeniden deneyin')
     if not rows:
