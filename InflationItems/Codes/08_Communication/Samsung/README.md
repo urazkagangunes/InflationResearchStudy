@@ -152,8 +152,8 @@ columns are shared by every 08_Communication scraper (see `../README.md`):
 | --------------------- | ------ | ------------------------------------------------------------------ |
 | `product_name`        | string | Product display name (Turkish) – `displayName` or family fallback  |
 | `price`               | float  | `price` (what the customer actually pays after promos)             |
-| `category_number`     | int    | Always `8` (TÜİK CPI division 08)                                  |
-| `sub_category_number` | string | TÜİK item code from `TUIK_ITEMS` in `scripts/main.py` (by `category`), `0` for home appliances |
+| `category_number`     | int    | Division of the item code (`8`; `5` for home appliances)           |
+| `sub_category_number` | string | TÜİK item code from `TUIK_ITEMS` in `scripts/main.py` (by `category`); home appliances get their division-05 item (refrigerator `0531101`, ...) |
 | `id`                  | string | Samsung modelCode (e.g. `SM-S931BLGGTUR`) – primary key            |
 | `category`            | string | Top-level category being scraped (e.g. `Smartphones`, `TVs`)       |
 

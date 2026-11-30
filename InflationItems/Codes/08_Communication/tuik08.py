@@ -4,10 +4,12 @@ Every 08_Communication CSV starts with the same four columns (``COLUMNS``):
 
     product_name, price, category_number, sub_category_number
 
-``category_number`` is always 8. ``sub_category_number`` is the 7-digit TÜİK item code from
-"CPI methodological notes", Appendix 1 (basket of goods and services): e.g. ``0812002`` Mobile
-phone. A product sold on an 08 website that matches none of the 08 items (game consoles,
-small home appliances, software licences, ...) gets ``"0"``.
+``sub_category_number`` is the 7-digit TÜİK item code from "CPI methodological notes", Appendix 1
+(basket of goods and services, 2026; the PDF sits next to this file): e.g. ``0812002`` Mobile
+phone. A product sold on an 08 website that is an item of another division gets that item's code
+(vacuum cleaner ``0531401``, game console ``0921104``, hair dryer ``1311103``, ...) and
+``category_number`` follows the code (``category_of``); only products with no item in the basket
+at all (software licences, gaming chairs, payment tokens, ...) get ``"0"`` with category 8.
 
 ``classify(name, hint)`` decides from the product name first and falls back to ``hint`` (the
 site's own category / category URL) when the name says nothing. Rules are ordered: products
@@ -30,7 +32,36 @@ MOBILE_SERVICE = "0832001"          # Mobile phone service fee
 INTERNET_SERVICE = "0833001"        # Internet service fee
 REPAIR = "0835001"                  # Repair and maintenance of information and communication equipment
 DIGITAL_CONTENT = "0839201"         # Digital content platform subscription
-NOT_IN_BASKET = "0"
+NOT_IN_BASKET = "0"                 # no item anywhere in the basket
+
+# Items of other divisions sold on 08 websites (Appendix 1, 2026 basket)
+REFRIGERATOR = "0531101"            # Refrigerator (wine coolers too)
+DEEP_FREEZER = "0531103"            # Deep freezer
+DISHWASHER = "0531106"              # Dishwasher
+OVEN = "0531108"                    # Ovens and cookers (built-in ovens, hobs, microwave ovens)
+WASHING_MACHINE = "0531201"         # Washing machine (washer-dryers too)
+DRYER = "0531202"                   # Dryer
+AIR_CONDITIONER = "0531301"         # Air conditioner (subclass 05313 heating/air conditioning: fans, purifiers, humidifiers)
+HEATER = "0531303"                  # Stove heater (electric heaters)
+VACUUM_CLEANER = "0531401"          # Vacuum cleaner (robot vacuums too)
+FOOD_PROCESSOR = "0532101"          # Food processors and blenders (mixers, choppers, juicers)
+SMALL_APPLIANCE = "0532102"         # Small electric appliances (coffee machines, kettles, toasters, air fryers, ...)
+TEA_MAKER = "0532201"               # Electric tea maker
+IRON = "0532901"                    # Iron (steam irons, garment steamers)
+DELIVERY_FEE = "0749201"            # Delivery fee for goods
+GAMES = "0921104"                   # Electronic games (game consoles, controllers, VR headsets, games)
+SPORTS_EQUIPMENT = "0922103"        # Sports equipment (skateboards)
+STATIONERY = "0974009"              # Other stationery items (calculators, label makers, laminators)
+SHAVER = "1311101"                  # Electric shaver
+HAIR_CARE_DEVICE = "1311103"        # Electric hair care devices (dryers, straighteners, stylers)
+PERSONAL_CARE_APPLIANCE = "1311104"  # Other personal care appliances (epilators, electric toothbrushes, scales, massagers)
+TRAVEL_GOODS = "1329101"            # Travel goods (suitcases)
+
+
+def category_of(code):
+    """category_number for an item code: its division (``"0531401"`` -> 5), 8 for ``"0"``."""
+    code = str(code)
+    return int(code[:2]) if len(code) == 7 and code.isdigit() else CATEGORY_NUMBER
 
 _ASCII = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaiiuu")
 
@@ -48,15 +79,37 @@ _LAPTOP_LINES = (r"ideapad|thinkpad|thinkbook|legion|loq|yoga|vivobook|zenbook|e
                  r"|omen|victus|pavilion|elitebook|probook|inspiron|latitude|vostro|xps|aspire|nitro|predator|swift"
                  r"|galaxy book|surface (pro|laptop)|matebook|magicbook|monster (abra|tulpar|semruk)")
 _RULES = [
-    (NOT_IN_BASKET, r" (oyun )?konsol| playstation| ps[45] | xbox| nintendo| oyun kolu| gamepad| joystick| direksiyon"
-                    r"| flight stick| hotas| oyuncu (koltu|masa)| vr (gozlu|baslik)| meta quest| sanal gerceklik| oyunlar? "
-                    r"| drone| dron | supurge| utu | kahve makine| turk kahve| espresso| cay makine| kettle| blender| mikser"
-                    r"| pencilwash| dogray| tost| ekmek kizart| airfryer| fritoz| firin| mikrodalga| mutfak robot| sebze sikac"
-                    r"| buzdolab| dondurucu| sarap dolab| camasir| bulasik| klima| isitici| vantilator| (masaustu|ayakli|tavan|sarjli|boyun) (mini )?(sarjli )?fan| hava sogutucu"
-                    r"| hava temizle| nem alma| sac | sac kurut| sac sekil| fon makine| airwrap| tiras| epilat| ipl | masaj"
-                    r"| dis fircas| agiz dusu| tarti | cilt bakim| scooter| kaykay| elektrikli arac| valiz| bavul| yazilim"
-                    r"| lisans| kargo bedeli| hizmet paketi| garanti paketi| odeme jeton| hesap makine| etiket makine"
-                    r"| laminasyon| para sayma| dikis makine"),
+    # products of other divisions first (a "PS5 kılıfı" is a games item, a "süpürge bataryası" a vacuum item)
+    (NOT_IN_BASKET, r" oyuncu (koltu|masa)| yazilim| lisans| hizmet paketi| garanti paketi| odeme jeton| para sayma"
+                    r"| drone| dron | scooter| elektrikli arac"),
+    (GAMES, r" (oyun )?konsol| playstation| ps[45] | xbox| nintendo| oyun kolu| gamepad| joystick| direksiyon"
+            r"| flight stick| hotas| vr (gozlu|baslik)| meta quest| sanal gerceklik| game controller"
+            r"| oyunlar? (?!(kulak|mouse|fare|klavye|monitor|mikrofon))"),
+    (HAIR_CARE_DEVICE, r" sac | fon (makine|cihaz)| airwrap| supersonic| corrale| hair ?dryer| straightener| curler"
+                       r"| hair styler"),
+    (SHAVER, r" tiras| shaver| trimmer"),
+    (PERSONAL_CARE_APPLIANCE, r" epilat| ipl | dis fircas| agiz dusu| tarti | baskul| masaj| cilt bakim| yuz temizleme"
+                              r"| toothbrush| water flosser| body (composition )?scale| massag"),
+    (WASHING_MACHINE, r" camasir| washer dryer| washing machine"),
+    (DRYER, r" kurutma makine| dryer "),
+    (DISHWASHER, r" bulasik makine| dishwasher"),
+    (REFRIGERATOR, r" buzdolab| sarap dolab| refrigerator| fridge"),
+    (DEEP_FREEZER, r" dondurucu| freezer"),
+    (OVEN, r" mikrodalga| firin | ankastre ocak| set ustu ocak| induksiyon ocak| microwave| oven"),
+    (TEA_MAKER, r" cay makine| semaver| tea maker"),
+    (FOOD_PROCESSOR, r" blender| mikser| mutfak robot| dogray| sebze sikac| meyve sikac| narenciye sikac| food processor"
+                     r"| mixer| juicer"),
+    (SMALL_APPLIANCE, r" kahve makine| turk kahve| espresso| kettle| su isitic| tost| ekmek kizart| airfryer| air fryer"
+                      r"| fritoz| waffle| ekmek yapma| yogurt makine| dikis makine| coffee (machine|maker)"),
+    (AIR_CONDITIONER, r" klima| vantilator| (masaustu|ayakli|tavan|sarjli|boyun|kule) (mini )?(sarjli )?fan| hava sogutucu"
+                      r"| hava temizle| nem alma| nemlendirici| purifier| humidifier| air conditioner"),
+    (HEATER, r" isitici| soba| heater"),
+    (VACUUM_CLEANER, r" supurge| vacuum"),
+    (IRON, r" utu | utusu| buhar kazan| steamer"),
+    (SPORTS_EQUIPMENT, r" kaykay| skateboard"),
+    (TRAVEL_GOODS, r" valiz| bavul| suitcase"),
+    (DELIVERY_FEE, r" kargo bedeli"),
+    (STATIONERY, r" hesap makine| etiket makine| laminasyon| calculator| pencilwash"),
     # "Apple Watch ... Alüminyum Kasa (ve) Spor Kordon" / "... Aluminium Case with ... Band" is the watch itself
     (OTHER_DEVICES, r"^(?!.* (uyumlu|koruyucu|kilif) ).* watch .* (kasa|case) "),
     (PERIPHERALS, r" akilli telefon yazici| magic (keyboard|trackpad|mouse)"),
@@ -89,7 +142,7 @@ _RULES = [
                   r"| (bilgisayar|oyuncu|atx) .*kasa| kasa fan| sivi sogutucu| guc kaynagi| webcam| web kamera| router"
                   r"| modem| mesh| access point| menzil genislet| switch | usb hub| dock| kvm| grafik tablet| cizim tablet"
                   r"| nas | depolama| cevre birim| bilesen"),
-    (AUDIO_VIDEO, r" kulaklik| headphone| headset| earbud| airpods| buds| hoparlor| speaker| soundbar| ses sistem| homepod"
+    (AUDIO_VIDEO, r" kulakli(k|g)| headphone| headset| earbud| airpods| buds| hoparlor| speaker| soundbar| ses sistem| homepod"
                   r"| pikap| plak calar| radyo| amfi| amplifikator| receiver| mikrofon| fotograf makine| kamera"
                   r"| gopro| insta360| mp3| dvd| blu ray| ses | audio| sound"),
     (COMPUTER, r" bilgisayar| all in one| masaustu"),
@@ -98,7 +151,7 @@ _RULES = [(code, re.compile(pattern)) for code, pattern in _RULES]
 
 
 def classify(name, hint=""):
-    """Return the TÜİK item code for one product (``"0"`` when it is no 08 item)."""
+    """Return the TÜİK item code for one product (``"0"`` when the basket has no item for it)."""
     for text in (_norm(name), _norm(hint)):
         for code, rule in _RULES:
             if rule.search(text):
@@ -108,7 +161,7 @@ def classify(name, hint=""):
 
 def with_category(product_name, price, sub_category_number, **rest):
     """One output row as a dict in the shared column order (``COLUMNS`` + the scraper's own)."""
-    return {"product_name": product_name, "price": price, "category_number": CATEGORY_NUMBER,
+    return {"product_name": product_name, "price": price, "category_number": category_of(sub_category_number),
             "sub_category_number": sub_category_number, **rest}
 
 
@@ -125,9 +178,16 @@ if __name__ == "__main__":
     assert classify("LG 65QNED86 65 inç 4K MiniLED Smart TV AI Sihirli Kumanda") == TELEVISION
     assert classify("MacBook Air 13 inç M4 16GB 256GB SSD") == COMPUTER
     assert classify("Logitech MX Master 3S Mouse") == PERIPHERALS
-    assert classify("PlayStation 5 Slim Konsol") == NOT_IN_BASKET
-    assert classify("Dyson V15 Detect Süpürge") == NOT_IN_BASKET
+    assert classify("PlayStation 5 Slim Konsol") == GAMES
+    assert classify("Dyson V15 Detect Süpürge") == VACUUM_CLEANER
     assert classify("JBL Tune 520BT", "Ev Elektroniği Kulaklıklar") == AUDIO_VIDEO
-    assert classify("Nespresso Vertuo", "Küçük Ev Aletleri İçecek Hazırlama") == NOT_IN_BASKET
+    assert classify("Nespresso Vertuo Kahve Makinesi") == SMALL_APPLIANCE
+    assert classify("Philips BHA301/00 Hava Üflemeli Saç Şekillendirici") == HAIR_CARE_DEVICE
+    assert classify("Bespoke AI Çamaşır & Kurutma Makinesi") == WASHING_MACHINE
+    assert classify("Xiaomi Robot Vacuum S40 Beyaz") == VACUUM_CLEANER
+    assert classify("Logitech G435 Oyun Kulaklığı") == AUDIO_VIDEO
+    assert classify("Oyuncu Koltuğu Siyah") == NOT_IN_BASKET
+    assert classify("Microsoft 365 Bireysel Türkçe Kutu Lisans") == NOT_IN_BASKET
+    assert category_of(VACUUM_CLEANER) == 5 and category_of(NOT_IN_BASKET) == 8 and category_of(MOBILE_PHONE) == 8
     assert classify("Redmi Note 14 8GB", "https://www.vatanbilgisayar.com/cep-telefonu-modelleri/") == MOBILE_PHONE
     print("tuik08 ok")

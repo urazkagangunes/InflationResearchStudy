@@ -435,8 +435,8 @@ class VatanScraper:
                 self.seen_product_urls.add(product_url)
 
                 # ortak 08 kolonları: product_name, price, category_number, sub_category_number
-                writer.writerow([name, self.price_number(price), tuik08.CATEGORY_NUMBER,
-                                 tuik08.classify(name, category_url), code, product_url])
+                item = tuik08.classify(name, category_url)
+                writer.writerow([name, self.price_number(price), tuik08.category_of(item), item, code, product_url])
 
                 self.total_written += 1
                 new_count += 1

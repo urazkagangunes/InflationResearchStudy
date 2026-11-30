@@ -18,10 +18,12 @@ bunlardan sonra gelir:
 
 `product_name, price, category_number, sub_category_number`
 
-- `category_number`: her satırda `8` (TÜİK TÜFE ana grubu 08, Bilgi ve iletişim).
-- `sub_category_number`: TÜİK "CPI methodological notes" Ek 1'deki (mal ve hizmet sepeti) 7 haneli kalem
-  kodu. 08 sitesinde satılan ama hiçbir 08 kalemine girmeyen ürün (oyun konsolu, küçük ev aleti, yazılım
-  lisansı, kargo bedeli, ...) `0` alır.
+- `category_number`: kalem kodunun ana grubu (`tuik08.category_of`): 08 ürünlerinde `8`, başka gruba giren
+  üründe o grup (süpürge `5`, oyun konsolu `9`, saç kurutma makinesi `13`); `0` kodlu satırlarda `8`.
+- `sub_category_number`: TÜİK "CPI methodological notes" Ek 1'deki (2026 mal ve hizmet sepeti; PDF bu
+  klasörde: `CPI methodological notes.pdf`) 7 haneli kalem kodu. 08 sitesinde satılan ama başka bir grubun
+  kalemi olan ürün o kalemin kodunu alır (aşağıdaki ikinci tablo). Sepette hiç karşılığı olmayan ürün
+  (yazılım lisansı, oyuncu koltuğu, garanti/hizmet paketi, ödeme jetonu, drone, scooter) `0` alır.
 - `price`: sayı (TL). Vatan da artık `59.999 TL` yerine `59999.0` yazar.
 
 | Kod | Kalem |
@@ -37,7 +39,33 @@ bunlardan sonra gelir:
 | `0833001` | İnternet hizmet ücreti: `Telecom/internet.py` |
 | `0835001` | Bilgi ve iletişim ekipmanı bakım/onarım ücreti: `Telecom/repair.py` |
 | `0839201` | Dijital içerik platformu aboneliği: `Telecom/streaming.py` |
-| `0` | 08 sitesinde ama 08 sepetinde değil |
+| `0` | Sepette karşılığı yok (lisans, oyuncu koltuğu, hizmet paketi, ...) |
+
+08 sitelerinde satılan, başka gruplara ait kalemler (Ek 1):
+
+| Kod | Kalem |
+|---|---|
+| `0531101` | Buzdolabı (şarap dolabı dahil) |
+| `0531103` | Derin dondurucu |
+| `0531106` | Bulaşık makinesi |
+| `0531108` | Fırın ve ocaklar (mikrodalga dahil) |
+| `0531201` | Çamaşır makinesi (kurutmalı dahil) |
+| `0531202` | Kurutma makinesi |
+| `0531301` | Klima (alt sınıf 05313: vantilatör, hava temizleyici, nemlendirici) |
+| `0531303` | Isıtıcı / soba |
+| `0531401` | Elektrikli süpürge (robot süpürge dahil) |
+| `0532101` | Mutfak robotu ve blender (mikser, doğrayıcı, sıkacak) |
+| `0532102` | Elektrikli küçük ev aletleri (kahve makinesi, kettle, tost makinesi, airfryer, dikiş makinesi) |
+| `0532201` | Elektrikli çay makinesi |
+| `0532901` | Ütü (buhar kazanlı, buharlı düzleştirici) |
+| `0749201` | Mal teslimat ücreti (kargo bedeli) |
+| `0921104` | Elektronik oyunlar: oyun konsolu, oyun kolu, direksiyon, VR gözlüğü |
+| `0922103` | Spor malzemeleri (kaykay) |
+| `0974009` | Diğer kırtasiye: hesap makinesi, etiket makinesi, laminasyon |
+| `1311101` | Elektrikli tıraş makinesi |
+| `1311103` | Elektrikli saç bakım cihazları (kurutma, düzleştirme, şekillendirme) |
+| `1311104` | Diğer kişisel bakım cihazları (epilatör, elektrikli diş fırçası, tartı, masaj aleti) |
+| `1329101` | Seyahat eşyası (valiz) |
 
 Kodlar ve sınıflandırma `tuik08.py` içinde. Samsung ve Huawei sitenin kendi kategorisinden birebir
 eşlenir; Xiaomi de sitenin yaprak kategorisinden (`Xiaomi/README.md`). Beymen, D&R, Pozitif, Vatan ve PTT AVM için `tuik08.classify(ürün adı, site kategorisi)`

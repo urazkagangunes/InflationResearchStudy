@@ -62,7 +62,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
 
 # Samsung's own top-level categories map 1:1 to TÜİK items; anything else
-# (home appliances, sitemap-sweep "Other (...)") falls back to the name rules.
+# (washers & dryers, sitemap-sweep "Other (...)") falls back to the name rules.
 TUIK_ITEMS = {
     "Smartphones": tuik08.MOBILE_PHONE,
     "Tablets": tuik08.COMPUTER,
@@ -78,14 +78,14 @@ TUIK_ITEMS = {
     "Audio Devices": tuik08.AUDIO_VIDEO,
     "Monitors": tuik08.PERIPHERALS,
     "Memory & Storage": tuik08.PERIPHERALS,
-    "Washers & Dryers": tuik08.NOT_IN_BASKET,
-    "Refrigerators": tuik08.NOT_IN_BASKET,
-    "Air Purifier": tuik08.NOT_IN_BASKET,
-    "Air Conditioners": tuik08.NOT_IN_BASKET,
-    "Vacuum Cleaners": tuik08.NOT_IN_BASKET,
-    "Cooking Appliances": tuik08.NOT_IN_BASKET,
-    "Dishwashers": tuik08.NOT_IN_BASKET,
-    "Microwave Ovens": tuik08.NOT_IN_BASKET,
+    # home appliances are items of division 05 (washer-dryers and dryers go by name)
+    "Refrigerators": tuik08.REFRIGERATOR,
+    "Air Purifier": tuik08.AIR_CONDITIONER,
+    "Air Conditioners": tuik08.AIR_CONDITIONER,
+    "Vacuum Cleaners": tuik08.VACUUM_CLEANER,
+    "Cooking Appliances": tuik08.OVEN,
+    "Dishwashers": tuik08.DISHWASHER,
+    "Microwave Ovens": tuik08.OVEN,
 }
 
 

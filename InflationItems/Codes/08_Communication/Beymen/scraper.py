@@ -200,7 +200,8 @@ def scrape_beymen():
                     continue
                 seen.add(pid)
                 name = item.get("displayName")
-                writer.writerow([name, item.get("actualPrice"), tuik08.CATEGORY_NUMBER, tuik08.classify(name), pid])
+                code = tuik08.classify(name)
+                writer.writerow([name, item.get("actualPrice"), tuik08.category_of(code), code, pid])
                 state["total"] += 1
             f.flush()
             if products:

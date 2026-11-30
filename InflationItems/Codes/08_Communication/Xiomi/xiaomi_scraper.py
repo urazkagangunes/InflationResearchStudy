@@ -47,7 +47,7 @@ MAX_PAGES = 50
 DELAY = 0.5
 FIELDS = tuik08.COLUMNS + ["Product ID", "Commodity ID"]
 
-# leaf category_tag -> TÜİK item code (other leaves: "0"; no leaf at all: name rules)
+# leaf category_tag -> TÜİK item code (other leaves and no leaf: name rules, with the leaf as hint)
 TUIK_ITEMS = {
     **dict.fromkeys(["xiaomi", "redmi", "poco-x", "poco-f", "poco-m", "poco-c"], tuik08.MOBILE_PHONE),
     "tablet": tuik08.COMPUTER,
@@ -140,7 +140,7 @@ def main():
             if not price:
                 continue
             name = " ".join(c["name"].split())
-            item = TUIK_ITEMS.get(tag, tuik08.NOT_IN_BASKET) if tag else tuik08.classify(name)
+            item = TUIK_ITEMS.get(tag) or tuik08.classify(name, tag or "")
             rows.append(tuik08.with_category(name, float(price), item, **{"Product ID": pid, "Commodity ID": c["id"]}))
 
     if not rows:

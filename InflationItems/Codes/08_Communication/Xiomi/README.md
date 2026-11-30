@@ -17,10 +17,11 @@ Selenium sürümü `Kategori, Ürün Adı, Fiyat, URL` yazıyordu. Upstream'den 
 | Diğer iletişim cihazları | ✅ | Akıllı Saatler, Akıllı Bileklikler, Takip Cihazı, Akıllı Gözlük (37) |
 | Bilgi ve iletişim aksesuarları | ✅ | Telefon / Tablet Aksesuarları, Powerbank, Kablo, Güç Adaptörü, Selfie Çubuğu (57) |
 
-Kapsam dışı (`0`, 124 satır): süpürge, hava temizleyici, ısıtıcı, mutfak aletleri, kişisel bakım, aydınlatma,
+08 dışı ürünler (124 satır): süpürge, hava temizleyici, ısıtıcı, mutfak aletleri, kişisel bakım, aydınlatma,
 güvenlik kamerası, alet ve benzerleri. Eşleme `xiaomi_scraper.py` içindeki `TUIK_ITEMS` sözlüğünde, sitenin
-yaprak kategori etiketine (`category_tag`) göre yapılır. Hiçbir yaprak kategoride görünmeyen birkaç ürün
-(2026-11-02'de 3 ürün) `tuik08.classify` ile ürün adından sınıflanır.
+yaprak kategori etiketine (`category_tag`) göre yapılır; sözlükte olmayan yapraklar (08 dışı ürünler) ve hiçbir
+yaprakta görünmeyen ürünler `tuik08.classify` ile ürün adından (yaprak etiketi ipucu) sınıflanır: süpürge
+`0531401`, hava temizleyici `0531301`, ... (`category_number` koda göre); sepette karşılığı olmayanlar `0`.
 
 ## Nasıl çalışır
 

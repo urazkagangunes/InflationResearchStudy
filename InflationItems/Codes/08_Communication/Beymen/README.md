@@ -17,7 +17,8 @@
 | Dijital içerik / streaming platform aboneliği | — | |
 
 Kapsam dışı (aynı CSV'ye yazılır): oyun konsolları ve VR gözlükleri, küçük ev aletleri
-(süpürge, kahve makinesi, ütü), kişisel bakım cihazları. Bunlar `sub_category_number = 0` alır (ürün adından `tuik08.classify`).
+(süpürge, kahve makinesi, ütü), kişisel bakım cihazları. Bunlar kendi gruplarının TÜİK kalem kodunu alır
+(ör. süpürge `0531401`, saç kurutma `1311103`; `category_number` koda göre); sepette karşılığı olmayanlar `0` (ürün adından `tuik08.classify`).
 
 ## Nasıl çalışır
 

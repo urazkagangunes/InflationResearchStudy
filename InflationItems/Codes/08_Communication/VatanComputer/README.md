@@ -17,8 +17,9 @@
 | Dijital içerik / streaming platform aboneliği | — | |
 
 Kapsam dışı (aynı CSV'ye yazılır): `ev-mutfak`, `kisisel-bakim-urunleri`, `iklimlendirme`,
-`oyun-hobi`, `outlet` kök kategorilerinden gelen ürünler. Bunlar `sub_category_number = 0` alır
-(ürün adı + taranan kategori URL'sinden `tuik08.classify`).
+`oyun-hobi`, `outlet` kök kategorilerinden gelen ürünler. Bunlar kendi gruplarının TÜİK kalem kodunu alır
+(ör. oyun konsolu `0921104`, klima `0531301`; `category_number` koda göre), sepette karşılığı olmayanlar
+(oyuncu koltuğu, lisans) `0` (ürün adı + taranan kategori URL'sinden `tuik08.classify`).
 
 ## Nasıl çalışır
 
