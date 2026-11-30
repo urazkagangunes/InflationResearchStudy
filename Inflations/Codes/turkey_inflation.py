@@ -73,6 +73,20 @@ Outlier filtering:
   underlying prices are nullified for those rows so they do not bias the Dutot
   index either.
 
+Alternative methods (for sensitivity analyses; defaults above are unchanged):
+  _compute_metrics(..., outlier=, threshold=, cross_store=)
+    outlier "band" (default, T = threshold or _OUTLIER_THRESHOLD; T = 900 gives
+    the BLS bounds 0.1×–10×), "none", "tukey" (fences on log ratios, k =
+    _TUKEY_K) or "quartile" (ILO/IMF CPI Manual 2020 §5.113, c = _QUARTILE_C,
+    A = _QUARTILE_A); both quantile rules work per 7-digit item over changed
+    prices only. cross_store "mean" (default) or "geomean".
+  _tuik_cpi(..., elementary=) "jevons" (default; ILO/IMF, HICP, BLS, Rosstat,
+    NBS), "carli", "dutot" or "median".
+  _core_measures(cpi) weighted median and 16 % trimmed mean of the subclass
+    changes (Cleveland Fed style).
+  _load_all_stores(date, all_day_files=True) reads every CSV a store has for the
+    day (e.g. phones + repair, mobile + internet) instead of only the first one.
+
 Rent treatment:
   Rent rows are the rows of 04_Housing/ whose sub_category_number starts with
   0411 (actual rentals; Sahibinden, Emlakjet, Hepsiemlak, …). They are kept out
@@ -232,12 +246,18 @@ def _has_standard_header(fpath: Path) -> bool:
         return False
 
 
-def _find_date_csv(store_dir: Path, date_token: str) -> Path | None:
-    candidates = [
+def _date_csvs(store_dir: Path, date_token: str) -> list[Path]:
+    """Every readable CSV of a store matching the date token (subfolders included)."""
+    return [
         f for f in sorted(store_dir.rglob(f"*{date_token}*.csv"))
         if not any(p in _SKIP_SUBDIRS for p in f.relative_to(store_dir).parts[:-1])
         and _has_standard_header(f)
     ]
+
+
+def _find_date_csv(store_dir: Path, date_token: str) -> Path | None:
+    """First CSV matching the date token (the default: one file per store)."""
+    candidates = _date_csvs(store_dir, date_token)
     if not candidates:
         return None
     if len(candidates) > 1:
@@ -343,7 +363,9 @@ def _load_sector(
     tuik_code: str,
     sector_label: str,
     date_granularity: str = "daily",
+    all_day_files: bool = False,
 ) -> list[pd.DataFrame]:
+    """One CSV per store (default) or, with all_day_files, every CSV of the store for the day."""
     date_token = date_str[:7] if date_granularity == "monthly" else date_str
     frames = []
     store_dirs = sorted(sector_dir.iterdir())
@@ -363,16 +385,25 @@ def _load_sector(
             continue
         if store_dir.name in _SKIP_STORES:
             continue
-        # Monthly sectors (health) now mostly publish daily files: prefer the exact
-        # day's file and fall back to any file of the month.
-        fpath = _find_date_csv(store_dir, date_str) if date_granularity == "monthly" else None
-        if fpath is None:
-            fpath = _find_date_csv(store_dir, date_token)
-        if fpath is None:
-            continue
-        df = _load_store_csv(fpath, store_dir.name, sector_label, tuik_code)
-        if df is not None and not df.empty:
-            frames.append(df)
+        if all_day_files:
+            # Opt-in: all of the day's files, since a store may split one day into several
+            # CSVs (phones + repair prices, mobile + internet tariffs, one file per province).
+            # Monthly sectors fall back to one file of the month.
+            fpaths = _date_csvs(store_dir, date_str)
+            if not fpaths and date_granularity == "monthly":
+                fpath = _find_date_csv(store_dir, date_token)
+                fpaths = [fpath] if fpath is not None else []
+        else:
+            # Default: the first CSV of the day. Monthly sectors (health) now mostly publish
+            # daily files: prefer the exact day's file and fall back to any file of the month.
+            fpath = _find_date_csv(store_dir, date_str) if date_granularity == "monthly" else None
+            if fpath is None:
+                fpath = _find_date_csv(store_dir, date_token)
+            fpaths = [fpath] if fpath is not None else []
+        for fpath in fpaths:
+            df = _load_store_csv(fpath, store_dir.name, sector_label, tuik_code)
+            if df is not None and not df.empty:
+                frames.append(df)
     return frames
 
 
@@ -401,9 +432,12 @@ def _load_flat_sector(
 
 # ── Pool loading and deduplication ────────────────────────────────────────────
 
-def _load_all_stores(date_str: str) -> tuple[pd.DataFrame, list[str], int]:
+def _load_all_stores(date_str: str, all_day_files: bool = False) -> tuple[pd.DataFrame, list[str], int]:
     """
     Load all stores for a given date via sector auto-discovery.
+
+    all_day_files : opt-in; read every CSV a store has for the day instead of the first
+                    one (see _load_sector).
 
     Returns
     -------
@@ -419,7 +453,7 @@ def _load_all_stores(date_str: str) -> tuple[pd.DataFrame, list[str], int]:
         if date_gran == "flat_daily":
             frames.extend(_load_flat_sector(sector_dir, date_str, tuik_code, sector_label))
         else:
-            frames.extend(_load_sector(sector_dir, date_str, tuik_code, sector_label, date_gran))
+            frames.extend(_load_sector(sector_dir, date_str, tuik_code, sector_label, date_gran, all_day_files))
 
     if not frames:
         return pd.DataFrame(columns=_STANDARD_COLS), [], 0
@@ -547,12 +581,74 @@ def _dist_stats(rel: pd.Series) -> dict:
     }
 
 
+# Outlier rules for _compute_metrics (see _outlier_mask). "band" is the default above.
+OUTLIER_RULES = ("band", "none", "tukey", "quartile")
+# Quartile method (ILO/IMF CPI Manual 2020, §5.113 ff.): flag r when
+# r − Q2 > c·max(Q3 − Q2, |A·Q2|) or Q2 − r > c·max(Q2 − Q1, |A·Q2|), with the quartiles of
+# the changed price relatives of the elementary aggregate (same grouping as Tukey).
+_QUARTILE_C = 2.5
+_QUARTILE_A = 0.05
+# Tukey fences on log price ratios: keep Q1 − k·IQR <= log r <= Q3 + k·IQR within an
+# elementary aggregate (7-digit item, else the TÜİK group). Quartiles are taken over the
+# products whose price changed, since most prices do not move between snapshots and the
+# IQR of all ratios is then 0; unchanged prices are always kept.
+_TUKEY_K = 3.0
+_TUKEY_MIN_GROUP = 10   # fewer changed prices than this: the group falls back to its TÜİK group
+
+
+def _outlier_mask(matched: pd.DataFrame, rule: str, threshold: float) -> pd.Series:
+    """True for the matched product-store pairs that the outlier rule drops."""
+    ratio = matched["relative"].astype(float) / 100 + 1
+    if rule == "none":
+        return pd.Series(False, index=matched.index)
+    if rule == "band":  # symmetric in logs: keep 1/(1+T) <= p_t/p_0 <= 1+T
+        hi = 1 + threshold / 100
+        return (ratio > hi) | (ratio < 1 / hi)
+    if rule in ("tukey", "quartile"):
+        logr = np.log(ratio.where(ratio > 0))
+        changed = logr.abs() > 1e-12
+        item = matched["item_code"].fillna("").astype(str)
+        group = item.where(item.map(subclass_of) != "", "g" + matched["tuik_category"].astype(str))
+        n_changed = changed.groupby(group).transform("sum")
+        group = group.where(n_changed >= _TUKEY_MIN_GROUP, "g" + matched["tuik_category"].astype(str))
+        x = logr if rule == "tukey" else ratio
+        q = x[changed].groupby(group[changed]).quantile([0.25, 0.5, 0.75]).unstack()
+        nan = pd.Series(np.nan, index=matched.index)
+        q1, q2, q3 = ((group.map(q[k]) if not q.empty else nan) for k in (0.25, 0.5, 0.75))
+        if rule == "tukey":
+            iqr = q3 - q1
+            out = (logr < q1 - _TUKEY_K * iqr) | (logr > q3 + _TUKEY_K * iqr)
+        else:
+            floor = (_QUARTILE_A * q2).abs()
+            out = ((ratio - q2) > _QUARTILE_C * np.maximum(q3 - q2, floor)) | \
+                  ((q2 - ratio) > _QUARTILE_C * np.maximum(q2 - q1, floor))
+        return (changed & out).fillna(False) | logr.isna()
+    raise ValueError(f"unknown outlier rule {rule!r}; use one of {OUTLIER_RULES}")
+
+
+def _gmean_pct(rel: pd.Series) -> float:
+    """Geometric mean of percentage relatives, as a percentage."""
+    return float(np.expm1(np.log1p(rel.astype(float) / 100.0).mean()) * 100.0)
+
+
 def _compute_metrics(
     df_current: pd.DataFrame,
     df_past: pd.DataFrame,
+    outlier: str = "band",
+    threshold: float | None = None,
+    cross_store: str = "mean",
 ) -> tuple[pd.DataFrame, float | None, float | None, float | None, float | None, dict, dict]:
+    """Match products of two dates and compute the product-level metrics.
+
+    outlier     : "band" (default; ratio outside [1/(1+T), 1+T], T = threshold or
+                  _OUTLIER_THRESHOLD), "none", or "tukey" (see _outlier_mask).
+    cross_store : how one product's relatives in several stores/sectors are combined:
+                  "mean" (default, arithmetic) or "geomean" (geometric, Jevons-consistent).
+    """
     if df_past.empty:
         return pd.DataFrame(), None, None, None, None, {}, {}
+    if threshold is None:
+        threshold = _OUTLIER_THRESHOLD
 
     merge_keys = ["store", "canonical_key", "tuik_category", "sector"]
     past_sub = df_past[merge_keys + ["price"]].rename(columns={"price": "past_price"})
@@ -566,16 +662,14 @@ def _compute_metrics(
     matched["relative"] = matched["relative"].replace([float("inf"), float("-inf")], pd.NA)
 
     # Drop outliers likely caused by scraping errors (e.g. prices recorded at 10× scale).
-    # Symmetric in logs: keep 1/(1+T) <= p_t/p_0 <= 1+T.
     n_before_outlier = matched["relative"].notna().sum()
-    _ratio = matched["relative"] / 100 + 1
-    _hi = 1 + _OUTLIER_THRESHOLD / 100
-    matched.loc[(_ratio > _hi) | (_ratio < 1 / _hi), "relative"] = pd.NA
+    matched.loc[_outlier_mask(matched, outlier, threshold), "relative"] = pd.NA
     matched.loc[matched["relative"].isna(), ["price", "past_price"]] = pd.NA
     n_dropped = n_before_outlier - matched["relative"].notna().sum()
     if n_dropped:
-        logger.info("  Outlier filter: dropped %d product-store pairs with ratio outside [1/%.2f, %.2f]", n_dropped, _hi, _hi)
+        logger.info("  Outlier filter (%s): dropped %d product-store pairs", outlier, n_dropped)
 
+    rel_agg = "mean" if cross_store == "mean" else _gmean_pct
     # Step 1: average across stores → one row per (canonical_key, tuik_category, sector).
     # Tracks price and past_price so we can build a deduped price index later.
     product_rel = (
@@ -585,7 +679,7 @@ def _compute_metrics(
             product_key=("product_key", "first"),
             store=("store", lambda s: ",".join(sorted(s.unique()))),
             item_code=("item_code", "first"),
-            relative=("relative", "mean"),
+            relative=("relative", rel_agg),
             price=("price", "mean"),
             past_price=("past_price", "mean"),
         )
@@ -600,7 +694,7 @@ def _compute_metrics(
         .agg(
             product_key=("product_key", "first"),
             item_code=("item_code", "first"),
-            relative=("relative", "mean"),
+            relative=("relative", rel_agg),
             price=("price", "mean"),
             past_price=("past_price", "mean"),
         )
@@ -668,12 +762,18 @@ def _compute_metrics(
 _RENT_SUBCLASS = "04110"   # "Actual rental payments made by tenants for main residence"
 
 
-def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None) -> dict:
+ELEMENTARY_FORMULAS = ("jevons", "carli", "dutot", "median")
+
+
+def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None, elementary: str = "jevons") -> dict:
     """Subclass-weighted CPI change following TÜİK's index structure.
 
-    products : one row per deduplicated product with `item_code` (7-digit COICOP)
-               and `relative` (% change); output of _compute_metrics.
-    rent_rel : % change of rent; enters as subclass 04110 when given.
+    products   : one row per deduplicated product with `item_code` (7-digit COICOP)
+                 and `relative` (% change); output of _compute_metrics.
+    rent_rel   : % change of rent; enters as subclass 04110 when given.
+    elementary : formula of the item (elementary aggregate) relative: "jevons"
+                 (default, geometric mean of price ratios), "carli" (arithmetic mean
+                 of ratios), "dutot" (ratio of mean prices) or "median" (median ratio).
 
     Method
       1. Elementary aggregate = 7-digit item. Its relative is the Jevons index
@@ -696,10 +796,13 @@ def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None) -> dict:
     """
     empty = {"headline": None, "nodes": {}, "coverage_pct": 0.0, "n_items": 0,
              "n_subclasses": 0, "n_products": 0, "n_unclassified": 0}
+    if elementary not in ELEMENTARY_FORMULAS:
+        raise ValueError(f"unknown elementary formula {elementary!r}; use one of {ELEMENTARY_FORMULAS}")
+    cols = ["item_code", "relative"] + (["price", "past_price"] if elementary == "dutot" else [])
     if products is None or products.empty or "item_code" not in products:
-        df = pd.DataFrame(columns=["item_code", "relative"])
+        df = pd.DataFrame(columns=cols)
     else:
-        df = products[["item_code", "relative"]].dropna(subset=["relative"]).copy()
+        df = products[cols].dropna(subset=["relative"]).copy()
     df["item_code"] = df["item_code"].fillna("").astype(str)
     df["sub"] = df["item_code"].map(subclass_of)
     n_unclassified = int((df["sub"] == "").sum())
@@ -708,8 +811,17 @@ def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None) -> dict:
     sub_rel: dict[str, float] = {}
     n_items = 0
     if not df.empty:
-        df["logr"] = np.log1p(df["relative"].astype(float) / 100.0)
-        item_rel = np.expm1(df.groupby(["sub", "item_code"])["logr"].mean())   # Jevons per item
+        ratio = df["relative"].astype(float) / 100.0 + 1.0
+        by_item = ["sub", "item_code"]
+        if elementary == "jevons":
+            item_rel = np.expm1(np.log(ratio).groupby([df["sub"], df["item_code"]]).mean())
+        elif elementary == "carli":
+            item_rel = ratio.groupby([df["sub"], df["item_code"]]).mean() - 1.0
+        elif elementary == "median":
+            item_rel = ratio.groupby([df["sub"], df["item_code"]]).median() - 1.0
+        else:  # dutot
+            sums = df.groupby(by_item)[["price", "past_price"]].sum()
+            item_rel = (sums["price"] / sums["past_price"] - 1.0).dropna()
         n_items = len(item_rel)
         sub_rel = item_rel.groupby(level=0).mean().to_dict()                    # fraction
     if rent_rel is not None and pd.notna(rent_rel):
@@ -743,6 +855,31 @@ def _tuik_cpi(products: pd.DataFrame, rent_rel: float | None = None) -> dict:
         "n_products": int(len(df)),
         "n_unclassified": n_unclassified,
     }
+
+
+def _core_measures(cpi: dict, trim_pct: float = 8.0) -> dict:
+    """Weighted median and trimmed mean over the observed subclasses of a _tuik_cpi result.
+
+    Cleveland Fed style: subclasses are sorted by their % change; the weighted median is
+    the change at 50% of cumulative (observed, renormalised) weight; the trimmed mean drops
+    trim_pct % of weight from each tail (8 % → the Cleveland Fed 16 % trimmed mean) and
+    takes the weighted mean of the rest.
+    """
+    subs = [(r, SUBCLASS_WEIGHTS[c]) for c, r in cpi.get("nodes", {}).items()
+            if len(c) == 5 and SUBCLASS_WEIGHTS.get(c, 0) > 0 and pd.notna(r)]
+    if not subs:
+        return {"weighted_median": None, "trimmed_mean": None}
+    subs.sort()
+    rel = np.array([r for r, _ in subs], dtype=float)
+    w = np.array([w for _, w in subs], dtype=float)
+    w = w / w.sum()
+    cum_hi = np.cumsum(w)
+    cum_lo = cum_hi - w
+    wmed = float(rel[np.searchsorted(cum_hi, 0.5)])
+    lo, hi = trim_pct / 100.0, 1.0 - trim_pct / 100.0
+    kept = np.clip(np.minimum(cum_hi, hi) - np.maximum(cum_lo, lo), 0.0, None)  # weight left per subclass
+    tmean = float((rel * kept).sum() / kept.sum()) if kept.sum() > 0 else None
+    return {"weighted_median": wmed, "trimmed_mean": tmean}
 
 
 # ── Main calculate function ───────────────────────────────────────────────────
