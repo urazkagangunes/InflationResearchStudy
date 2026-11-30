@@ -1,0 +1,4 @@
+product_name,price,category_number,sub_category_number,ilanId,District,Rooms,ListingURL,Province,Neighborhood,PropertyType,AreaM2,Currency,ListingDate,CollectedAt
+Merkez / Taşköprü - 3+1,20000,4,0411001,142315-2009,Merkez,3+1,https://www.hepsiemlak.com/yozgat-merkez-taskopru-kiralik/daire/142315-2009,Yozgat,Taşköprü,Daire,160,TRY,2026-10-23,2026-10-23T18:21:56+00:00
+Merkez / Çapanoğlu - 2+1,23000,4,0411001,96521-2056,Merkez,2+1,https://www.hepsiemlak.com/yozgat-merkez-capanoglu-kiralik/daire/96521-2056,Yozgat,Çapanoğlu,Daire,70,TRY,2026-10-23,2026-10-23T18:40:24+00:00
+Merkez / Şeyh Osman - 2+1,16000,4,0411001,96521-2061,Merkez,2+1,https://www.hepsiemlak.com/yozgat-merkez-seyh-osman-kiralik/daire/96521-2061,Yozgat,Şeyh Osman,Daire,75,TRY,2026-10-23,2026-10-23T18:50:32+00:00

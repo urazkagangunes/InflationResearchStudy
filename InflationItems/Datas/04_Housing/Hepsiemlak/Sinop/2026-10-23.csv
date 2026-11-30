@@ -1,0 +1,5 @@
+product_name,price,category_number,sub_category_number,ilanId,District,Rooms,ListingURL,Province,Neighborhood,PropertyType,AreaM2,Currency,ListingDate,CollectedAt
+Gerze / Atatürk - 3+1,25000,4,0411001,142277-847,Gerze,3+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/142277-847,Sinop,Atatürk,Daire,160,TRY,2026-10-22,2026-10-23T18:22:13+00:00
+Merkez / Gelincik - 1+1,23000,4,0411001,142277-840,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/142277-840,Sinop,Gelincik,Daire,75,TRY,2026-10-23,2026-10-23T18:34:17+00:00
+Merkez / Yeni - 2+1,26000,4,0411001,142277-835,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-yeni-kiralik/daire/142277-835,Sinop,Yeni,Daire,110,TRY,2026-10-23,2026-10-23T18:45:49+00:00
+Merkez / Zeytinlik - 2+1,22000,4,0411001,142277-834,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/142277-834,Sinop,Zeytinlik,Daire,120,TRY,2026-10-23,2026-10-23T18:52:10+00:00
