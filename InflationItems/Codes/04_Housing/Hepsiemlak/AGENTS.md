@@ -9,17 +9,25 @@ people run daily from their own machines; wider context in the root `AGENTS.md`,
 - `hepsiemlak_<name>.py` — one per person (zelal, dani, neslihan, ekin), calls `launcher.start("<name>")`, run from an IDE
 - `launcher.py` — starts `scraper.py --shard <name>` hidden, installs `cloakbrowser` if missing, pid guard, auto `--resume`, skips a finished day
 - `scraper.py` — the crawler: CloakBrowser (patched Chromium) via `launch_async`, one session by default
+- `daily_files.py` — where a day's rows live on disk (see Data layout)
 - `shards.json` — province → person map, balanced by listing count, shared by all four; `checkpoints/` is
   gitignored (logs, pid files, progress JSON, `blocked-<status>.html`)
 
-## Data layout (since 2026-11-28)
+## Data layout (since 2026-11-30)
 
 One folder per province under `InflationItems/Datas/04_Housing/Hepsiemlak/`, named as the site writes the
-province (`İstanbul/`, `Ankara/`, `İzmir/`, `Ağrı/`, …), each holding this person's daily file:
-`<Province>/YYYY-MM-DD_<shard>.csv`. A row goes to the folder of the province on its own card, so a district
-route (`sile-kiralik`, part of a split province) still writes to `İstanbul/`. Folders appear with the first
-row of that province; the single-file days before 2026-11-28 (`Hepsiemlak/YYYY-MM-DD_<shard>.csv`) stay as
-they are and are never appended to. `--resume` reads every `*/<file>` of the run plus such a legacy file.
+province (`İstanbul/`, `Ankara/`, `İzmir/`, `Ağrı/`, …), each holding one file a day with **no person in the
+name**: `<Province>/YYYY-MM-DD.csv`. The shards split the provinces, so only one person writes a given
+folder. A row goes to the folder of the province on its own card, so a district route (`sile-kiralik`, part
+of a split province) still writes to `İstanbul/`. Folders appear with the first row of that province.
+
+`daily_files.py` (stdlib only, imported by both `scraper.py` and `launcher.py`) holds the layout:
+`folder_name`, `shard_day_files` (a shard's files of a day = the day's file in the folders of its own
+provinces, matched by `province_slug` against `shards.json`; `--resume` and the launcher's "already complete"
+check use only these, since everyone's files share the name) and `migrate_legacy`, which moves today's
+files of older versions (`<Province>/YYYY-MM-DD_<shard>.csv` from 2026-11-28, flat
+`Hepsiemlak/YYYY-MM-DD_<shard>.csv` before that) into the current names before a crawl starts. All
+earlier days were moved on 2026-11-30. The checkpoint keeps the shard: `checkpoints/YYYY-MM-DD_<shard>.json`.
 
 ## Inside `scraper.py`
 
@@ -44,7 +52,7 @@ they are and are never appended to. `--resume` reads every `*/<file>` of the run
 
 `git pull --rebase`, then one commit to `master` (no branches, no pull requests) naming what broke, what
 changed and the live test result; `README.md` and `docs/TECH-STACK-SEARCH.md` §3.4 change with it. `COLUMNS`,
-the output shape (`04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_<name>.csv`) and `shards.json` (the owner rebalances
+the output shape (`04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD.csv`, no person in the name) and `shards.json` (the owner rebalances
 it for all four) keep their shape; `checkpoints/`, logs, cookies, profiles and test CSVs stay out of git. A 429 in the
 log is the per-IP limit above and clears by waiting, so it is answered by another run, not a code change.
 

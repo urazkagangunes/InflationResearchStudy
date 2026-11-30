@@ -27,10 +27,11 @@ started through ``hepsiemlak_<name>.py`` -> ``launcher.py``, which runs this fil
 
 Output: one folder per province under InflationItems/Datas/04_Housing/Hepsiemlak/, named with the
 province as the site writes it (``İstanbul/``, ``Ankara/``, ``İzmir/``, ...):
-``<Province>/YYYY-MM-DD.csv``, or ``<Province>/YYYY-MM-DD_<shard>.csv`` with --shard. A row goes to the
-folder of the province on its own card, so a district route (``sile-kiralik``) still lands in ``İstanbul/``.
-Folders appear with their first row; the older single-file days
-(``Hepsiemlak/YYYY-MM-DD_<shard>.csv``) stay where they are and are never appended to.
+``<Province>/YYYY-MM-DD.csv``, with no person in the name (the shards split the provinces, so each
+province folder gets one file a day). A row goes to the folder of the province on its own card, so a
+district route (``sile-kiralik``) still lands in ``İstanbul/``. Folders appear with their first row.
+Today's files of an older version (``<Province>/YYYY-MM-DD_<shard>.csv``, flat ``YYYY-MM-DD_<shard>.csv``)
+are moved into these names first (``daily_files.migrate_legacy``), so such a crawl resumes into them.
 ``--output`` sets the CSV file name used inside every province folder.
 Columns: product_name ("District / Neighborhood - Rooms"), price (number), category_number (4),
 sub_category_number (0411001), then ilanId, District, Rooms, ListingURL, Province,
@@ -39,6 +40,7 @@ Neighborhood, PropertyType, AreaM2, Currency, ListingDate, CollectedAt.
 ListingDate is the card's date, i.e. last update.) De-duplicated by ilanId.
 
 Checkpoint (finished routes + progress, gitignored): InflationItems/Codes/04_Housing/Hepsiemlak/checkpoints/
+(``YYYY-MM-DD_<shard>.json`` with --shard, so it stays per person although the CSV names do not)
 The body of the first rate-limited page is saved there too (``blocked-<status>.html``).
 
 Examples:
@@ -65,6 +67,8 @@ from urllib.parse import unquote, urlparse
 
 from cloakbrowser import launch_async
 
+from daily_files import DATA_DIR, UNKNOWN_PROVINCE, folder_name, migrate_legacy, shard_day_files
+
 BASE = "https://www.hepsiemlak.com"
 PAGE_SIZE = 24
 SPLIT_PAGES = 60  # a province above this many pages is crawled district by district
@@ -74,9 +78,6 @@ BACKOFF = [35, 85, 140, 325, 600, 1200, 1800, 1800, 1800, 1800]
 MAX_WAIT = 1800
 MAX_ROUTE_FAILURES = 3  # unexpected errors on one route before it is parked as "lost" (retried by --resume)
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-DATA_DIR = REPO_ROOT / "InflationItems" / "Datas" / "04_Housing" / "Hepsiemlak"
-UNKNOWN_PROVINCE = "Unknown"  # folder for a card whose location names no province (should not happen)
 CHECKPOINT_DIR = Path(__file__).resolve().parent / "checkpoints"
 SHARDS_FILE = Path(__file__).resolve().parent / "shards.json"
 NOT_TURKIYE = {"kibris"}  # listed among the sitemap's provinces
@@ -90,16 +91,6 @@ COLUMNS = [
 ]
 
 log = logging.getLogger("hepsiemlak")
-
-
-# Windows/POSIX-unfriendly characters in a folder name; Turkish letters stay as they are ("İstanbul")
-BAD_FS_CHARS = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
-
-
-def folder_name(province: str) -> str:
-    """Province value of a card -> folder name ("İstanbul", "Ağrı", ...)."""
-    name = BAD_FS_CHARS.sub("-", (province or "").strip()).strip(". ")
-    return name or UNKNOWN_PROVINCE
 
 
 # runs in the page: one dict per listing card
@@ -293,9 +284,6 @@ class Crawler:
             for path in previous:
                 with path.open(encoding="utf-8", newline="") as fh:
                     self.seen |= {r["ilanId"] for r in csv.DictReader(fh) if r.get("ilanId")}
-            if (DATA_DIR / csv_name).exists():
-                log.info("%s is a single-file day from before the province folders; it is left as it is and "
-                         "the resumed rows go to the province folders", csv_name)
             if ckpt_path.exists():
                 ck = json.loads(ckpt_path.read_text(encoding="utf-8"))
                 self.done, self.progress = set(ck.get("done", [])), ck.get("progress", {})
@@ -309,9 +297,9 @@ class Crawler:
                      len(self.done), len(self.progress), len(self.seen), len(previous))
 
     def previous_files(self) -> list[Path]:
-        """This run's CSV files already on disk: province folders first, then a pre-folder single file."""
-        flat = DATA_DIR / self.csv_name
-        return ([flat] if flat.exists() else []) + sorted(DATA_DIR.glob(f"*/{self.csv_name}"))
+        """This run's CSV files already on disk; with --shard only the folders of the shard's provinces,
+        since the other people's files of the day carry the same name."""
+        return shard_day_files(self.csv_name, self.args.shard)
 
     def province_writer(self, province: str) -> csv.DictWriter:
         """Append-only writer for <Province>/<--output or date file>, header written on creation."""
@@ -521,9 +509,16 @@ def main():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    name = args.output or f"{date.today().isoformat()}{'_' + args.shard if args.shard else ''}.csv"
+    today = date.today().isoformat()
+    name = args.output or f"{today}.csv"
     csv_name = Path(name).name
-    ckpt_path = CHECKPOINT_DIR / (Path(name).stem + ".json")
+    # the CSV name has no person in it; the checkpoint keeps one so two shards on one machine stay apart
+    ckpt_stem = Path(name).stem if args.output or not args.shard else f"{today}_{args.shard}"
+    ckpt_path = CHECKPOINT_DIR / f"{ckpt_stem}.json"
+    if args.shard and not args.output:
+        moved = migrate_legacy(today, args.shard)
+        if moved:
+            log.info("moved %d file(s) of today named %s_%s.csv to <Province>/%s", moved, today, args.shard, csv_name)
     if args.shard:
         log.info("shard %s: %d provinces -> %s/<Province>/%s",
                  args.shard, len(shard_seeds(args.shard)), DATA_DIR.name, csv_name)
