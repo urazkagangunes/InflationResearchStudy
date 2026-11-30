@@ -85,8 +85,10 @@ def standardize_file(file_path: Path) -> tuple[int, bool]:
                         sub_val = 1020002
                     elif "open" in s_lower or "aof" in s_lower or "auzef" in s_lower:
                         sub_val = 1040002
-                    else:
+                    elif "university" in s_lower or "universite" in s_lower:
                         sub_val = 1040001
+                    else:
+                        sub_val = 0
 
                 rows.append({
                     "product_name": name,

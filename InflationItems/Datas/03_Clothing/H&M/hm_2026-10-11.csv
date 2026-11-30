@@ -1,16 +1,16 @@
-﻿product_name,price,category_number,sub_category_number
-Aplikeli Çapraz Çanta,849.99,03,0
-Baskı Motifli Çapraz Çanta,849.99,03,0
-Baskılı Pelüş Sırt Çantası,1549.0,03,0
-Kabarık Tüylü Kozmetik Çantası,999.99,03,0
-Kabarık Tüylü Çapraz Çanta,849.99,03,0
-Kabarık Tüylü Çapraz Çanta,1079.0,03,0
-Kalp Şeklinde Çapraz Çanta,799.99,03,0
-Kalp Şeklinde Çapraz Çanta,849.99,03,0
-Kapitone Omuz Çantası,799.99,03,0
-Motif Detaylı Sırt Çantası,1549.0,03,0
-Tek Boynuzlu At Şeklinde Çapraz Çanta,1079.0,03,0
-Yuvarlak Çapraz Çanta,849.99,03,0
+product_name,price,category_number,sub_category_number
+Aplikeli Çapraz Çanta,849.99,03,0313100
+Baskı Motifli Çapraz Çanta,849.99,03,0313100
+Baskılı Pelüş Sırt Çantası,1549.0,03,0313100
+Kabarık Tüylü Kozmetik Çantası,999.99,03,0313100
+Kabarık Tüylü Çapraz Çanta,849.99,03,0313100
+Kabarık Tüylü Çapraz Çanta,1079.0,03,0313100
+Kalp Şeklinde Çapraz Çanta,799.99,03,0313100
+Kalp Şeklinde Çapraz Çanta,849.99,03,0313100
+Kapitone Omuz Çantası,799.99,03,0313100
+Motif Detaylı Sırt Çantası,1549.0,03,0313100
+Tek Boynuzlu At Şeklinde Çapraz Çanta,1079.0,03,0313100
+Yuvarlak Çapraz Çanta,849.99,03,0313100
 5'li Pamuklu Zarf Yaka Body,1079.0,03,0312310
 3 Parçalı Pamuklu Set,1349.0,03,0
 3 Parçalı Pamuklu Set,1999.0,03,0
@@ -21,8 +21,8 @@ Yuvarlak Çapraz Çanta,849.99,03,0
 Su Tutmaz Pofuduk Ceket,1149.0,03,0312252
 3'lü Pamuklu ve Zarf Yakalı Body,749.99,03,0312310
 2 Parçalı Baskılı ve İçi Tüylü Sweatshirt Set,1999.0,03,0312269
-Pamuklu ve Baskılı Elbise,549.99,03,0
-Pamuklu ve Baskılı Elbise,749.99,03,0
+Pamuklu ve Baskılı Elbise,549.99,03,0312213
+Pamuklu ve Baskılı Elbise,749.99,03,0312213
 2'li Külotlu Çorap,1079.0,03,0312284
 Pamuklu ve Baskılı Pijama Takımı,549.99,03,0312276
 Pamuklu ve Baskılı Pijama Takımı,799.99,03,0312165
@@ -99,15 +99,15 @@ Astarlı ve Fitilli Kadife Jogger Pantolon,849.99,03,0
 Pelüş Ceket,1549.0,03,0312252
 Bol Kesimli Pamuklu Jarse Şort,1099.0,03,0
 Slim Fit Jeans,499.99,03,0
-4'lü Pamuklu Jarse Tayt,1099.0,03,0
+4'lü Pamuklu Jarse Tayt,1099.0,03,0312273
 Kot Görünümlü Pantolon,849.99,03,0
 İnce Triko Hırka,1149.0,03,0
-Güneş Şapkası UPF 50,499.99,03,0
+Güneş Şapkası UPF 50,499.99,03,0313100
 2'li Jarse Astarlı Fitilli Kadife Pantolon,1549.0,03,0
 Pamuklu ve Fırfır Detaylı Tulum Pijama,399.99,03,0312309
-2'li Pamuklu ve Ribanalı Tayt,999.99,03,0
+2'li Pamuklu ve Ribanalı Tayt,999.99,03,0312273
 Pamuklu Muslin Şort,699.99,03,0
-Ribanalı ve Pamuklu Tayt,299.99,03,0
+Ribanalı ve Pamuklu Tayt,299.99,03,0312273
 2 Parçalı İnce Triko Set,1899.0,03,0
 2 Parçalı İnce Triko Set,1999.0,03,0
 Gabardin Şort,499.99,03,0
@@ -122,7 +122,7 @@ Tığ İşi Tarzında 2 Parçalı Set,1599.0,03,0
 Keten Karışımlı ve Fırfırlı Şort,799.99,03,0
 2 Parçalı Pamuklu Poplin Set,1549.0,03,0312316
 2 Parçalı Keten Karışımlı Set,1349.0,03,0
-Tekstüre Jarse Elbise,999.99,03,0
+Tekstüre Jarse Elbise,999.99,03,0312213
 2 Parçalı Fırfırlı Havlu Kumaş Set,1099.0,03,0
 Su Tutmaz Patik,549.99,03,0
 Barefoot Spor Ayakkabı,1099.0,03,0321304
@@ -140,33 +140,33 @@ Sandalet,1099.0,03,0
 Su Geçirmez Spor Ayakkabı,1849.0,03,0321304
 Sıcak Tutan Astarlı Bot,1399.0,03,0321302
 Önü Açık Spor Ayakkabı,1349.0,03,0321304
-Polar Astarlı ve Çene Altından Bağcıklı Bere,549.99,03,0
-Merinos Yünlü Bere,799.99,03,0
-Su Tutmaz Eldiven,549.99,03,0
-Su Tutmaz Eldiven,699.99,03,0
-Su Tutmaz Eldiven,849.99,03,0
-3'lü Eldiven,349.99,03,0
-Lastik Örgülü Bere,399.99,03,0
-Lastik Örgülü Bere,499.99,03,0
+Polar Astarlı ve Çene Altından Bağcıklı Bere,549.99,03,0313100
+Merinos Yünlü Bere,799.99,03,0313100
+Su Tutmaz Eldiven,549.99,03,0313100
+Su Tutmaz Eldiven,699.99,03,0313100
+Su Tutmaz Eldiven,849.99,03,0313100
+3'lü Eldiven,349.99,03,0313100
+Lastik Örgülü Bere,399.99,03,0313100
+Lastik Örgülü Bere,499.99,03,0313100
 2 Parçalı Jarse Set,499.99,03,0
-Muflon Astarlı ve Kulak Korumalı Bere,749.99,03,0
-Pelüş Eldiven,549.99,03,0
-Aplikeli Pelüş Atkı,549.99,03,0
+Muflon Astarlı ve Kulak Korumalı Bere,749.99,03,0313100
+Pelüş Eldiven,549.99,03,0313100
+Aplikeli Pelüş Atkı,549.99,03,0313110
 3 Parçalı Triko Set,1149.0,03,0
 Merinos Yünlü İnce Triko Kar Maskesi,999.99,03,0
 Balıkçı Yaka,449.99,03,0
-Yün Karışımlı Polar Bebek Şapkası,849.99,03,0
-Bere ve Mama Önlüğü İçeren 2 Parçalı Set,449.99,03,0
-Çene Altından Bağcıklı Triko Bere,549.99,03,0
-Şapka,499.99,03,0
-Pamuklu Şapka,399.99,03,0
-Merinos Yünlü Jarse Bere,699.99,03,0
-Ribanalı Bere,249.99,03,0
+Yün Karışımlı Polar Bebek Şapkası,849.99,03,0313100
+Bere ve Mama Önlüğü İçeren 2 Parçalı Set,449.99,03,0313100
+Çene Altından Bağcıklı Triko Bere,549.99,03,0313100
+Şapka,499.99,03,0313100
+Pamuklu Şapka,399.99,03,0313100
+Merinos Yünlü Jarse Bere,699.99,03,0313100
+Ribanalı Bere,249.99,03,0313100
 Aplikeli Kazak,1549.0,03,0
-Krinkle Elbise,1079.0,03,0
+Krinkle Elbise,1079.0,03,0312213
 Pamuklu Geniş Pantolon,849.99,03,0312262
-Fiyonk Detaylı ve Pileli Etek,1549.0,03,0
-Flok Baskılı Tül Etek,1149.0,03,0
+Fiyonk Detaylı ve Pileli Etek,1549.0,03,0312215
+Flok Baskılı Tül Etek,1149.0,03,0312215
 Motif Detaylı ve İçi Tüylü Sweatshirt,849.99,03,0312269
 Lastik Örgülü İspanyol Paça Tayt,1079.0,03,0312273
 Nakış İşlemeli Şeritli Kazak,1399.0,03,0
@@ -177,11 +177,11 @@ Pamuklu ve İşleme Detaylı Pantolon,1149.0,03,0312262
 Pelüş Astarlı Pilot Ceketi,2249.0,03,0312252
 Kabarık Tüylü Ceket,1749.0,03,0312252
 Desenli Muslin Bluz,1149.0,03,0
-Baskılı Sweatshirt Elbise,999.99,03,0
+Baskılı Sweatshirt Elbise,999.99,03,0312213
 Pamuklu ve Desenli Pijama Takımı,849.99,03,0312276
-İşleme Detaylı Elbise,1749.0,03,0
+İşleme Detaylı Elbise,1749.0,03,0312213
 Motif Detaylı ve Geniş Paçalı Kot Pantolon,1549.0,03,0312262
-Fitilli Kadife Etek,1079.0,03,0
+Fitilli Kadife Etek,1079.0,03,0312215
 Bebe Yakalı Fitilli Kadife Elbise,1549.0,03,0312316
 Pamuklu ve Fitilli Kadife Geniş Pantolon,1149.0,03,0312262
 Farbala Detaylı Hırka,1549.0,03,0
@@ -192,7 +192,7 @@ Kot Görünümlü ve Geniş Paçalı Jegging,849.99,03,0312262
 Kot Görünümlü ve Geniş Paçalı Jegging,1149.0,03,0312262
 Büyütülebilir Su Geçirmez Shell Pantolon,1599.0,03,0312262
 Büyütülebilir Su Geçirmez Shell Pantolon,1749.0,03,0312262
-Simli Tül Etek,749.99,03,0
+Simli Tül Etek,749.99,03,0312215
 İçi Tüylü Sweatshirt,549.99,03,0312269
 3'lü İçi Tüylü Tayt,1549.0,03,0312273
 Pamuklu Tayt,549.99,03,0312273
@@ -214,7 +214,7 @@ Baskılı Velur Pijama Takımı,1149.0,03,0312276
 Pamuklu Bluz,1549.0,03,0
 5'li Spor Çorabı DryMove™,599.99,03,0312284
 5'li Spor Çorabı DryMove™,799.99,03,0312284
-Pamuklu ve Ribanalı Elbise,749.99,03,0
+Pamuklu ve Ribanalı Elbise,749.99,03,0312213
 Pamuklu ve Yakalı Üst,749.99,03,0312270
 Wide Leg Jeans Baskılı,1549.0,03,0312262
 Pamuklu İspanyol Paça Tayt,549.99,03,0312273
@@ -227,7 +227,7 @@ Baskı Motifli ve İçi Tüylü Sweatshirt,1399.0,03,0312269
 Baskılı ve İçi Tüylü Sweatshirt,949.99,03,0312269
 Baskılı ve İçi Tüylü Sweatshirt,1399.0,03,0312269
 Desenli ve Fitilli Kadife Jogger Pantolon,1149.0,03,0312262
-Oversize Sweatshirt Elbise,849.99,03,0
+Oversize Sweatshirt Elbise,849.99,03,0312213
 Uzun Kollu ve Baskı Motifli Tişört,749.99,03,0312270
 5'li Motif Detaylı Çorap,849.99,03,0312172
 5'li Motif Detaylı Çorap,1149.0,03,0312172
@@ -242,7 +242,7 @@ Superstretch Flared Leg Jeans,799.99,03,0312262
 Sıcak Tutan Spor Üstü Fleece SoftMove™,1199.0,03,0312270
 İçi Tüylü ve Geniş Paçalı Jogger Pantolon,849.99,03,0312262
 İçi Tüylü Tayt,449.99,03,0312273
-2'li Dans Body'si DryMove™,1499.0,03,0
+2'li Dans Body'si DryMove™,1499.0,03,0312310
 Yoga Üstü SoftMove™,1099.0,03,0312270
 10'lu Patik Çorap,499.99,03,0312172
 2’li Lastik Örgülü Tozluk,999.99,03,0
@@ -254,19 +254,19 @@ Pamuklu ve İşleme Detaylı Kazak,1549.0,03,0
 Desenli Jarse Pijama Takımı,1549.0,03,0312276
 Sıcak Tutan Spor Taytı Fleece SoftMove™,1599.0,03,0312273
 Kot Görünümlü Geniş Jegging,1079.0,03,0312262
-File Bale Eteği,1199.0,03,0
+File Bale Eteği,1199.0,03,0312215
 2 Parçalı Yün Jarse İçlik Takımı,3499.0,03,0312270
 Anvelop Spor Üstü,999.99,03,0312270
 Wide Leg Loose Fit Jeans,1549.0,03,0312262
-Pamuklu ve Katlı Etek,1149.0,03,0
+Pamuklu ve Katlı Etek,1149.0,03,0312215
 Desenli Kot Tulum,1999.0,03,0
 Süs Detaylı ve Geniş Paçalı Kot Pantolon,1749.0,03,0312262
 Kabarık Tüylü Triko Kazak,1149.0,03,0
 Kabarık Tüylü Triko Kazak,1549.0,03,0
-Ribanalı ve Fırfırlı Body,1149.0,03,0
+Ribanalı ve Fırfırlı Body,1149.0,03,0312310
 3'lü Pamuklu ve Fırfırlı Üst,1549.0,03,0312270
 Pamuklu ve Baskı Motifli Pijama Takımı,1399.0,03,0312276
-Çan Kot Etek,999.99,03,0
+Çan Kot Etek,999.99,03,0312215
 Kaşmir Hırka,3499.0,03,0
 Sıcak Tutan Spor Ceketi Fleece SoftMove™,2099.0,03,0312252
 Spor Tişörtü Slim Fit SoftMove™,999.99,03,0312270
@@ -276,20 +276,20 @@ Kapüşonlu Baskılı ve İçi Tüylü Üst,1699.0,03,0312158
 Kolsuz Spor Üstü DryMove™,849.99,03,0312270
 Pamuklu ve Tığ İşi Görünümlü Üst,1549.0,03,0312270
 2 Parçalı Baskılı Spor Seti,1149.0,03,0
-Pamuklu ve Katlı Elbise,949.99,03,0
-Üst ve Etek İçeren 2 Parçalı Set,1099.0,03,0
+Pamuklu ve Katlı Elbise,949.99,03,0312213
+Üst ve Etek İçeren 2 Parçalı Set,1099.0,03,0312215
 Pinafore Okul Elbisesi,849.99,03,0312401
 Pamuklu ve Yakası Fırfırlı Bluz,1149.0,03,0
 Pamuklu ve Farbalalı Üst,499.99,03,0312270
-Katlı Gofre Elbise,999.99,03,0
-Katlı Krinkle Etek,799.99,03,0
+Katlı Gofre Elbise,999.99,03,0312213
+Katlı Krinkle Etek,799.99,03,0312215
 Kısa Spor Taytı SoftMove™,749.99,03,0312273
-Kısa Spor Taytı SoftMove™,849.99,03,0
+Kısa Spor Taytı SoftMove™,849.99,03,0312273
 Kısa Spor Taytı SoftMove™,999.99,03,0312273
-Kısa Spor Taytı SoftMove™,1099.0,03,0
-Kısa Spor Taytı SoftMove™,1199.0,03,0
+Kısa Spor Taytı SoftMove™,1099.0,03,0312273
+Kısa Spor Taytı SoftMove™,1199.0,03,0312273
 Pamuklu ve Barrel Paçalı Gabardin Pantolon,1079.0,03,0312262
-Fitilli Kadife Çan Etek,1349.0,03,0
+Fitilli Kadife Çan Etek,1349.0,03,0312215
 Pamuklu Barrel Paça Pantolon,1549.0,03,0312262
 Fırfırlı Kot Bluz,1999.0,03,0
 2'li Pileli Okul Eteği,1099.0,03,0312401
@@ -299,42 +299,42 @@ Geniş Jogger Spor Pantolonu Loose Fit,1599.0,03,0312262
 Tül Etekli Dans Giysisi DryMove™,1599.0,03,0
 Yakalı ve Pamuklu Bluz,999.99,03,0
 Kapüşonlu Spor Üstü Regular Fit,1749.0,03,0312269
-Katlı Etek,1079.0,03,0
+Katlı Etek,1079.0,03,0312215
 Futbol Çorabı,499.99,03,0312284
 Pamuklu ve Fırfırlı Bluz,1549.0,03,0
-Cep Detaylı Fitilli Kadife Etek,1399.0,03,0
+Cep Detaylı Fitilli Kadife Etek,1399.0,03,0312215
 Sıcak Tutan İspanyol Paça Spor Taytı SoftMove™,1799.0,03,0312273
 Body ve Etek İçeren 2 Parçalı Dans Seti DryMove™,1199.0,03,0
 Body ve Etek İçeren 2 Parçalı Set,1599.0,03,0
 Yakalı Üst,749.99,03,0312270
 Farbalalı Kot Bluz,1699.0,03,0
-Desenli Sweatshirt Elbise,999.99,03,0
+Desenli Sweatshirt Elbise,999.99,03,0312213
 2'li Pamuklu ve Desenli Pijama Takımı,1549.0,03,0312276
-Tenis Eteği DryMove™,1099.0,03,0
+Tenis Eteği DryMove™,1099.0,03,0312215
 Kapri Spor Taytı SoftMove™,1099.0,03,0312273
-Pamuklu ve Desenli Elbise,799.99,03,0
+Pamuklu ve Desenli Elbise,799.99,03,0312213
 Print-motif cotton pyjamas,799.99,03,0
 5'li Pamuklu ve Askılı Üst,1079.0,03,0312270
-Tenis Eteği SoftMove™,849.99,03,0
+Tenis Eteği SoftMove™,849.99,03,0312215
 2 Parçalı Spor Seti DryMove™,1099.0,03,0
-Krinkle Şifon Etek,999.99,03,0
+Krinkle Şifon Etek,999.99,03,0312215
 2'li Kolay Ütülenir Okul Gömleği,1099.0,03,0312401
 Aplikeli Yumuşak Ev Ayakkabısı,999.99,03,0
 İspanyol Paça Spor Taytı SoftMove™,1599.0,03,0312273
-Sıkı Büzgülü Elbise,799.99,03,0
+Sıkı Büzgülü Elbise,799.99,03,0312213
 Pamuklu ve Lastik Örgülü Pantolon,1749.0,03,0312262
 Sweatshirt ve Tayt İçeren 2 Parçalı Pamuklu Set,1149.0,03,0
-Baskılı Kot Etek,1399.0,03,0
+Baskılı Kot Etek,1399.0,03,0312215
 Pamuklu ve Yakalı Bluz,849.99,03,0
 Peplumlu Gofre Bluz,999.99,03,0
 2'li Ayaksız Transparan Tayt,999.99,03,0312273
-Kolsuz Gofre Elbise,699.99,03,0
+Kolsuz Gofre Elbise,699.99,03,0312213
 İspanyol Paça Tayt,849.99,03,0312273
-Pamuklu ve Baskı Motifli Elbise,699.99,03,0
+Pamuklu ve Baskı Motifli Elbise,699.99,03,0312213
 İşleme Motifli Pelüş Ev Terliği,1079.0,03,0
 Desenli Polar Ceket,749.99,03,0312252
-Tül Etekli Elbise,799.99,03,0
-Kot Görünümlü Jarse Elbise,849.99,03,0
+Tül Etekli Elbise,799.99,03,0312213
+Kot Görünümlü Jarse Elbise,849.99,03,0312213
 Peplumlu Kot Görünümlü Bluz,619.99,03,0
 10'lu Pamuklu Külot,1399.0,03,0
 Pelüş Spor Ceketi,2299.0,03,0312214
@@ -344,32 +344,32 @@ Peplumlu Bluz,799.99,03,0
 Pamuklu ve İşlemeli Bluz,1099.0,03,0
 Pamuklu ve Sıkı Büzgülü Detaylı Bluz,1149.0,03,0
 Pilot Ceketi,1999.0,03,0312143
-İşleme Detaylı ve Askılı Elbise,499.99,03,0
+İşleme Detaylı ve Askılı Elbise,499.99,03,0312213
 Pelüş Yelek,1079.0,03,0
 Pijama Takımı,1099.0,03,0312276
 2'li Volan Kollu Pijama Takımı,1349.0,03,0312276
 2 Parçalı Lastik Örgülü Set,2199.0,03,0
 2 Parçalı Lastik Örgülü Set,2899.0,03,0312270
-Muslin Etekli Elbise,999.99,03,0
+Muslin Etekli Elbise,999.99,03,0312213
 Nakış İşlemeli Şort,1599.0,03,0
 Sıcak Tutan Astarlı Su Geçirmez Kar Botu,2899.0,03,0321302
 Babet,949.99,03,0
-İşleme Detaylı Bere,549.99,03,0
-Aplikeli Bere,549.99,03,0
-Aplikeli Bere,749.99,03,0
+İşleme Detaylı Bere,549.99,03,0313100
+Aplikeli Bere,549.99,03,0313100
+Aplikeli Bere,749.99,03,0313100
 Bere ve Boru Atkı İçeren 2 Parçalı Set,849.99,03,0
-Aplikeli Eldiven,449.99,03,0
+Aplikeli Eldiven,449.99,03,0313100
 Baskılı Su Şişesi,549.99,03,0
-İnce Triko Atkı,549.99,03,0
-Yün Bere,999.99,03,0
+İnce Triko Atkı,549.99,03,0313110
+Yün Bere,999.99,03,0313100
 2'li Spor Boyunluğu,999.99,03,0
-Polar Spor Eldiveni,799.99,03,0
-Lastik Örgülü Boru Atkı,549.99,03,0
+Polar Spor Eldiveni,799.99,03,0313100
+Lastik Örgülü Boru Atkı,549.99,03,0313110
 Su Şişesi,1099.0,03,0
 2 Parçalı Bere ve Boru Atkı Seti,799.99,03,0
 Güneş Gözlüğü,299.99,03,0
-Polar Astarlı Bere,549.99,03,0
-Su Tutmaz Spor Şapkası,599.99,03,0
+Polar Astarlı Bere,549.99,03,0313100
+Su Tutmaz Spor Şapkası,599.99,03,0313100
 Bol Kesimli ve Motif Detaylı Kazak,1549.0,03,0
 Omuzları Açık Kazak,1099.0,03,0
 Bol Kesimli ve Baskılı Sweatshirt,1149.0,03,0312158
@@ -379,7 +379,7 @@ Bol Kesimli Kazak,1099.0,03,0
 Boru Yakalı Ceket,2599.0,03,0312252
 Baggy Fit Bootcut Leg Jeans,1899.0,03,0312262
 Bol Kesimli Pelüş Ceket,1549.0,03,0312252
-Kloş Kot Etek,1699.0,03,0
+Kloş Kot Etek,1699.0,03,0312215
 Wide Leg Low Jeans,1999.0,03,0312262
 Baggy Fit Barrel Jeans,1749.0,03,0312262
 Velur Jogger Pantolon,1149.0,03,0312262
@@ -443,9 +443,9 @@ Nakış İşlemeli Bluz,1349.0,03,0
 Poplin Gömlek,1099.0,03,0
 Örme Babet,1149.0,03,0
 Tüylü Terlik,1349.0,03,0
-Su Tutmaz Akıllı Telefon Eldiveni,849.99,03,0
+Su Tutmaz Akıllı Telefon Eldiveni,849.99,03,0313100
 Aynalı Spor Güneş Gözlüğü,749.99,03,0
-2'li Akıllı Telefon Eldiveni,549.99,03,0
+2'li Akıllı Telefon Eldiveni,549.99,03,0313100
 Loose Fit Jeans,1749.0,03,0312152
 Baskı Motifli ve Kapüşonlu Üst,1099.0,03,0312158
 Baskılı Oversize Tişört,699.99,03,0312159
@@ -468,10 +468,10 @@ Baskı Motifli Oversize Tişört,549.99,03,0312159
 Keten Karışımlı Erkek Yaka Gömlek,799.99,03,0312115
 5'li Jarse Tişört,1349.0,03,0312159
 Hakim Yaka Gömlek,699.99,03,0
-Polar Astarlı ve Pamuklu Bere,499.99,03,0
-Pamuklu ve Lastik Örgülü Bere,449.99,03,0
-Kemer,699.99,03,0
-Spor Şapkası,799.99,03,0
+Polar Astarlı ve Pamuklu Bere,499.99,03,0313100
+Pamuklu ve Lastik Örgülü Bere,449.99,03,0313100
+Kemer,699.99,03,0313108
+Spor Şapkası,799.99,03,0313100
 Uzun Reglan Kollu Tişört,849.99,03,0312159
 Relaxed Fit Tapered Jeans,1749.0,03,0312152
 Fitilli Kadife Barrel Paça Jogger Pantolon,1749.0,03,0312152
@@ -488,10 +488,10 @@ Geçişli Motifli Kazak,1749.0,03,0
 7'li Spor Çorabı,999.99,03,0312172
 2'li Pamuklu İçlik Altı,1149.0,03,0
 3'lü Spor Boxer Şort DryMove™,1199.0,03,0
-2'li Kravat,849.99,03,0
-Geçişli Motifli Atkı,849.99,03,0
-İşleme Motifli ve Pamuklu Gabardin Şapka,749.99,03,0
-Çene Altında Şeritli Balıkçı Şapkası,799.99,03,0
+2'li Kravat,849.99,03,0313100
+Geçişli Motifli Atkı,849.99,03,0313110
+İşleme Motifli ve Pamuklu Gabardin Şapka,749.99,03,0313100
+Çene Altında Şeritli Balıkçı Şapkası,799.99,03,0313100
 Fırfırlı ve Lastik Örgülü Üst,1199.0,03,0312224
 Triko Tişört,1599.0,03,0312224
 Balıkçı Yaka İnce Triko Üst,1199.0,03,0312219
@@ -519,16 +519,16 @@ Cooling Tişört Regular Fit,999.99,03,0312117
 Pileli ve Düğme Detaylı Şort Etek,1749.0,03,0312215
 Büzgü Bağlı İnce Triko Şort,1599.0,03,0
 Kaşmir Karışımlı İnce Triko Üst,3799.0,03,0312219
-Kısa Spor Taytı SculptMove™,1199.0,03,0
-Kısa Spor Taytı SculptMove™,1599.0,03,0
+Kısa Spor Taytı SculptMove™,1199.0,03,0312273
+Kısa Spor Taytı SculptMove™,1599.0,03,0312273
 Keten Karışımlı ve Nakış İşlemeli Şort,2299.0,03,0
 Lastik Örgülü Yün Üst,3799.0,03,0312224
 Keten Karışımlı ve Desenli Şort,1949.0,03,0
 İşlenmemiş Kenarlı Kot Şort,1149.0,03,0
 İşlenmemiş Kenarlı Kot Şort,1749.0,03,0
 Pileli Lyocell Şort,2099.0,03,0
-Kayak Eldiveni ThermoMove™,2299.0,03,0
-Pamuklu ve Katlanır Belli Kısa Tayt,1199.0,03,0
+Kayak Eldiveni ThermoMove™,2299.0,03,0313100
+Pamuklu ve Katlanır Belli Kısa Tayt,1199.0,03,0312273
 Anvelop Şort Etek,1599.0,03,0312215
 Yağmurluk Regular Fit StormMove™,4299.0,03,0312205
 Kapüşonlu Pelüş Spor Ceketi Loose Fit,2999.0,03,0312214

@@ -2,6 +2,8 @@
 
 Hepsiemlak'taki tüm Türkiye kiralık konut ilanlarını (fiyat, oda, m², il/ilçe/mahalle) günlük olarak toplar
 (TÜİK 04, madde 0411001). 81 il dört kişiye bölünmüştür; herkes her gün kendi dosyasını çalıştırır.
+Veri **il il ayrı klasörlere** yazılır: `InflationItems/Datas/04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_<isim>.csv`
+(ör. `İstanbul/2026-11-28_zelal.csv`).
 
 | Kişi | Dosya | Başlangıç ili | İl sayısı |
 |---|---|---|---|
@@ -26,8 +28,9 @@ Hepsiemlak'taki tüm Türkiye kiralık konut ilanlarını (fiyat, oda, m², il/i
    Ekranda tarayıcı ya da terminal penceresi **açılmamalı**.
 3. Bilgisayar **açık ve internete bağlı** kalmalı, uyku moduna girmemeli. Tarama en az 2–3 saat sürer;
    site yavaşlatırsa daha uzun.
-4. Bitince (log'un sonunda `wrote N rows` satırı ve hata yok) sadece kendi CSV'ni commit'le ve pushla:
-   `InflationItems/Datas/04_Housing/Hepsiemlak/YYYY-MM-DD_<isim>.csv`
+4. Bitince (log'un sonunda `wrote N rows` satırı ve hata yok) kendi il klasörlerindeki CSV'leri commit'le ve
+   pushla: `InflationItems/Datas/04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_<isim>.csv` (her il kendi klasöründe,
+   senin illerinin sayısı kadar dosya olur).
 
 **Run'a tekrar basarsan:**
 - Tarama hâlâ sürüyorsa: "already running" der, yeni tarama açmaz.
@@ -41,10 +44,14 @@ istek hızını sınırlıyor; aynı ağdan iki kişi çalıştırırsa ikisi de
 
 | Ne | Nerede |
 |---|---|
-| Veri | `InflationItems/Datas/04_Housing/Hepsiemlak/YYYY-MM-DD_<isim>.csv` |
+| Veri | `InflationItems/Datas/04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_<isim>.csv` (il başına bir klasör) |
 | Log | `checkpoints/hepsiemlak_<isim>_<tarih_saat>.log` (bu klasörde, git'e girmez) |
 | İlerleme | `checkpoints/YYYY-MM-DD_<isim>.json` (tarama bitince silinir) |
 | Çalışan sürecin pid'i | `checkpoints/hepsiemlak_<isim>.pid` |
+
+Klasör adları sitenin yazdığı il adıdır (`İstanbul`, `Ağrı`, `Şanlıurfa`, …). Bir ilin klasörü, o ilin ilk
+ilanı yazıldığında kendiliğinden oluşur; ilçe bazında taranan illerde (ör. İstanbul) ilanlar yine o ilin
+klasörüne gider. 2026-11-28 öncesi tek dosyalık günler (`Hepsiemlak/YYYY-MM-DD_<isim>.csv`) olduğu gibi kalır.
 
 CSV sütunları: `product_name, price, category_number, sub_category_number, ilanId, District, Rooms,
 ListingURL, Province, Neighborhood, PropertyType, AreaM2, Currency, ListingDate, CollectedAt`
@@ -77,7 +84,8 @@ kendi bilgisayarında çöz, commit'leme. `scraper.py` / `launcher.py` düzeltme
 `master`'a commit'lenip pushlanır, branch/PR açılmaz. Commit'ten hemen önce `git pull --rebase` yap; dört
 kişinin aynı dosyayı ayrı ayrı değiştirmesi çakışmaya yol açar.
 
-Test: `python hepsiemlak_<isim>.py --max-listings 100 --output test_<isim>.csv` → log ve CSV'ye bak →
-test dosyalarını sil.
+Test: `python hepsiemlak_<isim>.py --max-listings 100 --output test_<isim>.csv` → log ve
+`Datas/04_Housing/Hepsiemlak/<İl>/test_<isim>.csv` dosyalarına bak → test dosyalarını sil
+(`rm -f InflationItems/Datas/04_Housing/Hepsiemlak/*/test_<isim>.csv` ve `checkpoints/test_<isim>.json`).
 
 Sitenin davranışı ve denenen yöntemlerin geçmişi: `docs/TECH-STACK-SEARCH.md` §3.4.

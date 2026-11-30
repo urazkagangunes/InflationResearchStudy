@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Scott Erkek Mont Lacivert,"4.999,99",03,0312105
 Scott Erkek Mont Siyah,"4.999,99",03,0312105
 Scott Erkek Mont Açık Gri,"4.999,99",03,0312105
@@ -243,11 +243,11 @@ Max Erkek Sneaker Ayakkabı Beyaz,"2.499,99",03,0321104
 Paul Erkek Sneaker Ayakkabı Siyah,"2.499,99",03,0321104
 Mark 3 Adet Erkek Modal Dikişsiz Boxer Siyah,"1.299,99",03,0312126
 Mark 3 Adet Erkek Modal Dikişsiz Boxer Lacivert,"1.299,99",03,0312126
-Serene Erkek Çanta Siyah,"5.999,99",03,0
-Lunera Erkek Çanta Siyah,"5.999,99",03,0
+Serene Erkek Çanta Siyah,"5.999,99",03,0313100
+Lunera Erkek Çanta Siyah,"5.999,99",03,0313100
 Beta Erkek Eşofman Altı Saks,"1.874,99",03,0312120
-Legolas Erkek Çanta Siyah,"5.999,99",03,0
-Frodo Erkek Çanta Siyah,"5.999,99",03,0
+Legolas Erkek Çanta Siyah,"5.999,99",03,0313100
+Frodo Erkek Çanta Siyah,"5.999,99",03,0313100
 Quel Erkek Deri Bot Lacivert,"2.499,99",03,0321102
 Good Erkek Örme Ceket Siyah,"2.999,99",03,0312109
 Hazel Erkek Sweatshirt Ekru,"1.999,99",03,0312116
@@ -439,8 +439,8 @@ Helt Spor 5 Cep Erkek Pantolon Slim Fit Mürekkep Lacivert,"1.499,99",03,0312110
 Helt Spor 5 Cep Erkek Pantolon Slim Fit Grey,"1.499,99",03,0312110
 Rıken Erkek Sneaker Ayakkabı Siyah,"1.499,99",03,0321104
 Edwın Erkek Deri Sneaker Ayakkabı Gri,"1.999,99",03,0321104
-LFN Jayce Gözlük Standart,"1.499,99",03,0
-LFN Jınx Gözlük Standart,"1.499,99",03,0
+LFN Jayce Gözlük Standart,"1.499,99",03,0313100
+LFN Jınx Gözlük Standart,"1.499,99",03,0313100
 Samuel Smart Erkek Chino Pantolon Slim Fit Taş,"2.239,99",03,0312110
 Ross Spor Erkek Chino Şort Slim Fit Siyah,"1.799,99",03,0
 Luna Smart Erkek Polo Tişört Bej,"999,99",03,0312117
@@ -474,8 +474,8 @@ Jaques Spor Erkek Blazer Ceket Slim Fit Lacivert,"4.999,99",03,0312109
 Mask Modern Grafik Tişört Bej,"899,99",03,0312117
 Peace Modern Grafik Tişört Gri,"799,99",03,0312117
 Love Modern Grafik Tişört Vizon,"699,99",03,0312117
-LFN Powder Gözlük Standart,"1.499,99",03,0
-LFN Ekko Gözlük Standart,"1.499,99",03,0
+LFN Powder Gözlük Standart,"1.499,99",03,0313100
+LFN Ekko Gözlük Standart,"1.499,99",03,0313100
 Piel Spor Erkek Blazer Ceket Slim Fit Lacivert,"3.999,99",03,0312109
 Moon Erkek Şort Eşofman Lacivert,"1.799,99",03,0
 Moon Erkek Şort Eşofman Siyah,"1.799,99",03,0
@@ -674,12 +674,12 @@ Kane Modern Grafik Tişört Tarçın,"799,99",03,0312117
 Vıev Erkek Deniz Şortu Sarı,"1.299,99",03,0
 Bert Erkek Basic Gömlek Comfort Fit Yeşil,"1.299,99",03,0312115
 Bert Erkek Basic Gömlek Comfort Fit Mavi,"1.299,99",03,0312115
-LFN Legolas Gözlük Standart,"1.499,99",03,0
+LFN Legolas Gözlük Standart,"1.499,99",03,0313100
 Kane Modern Grafik Tişört Taş,"799,99",03,0312117
-LFN Galadrıel Gözlük Standart,"1.499,99",03,0
-LFN Frodo Gözlük Standart,"1.499,99",03,0
-LFN Morpheus Gözlük Standart,"1.499,99",03,0
-LFN Trınıty Gözlük Standart,"1.499,99",03,0
+LFN Galadrıel Gözlük Standart,"1.499,99",03,0313100
+LFN Frodo Gözlük Standart,"1.499,99",03,0313100
+LFN Morpheus Gözlük Standart,"1.499,99",03,0313100
+LFN Trınıty Gözlük Standart,"1.499,99",03,0313100
 Fred Modern Grafik Tişört Beyaz,"799,99",03,0312117
 Fred Modern Grafik Tişört Siyah,"799,99",03,0312117
 Kane Modern Grafik Tişört Açık Lacivert,"799,99",03,0312117

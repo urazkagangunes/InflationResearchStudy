@@ -54,6 +54,8 @@ STATIC_STORE_MAPPING = {
 def process_csv_file(csv_path: Path) -> bool:
     """Updates or re-classifies a CSV file in-place to the 4-column schema."""
     store_name = csv_path.parent.name
+    if store_name in ("Getir", "Pazarama"):
+        return False
     is_cosmetics = "Cosmetics" in csv_path.parts
     is_personal_effects = "PersonalEffects" in csv_path.parts
     is_services = "Services" in csv_path.parts
@@ -82,7 +84,7 @@ def process_csv_file(csv_path: Path) -> bool:
                 cat_no, sub_no = "13", existing_sub
             else:
                 pe_code = classify_personal_effect(pname)
-                cat_no, sub_no = "13", (pe_code or "1329104")
+                cat_no, sub_no = "13", (pe_code or "0")
         elif store_name == "KolayRandevu":
             service = normalize_text(pname.rsplit(" - ", 1)[-1])
             if re.search(r"\b(barber|berber)", normalize_text(pname)):
@@ -95,11 +97,8 @@ def process_csv_file(csv_path: Path) -> bool:
                 cat_no, sub_no = "13", "1313101"
         elif store_name in STATIC_STORE_MAPPING:
             cat_no, sub_no = STATIC_STORE_MAPPING[store_name]
-        elif is_services:
-            # Map unclassified services to 1390906 (Other miscellaneous services) instead of 0
-            cat_no, sub_no = "13", "1390906"
         else:
-            cat_no, sub_no = "13", "1390906"
+            cat_no, sub_no = "13", "0"
 
         new_rows.append([pname, price, cat_no, sub_no])
 

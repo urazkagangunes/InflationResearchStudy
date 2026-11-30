@@ -162,7 +162,7 @@ def classify_cosmetics_product(product_name: str) -> tuple[str, str]:
     1. Checks if it's a personal effect (sunglasses, diapers, etc.) -> returns specific 1329xxx code.
     2. Checks if it's an out-of-scope non-cosmetic (food supplement, cleaning chemical) -> returns ('13', '0').
     3. Runs cosmetics specific rules (1312001..1312030, 1311101..1311104).
-    4. If product is in a cosmetics store but unmatched, falls back to '1312022' (Other personal care products).
+    4. If product is unmatched, returns '0'.
     """
     normalized = normalize_text(product_name)
 
@@ -188,5 +188,5 @@ def classify_cosmetics_product(product_name: str) -> tuple[str, str]:
         if pattern.search(normalized):
             return "13", code
 
-    # 6. Default for unclassified valid personal care goods -> 1312022 (Other personal care products)
-    return "13", "1312022"
+    # 6. Unmatched products get sub_category_number = "0"
+    return "13", "0"

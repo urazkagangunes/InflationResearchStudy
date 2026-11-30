@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Baggy Fit Erkek Pantolon,"2999,90",03,0312110
 Bella Regular Fit Kadın Pantolon,"2299,90",03,0312216
 Bella Regular Fit Kadın Pantolon,"1999,90",03,0312216
@@ -310,13 +310,13 @@ Regular Fit Kadın Yelek,"2099,99",03,0
 Regular Fit Kadın Gömlek K.kol,"1079,99",03,0312222
 Loose Fit Kadın Mont,"2239,99",03,0312205
 Regular Fit Kadın Salopet,"1199,99",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"459,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
 Erkek İç Giyim,"459,90",03,0312126
 Erkek İç Giyim,"499,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
@@ -398,12 +398,12 @@ Erkek Çorap,"129,90",03,0312131
 Erkek Çorap,"129,90",03,0312131
 Erkek Çorap,"139,90",03,0312131
 Erkek Çorap,"139,90",03,0312131
-Kadın Kemer,"799,90",03,0
-Kadın Kemer,"999,90",03,0
-Kadın Kemer,"799,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"799,90",03,0313108
+Kadın Kemer,"999,90",03,0313108
+Kadın Kemer,"799,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek İç Giyim,"459,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126

@@ -175,20 +175,25 @@ def fetch_categories(
 def _fetch_html_with_retries(
     session: requests.Session,
     url: str,
-    max_retries: int = 3,
-    delay_range: tuple[float, float] = (0.3, 0.8),
+    max_retries: int = 4,
+    delay_range: tuple[float, float] = (0.6, 1.4),
 ) -> str | None:
     for attempt in range(max_retries):
         try:
-            resp = session.get(url, timeout=20)
+            resp = session.get(url, timeout=25)
             if resp.status_code == 200 and "product-card" in resp.text:
                 return resp.text
-            if resp.status_code in (403, 429, 503):
-                time.sleep(1.5 * (attempt + 1) + random.uniform(*delay_range))
+            if resp.status_code == 429:
+                wait_s = 15.0 * (attempt + 1) + random.uniform(1.0, 5.0)
+                log.warning("HTTP 429 for %s; backing off %.1fs", url, wait_s)
+                time.sleep(wait_s)
+                continue
+            if resp.status_code in (403, 503):
+                time.sleep(3.0 * (attempt + 1) + random.uniform(*delay_range))
                 continue
             return resp.text if resp.status_code == 200 else None
         except requests.RequestException:
-            time.sleep(1.0 * (attempt + 1))
+            time.sleep(2.0 * (attempt + 1))
     return None
 
 
@@ -247,7 +252,7 @@ def scrape_category(
             break
 
         collected.extend(items)
-        time.sleep(random.uniform(0.2, 0.5))
+        time.sleep(random.uniform(0.6, 1.2))
 
     return collected
 
@@ -320,14 +325,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-pages",
         type=int,
-        default=5,
-        help="Maximum pagination pages per category (default: 5)",
+        default=3,
+        help="Maximum pagination pages per category (default: 3)",
     )
     parser.add_argument(
         "--workers",
         type=int,
-        default=6,
-        help="Concurrent category worker threads (default: 6)",
+        default=2,
+        help="Concurrent category worker threads (default: 2)",
     )
     parser.add_argument(
         "--date",

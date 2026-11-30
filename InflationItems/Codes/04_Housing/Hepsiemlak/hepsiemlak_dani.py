@@ -3,7 +3,7 @@ Dani's daily Hepsiemlak rental crawl: open this file and press Run (the green bu
 
 Starts the headless scraper in the background for Dani's provinces (shards.json, key "dani") and
 returns at once; the crawl keeps running after the IDE run ends. Log and progress: checkpoints/.
-Output: InflationItems/Datas/04_Housing/Hepsiemlak/YYYY-MM-DD_dani.csv
+Output: InflationItems/Datas/04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_dani.csv (one folder per province, e.g. İstanbul/)
 """
 
 from launcher import start

@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Suni kürk ceket,4890.0,03,0312214
 Metalik örgü halter top,3590.0,03,0312224
 Işıltılı büzgülü mini elbise,2890.0,03,0312213
@@ -28,9 +28,9 @@ JUICY COUTURE X BERSHKA kısa kollu tişört,1690.0,03,0312224
 JUICY COUTURE X BERSHKA şardonlu pantolon,3290.0,03,0312216
 JUICY COUTURE X BERSHKA düğmeli yaka kazak,2590.0,03,0312219
 Juicy Couture X Bershka baggy fit jean,3290.0,03,0312216
-JUICY COUTURE X BERSHKA işlemeli şapka,1390.0,03,0
+JUICY COUTURE X BERSHKA işlemeli şapka,1390.0,03,0313100
 Juicy Couture X Bershka dar kesim kısa kollu tişört,1090.0,03,0312224
-JUICY COUTURE X BERSHKA dokulu çanta,2890.0,03,0
+JUICY COUTURE X BERSHKA dokulu çanta,2890.0,03,0313100
 JUICY COUTURE X BERSHKA kürk saç bandı,950.0,03,0312204
 JUICY COUTURE X BERSHKA düğmeli hırka,2590.0,03,0312217
 JUICY COUTURE X Bershka köpek sweatshirt,2590.0,03,0
@@ -59,12 +59,12 @@ SLOUCHY PEEP TOE BOT,3990.0,03,0321202
 Platform topuklu parmak arası sandalet,1390.0,03,0321201
 SPOR BAREFOOT BABET,2190.0,03,0321201
 Baskılı boxy fit uzun kollu tişört,1090.0,03,0312224
-Dikişsiz dokulu tayt,1890.0,03,0
-"Nefes alabilen, hızlı kuruyan teknik tayt",1690.0,03,0
+Dikişsiz dokulu tayt,1890.0,03,0312273
+"Nefes alabilen, hızlı kuruyan teknik tayt",1690.0,03,0312273
 Suni yünlü yarım fermuar sweatshirt,2590.0,03,0312223
 "Nefes alabilen, hızlı kuruyan teknik kumaştan yarım fermuarlı sweatshirt",1690.0,03,0312223
 "Kısa kollu teknik kumaşlı, nefes alabilen ve çabuk kuruyan tişört",1090.0,03,0312224
-Kürk detaylı pilot şapkası,1890.0,03,0
+Kürk detaylı pilot şapkası,1890.0,03,0313100
 Nefes alabilen ve hızlı kuruyan teknik şort,1290.0,03,0
 Dikişsiz yarım fermuarlı sweatshirt,2190.0,03,0312223
 Teknik naylon pantolon,3290.0,03,0312216
@@ -75,18 +75,18 @@ Suni yünlü jogger fit pantolon,2890.0,03,0312216
 Metalik örgü halter top,3590.0,03,0312224
 Pullu kadife mini etek,1890.0,03,0312215
 Pullu peplum korse top,1890.0,03,0312224
-Sırtı açık simli uzun kollu body,2590.0,03,0
+Sırtı açık simli uzun kollu body,2590.0,03,0312310
 Suni deri flare fit pantolon,1890.0,03,0312216
 Taşlı efektli mini etek,1890.0,03,0312215
 Halter yaka taşlı top,1890.0,03,0312224
 Yıkamalı baskılı kısa kollu oversize tişört,1890.0,03,0312224
 Taşlı görünümlü mini etek,1890.0,03,0312215
-Uzun kollu tül body,1690.0,03,0
+Uzun kollu tül body,1690.0,03,0312310
 Düğmeli dokuma blazer ceket,4290.0,03,0312214
 Teknik kumaş kargo barrel fit pantolon,2590.0,03,0312216
 Fiyonklu poliamid halter top,1890.0,03,0312224
 Fiyonk detaylı mini etek,1890.0,03,0312215
-"Sırtı açık, ışıltılı, uzun kollu body",2590.0,03,0
+"Sırtı açık, ışıltılı, uzun kollu body",2590.0,03,0312310
 Taşlı halter yaka bluz,1890.0,03,0312222
 Parıltılı püsküllü halter top,1890.0,03,0312224
 Yan düğümlü uzun kollu top,1390.0,03,0312224
@@ -100,7 +100,7 @@ Dantelli pullu ince askılı top,1690.0,03,0312224
 Kısa kollu peplum tişört,1290.0,03,0312224
 Kısa kollu peplum tişört,1290.0,03,0312224
 Asimetrik uzun kollu top,1390.0,03,0312224
-Dokulu bowling çanta,2590.0,03,0
+Dokulu bowling çanta,2590.0,03,0313100
 Kısa kollu pelerin tişört,1390.0,03,0312224
 Yüksek bel loose fit jean,2590.0,03,0312216
 Pullu dantelli dökümlü şort,1890.0,03,0
@@ -109,25 +109,25 @@ Pullu dantelli mini etek,1890.0,03,0312215
 Pullu dantelli v yaka top,1390.0,03,0312224
 Pullu dantelli v yaka top,1390.0,03,0312224
 Balon kollu jakarlı kumaş ceket,3590.0,03,0312214
-Fermuarlı Çanta,1990.0,03,0
-Oval kemik çerçeveli gözlük,950.0,03,0
-Oval mavi ışık filtreli gözlük,950.0,03,0
-Dokulu kapamalı omuz çantası,1690.0,03,0
-Zımbalı kürk tokalı kemer,1390.0,03,0
+Fermuarlı Çanta,1990.0,03,0313100
+Oval kemik çerçeveli gözlük,950.0,03,0313100
+Oval mavi ışık filtreli gözlük,950.0,03,0313100
+Dokulu kapamalı omuz çantası,1690.0,03,0313100
+Zımbalı kürk tokalı kemer,1390.0,03,0313108
 İnce triko atkı,1290.0,03,0313110
-Suni deri baker şapkası,1090.0,03,0
-Suni deri detaylı eldiven,1090.0,03,0
+Suni deri baker şapkası,1090.0,03,0313100
+Suni deri detaylı eldiven,1090.0,03,0313100
 Düğmeli triko tozluk,950.0,03,0312219
 Çizgili triko üçgen fular,1090.0,03,0313110
 Saçaklı örgü triko panço,1690.0,03,0312219
-Baklava desenli bere,950.0,03,0
+Baklava desenli bere,950.0,03,0313100
 Baklava desenli örgü atkı,1390.0,03,0313110
-Barrel fit askılı çanta,1390.0,03,0
-Örgü parmaksız eldiven,690.0,03,0
-Örgü parmaksız eldiven,690.0,03,0
-Zincirli suni deri kemer,1090.0,03,0
-Anahtarlıklı kemer,950.0,03,0
-Çok cepli ekose çanta,1790.0,03,0
+Barrel fit askılı çanta,1390.0,03,0313100
+Örgü parmaksız eldiven,690.0,03,0313100
+Örgü parmaksız eldiven,690.0,03,0313100
+Zincirli suni deri kemer,1090.0,03,0313108
+Anahtarlıklı kemer,950.0,03,0313108
+Çok cepli ekose çanta,1790.0,03,0313100
 Fiyonk detaylı mini etek,1890.0,03,0312215
 Uzun kürk kaban,5590.0,03,0312204
 Triko fuseau pantolon,1890.0,03,0312216
@@ -197,7 +197,7 @@ Raglan kol uzun kollu tişört,690.0,03,0312224
 boxy fit uzun kollu tişört,1090.0,03,0312224
 Uzun kollu düğmeli yaka tişört,950.0,03,0312224
 "Uzun kollu, büzgülü tül top",1390.0,03,0312224
-V yaka uzun kollu body,1290.0,03,0
+V yaka uzun kollu body,1290.0,03,0312310
 Kayık yaka uzun kollu tişört,690.0,03,0312224
 Çizgili uzun kollu boxy fit tişört,1090.0,03,0312224
 Uzun kollu büzgülü tişört,1090.0,03,0312224
@@ -207,8 +207,8 @@ Uzun kollu düğmeli yaka tişört,950.0,03,0312224
 Uzun kollu büzgülü tişört,1090.0,03,0312224
 Uzun kollu büzgülü tişört,1090.0,03,0312224
 Uzun kollu dantelli korse tişört,1390.0,03,0312224
-Uzun kollu body,1290.0,03,0
-Uzun kollu flok baskılı body,1290.0,03,0
+Uzun kollu body,1290.0,03,0312310
+Uzun kollu flok baskılı body,1290.0,03,0312310
 Uzun kollu saten kurdeleli tişört,1690.0,03,0312224
 boxy fit uzun kollu tişört,1090.0,03,0312224
 Uzun kollu baskılı tişört,950.0,03,0312224
@@ -237,7 +237,7 @@ Oversize kısa kollu tişört,1890.0,03,0312224
 Uzun kollu dantel korse tişört,1390.0,03,0312224
 Kısa kollu bisiklet yaka tişört,490.0,03,0312224
 Baskılı uzun kollu tişört,950.0,03,0312224
-Uzun kollu V yaka body,1290.0,03,0
+Uzun kollu V yaka body,1290.0,03,0312310
 Uzun kollu büzgülü tişört,1090.0,03,0312224
 Uzun kollu büzgülü tişört,1090.0,03,0312224
 SPIDER-MAN dar kesim tişört,1090.0,03,0312117
@@ -408,7 +408,7 @@ Uzun kollu teknik nefes alabilen ve hızlı kuruyan tişört,1290.0,03,0312224
 Nefes Alabilir ve Hızlı Kuruyan Teknik Kumaş Şort,1290.0,03,0
 Elastik belli teknik mini şort etek,1890.0,03,0312215
 Teknik kumaş tayt pantolon,1690.0,03,0312216
-Nefes alabilir & Hızlı Kuruyan teknik kumaşlı tayt,1390.0,03,0
+Nefes alabilir & Hızlı Kuruyan teknik kumaşlı tayt,1390.0,03,0312273
 Flare fit teknik kumaşlı nefes alabilir ve hızlı kuruyan pantolon,1890.0,03,0312216
 Askili top teknik kumaşlı nefes alabilen & hızlı kuruyan tulum,2190.0,03,0
 "Kontrast teknik kumaşlı üst, nefes alabilir ve hızlı kuruyan",1090.0,03,0312224
@@ -422,7 +422,7 @@ Nefes alabilen ve hızlı kuruyan teknik şort,1290.0,03,0
 Nefes alabilir ve hızlı kuruyan teknik kumaşlı flare fit pantolon,1890.0,03,0312216
 Yan şeritli teknik pantolon,2190.0,03,0312216
 2'li spor çorap paketi,690.0,03,0312243
-2'li kaymaz saç bandı,950.0,03,0
+2'li kaymaz saç bandı,950.0,03,0313100
 "Kısa kollu teknik kumaşlı, nefes alabilen ve hızlı kuruyan tişört",1090.0,03,0312224
 "Süet EVA file dokulu, nefes alabilen bolerolu top",1890.0,03,0312224
 "Teknik kumaşlı fermuarlı ceket, nefes alabilir ve hızlı kuruyan",1890.0,03,0312214
@@ -431,14 +431,14 @@ Baskılı bisiklet yaka sweatshirt,2590.0,03,0312223
 İşlemeli çizgili polo kazak,2590.0,03,0312219
 Kontrast şeritli suni yünlü ceket,3290.0,03,0312214
 THERMAL RESISTANCE & SU GEÇİRMEZ süet dolgulu ceket,3590.0,03,0312214
-Süet EVA nefes alabilir kumaşlı fuseau tayt,1090.0,03,0
-Teknik kumaşlı nefes alabilen ve hızlı kuruyan tayt,1690.0,03,0
+Süet EVA nefes alabilir kumaşlı fuseau tayt,1090.0,03,0312273
+Teknik kumaşlı nefes alabilen ve hızlı kuruyan tayt,1690.0,03,0312273
 "Nefes alan, hızlı kuruyan teknik flare fit pantolon – EVA süet",1890.0,03,0312216
 Geniş paça baskılı eşofman altı,2190.0,03,0312230
-2'li kaymaz saç bandı paketi,950.0,03,0
+2'li kaymaz saç bandı paketi,950.0,03,0313100
 2'li dolgulu çorap paketi,950.0,03,0312243
-Dikdörtgen barrel çanta,3590.0,03,0
-Yamalı Kumaş Kep,1390.0,03,0
+Dikdörtgen barrel çanta,3590.0,03,0313100
+Yamalı Kumaş Kep,1390.0,03,0313100
 SPOR BABET,2190.0,03,0321201
 ACTIVE BAREFOOT spor ayakkabı,2890.0,03,0321204
 "Kısa kollu teknik kumaşlı, Nefes Alabilen ve Hızlı Kuruyan Tişört",1090.0,03,0312224
@@ -448,13 +448,13 @@ Su ve rüzgar geçirmez naylon kapüşonlu ceket,3290.0,03,0312214
 Kontrast şerit detaylı fermuarlı ceket,2190.0,03,0312214
 Oversize baskılı kapüşonlu fermuarlı sweatshirt,2590.0,03,0312223
 Kontrast kapüşonlu teknik ceket,3290.0,03,0312214
-Teknik kumaşlı nefes alabilir ve hızlı kuruyan tayt,1390.0,03,0
+Teknik kumaşlı nefes alabilir ve hızlı kuruyan tayt,1390.0,03,0312273
 "Flare fit teknik kumaşlı, nefes alabilen ve çabuk kuruyan pantolon",1890.0,03,0312216
 Grafik baskılı jogger fit eşofman altı,2190.0,03,0312230
 "EVA süet teknik şort – nefes alabilir, hızlı kuruyan",1290.0,03,0
 TEKNİK SPOR AYAKKABI,3990.0,03,0321204
-Teknik kareli çanta,2190.0,03,0
-Teknik kareli şapka,950.0,03,0
+Teknik kareli çanta,2190.0,03,0313100
+Teknik kareli şapka,950.0,03,0313100
 Çok parçalı spor ayakkabı,3290.0,03,0321204
 Soft touch dik yaka trençkot,3290.0,03,0312204
 Soft touch dik yaka trençkot,3290.0,03,0312204
@@ -522,7 +522,7 @@ Dar kesim reglan kollu tişört,690.0,03,0312224
 Düşük bel geniş paça jean,1890.0,03,0312216
 Düşük bel straight fit jean,1990.0,03,0312216
 Şal desenli bandana,950.0,03,0313110
-Suni süet tokalı çanta,2590.0,03,0
+Suni süet tokalı çanta,2590.0,03,0313100
 "Uzun kollu, bağcıklı dekolteli tişört",950.0,03,0312224
 Fırfırlı kısa kollu dar kesim gömlek,1390.0,03,0312222
 Asimetrik yaka uzun kollu tişört,1290.0,03,0312224
@@ -538,10 +538,10 @@ Yüksek bel straight fit geniş paça jean,1990.0,03,0312216
 Uzun kollu bisiklet yaka tişört,690.0,03,0312224
 Düşük bel baggy barrel fit jean,2190.0,03,0312216
 Soft touch bisiklet yaka hırka,1690.0,03,0312217
-Mini bowling çanta,1590.0,03,0
+Mini bowling çanta,1590.0,03,0313100
 V yaka uzun kollu dantel tişört,950.0,03,0312224
 Düşük bel bootcut slim fit jean,2190.0,03,0312216
-İşlemeli Şapka,950.0,03,0
+İşlemeli Şapka,950.0,03,0313100
 Örgü kapüşon,1390.0,03,0
 Kol görünümlü örgü atkı,1290.0,03,0313110
 boxy fit uzun kollu tişört,1090.0,03,0312224
@@ -559,13 +559,13 @@ Düşük bel geniş paça jean,1890.0,03,0312216
 Düşük bel bootcut jean,2190.0,03,0312216
 Dar kesim poliamit askılı top,1390.0,03,0312224
 Düşük bel bootcut jean,2190.0,03,0312216
-Tokalı dokulu kutu çanta,1390.0,03,0
+Tokalı dokulu kutu çanta,1390.0,03,0313100
 Dar kesim topuklu bot,2190.0,03,0321202
 Kloş midi etek,2190.0,03,0312215
 Asimetrik uzun tişört,1690.0,03,0312224
-Vintage görünümlü mini çanta,1890.0,03,0
+Vintage görünümlü mini çanta,1890.0,03,0313100
 Büzgülü askılı midi elbise,1390.0,03,0312213
-Zincirli kapitone çapraz askılı çanta,1090.0,03,0
+Zincirli kapitone çapraz askılı çanta,1090.0,03,0313100
 Peplum triko top,1690.0,03,0312224
 Uzun kollu dar kesim gömlek,1290.0,03,0312222
 Kargo paraşüt pantolon,2190.0,03,0312216
@@ -1026,7 +1026,7 @@ Zımba detaylı orta bel straight fit jean,2890.0,03,0312216
 V yaka kruvaze triko hırka,1890.0,03,0312217
 V yaka kruvaze triko hırka,1890.0,03,0312217
 Düğmeli V yaka kazak,1290.0,03,0312219
-Örgü kapüşonlu boyunluk,1690.0,03,0
+Örgü kapüşonlu boyunluk,1690.0,03,0313100
 Yumuşak dokunuşlu bisiklet yaka hırka,1690.0,03,0312217
 Fermuarlı fitilli hırka,1250.0,03,0312217
 Fermuarlı fitilli hırka,1250.0,03,0312217
@@ -1046,7 +1046,7 @@ Kontrast şerit detaylı fermuarlı ceket,2190.0,03,0312214
 Asimetrik fermuarlı triko ceket,2190.0,03,0312214
 Asimetrik fermuarlı triko hırka,2190.0,03,0312217
 Kruvaze saç örgü triko hırka,1690.0,03,0312217
-Örgü kapüşonlu boyunluk,1690.0,03,0
+Örgü kapüşonlu boyunluk,1690.0,03,0313100
 Bisiklet yaka süslü düğmeli hırka,1890.0,03,0312217
 Soft touch bisiklet yaka hırka,1690.0,03,0312217
 Bisiklet yaka soft touch hırka,1690.0,03,0312217
@@ -1799,7 +1799,7 @@ Kapri boy halter tulum,1890.0,03,0
 Işıltılı reglan uzun kollu t-shirt,1390.0,03,0312224
 "Uzun kollu, bağcıklı ve dekolteli t-shirt",950.0,03,0312224
 Asimetrik uzun kollu büzgülü tişört,760.0,03,0312224
-"Uzun kollu, dekolte detaylı dantel body",1390.0,03,0
+"Uzun kollu, dekolte detaylı dantel body",1390.0,03,0312310
 Pencere detaylı poliamid tişört,1090.0,03,0312224
 Uzun kollu reglan tişört,690.0,03,0312224
 Uzun kollu bisiklet yaka tişört,690.0,03,0312224
@@ -1834,8 +1834,8 @@ Uzun kollu dantel tişört,1090.0,03,0312224
 Uzun kollu asimetrik yaka tişört,1290.0,03,0312224
 Asimetrik uzun kollu büzgülü tişört,1090.0,03,0312224
 "Uzun kollu, büzgülü, floklu top",1390.0,03,0312224
-Uzun kollu body,1290.0,03,0
-"Uzun kollu, dekolte detaylı dantel body",1390.0,03,0
+Uzun kollu body,1290.0,03,0312310
+"Uzun kollu, dekolte detaylı dantel body",1390.0,03,0312310
 Pencere detaylı poliamid tişört,1090.0,03,0312224
 Asimetrik uzun kollu büzgülü tişört,1090.0,03,0312224
 Dantel detaylı V yaka uzun kollu t-shirt,950.0,03,0312224
@@ -1926,90 +1926,90 @@ Distressed loose fit jean,2890.0,03,0312216
 Düşük bel geniş paça jean,1890.0,03,0312216
 Düşük bel işlemeli flare fit jean,2590.0,03,0312216
 Distressed loose fit jean,2890.0,03,0312216
-Tokalı mini çanta,1790.0,03,0
-Mini bowling çanta,1690.0,03,0
-BOWLING ÇANTA,2190.0,03,0
-Saplı distressed bowling çanta,2190.0,03,0
-BOWLING ÇANTA,2190.0,03,0
-Fermuarlı ve zımbalı çanta,2890.0,03,0
-Zımbalı portföy çanta,1090.0,03,0
-Saplı distressed bowling çanta,2190.0,03,0
-Fermuarlı süet efektli çanta,2190.0,03,0
-Zımbalı barrel fit çanta,1790.0,03,0
-Tokalı mini çanta,1790.0,03,0
-Tokalı kol çantası,1690.0,03,0
-Çok cepli omuz çantası,1390.0,03,0
-Fermuarlı bowling çanta,2590.0,03,0
-Fermuarlı bowling çanta,2590.0,03,0
-BOWLING ÇANTA,2190.0,03,0
-Kontrast dokulu kol çantası,2190.0,03,0
-Puantiye desenli cepli çanta,2190.0,03,0
-Dokulu çapraz askılı çanta,1090.0,03,0
-Fermuarlı çanta,1990.0,03,0
-Fermuarlı çanta,1990.0,03,0
-Suni deri kol çantası,950.0,03,0
-Vintage görünümlü mini çanta,1890.0,03,0
-Tokalı kol çantası,1690.0,03,0
-Mini bowling çanta,1590.0,03,0
-Mini bowling çanta,1590.0,03,0
-Örgü kese çanta,1390.0,03,0
-Örgü kese çanta,1390.0,03,0
-Suni deri omuz çantası,950.0,03,0
-Suni deri omuz çantası,950.0,03,0
-BRITNEY SPEARS kol çantası,2190.0,03,0
-Tokalı mini çanta,1790.0,03,0
-Fermuarlı ve charm detaylı biker çanta,2590.0,03,0
-Zımbalı çanta,2190.0,03,0
-Tokalı ve pileli çanta,2890.0,03,0
-Kemer detaylı tote çanta,2190.0,03,0
-Fermuarlı çanta,1990.0,03,0
-Tokalı mini çanta,1790.0,03,0
-KATSEYE Çanta,2890.0,03,0
-Mini bowling çanta,1590.0,03,0
-Zımbalı barrel fit çanta,2190.0,03,0
-Süet efektli bowling çanta,2190.0,03,0
-Bowling çanta,1590.0,03,0
-Çok cepli omuz çantası,1390.0,03,0
-Saplı distressed bowling çanta,2190.0,03,0
-Tokalı suni süet çanta,2190.0,03,0
-Çok cepli omuz çantası,1390.0,03,0
-Mini bowling çanta,1590.0,03,0
-Şerit detaylı bowling çanta,2190.0,03,0
-Mini bowling çanta,1590.0,03,0
-Mini bowling çanta,1590.0,03,0
-Çok cepli omuz çantası,1390.0,03,0
-Örgü kese çanta,1390.0,03,0
-Mini bowling çanta,1590.0,03,0
-Kalp şeklinde kapitone çanta,1690.0,03,0
-Fermuarlı kol çantası,2590.0,03,0
-Kapitone çanta,1290.0,03,0
-Bowling çanta,1590.0,03,0
-Bowling çanta,1590.0,03,0
-Bowling çantası,1590.0,03,0
-Zımbalı portföy çanta,1090.0,03,0
-Mini bowling çanta,1590.0,03,0
-Mini bowling çanta,1590.0,03,0
-Kalp şeklinde kapitone çanta,1690.0,03,0
-Şerit detaylı bowling çanta,2190.0,03,0
-Saten zincirli çanta,950.0,03,0
-Çok cepli omuz çantası,1390.0,03,0
-Puantiyeli barrel çanta,1390.0,03,0
-Dokulu tokalı kutu çanta,1390.0,03,0
-Fermuarlı mini çanta,1290.0,03,0
-Fermuar detaylı mini çanta,1290.0,03,0
-Fermuarlı bowling çanta,2590.0,03,0
-Kareli bowling çanta,1890.0,03,0
-Baskılı fitilli kumaş tote çanta,1890.0,03,0
-Süet efektli desenli tote çanta,2190.0,03,0
-Kemer detaylı tote çanta,2190.0,03,0
-Zımbalı çanta,2190.0,03,0
-Taş detaylı suni süet çanta,1690.0,03,0
-Tokalı mini çanta,1790.0,03,0
-Detaylı kese çanta,2190.0,03,0
-Tokalı suni deri kese çanta,2190.0,03,0
-Desenli fitilli kumaş çanta,1890.0,03,0
-Kareli işlemeli tote çanta,2190.0,03,0
-Fermuarlı ve charm detaylı biker çanta,2590.0,03,0
+Tokalı mini çanta,1790.0,03,0313100
+Mini bowling çanta,1690.0,03,0313100
+BOWLING ÇANTA,2190.0,03,0313100
+Saplı distressed bowling çanta,2190.0,03,0313100
+BOWLING ÇANTA,2190.0,03,0313100
+Fermuarlı ve zımbalı çanta,2890.0,03,0313100
+Zımbalı portföy çanta,1090.0,03,0313100
+Saplı distressed bowling çanta,2190.0,03,0313100
+Fermuarlı süet efektli çanta,2190.0,03,0313100
+Zımbalı barrel fit çanta,1790.0,03,0313100
+Tokalı mini çanta,1790.0,03,0313100
+Tokalı kol çantası,1690.0,03,0313100
+Çok cepli omuz çantası,1390.0,03,0313100
+Fermuarlı bowling çanta,2590.0,03,0313100
+Fermuarlı bowling çanta,2590.0,03,0313100
+BOWLING ÇANTA,2190.0,03,0313100
+Kontrast dokulu kol çantası,2190.0,03,0313100
+Puantiye desenli cepli çanta,2190.0,03,0313100
+Dokulu çapraz askılı çanta,1090.0,03,0313100
+Fermuarlı çanta,1990.0,03,0313100
+Fermuarlı çanta,1990.0,03,0313100
+Suni deri kol çantası,950.0,03,0313100
+Vintage görünümlü mini çanta,1890.0,03,0313100
+Tokalı kol çantası,1690.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Örgü kese çanta,1390.0,03,0313100
+Örgü kese çanta,1390.0,03,0313100
+Suni deri omuz çantası,950.0,03,0313100
+Suni deri omuz çantası,950.0,03,0313100
+BRITNEY SPEARS kol çantası,2190.0,03,0313100
+Tokalı mini çanta,1790.0,03,0313100
+Fermuarlı ve charm detaylı biker çanta,2590.0,03,0313100
+Zımbalı çanta,2190.0,03,0313100
+Tokalı ve pileli çanta,2890.0,03,0313100
+Kemer detaylı tote çanta,2190.0,03,0313100
+Fermuarlı çanta,1990.0,03,0313100
+Tokalı mini çanta,1790.0,03,0313100
+KATSEYE Çanta,2890.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Zımbalı barrel fit çanta,2190.0,03,0313100
+Süet efektli bowling çanta,2190.0,03,0313100
+Bowling çanta,1590.0,03,0313100
+Çok cepli omuz çantası,1390.0,03,0313100
+Saplı distressed bowling çanta,2190.0,03,0313100
+Tokalı suni süet çanta,2190.0,03,0313100
+Çok cepli omuz çantası,1390.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Şerit detaylı bowling çanta,2190.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Çok cepli omuz çantası,1390.0,03,0313100
+Örgü kese çanta,1390.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Kalp şeklinde kapitone çanta,1690.0,03,0313100
+Fermuarlı kol çantası,2590.0,03,0313100
+Kapitone çanta,1290.0,03,0313100
+Bowling çanta,1590.0,03,0313100
+Bowling çanta,1590.0,03,0313100
+Bowling çantası,1590.0,03,0313100
+Zımbalı portföy çanta,1090.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
+Kalp şeklinde kapitone çanta,1690.0,03,0313100
+Şerit detaylı bowling çanta,2190.0,03,0313100
+Saten zincirli çanta,950.0,03,0313100
+Çok cepli omuz çantası,1390.0,03,0313100
+Puantiyeli barrel çanta,1390.0,03,0313100
+Dokulu tokalı kutu çanta,1390.0,03,0313100
+Fermuarlı mini çanta,1290.0,03,0313100
+Fermuar detaylı mini çanta,1290.0,03,0313100
+Fermuarlı bowling çanta,2590.0,03,0313100
+Kareli bowling çanta,1890.0,03,0313100
+Baskılı fitilli kumaş tote çanta,1890.0,03,0313100
+Süet efektli desenli tote çanta,2190.0,03,0313100
+Kemer detaylı tote çanta,2190.0,03,0313100
+Zımbalı çanta,2190.0,03,0313100
+Taş detaylı suni süet çanta,1690.0,03,0313100
+Tokalı mini çanta,1790.0,03,0313100
+Detaylı kese çanta,2190.0,03,0313100
+Tokalı suni deri kese çanta,2190.0,03,0313100
+Desenli fitilli kumaş çanta,1890.0,03,0313100
+Kareli işlemeli tote çanta,2190.0,03,0313100
+Fermuarlı ve charm detaylı biker çanta,2590.0,03,0313100
 Baskılı iPhone telefon kılıfı,550.0,03,0
 PEMBE TELEFON TUTUCU,550.0,03,0
 PEMBE TELEFON TUTUCU,550.0,03,0
@@ -2151,23 +2151,23 @@ Dokulu fermuarlı cüzdan,650.0,03,0
 Kabartmalı desenli suni rugan yüzeyli cüzdan,650.0,03,0
 Puantiye cüzdan,690.0,03,0
 Zımbalı desenli cüzdan,690.0,03,0
-Işıltılı drapeli halter yaka askılı body,1390.0,03,0
-Dantel yakalı askılı body,1690.0,03,0
-Işıltılı drapeli halter yaka askılı body,1390.0,03,0
-Dantelli askılı body,1090.0,03,0
-Sırt dekolteli pilili body,1890.0,03,0
-Dantelli askılı body,1090.0,03,0
-Dantelli askılı body,1090.0,03,0
-Dantelli askılı body,1090.0,03,0
-Yuvarlak yaka askılı body,950.0,03,0
-Yuvarlak yaka askılı body,950.0,03,0
-Fırfırlı tül body,1890.0,03,0
-Sırtı askılı body,1890.0,03,0
-Drapeli askılı body,1090.0,03,0
-Drapeli askılı body,1090.0,03,0
-Drapeli askılı body,1090.0,03,0
-Dantelli askılı body,1690.0,03,0
-Dantelli askılı body,1690.0,03,0
+Işıltılı drapeli halter yaka askılı body,1390.0,03,0312310
+Dantel yakalı askılı body,1690.0,03,0312310
+Işıltılı drapeli halter yaka askılı body,1390.0,03,0312310
+Dantelli askılı body,1090.0,03,0312310
+Sırt dekolteli pilili body,1890.0,03,0312310
+Dantelli askılı body,1090.0,03,0312310
+Dantelli askılı body,1090.0,03,0312310
+Dantelli askılı body,1090.0,03,0312310
+Yuvarlak yaka askılı body,950.0,03,0312310
+Yuvarlak yaka askılı body,950.0,03,0312310
+Fırfırlı tül body,1890.0,03,0312310
+Sırtı askılı body,1890.0,03,0312310
+Drapeli askılı body,1090.0,03,0312310
+Drapeli askılı body,1090.0,03,0312310
+Drapeli askılı body,1090.0,03,0312310
+Dantelli askılı body,1690.0,03,0312310
+Dantelli askılı body,1690.0,03,0312310
 Miffy kaykay ayakkabısı,2890.0,03,0321201
 Retro spor ayakkabı,1990.0,03,0321204
 Love Letter 100ml,950.0,03,0
@@ -2300,47 +2300,47 @@ Nakışlı V yaka kazak,1390.0,03,0312219
 İşlemeli V yaka kazak,1390.0,03,0312219
 Pullu kravat model bandana,950.0,03,0313110
 Metalik iplik fular,950.0,03,0313110
-2’li zımbalı saç bandı,690.0,03,0
-2’li zımbalı saç bandı,690.0,03,0
-2’li zımbalı saç bandı,690.0,03,0
-2'li saç bandı,550.0,03,0
-2'li kaymaz saç bandı,950.0,03,0
+2’li zımbalı saç bandı,690.0,03,0313100
+2’li zımbalı saç bandı,690.0,03,0313100
+2’li zımbalı saç bandı,690.0,03,0313100
+2'li saç bandı,550.0,03,0313100
+2'li kaymaz saç bandı,950.0,03,0313100
 4'lü kumaş kürk toka,550.0,03,0312204
-2’li kuşgözü detaylı saç bandı paketi,690.0,03,0
+2’li kuşgözü detaylı saç bandı paketi,690.0,03,0313100
 Zincir fileli başlık,1390.0,03,0
 Desenli bandana,690.0,03,0313110
-2’li kuşgözü detaylı saç bandı paketi,690.0,03,0
-2'li saç bandı paketi,690.0,03,0
-2'li saç bandı paketi,690.0,03,0
+2’li kuşgözü detaylı saç bandı paketi,690.0,03,0313100
+2'li saç bandı paketi,690.0,03,0313100
+2'li saç bandı paketi,690.0,03,0313100
 Bandana desenli fular,950.0,03,0313110
-2'li zikzak taç,690.0,03,0
+2'li zikzak taç,690.0,03,0313100
 Pullu fular,1690.0,03,0313110
 Ayarlanabilir kürk koruyucu kulaklık,950.0,03,0312204
 Kareli kürk saç bandı,690.0,03,0312204
-2’li zımbalı saç bandı,690.0,03,0
-2’li zımbalı saç bandı,690.0,03,0
+2’li zımbalı saç bandı,690.0,03,0313100
+2’li zımbalı saç bandı,690.0,03,0313100
 Puantiye kravat fular,690.0,03,0313110
 4'lü kumaş kürk toka,550.0,03,0312204
-İşlemeli saç bandı,690.0,03,0
+İşlemeli saç bandı,690.0,03,0313100
 Kroşe Kürk Bant,950.0,03,0312204
-2'li dantel saç bandı,690.0,03,0
+2'li dantel saç bandı,690.0,03,0313100
 Dantelli saç bantları,690.0,03,0
-2'li saç bandı,550.0,03,0
+2'li saç bandı,550.0,03,0313100
 Puantiye kravat fular,690.0,03,0313110
-2'li puantiyeli saç bandı,690.0,03,0
+2'li puantiyeli saç bandı,690.0,03,0313100
 Puantiyeli fular,690.0,03,0313110
 3'lü kürk toka seti,550.0,03,0312204
 Yıldız desenli fular,690.0,03,0313110
 Dantel fular,950.0,03,0313110
-Çiçekli toka paketi,690.0,03,0
-Çiçekli toka paketi,690.0,03,0
+Çiçekli toka paketi,690.0,03,0313100
+Çiçekli toka paketi,690.0,03,0313100
 Puantiye desenli eşarp,690.0,03,0313110
 Çizgili üçgen bandana,1090.0,03,0313110
 Püsküllü fular,1290.0,03,0313110
 Çiçekli kareli fular,950.0,03,0313110
 Desenli üçgen bandana,950.0,03,0313110
 Çiçekli fular,950.0,03,0313110
-Çiçekli toka,690.0,03,0
+Çiçekli toka,690.0,03,0313100
 Kısa sivri topuklu slouchy bot,2890.0,03,0321202
 Kısa sivri topuklu slouchy bot,2890.0,03,0321202
 Kısa sivri topuklu bot,2190.0,03,0321202
@@ -2465,58 +2465,58 @@ Kısa kollu düğmeli kazak,1290.0,03,0312219
 Denim kapri pantolon,1990.0,03,0312216
 Çerçevesiz güneş gözlüğü,950.0,03,0
 Asetat güneş gözlüğü,950.0,03,0
-Retro asetat mavi ışık korumalı gözlük,950.0,03,0
+Retro asetat mavi ışık korumalı gözlük,950.0,03,0313100
 Asetat güneş gözlüğü,950.0,03,0
 Retro kemik güneş gözlüğü,950.0,03,0
 Oval güneş gözlüğü,950.0,03,0
-Kaplumbağa desenli mavi ışık korumalı gözlük,950.0,03,0
+Kaplumbağa desenli mavi ışık korumalı gözlük,950.0,03,0313100
 Retro güneş gözlüğü,950.0,03,0
 Metal güneş gözlüğü,950.0,03,0
 Oval kenarsız güneş gözlüğü,950.0,03,0
 Güneş gözlüğü,950.0,03,0
 Oval kemik güneş gözlüğü,690.0,03,0
 Retro güneş gözlüğü,950.0,03,0
-Tokalı kemer,550.0,03,0
-Fermuarlı etek kemeri,2190.0,03,0
-Zımba tokalı kemer,1090.0,03,0
-Kare tokalı kemer,690.0,03,0
-Desenli tokalı kemer,690.0,03,0
-Çift delikli kemer,690.0,03,0
-Tokalı kemer,550.0,03,0
-Suni deri tokalı kemer,550.0,03,0
-İnce tokalı kemer,550.0,03,0
-Tokalı kemer,950.0,03,0
-Zincir kemer,690.0,03,0
-Tokalı kemer,550.0,03,0
-Tokalı kemer,550.0,03,0
-Suni deri tokalı kemer,550.0,03,0
-Tokalı suni deri kemer,550.0,03,0
-İnce tokalı kemer,550.0,03,0
+Tokalı kemer,550.0,03,0313108
+Fermuarlı etek kemeri,2190.0,03,0313108
+Zımba tokalı kemer,1090.0,03,0313108
+Kare tokalı kemer,690.0,03,0313108
+Desenli tokalı kemer,690.0,03,0313108
+Çift delikli kemer,690.0,03,0313108
+Tokalı kemer,550.0,03,0313108
+Suni deri tokalı kemer,550.0,03,0313108
+İnce tokalı kemer,550.0,03,0313108
+Tokalı kemer,950.0,03,0313108
+Zincir kemer,690.0,03,0313108
+Tokalı kemer,550.0,03,0313108
+Tokalı kemer,550.0,03,0313108
+Suni deri tokalı kemer,550.0,03,0313108
+Tokalı suni deri kemer,550.0,03,0313108
+İnce tokalı kemer,550.0,03,0313108
 Zımbalı etek,2190.0,03,0312215
-Halkalı zincir kemer,950.0,03,0
-Örgü ipli kemer,950.0,03,0
-Zincir kemer,690.0,03,0
-PAUL FRANK Kemer,1390.0,03,0
-Çift delikli kemer,690.0,03,0
-Tokalı kemer,550.0,03,0
-Madalyon kemer,1090.0,03,0
-Deri cepli kemer,2890.0,03,0
-Dövme zincir kemer,950.0,03,0
-Taşlı kemer,1090.0,03,0
-Parlak taşlı zincir kemer,950.0,03,0
-Suni deri tokalı kemer,550.0,03,0
-Zımbalı suni deri kemer,690.0,03,0
-Zincir yıldızlı kemer,690.0,03,0
-Çift dolamalı kemer,950.0,03,0
-Kareli zımbalı kemer,950.0,03,0
-Oval tokalı zımbalı kemer,1090.0,03,0
-Tokalı suni kürk kemer,1290.0,03,0
+Halkalı zincir kemer,950.0,03,0313108
+Örgü ipli kemer,950.0,03,0313108
+Zincir kemer,690.0,03,0313108
+PAUL FRANK Kemer,1390.0,03,0313108
+Çift delikli kemer,690.0,03,0313108
+Tokalı kemer,550.0,03,0313108
+Madalyon kemer,1090.0,03,0313108
+Deri cepli kemer,2890.0,03,0313108
+Dövme zincir kemer,950.0,03,0313108
+Taşlı kemer,1090.0,03,0313108
+Parlak taşlı zincir kemer,950.0,03,0313108
+Suni deri tokalı kemer,550.0,03,0313108
+Zımbalı suni deri kemer,690.0,03,0313108
+Zincir yıldızlı kemer,690.0,03,0313108
+Çift dolamalı kemer,950.0,03,0313108
+Kareli zımbalı kemer,950.0,03,0313108
+Oval tokalı zımbalı kemer,1090.0,03,0313108
+Tokalı suni kürk kemer,1290.0,03,0313108
 Zımbalı etek,2190.0,03,0312215
-Madeni para detaylı zincir kemer,1090.0,03,0
-Çiçekli zincir kemer,950.0,03,0
-Halkalı zincir kemer,950.0,03,0
-Spiral zincir kemer,950.0,03,0
-Krokodil görünümlü kemer,950.0,03,0
+Madeni para detaylı zincir kemer,1090.0,03,0313108
+Çiçekli zincir kemer,950.0,03,0313108
+Halkalı zincir kemer,950.0,03,0313108
+Spiral zincir kemer,950.0,03,0313108
+Krokodil görünümlü kemer,950.0,03,0313108
 Rustik halter top,1090.0,03,0312224
 Beli lastikli geniş paça pantolon,1690.0,03,0312216
 Rib askılı tişört,490.0,03,0312224
@@ -2529,7 +2529,7 @@ Retro kemik güneş gözlüğü,950.0,03,0
 Platform topuklu parmak arası sandalet,1390.0,03,0321201
 Kapri pantolon,2190.0,03,0312216
 İşlemeli üçgen fular,1090.0,03,0313110
-İşlemeli saç bandı,690.0,03,0
+İşlemeli saç bandı,690.0,03,0313100
 Poplin bloomer pantolon,2190.0,03,0312216
 Rustik şalvar pantolon,1390.0,03,0312216
 Suni deri şalvar pantolon,2190.0,03,0312216
@@ -2560,15 +2560,15 @@ Chocolate Dubai Vücut Spreyi 250 ml,690.0,03,0
 Sweet Peony 100ml,950.0,03,0
 BERSHKA BRAZILIAN NIGHT 60ml Eau de parfum,1090.0,03,0
 BERSHKA ITALIAN MUSE 60 ml Eau de parfum,1090.0,03,0
-MOCHI MATCHA CREAM BODY MIST 150 ML,690.0,03,0
+MOCHI MATCHA CREAM BODY MIST 150 ML,690.0,03,0312310
 MOCHI YUZU CANDY VÜCUT SPREYİ 150ML,690.0,03,0
 Eau de parfum vanilla butter 100 ml,950.0,03,0
 Matcha latte vücut spreyi 250 ml,690.0,03,0
 SILKY VANILLA CLOUD VÜCUT SPREYİ 250 ML,690.0,03,0
-PAUL FRANK işlemeli şapka,1290.0,03,0
+PAUL FRANK işlemeli şapka,1290.0,03,0313100
 Puantiye desenli örgü atkı,1290.0,03,0313110
-Puantiyeli triko bere,950.0,03,0
-ED HARDY X BERSHKA işlemeli şapka,1290.0,03,0
+Puantiyeli triko bere,950.0,03,0313100
+ED HARDY X BERSHKA işlemeli şapka,1290.0,03,0313100
 ED HARDY X BERSHKA baskılı askılı tişört,1290.0,03,0312224
 ED HARDY X BERSHKA işlemeli ceket,3990.0,03,0312214
 ED HARDY X BERSHKA baskılı kısa kollu t-shirt,1290.0,03,0312224
@@ -2598,7 +2598,7 @@ Halter top,520.0,03,0312224
 Kontrast askılı top,420.0,03,0312224
 Kontrast askılı top,420.0,03,0312224
 Kontrast askılı top,420.0,03,0312224
-Yuvarlak yaka askılı body,950.0,03,0
+Yuvarlak yaka askılı body,950.0,03,0312310
 Düğmeli yaka dantelli askılı top,690.0,03,0312224
 Düğmeli yaka dantelli askılı top,690.0,03,0312224
 Düğmeli yaka dantelli askılı top,690.0,03,0312224
@@ -2656,8 +2656,8 @@ Kontrast kollu kapüşonlu kazak,1250.0,03,0312219
 Saçaklı kareli atkı,1390.0,03,0313110
 Dik yaka triko süveter,1290.0,03,0312219
 Dik yaka triko süveter,1290.0,03,0312219
-Kasket şapka,1390.0,03,0
-Örgü bere,690.0,03,0
+Kasket şapka,1390.0,03,0313100
+Örgü bere,690.0,03,0313100
 Püsküllü kareli atkı,1390.0,03,0313110
 Kontrast triko şort,1090.0,03,0
 Kontrast triko şort,1090.0,03,0
@@ -2667,7 +2667,7 @@ Kısa kollu bisiklet yaka triko kazak,1090.0,03,0312219
 Döndürülmüş belli triko şort,1390.0,03,0
 Döndürülmüş belli triko şort,1390.0,03,0
 Bisiklet yaka kazak,1890.0,03,0312219
-Düz bere,1690.0,03,0
+Düz bere,1690.0,03,0313100
 Triko balaclava,1090.0,03,0312219
 Ekstra uzun örgü atkı,1390.0,03,0313110
 Leopar desenli triko kar maskesi,1290.0,03,0312219
@@ -2676,9 +2676,9 @@ Suni kürk örme balaklava,1390.0,03,0312204
 Grafik desenli atkı,1390.0,03,0313110
 Desenli atkı,1290.0,03,0313110
 Maxi logolu atkı,1090.0,03,0313110
-Baskılı örgü bere,950.0,03,0
-Dönüşlü örgü bere,690.0,03,0
-Kroşe şapka,1390.0,03,0
+Baskılı örgü bere,950.0,03,0313100
+Dönüşlü örgü bere,690.0,03,0313100
+Kroşe şapka,1390.0,03,0313100
 Kareli atkı,1090.0,03,0313110
 Yıldız atkı,1090.0,03,0313110
 Kareli atkı,1090.0,03,0313110
@@ -2688,21 +2688,21 @@ Fermuarlı kalın triko yaka,1290.0,03,0312219
 Bağcıklı triko pelerin,1690.0,03,0312219
 Saçaklı üçgen atkı,1390.0,03,0313110
 İnce çizgili triko atkı,1090.0,03,0313110
-Grafik desenli triko bere,950.0,03,0
-Yünlü kontrast bere,1090.0,03,0
-Yünlü kontrast bere,1090.0,03,0
+Grafik desenli triko bere,950.0,03,0313100
+Yünlü kontrast bere,1090.0,03,0313100
+Yünlü kontrast bere,1090.0,03,0313100
 Yünlü kontrast üçgen atkı,1390.0,03,0313110
 Yünlü kontrast üçgen atkı,1390.0,03,0313110
 Kapüşonlu örgülü triko yelek,1290.0,03,0
-Grafik desenli bere,950.0,03,0
+Grafik desenli bere,950.0,03,0313100
 Grafik desenli atkı,1390.0,03,0313110
-Yıldız Desenli Triko Bere,950.0,03,0
-Dönüşlü örgü bere,690.0,03,0
-Döndürülmüş örgü bere,690.0,03,0
+Yıldız Desenli Triko Bere,950.0,03,0313100
+Dönüşlü örgü bere,690.0,03,0313100
+Döndürülmüş örgü bere,690.0,03,0313100
 Çizgili Triko Balaklava,1290.0,03,0312219
 Çizgili atkı,1390.0,03,0313110
 Ekstra uzun triko atkı,1090.0,03,0313110
-Çizgili bere,950.0,03,0
+Çizgili bere,950.0,03,0313100
 Kalın püsküllü atkı,1290.0,03,0313110
 Kalın püsküllü atkı,1290.0,03,0313110
 Kalın püsküllü atkı,1290.0,03,0313110
@@ -2860,68 +2860,68 @@ ZOO YORK X BERSHKA çift taraflı kapüşonlu sweatshirt,3590.0,03,0312116
 ZOO YORK X BERSHKA boxy kısa kollu tişört,1390.0,03,0312117
 ZOO YORK X BERSHKA logolu yama detaylı jean,3590.0,03,0312110
 ZOO YORK SKATE AYAKKABI,3290.0,03,0321101
-ZOO YORK X BERSHKA işlemeli ekose atkı,1290.0,03,0
+ZOO YORK X BERSHKA işlemeli ekose atkı,1290.0,03,0313110
 ZOO YORK nakışlı V yaka kazak,2890.0,03,0312112
 ZOO YORK yamalı bisiklet yaka sweatshirt,2590.0,03,0312116
 ZOO YORK X BERSHKA super baggy fit pantolon,2590.0,03,0312110
 ZOO YORK x BERSHKA işlemeli fermuarlı ceket,3290.0,03,0312109
 ZOO YORK KAYKAY SPOR AYAKKABISI,3290.0,03,0321104
-ZOO YORK X BERSHKA işlemeli kareli şapka,1290.0,03,0
+ZOO YORK X BERSHKA işlemeli kareli şapka,1290.0,03,0313100
 Kısa kollu boxy ZOO YORK X BERSHKA t-shirt,1390.0,03,0312117
-ZOO YORK X BERSHKA bere,1290.0,03,0
+ZOO YORK X BERSHKA bere,1290.0,03,0313100
 Kareli püsküllü panço pelerin,2190.0,03,0
 Kroşe yaka,1290.0,03,0
-Desenli İşlemeli Şapka,950.0,03,0
-Mini bowling çanta,1590.0,03,0
+Desenli İşlemeli Şapka,950.0,03,0313100
+Mini bowling çanta,1590.0,03,0313100
 Oval yüzük paketi,690.0,03,0
-Açıklıklı suni deri eldiven,1090.0,03,0
-İşlemeli Brezilya şapkası,1090.0,03,0
-Suni deri eldiven,1090.0,03,0
-Örgü suni kürk eldiven,950.0,03,0
+Açıklıklı suni deri eldiven,1090.0,03,0313100
+İşlemeli Brezilya şapkası,1090.0,03,0313100
+Suni deri eldiven,1090.0,03,0313100
+Örgü suni kürk eldiven,950.0,03,0313100
 Zımba detaylı dikdörtgen kılıf,950.0,03,0
 3'lü ayak yüzüğü seti,550.0,03,0
-Suni deri baker şapkası,1090.0,03,0
-Kareli işlemeli tote çanta,2190.0,03,0
-Deri cepli kemer,2890.0,03,0
-Örgü kese çanta,1390.0,03,0
+Suni deri baker şapkası,1090.0,03,0313100
+Kareli işlemeli tote çanta,2190.0,03,0313100
+Deri cepli kemer,2890.0,03,0313108
+Örgü kese çanta,1390.0,03,0313100
 Püsküllü ve boncuklu üst etek,1890.0,03,0312215
 3'lü taşlı yüzük seti,690.0,03,0
-Yünlü kontrast eldiven,950.0,03,0
-Yünlü kontrast eldiven,950.0,03,0
-Rustik bucket şapka,1290.0,03,0
-Kareli kravat,950.0,03,0
-Yıkama efektli şapka,950.0,03,0
+Yünlü kontrast eldiven,950.0,03,0313100
+Yünlü kontrast eldiven,950.0,03,0313100
+Rustik bucket şapka,1290.0,03,0313100
+Kareli kravat,950.0,03,0313100
+Yıkama efektli şapka,950.0,03,0313100
 Yıldız detaylı pantolon zinciri,690.0,03,0312216
-İşlemeli şapka,1090.0,03,0
-İşlemeli Şapka,950.0,03,0
+İşlemeli şapka,1090.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
 Kombinli rozet seti,950.0,03,0
-Çizgili örgü eldiven,950.0,03,0
-Kareli işlemeli şapka,950.0,03,0
+Çizgili örgü eldiven,950.0,03,0313100
+Kareli işlemeli şapka,950.0,03,0313100
 Karma rozet seti,950.0,03,0
 3’lü yüzük paketi,550.0,03,0
-Kovboy şapkası deniz kabukları,1390.0,03,0
-İşlemeli Şapka,950.0,03,0
-Armalı Şapka,1090.0,03,0
+Kovboy şapkası deniz kabukları,1390.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
+Armalı Şapka,1090.0,03,0313100
 Asimetrik pelerin,1090.0,03,0
-Fitilli kumaş şapka,950.0,03,0
+Fitilli kumaş şapka,950.0,03,0313100
 9'lu strass yüzük seti,550.0,03,0
 Sweet Peony 100ml,950.0,03,0
 8'li kombin yüzük seti,550.0,03,0
 Asimetrik kroşe pelerin,2190.0,03,0
 Dokulu kalemlik,950.0,03,0
 3’lü taşlı yüzük seti,950.0,03,0
-İnce çizgili kravat,950.0,03,0
-Rustik bucket şapka,1290.0,03,0
+İnce çizgili kravat,950.0,03,0313100
+Rustik bucket şapka,1290.0,03,0313100
 Rustik başlık,1090.0,03,0
-Boncuk işlemeli triko bere,1390.0,03,0
-Boncuklu kasket şapka,1390.0,03,0
-İşlemeli şapka,950.0,03,0
-Degrade kovboy şapka,1690.0,03,0
-İşlemeli Şapka,950.0,03,0
+Boncuk işlemeli triko bere,1390.0,03,0313100
+Boncuklu kasket şapka,1390.0,03,0313100
+İşlemeli şapka,950.0,03,0313100
+Degrade kovboy şapka,1690.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
 Püsküllü ve boncuklu üst etek,1890.0,03,0312215
 Ekose etek üstü,1690.0,03,0312215
 Madalyonlu vücut zinciri,950.0,03,0
-Güneş zinciri vücut aksesuarı,690.0,03,0
+Güneş zinciri vücut aksesuarı,690.0,03,0313100
 ÇİKOLATALI DUDAK RENKLENDİRİCİSİ,550.0,03,0
 VANILLA LIPGLOSS,550.0,03,0
 ÇİLEKLİ LIP TINT,550.0,03,0
@@ -2951,12 +2951,12 @@ SPIDER-MAN kapüşon sweatshirt,2890.0,03,0312116
 SPIDER-MAN fermuarlı kapüşon sweatshirt,2890.0,03,0312116
 ARIES X BERSHKA baggy pantolon,4290.0,03,0312216
 ARIES X BERSHKA dantelli kısa kollu gömlek,2890.0,03,0312222
-ARIES X BERSHKA zımbalı armalı şapka,1390.0,03,0
+ARIES X BERSHKA zımbalı armalı şapka,1390.0,03,0313100
 ARIES X Bershka jakarlı kumaş jean,4290.0,03,0312216
 Uzun kollu çizgili gömlek ARIES X BERSHKA,2890.0,03,0312222
 ARIES X BERSHKA kapüşonlu ceket,6290.0,03,0312214
 ARIES X BERSHKA bisiklet yaka yün kazak,3590.0,03,0312219
-ARİES X BERSHKA zımbalı tote çanta,4890.0,03,0
+ARİES X BERSHKA zımbalı tote çanta,4890.0,03,0313100
 Yıkama efektli ARIES X BERSHKA jogger fit pantolon,2890.0,03,0312216
 Uzun kollu ARIES X BERSHKA tişört,2190.0,03,0312224
 ARIES X BERSHKA yıkama efektli kapüşonlu sweatshirt,3590.0,03,0312223
@@ -2971,12 +2971,12 @@ ARIES X BERSHKA jogger fit pantolon,2890.0,03,0312216
 Kareli şardonlu eşofman altı,2590.0,03,0312230
 Nakış ve zımba detaylı desenli pantolon,2590.0,03,0312216
 Modal flare fit pantolon,1690.0,03,0312216
-Üzengi detaylı tayt,1890.0,03,0
+Üzengi detaylı tayt,1890.0,03,0312273
 ARIES X BERSHKA bisiklet yaka yün kazak,3590.0,03,0312112
 Uzun kollu çizgili gömlek ARIES X BERSHKA,2890.0,03,0312115
 ARIES X BERSHKA yıkama efektli sweatshirt,2890.0,03,0312116
 Uzun kollu ARIES X BERSHKA baskılı tişört,2190.0,03,0312117
-ARIES X BERSHKA zımbalı armalı şapka,1390.0,03,0
+ARIES X BERSHKA zımbalı armalı şapka,1390.0,03,0313100
 ARIES X BERSHKA çizgili uzun kollu tişört,2190.0,03,0312117
 ARIES X BERSHKA dantelli kısa kollu gömlek,2890.0,03,0312115
 ARIES X BERSHKA baggy pantolon,4290.0,03,0312110
@@ -2990,7 +2990,7 @@ Aries x Bershka relaxed fit t-shirt,1890.0,03,0312117
 ARIES X BERSHKA relaxed fit t-shirt,1890.0,03,0312117
 ARIES X BERSHKA relaxed fit t-shirt,1890.0,03,0312117
 ARIES X BERSHKA jogger fit pantolon,2890.0,03,0312110
-ARİES X BERSHKA zımbalı tote çanta,4890.0,03,0
+ARİES X BERSHKA zımbalı tote çanta,4890.0,03,0313100
 ARIES X BERSHKA çizgili hırka detaylı,4290.0,03,0312112
 ARIES X BERSHKA çizgili uzun kollu tişört,2190.0,03,0312117
 Uzun kollu ARIES X BERSHKA tişört,2190.0,03,0312117
@@ -2998,26 +2998,26 @@ ARIES X Bershka yıkama efektli uzun kollu tişört,2190.0,03,0312117
 ARIES X BERSHKA deri bomber ceket,10990.0,03,0312105
 Colombia FIFA WORLD CUP™ tanga bikini altı,1890.0,03,0
 9'lu strass yüzük seti,550.0,03,0
-Çizgili işlemeli triko bere,1090.0,03,0
-Desenli triko bere,1090.0,03,0
-"İşlemeli, Yıkanmış Yırtık Detaylı Şapka",1090.0,03,0
-Grafik desenli bere,1090.0,03,0
-Desenli işlemeli triko bere,1090.0,03,0
-Çift taraflı örme bere,1090.0,03,0
-İşlemeli örgü bere,1090.0,03,0
-Doku detaylı sert çapraz askılı çanta,1390.0,03,0
-Triko bere,1090.0,03,0
-Dokulu seyahat çantası,3590.0,03,0
+Çizgili işlemeli triko bere,1090.0,03,0313100
+Desenli triko bere,1090.0,03,0313100
+"İşlemeli, Yıkanmış Yırtık Detaylı Şapka",1090.0,03,0313100
+Grafik desenli bere,1090.0,03,0313100
+Desenli işlemeli triko bere,1090.0,03,0313100
+Çift taraflı örme bere,1090.0,03,0313100
+İşlemeli örgü bere,1090.0,03,0313100
+Doku detaylı sert çapraz askılı çanta,1390.0,03,0313100
+Triko bere,1090.0,03,0313100
+Dokulu seyahat çantası,3590.0,03,0313100
 Venice L.A. eau de toilette 50 ml ve Deso 150 ml.,690.0,03,0
 3'lü paket spor çorap,690.0,03,0312131
-Yıldız atkı,1090.0,03,0
+Yıldız atkı,1090.0,03,0313110
 3'lü geniş belli boxer paketi,1090.0,03,0312126
-Teknik monogram çapraz askılı çanta,1290.0,03,0
+Teknik monogram çapraz askılı çanta,1290.0,03,0313100
 Çerçevesiz güneş gözlüğü,1090.0,03,0
-Yıldız desenli triko bere,1090.0,03,0
+Yıldız desenli triko bere,1090.0,03,0313100
 Desenli cüzdan,950.0,03,0
 Örgü deri kemer,1690.0,03,0313108
-NATHAN WALKER işlemeli şapka,1390.0,03,0
+NATHAN WALKER işlemeli şapka,1390.0,03,0313100
 3'lü kombin çorap paketi,690.0,03,0312131
 Geniş suni deri kemer,690.0,03,0313108
 2'li paslanmaz çelik zincir bileklik seti,1290.0,03,0
@@ -3026,15 +3026,15 @@ Paslanmaz çelik dikenli zincir,1290.0,03,0
 Zımbalı kovboy kemer,1290.0,03,0313108
 Zımbalı kemer,1290.0,03,0313108
 2'li poplin boxer paketi,1290.0,03,0312126
-Yıkama efektli yamalı şapka,1290.0,03,0
-NTS X THAIBOY DIGITAL örgü bere,1290.0,03,0
+Yıkama efektli yamalı şapka,1290.0,03,0313100
+NTS X THAIBOY DIGITAL örgü bere,1290.0,03,0313100
 2'li paslanmaz çelik yüzük seti,1090.0,03,0
 2'li paslanmaz çelik yüzük seti,1090.0,03,0
-Baskılı şapka,1090.0,03,0
-Yıkama efektli denim şapka,1090.0,03,0
+Baskılı şapka,1090.0,03,0313100
+Yıkama efektli denim şapka,1090.0,03,0313100
 Çerçevesiz güneş gözlüğü,1090.0,03,0
 3’lü geniş belli boxer paketi,1090.0,03,0312126
-Örgü bere,1090.0,03,0
+Örgü bere,1090.0,03,0313100
 Desenli tokalı kemer,1090.0,03,0313108
 Yıldız tokalı kemer,1090.0,03,0313108
 Yıldız tokalı kemer,1090.0,03,0313108
@@ -3045,7 +3045,7 @@ Tokalı kemer,950.0,03,0313108
 3'lü paket spor çorap,690.0,03,0312131
 Blue Stone EDT 50 ml & Deso 200 ml.,690.0,03,0
 3'lü spor çorap paketi,690.0,03,0312131
-Kuşgözü işlemeli şapka,1090.0,03,0
+Kuşgözü işlemeli şapka,1090.0,03,0313100
 Nathan Walker kombine anahtarlık,1090.0,03,0
 2’li paslanmaz çelik yüzük seti,1090.0,03,0
 3'lü desenli çorap paketi,690.0,03,0312131
@@ -3054,61 +3054,61 @@ Kombine çelik zincir,1290.0,03,0
 Çelik zincir,1290.0,03,0
 2'li paslanmaz çelik yüzük seti,1090.0,03,0
 2'li kombin paslanmaz çelik yüzük seti,1090.0,03,0
-Suni deri eldiven,1090.0,03,0
-Grafik desenli bere,1090.0,03,0
+Suni deri eldiven,1090.0,03,0313100
+Grafik desenli bere,1090.0,03,0313100
 Paslanmaz çelik zincir,1090.0,03,0
 3'lü çorap paketi,690.0,03,0312131
-Desenli atkı,1090.0,03,0
-Örgü eldiven,950.0,03,0
-Örgü parmaksız eldiven,950.0,03,0
-Ekose desenli şal,1090.0,03,0
-Armalı triko eldiven,950.0,03,0
+Desenli atkı,1090.0,03,0313110
+Örgü eldiven,950.0,03,0313100
+Örgü parmaksız eldiven,950.0,03,0313100
+Ekose desenli şal,1090.0,03,0313110
+Armalı triko eldiven,950.0,03,0313100
 Zımbalı kovboy kemer,1290.0,03,0313108
-Yaprak desenli çanta,2190.0,03,0
+Yaprak desenli çanta,2190.0,03,0313100
 3'lü yıldız desenli çorap paketi,690.0,03,0312131
 Dokulu cüzdan,950.0,03,0
-Yıkanmış çapraz askılı kese çanta,1890.0,03,0
-Dokuma seyahat çantası,2890.0,03,0
+Yıkanmış çapraz askılı kese çanta,1890.0,03,0313100
+Dokuma seyahat çantası,2890.0,03,0313100
 3’lü baskılı belli boxer paketi,1090.0,03,0312126
 3’lü baskılı belli boxer paketi,1090.0,03,0312126
-Baskılı bere,1090.0,03,0
-DEMON MELT işlemeli bere,950.0,03,0
-Suni yünlü koruyucu kulaklıklı şapka OUT OF CORE,1290.0,03,0
-Örgü bere,1090.0,03,0
-Baskılı şapka,1290.0,03,0
-İşlemeli şapka,1090.0,03,0
-Baskılı ve distressed detaylı şapka,1090.0,03,0
+Baskılı bere,1090.0,03,0313100
+DEMON MELT işlemeli bere,950.0,03,0313100
+Suni yünlü koruyucu kulaklıklı şapka OUT OF CORE,1290.0,03,0313100
+Örgü bere,1090.0,03,0313100
+Baskılı şapka,1290.0,03,0313100
+İşlemeli şapka,1090.0,03,0313100
+Baskılı ve distressed detaylı şapka,1090.0,03,0313100
 Retro kısa mayo,1090.0,03,0
 Retro kısa mayo,1090.0,03,0
-Monogramlı çapraz çanta,1390.0,03,0
+Monogramlı çapraz çanta,1390.0,03,0313100
 Boxy fit çift bel desenli mayo,1290.0,03,0
 Boxy fit çift bel baskılı mayo,1290.0,03,0
 Geniş kuşgözü kemer,950.0,03,0313108
 Plaka detaylı kemer,1090.0,03,0313108
 Venice L.A. 100 ml,1090.0,03,0
-Monogram çapraz askılı çanta,1390.0,03,0
+Monogram çapraz askılı çanta,1390.0,03,0313100
 Oval kemik güneş gözlüğü,1090.0,03,0
 Oval kemik güneş gözlüğü,1090.0,03,0
 3'lü paket spor bilek çorap,690.0,03,0312131
 3'lü paket spor bilek çorap,690.0,03,0312131
 Geniş suni deri kemer,690.0,03,0313108
 Boncuklu anahtarlık,950.0,03,0
-Kova şapka,1090.0,03,0
+Kova şapka,1090.0,03,0313100
 3'lü yıldız desenli çorap paketi,690.0,03,0312131
 Boxy fit baskılı mayo,1290.0,03,0
-Monogram seyahat çantası,2890.0,03,0
+Monogram seyahat çantası,2890.0,03,0313100
 Black Steel 100 ml,1090.0,03,0
 3'lü renkli çorap paketi,690.0,03,0312131
 Renkli camlı güneş gözlüğü,1090.0,03,0
 Boxy kesim desenli mayo,1290.0,03,0
 Çerçevesiz güneş gözlüğü,1090.0,03,0
-Düz kravat,950.0,03,0
-Yıkanmış görünümlü şapka,1290.0,03,0
+Düz kravat,950.0,03,0313100
+Yıkanmış görünümlü şapka,1290.0,03,0313100
 Bañador boxy fit baskılı,1290.0,03,0
 Baskılı boxy fit mayo,1290.0,03,0
 Zımbalı kemer,1290.0,03,0313108
 Retro çorap paketi,690.0,03,0312131
-Bandana desenli,690.0,03,0
+Bandana desenli,690.0,03,0313110
 Basic regular fit mayo,950.0,03,0
 Temel regular fit mayo,950.0,03,0
 Temel regular fit deniz şortu,950.0,03,0
@@ -3116,77 +3116,77 @@ Basic regular fit mayo,950.0,03,0
 3’lü geniş belli boxer paketi,1090.0,03,0312126
 3'lü baskılı belli boxer paketi,1090.0,03,0312126
 Örgü kemer,690.0,03,0313108
-İşlemeli şapka,690.0,03,0
-İşlemeli şapka,690.0,03,0
+İşlemeli şapka,690.0,03,0313100
+İşlemeli şapka,690.0,03,0313100
 Mercer N.Y. 100 ml,1090.0,03,0
 Paslanmaz çelik zincir kolye,1090.0,03,0
 3 çift spor çorap,690.0,03,0312131
 Ahşap saplı güneş gözlüğü,1090.0,03,0
-İşlemeli düz siperli şapka,950.0,03,0
-İşlemeli düz siperli şapka,950.0,03,0
+İşlemeli düz siperli şapka,950.0,03,0313100
+İşlemeli düz siperli şapka,950.0,03,0313100
 Suni deri cüzdan,690.0,03,0
 Blue Stone 100 ml,1090.0,03,0
 3'lü çizgili spor çorap,690.0,03,0312131
 İnce suni deri kemer,690.0,03,0313108
-Çizgili kravat,950.0,03,0
-İşlemeli Şapka,950.0,03,0
-İşlemeli Şapka,950.0,03,0
-Brezilya İşlemeli Şapka,950.0,03,0
+Çizgili kravat,950.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
+Brezilya İşlemeli Şapka,950.0,03,0313100
 Polarize güneş gözlüğü,1090.0,03,0
 Oval güneş gözlüğü,1090.0,03,0
-OUT OF CORE İŞLEMELİ ŞAPKA,1090.0,03,0
-İŞLEMELİ YIKANMIŞ ŞAPKA,1090.0,03,0
-Triko bere,1090.0,03,0
-Örme bere,1090.0,03,0
-Yıldız desenli triko bere,1090.0,03,0
-Yamalı şapka,950.0,03,0
-teknik çapraz askılı çanta OUT OF CORE,1890.0,03,0
+OUT OF CORE İŞLEMELİ ŞAPKA,1090.0,03,0313100
+İŞLEMELİ YIKANMIŞ ŞAPKA,1090.0,03,0313100
+Triko bere,1090.0,03,0313100
+Örme bere,1090.0,03,0313100
+Yıldız desenli triko bere,1090.0,03,0313100
+Yamalı şapka,950.0,03,0313100
+teknik çapraz askılı çanta OUT OF CORE,1890.0,03,0313100
 Desenli tokalı kemer,1090.0,03,0313108
-Maxi logolu atkı,1090.0,03,0
-Kareli atkı,1090.0,03,0
-Kareli atkı,1090.0,03,0
-Kareli atkı,1090.0,03,0
+Maxi logolu atkı,1090.0,03,0313110
+Kareli atkı,1090.0,03,0313110
+Kareli atkı,1090.0,03,0313110
+Kareli atkı,1090.0,03,0313110
 Tokalı kemer,950.0,03,0313108
 Baskılı tokalı kemer,1090.0,03,0313108
 3'lü çift logolu boxer paketi,1090.0,03,0312126
-İşlemeli şapka,950.0,03,0
-İşlemeli şapka,1090.0,03,0
-İşlemeli şapka,1090.0,03,0
-İşlemeli şapka,950.0,03,0
+İşlemeli şapka,950.0,03,0313100
+İşlemeli şapka,1090.0,03,0313100
+İşlemeli şapka,1090.0,03,0313100
+İşlemeli şapka,950.0,03,0313100
 Asma kilit anahtarlık,950.0,03,0
-Yamalı şapka,950.0,03,0
+Yamalı şapka,950.0,03,0313100
 Burun tokalı kemer,950.0,03,0313108
 Baklava desenli zımbalı kemer,950.0,03,0313108
-Yıkama efektli işlemeli şapka,1090.0,03,0
-Dikdörtgen kese çanta,1890.0,03,0
-İşlemeli tote çanta,1890.0,03,0
-Çapraz askılı çanta,1890.0,03,0
-Çok cepli teknik kese çanta,1390.0,03,0
-Klasik baskılı bandana,690.0,03,0
-Yıldız işlemeli denim şapka,950.0,03,0
+Yıkama efektli işlemeli şapka,1090.0,03,0313100
+Dikdörtgen kese çanta,1890.0,03,0313100
+İşlemeli tote çanta,1890.0,03,0313100
+Çapraz askılı çanta,1890.0,03,0313100
+Çok cepli teknik kese çanta,1390.0,03,0313100
+Klasik baskılı bandana,690.0,03,0313110
+Yıldız işlemeli denim şapka,950.0,03,0313100
 Yıldız detaylı kartlık,690.0,03,0
 3'lü geniş belli boxer paketi,1090.0,03,0312126
 Desenli cüzdan,950.0,03,0
-Yarış Temalı Armalı Şapka,950.0,03,0
-İşlemeli Şapka,950.0,03,0
-İşlemeli Şapka,950.0,03,0
+Yarış Temalı Armalı Şapka,950.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
 Metal kenarlı güneş gözlüğü,1090.0,03,0
 Desenli mayo,1290.0,03,0
 Kareli mayo,1290.0,03,0
-Kabartmalı yıldız desenli çapraz askılı çanta,1290.0,03,0
-Yıldız kabartmalı çapraz askılı çanta,1290.0,03,0
+Kabartmalı yıldız desenli çapraz askılı çanta,1290.0,03,0313100
+Yıldız kabartmalı çapraz askılı çanta,1290.0,03,0313100
 Çizgili boxy fit mayo,1290.0,03,0
 Boxy fit çizgili mayo,1290.0,03,0
 Polarize güneş gözlüğü,1090.0,03,0
 Oval güneş gözlüğü,1090.0,03,0
 Dikdörtgen güneş gözlüğü,1090.0,03,0
 Retro güneş gözlüğü,1090.0,03,0
-Düz renk kravat,950.0,03,0
-Çizgili kravat,950.0,03,0
-Yıldız detaylı suni deri seyahat çantası,3590.0,03,0
-Monogram tokalı kutu çanta,1890.0,03,0
-Suni deri bowling çapraz askılı çanta,1690.0,03,0
-Fermuarlı suni deri çapraz askılı çanta,1690.0,03,0
+Düz renk kravat,950.0,03,0313100
+Çizgili kravat,950.0,03,0313100
+Yıldız detaylı suni deri seyahat çantası,3590.0,03,0313100
+Monogram tokalı kutu çanta,1890.0,03,0313100
+Suni deri bowling çapraz askılı çanta,1690.0,03,0313100
+Fermuarlı suni deri çapraz askılı çanta,1690.0,03,0313100
 Deri biker ceket,10290.0,03,0312214
 Baggy fit denim bermuda,1890.0,03,0
 Baggy fit bermuda kot şort,1890.0,03,0
@@ -4449,12 +4449,12 @@ Gömlek ve pantolon takımı,1890.0,03,0
 Gömlek ve bermuda şort takımı,1890.0,03,0
 Rustik jogger fit bermuda,1690.0,03,0
 Gömlek ve pantolon takımı,1890.0,03,0
-İşlemeli tote çanta,1890.0,03,0
-Dikdörtgen kese çanta,1890.0,03,0
-Monogram çapraz askılı çanta,1390.0,03,0
-Monogram tokalı kutu çanta,1890.0,03,0
-Monogram seyahat çantası,2890.0,03,0
-Monogram seyahat çantası,2890.0,03,0
+İşlemeli tote çanta,1890.0,03,0313100
+Dikdörtgen kese çanta,1890.0,03,0313100
+Monogram çapraz askılı çanta,1390.0,03,0313100
+Monogram tokalı kutu çanta,1890.0,03,0313100
+Monogram seyahat çantası,2890.0,03,0313100
+Monogram seyahat çantası,2890.0,03,0313100
 Baskılı barrel fit jean bermuda,2590.0,03,0
 Şardonlu jogger bermuda,2190.0,03,0
 Şardonlu jogger bermuda şort,2190.0,03,0
@@ -4619,7 +4619,7 @@ Baskılı şardonlu straight fit eşofman altı,1890.0,03,0312230
 Top ve etek takımı,2190.0,03,0
 Tişört ve pantolon seti,1090.0,03,0
 "Kısa kollu teknik kumaşlı, Nefes Alabilen ve Hızlı Kuruyan Tişört",1090.0,03,0312224
-Teknik kumaşlı nefes alabilir ve hızlı kuruyan tayt,1390.0,03,0
+Teknik kumaşlı nefes alabilir ve hızlı kuruyan tayt,1390.0,03,0312273
 ARIES x Bershka sweatshirt ve pantolon seti,3590.0,03,0
 Sweatshirt ve şort takımı,1390.0,03,0
 Ceket ve pantolon takımı,2190.0,03,0
@@ -4636,7 +4636,7 @@ ED HARDY X BERSHKA ceket ve bermuda şort takım,3990.0,03,0
 Top ve pantolon seti,1290.0,03,0312216
 Top ve pantolon seti,1290.0,03,0312216
 "Ketenli, beli lastikli pantolon",1390.0,03,0312216
-Top ve tayt seti,1890.0,03,0
+Top ve tayt seti,1890.0,03,0312273
 ARIES x Bershka ceket ve jean seti,6290.0,03,0312214
 Top ve pantolon seti,1290.0,03,0312216
 T-shirt ve pantolon seti,1290.0,03,0
@@ -4664,9 +4664,9 @@ Parmak arası bantlı sandalet,2190.0,03,0321101
 Parmak arası sandalet,1090.0,03,0321101
 ZOO YORK X BERSHKA çift taraflı kapüşonlu sweatshirt,3590.0,03,0312116
 ZOO YORK kareli ceket gömlek,3290.0,03,0312115
-ZOO YORK X BERSHKA işlemeli kareli şapka,1290.0,03,0
+ZOO YORK X BERSHKA işlemeli kareli şapka,1290.0,03,0313100
 ZOO YORK X Bershka uzun kollu teknik tişört,2190.0,03,0312117
-ZOO YORK X BERSHKA bere,1290.0,03,0
+ZOO YORK X BERSHKA bere,1290.0,03,0313100
 ZOO YORK X BERSHKA çift taraflı kapüşonlu sweatshirt,3590.0,03,0312116
 ZOO YORK boxy fit kısa kollu gömlek,2890.0,03,0312115
 ZOO YORK X BERSHKA işlemeli jean,4290.0,03,0312110
@@ -4681,14 +4681,14 @@ ZOO YORK X BERSHKA logolu yama detaylı jean,3590.0,03,0312110
 ZOO YORK boxy fit kısa kollu gömlek,2890.0,03,0312115
 ZOO YORK X BERSHKA suni deri kapüşonlu ceket,4890.0,03,0312109
 ZOO YORK kareli ceket gömlek,3290.0,03,0312115
-ZOO YORK X BERSHKA bere,1290.0,03,0
+ZOO YORK X BERSHKA bere,1290.0,03,0313100
 Reglan kol uzun kollu tişört,1290.0,03,0312117
 Reglan kol uzun kollu tişört,1290.0,03,0312117
 JUICY COUTURE X BERSHKA düğmeli yaka kazak,2590.0,03,0312219
 JUICY COUTURE X BERSHKA kadife ceket,2590.0,03,0312214
 JUICY COUTURE X BERSHKA kadife pantolon,3290.0,03,0312216
-JUICY COUTURE X BERSHKA işlemeli şapka,1390.0,03,0
-JUICY COUTURE X BERSHKA dokulu çanta,2890.0,03,0
+JUICY COUTURE X BERSHKA işlemeli şapka,1390.0,03,0313100
+JUICY COUTURE X BERSHKA dokulu çanta,2890.0,03,0313100
 JUICY COUTURE X BERSHKA kısa kollu tişört,1690.0,03,0312224
 JUICY COUTURE X BERSHKA kapüşonlu kadife ceket,3590.0,03,0312214
 JUICY COUTURE X Bershka kadife pantolon,3290.0,03,0312216
@@ -4717,10 +4717,10 @@ Oversize scuba kumaş bermuda,1690.0,03,0
 Kontrast baskılı file bermuda,1690.0,03,0
 Kontrast baskılı file bermuda,1690.0,03,0
 Yıkama efektli baskılı şardonlu bermuda,1690.0,03,0
-Yıldız desenli triko bere,1090.0,03,0
-İşlemeli Şapka,950.0,03,0
-İşlemeli şapka,1090.0,03,0
-İşlemeli düz siperli şapka,950.0,03,0
+Yıldız desenli triko bere,1090.0,03,0313100
+İşlemeli Şapka,950.0,03,0313100
+İşlemeli şapka,1090.0,03,0313100
+İşlemeli düz siperli şapka,950.0,03,0313100
 Fermuarlı boxy fit triko hırka,2590.0,03,0312112
 Fermuarlı fitilli dar kesim hırka,2590.0,03,0312112
 Fermuarlı fitilli dar kesim hırka,2590.0,03,0312112
@@ -4858,7 +4858,7 @@ ANTİFAZ makosen,2590.0,03,0321101
 BRUSHED MOKASEN,2590.0,03,0321101
 Kalp yaka jakarlı kumaş korse top,2190.0,03,0312224
 Kalp yaka jakarlı kumaş korse top,2190.0,03,0312224
-Kapitone Taç,690.0,03,0
+Kapitone Taç,690.0,03,0313100
 "Askılı, jakarlı kumaş, saten yüzeyli mini elbise",2890.0,03,0312213
 "Askılı, jakarlı kumaş, saten yüzeyli mini elbise",2890.0,03,0312213
 Platform topuklu ayakkabı,2890.0,03,0321201
@@ -4868,7 +4868,7 @@ Püsküllü mini jakarlı kumaş şort,1890.0,03,0
 Yüksek bel loose fit jean,2590.0,03,0312216
 Balon kollu ince hırka,1690.0,03,0312217
 Saten yüzeyli slim fit pantolon,2590.0,03,0312216
-Uzun kollu tül body,1690.0,03,0
+Uzun kollu tül body,1690.0,03,0312310
 Saten yüzeyli slim fit pantolon,2590.0,03,0312216
 Arkası açık topuklu sandalet,1890.0,03,0321201
 Kruvaze kesim blazer ceket,3290.0,03,0312214
@@ -4877,14 +4877,14 @@ Kemer köprülü şort,1390.0,03,0
 Jakarlı kumaş orta bel straight fit jean,2890.0,03,0312216
 Jakarlı kumaş orta bel straight fit jean,2890.0,03,0312216
 "Vatkalı, dar kesim kürk ceket",4290.0,03,0312214
-Üzengi detaylı tayt,1890.0,03,0
+Üzengi detaylı tayt,1890.0,03,0312273
 Taşlı efektli mini etek,1890.0,03,0312215
 Düğmeli dokuma blazer ceket,4290.0,03,0312214
 Düğmeli dokuma blazer ceket,4290.0,03,0312214
 Platform topuklu ayakkabı,2890.0,03,0321201
-Üzengi detaylı tayt,1890.0,03,0
+Üzengi detaylı tayt,1890.0,03,0312273
 Asimetrik kollu drapeli top,1390.0,03,0312224
-Üzengi detaylı tayt,1890.0,03,0
+Üzengi detaylı tayt,1890.0,03,0312273
 Pullu bandeau top,1690.0,03,0312224
 Uzun pullu askılı elbise,3290.0,03,0312213
 Pullu dantelli askılı midi elbise,3290.0,03,0312213
@@ -4909,9 +4909,9 @@ Pullu kravat model bandana,950.0,03,0313110
 Kombine tül midi elbise,2590.0,03,0312213
 Zincir fileli başlık,1390.0,03,0
 Saten yüzeyli mini bandeau tulum,2590.0,03,0
-"Uzun kollu, dantelli kadife body",1890.0,03,0
+"Uzun kollu, dantelli kadife body",1890.0,03,0312310
 Drape detaylı asimetrik kollu top,1390.0,03,0312224
-Uzun file eldiven,1290.0,03,0
+Uzun file eldiven,1290.0,03,0313100
 "Askılı, balon etekli mini elbise",2890.0,03,0312213
 Pelerin kollu tişört,1390.0,03,0312224
 Saten yüzeyli slim fit pantolon,2590.0,03,0312216
@@ -5014,14 +5014,14 @@ Zımba detaylı fermuarlı kapüşonlu sweatshirt,1990.0,03,0312116
 Straight jean,1890.0,03,0312110
 Uzun kollu baskılı tişört,1690.0,03,0312117
 Straight jean,1890.0,03,0312110
-Çok cepli teknik kese çanta,1390.0,03,0
+Çok cepli teknik kese çanta,1390.0,03,0313100
 Straight fit jean,1890.0,03,0312110
 ÇOK PARÇALI SPOR AYAKKABI,2190.0,03,0321104
 TEMEL SPOR AYAKKABI,1890.0,03,0321104
 Straight jean,1890.0,03,0312110
 Burun tokalı kemer,950.0,03,0313108
 Straight jean,1890.0,03,0312110
-Teknik monogram çapraz askılı çanta,1290.0,03,0
+Teknik monogram çapraz askılı çanta,1290.0,03,0313100
 Çizgili kısa kollu baskılı gömlek,2190.0,03,0312115
 Renkli camlı güneş gözlüğü,1090.0,03,0
 Kontrast çift kollu tişört,1390.0,03,0312117
@@ -5032,7 +5032,7 @@ Oval kemik güneş gözlüğü,1090.0,03,0
 Kemerli pensli barrel fit pantolon,2890.0,03,0312110
 Kemerli ve pensli barrel fit pantolon,2890.0,03,0312110
 Baskılı boxy fit kısa kollu gömlek,2190.0,03,0312115
-İşlemeli Şapka,950.0,03,0
+İşlemeli Şapka,950.0,03,0313100
 Kısa kollu nakışlı boxy gömlek,2190.0,03,0312115
 Kemerli geniş paça bermuda şort,2590.0,03,0
 Parmak arası bantlı sandalet,2190.0,03,0321101

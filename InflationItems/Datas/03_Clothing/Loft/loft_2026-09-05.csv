@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Baggy Fit Erkek Pantolon,"2999,90",03,0312110
 Bella Regular Fit Kadın Pantolon,"2299,90",03,0312216
 Bella Regular Fit Kadın Pantolon,"1999,90",03,0312216
@@ -623,12 +623,12 @@ Crop Kadın Bluz U.kol,"799,90",03,0312222
 Crop Kadın Bluz U.kol,"799,90",03,0312222
 Crop Kadın Bluz U.kol,"799,90",03,0312222
 Crop Kadın Bluz U.kol,"999,90",03,0312222
-Erkek Bere,"399,90",03,0
-Erkek Bere,"399,90",03,0
-Erkek Bere,"399,90",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"599,90",03,0
-Erkek Bere,"459,90",03,0
+Erkek Bere,"399,90",03,0313100
+Erkek Bere,"399,90",03,0313100
+Erkek Bere,"399,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"599,90",03,0313100
+Erkek Bere,"459,90",03,0313100
 Erkek Bijuteri,"499,90",03,0
 Erkek Bijuteri,"699,90",03,0
 Erkek Bijuteri,"699,90",03,0
@@ -645,7 +645,7 @@ Erkek Cüzdan,"599,90",03,0
 Erkek Cüzdan,"1199,90",03,0
 Erkek Cüzdan,"1199,90",03,0
 Erkek Cüzdan,"799,90",03,0
-Kadın Çanta,"699,90",03,0
+Kadın Çanta,"699,90",03,0313100
 Erkek Edc Parfüm,"899,90",03,0
 Erkek Edc Parfüm,"1099,90",03,0
 Erkek Edc Parfüm,"1099,90",03,0
@@ -660,10 +660,10 @@ Kadın Edc Parfüm,"899,90",03,0
 Kadın Edc Parfüm,"899,90",03,0
 Kadın Edc Parfüm,"899,90",03,0
 Oversize Kadın Elbise,"1799,99",03,0312213
-Kadın Eldiven,"429,90",03,0
-Kadın Eldiven,"349,90",03,0
-Kadın Eldiven,"429,90",03,0
-Erkek Eldiven,"499,90",03,0
+Kadın Eldiven,"429,90",03,0313100
+Kadın Eldiven,"349,90",03,0313100
+Kadın Eldiven,"429,90",03,0313100
+Erkek Eldiven,"499,90",03,0313100
 Regular Fit Erkek Eşofman Altı,"2299,90",03,0312120
 Regular Fit Erkek Eşofman Altı,"1999,90",03,0312120
 Regular Fit Erkek Eşofman Altı,"1599,90",03,0312120
@@ -1083,13 +1083,13 @@ Regular Fit Kadın Yelek,"2099,99",03,0
 Regular Fit Kadın Gömlek K.kol,"1079,99",03,0312222
 Loose Fit Kadın Mont,"2239,99",03,0312205
 Regular Fit Kadın Salopet,"1199,99",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"459,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"459,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
@@ -1177,12 +1177,12 @@ Erkek Çorap,"399,90",03,0312131
 Erkek Çorap,"139,90",03,0312131
 Erkek Çorap,"499,90",03,0312131
 Erkek Çorap,"179,90",03,0312131
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"799,90",03,0
-Kadın Kemer,"999,90",03,0
-Kadın Kemer,"799,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"799,90",03,0313108
+Kadın Kemer,"999,90",03,0313108
+Kadın Kemer,"799,90",03,0313108
 Erkek İç Giyim,"429,90",03,0312126
 Erkek İç Giyim,"1099,90",03,0312126
 Erkek İç Giyim,"999,90",03,0312126
@@ -1203,8 +1203,8 @@ Erkek İç Giyim,"349,90",03,0312126
 Erkek İç Giyim,"249,90",03,0312126
 Erkek İç Giyim,"999,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek Çorap,"129,90",03,0312131
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
@@ -1223,12 +1223,12 @@ Erkek İç Giyim,"699,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"1299,90",03,0312126
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek İç Giyim,"999,90",03,0312126
 Erkek İç Giyim,"1299,90",03,0312126
 Erkek İç Giyim,"999,90",03,0312126
-Kadın Bere,"279,93",03,0
+Kadın Bere,"279,93",03,0313100
 Erkek İç Giyim,"639,96",03,0312126
 Erkek İç Giyim,"639,96",03,0312126
 Erkek İç Giyim,"639,96",03,0312126

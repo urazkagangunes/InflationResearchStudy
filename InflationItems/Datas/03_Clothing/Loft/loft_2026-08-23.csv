@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Baggy Fit Erkek Pantolon,"2999,90",03,0312110
 Bella Regular Fit Kadın Pantolon,"1999,90",03,0312216
 Justin Skinny Erkek Pantolon,"2599,90",03,0312110
@@ -1291,10 +1291,10 @@ Slim Fit Kadın Atlet,"209,99",03,0312224
 Slim Fit Kadın Atlet,"279,99",03,0312224
 Slim Fit Kadın Atlet,"299,99",03,0312224
 Slim Fit Kadın Atlet,"279,99",03,0312224
-Erkek Bere,"279,97",03,0
-Erkek Bere,"349,97",03,0
-Erkek Bere,"209,97",03,0
-Erkek Bere,"209,97",03,0
+Erkek Bere,"279,97",03,0313100
+Erkek Bere,"349,97",03,0313100
+Erkek Bere,"209,97",03,0313100
+Erkek Bere,"209,97",03,0313100
 Crop Kadın Bluz K.kol,"419,99",03,0312222
 Crop Kadın Bluz K.kol,"419,99",03,0312222
 Crop Kadın Bluz K.kol,"559,99",03,0312222
@@ -1440,13 +1440,13 @@ Regular Fit Kadın Gömlek K.kol,"1079,99",03,0312222
 Loose Fit Kadın Mont,"1049,97",03,0312205
 Loose Fit Kadın Mont,"1049,97",03,0312205
 Regular Fit Kadın Salopet,"1199,99",03,0
-Erkek Bere,"459,90",03,0
-Erkek Bere,"459,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"479,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
-Kadın Bere,"399,90",03,0
+Erkek Bere,"459,90",03,0313100
+Erkek Bere,"459,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"479,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
+Kadın Bere,"399,90",03,0313100
 Erkek İç Giyim,"479,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126
 Erkek İç Giyim,"459,90",03,0312126
@@ -1525,9 +1525,9 @@ Erkek Çorap,"599,90",03,0312131
 Erkek Çorap,"159,90",03,0312131
 Erkek Çorap,"149,90",03,0312131
 Erkek Çorap,"249,90",03,0312131
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek İç Giyim,"459,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
@@ -1543,8 +1543,8 @@ Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126
 Erkek İç Giyim,"249,90",03,0312126
 Erkek İç Giyim,"479,90",03,0312126
-Kadın Kemer,"699,90",03,0
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
+Kadın Kemer,"699,90",03,0313108
 Erkek Çorap,"129,90",03,0312131
 Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"349,90",03,0312126
@@ -1555,7 +1555,7 @@ Erkek İç Giyim,"379,90",03,0312126
 Erkek İç Giyim,"999,90",03,0312126
 Erkek İç Giyim,"379,90",03,0312126
 Kadın Çorap,"119,90",03,0312243
-Kadın Kemer,"699,90",03,0
+Kadın Kemer,"699,90",03,0313108
 Erkek İç Giyim,"174,97",03,0312126
 Erkek İç Giyim,"209,97",03,0312126
 Erkek İç Giyim,"209,97",03,0312126

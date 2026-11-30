@@ -1,85 +1,67 @@
 # AGENTS.md — Hepsiemlak scraper
 
-Instructions for coding agents (Antigravity, Codex, Cursor, Claude Code, …) helping one of the four people
-who run this scraper. Read this file, `README.md` in this folder, and `docs/TECH-STACK-SEARCH.md` §3.4
-before changing anything. The repository-wide rules in the root `AGENTS.md` and
-`InflationItems/Codes/AGENTS.md` also apply (wiki reading, no mock tests, no machine paths in commits).
+Context for coding agents (Antigravity, Codex, Cursor, Claude Code, …) working on the rental scraper that four
+people run daily from their own machines; wider context in the root `AGENTS.md`,
+`InflationItems/Codes/AGENTS.md` and `docs/TECH-STACK-SEARCH.md` §3.4.
 
-## How it fits together
+## Layout
 
-| File | Role |
-|---|---|
-| `hepsiemlak_<name>.py` | One per person (zelal, dani, neslihan, ekin). Calls `launcher.start("<name>")`. Run from an IDE. |
-| `launcher.py` | Starts `scraper.py --shard <name>` as a hidden background process with the same interpreter; installs `cloakbrowser` if missing; pid guard; auto `--resume`; refuses to redo a finished day. |
-| `scraper.py` | The crawler: CloakBrowser (patched Chromium) via `launch_async`, one session by default. |
-| `shards.json` | Which provinces belong to which person. Balanced by listing count. Shared by all four. |
-| `checkpoints/` | Gitignored: logs, pid files, progress JSON, `blocked-<status>.html` (first block page). |
+- `hepsiemlak_<name>.py` — one per person (zelal, dani, neslihan, ekin), calls `launcher.start("<name>")`, run from an IDE
+- `launcher.py` — starts `scraper.py --shard <name>` hidden, installs `cloakbrowser` if missing, pid guard, auto `--resume`, skips a finished day
+- `scraper.py` — the crawler: CloakBrowser (patched Chromium) via `launch_async`, one session by default
+- `shards.json` — province → person map, balanced by listing count, shared by all four; `checkpoints/` is
+  gitignored (logs, pid files, progress JSON, `blocked-<status>.html`)
 
-Inside `scraper.py`:
+## Data layout (since 2026-11-28)
 
-- Routes: `/<province>-kiralik?page=N` lists one province's residential rentals, 24 `li.listingCard` per
-  page, server-rendered. A province above `SPLIT_PAGES` (60) pages is split into the `/<district>-kiralik`
-  links found on its first page (`SCOPE_JS`).
-- `EXTRACT_JS` reads each card (id, link, price, date, location, spec list); `parse_card` turns it into a CSV
-  row. These two are what break when the site changes its markup.
-- `Session.fetch` loads a page; a Cloudflare "Just a moment..." page (served as HTTP 429) is waited on for
-  45 s, because a real browser usually solves it in place. Persistent 429 → browser closed, waits of 35 s rising to 30 min (`BACKOFF`, ~2.6 h in all; each ×N(1, 0.1) clipped to ±20 %), restart
-  backoffs → `Blocked` → the session retires and the run ends as incomplete (the launcher resumes it on the
-  next Run).
-- `Crawler` holds the route queue, de-duplicates by `ilanId`, writes the CSV, saves the checkpoint
-  (`done`, `progress` = last finished page per unfinished route, `pages` = that route's page count, `queue`).
-  Past the last page the site does not return an empty page, it repeats listings: a resumed route stops at
-  its saved page count, or, for a checkpoint without `pages`, at the first page with no new `ilanId`.
+One folder per province under `InflationItems/Datas/04_Housing/Hepsiemlak/`, named as the site writes the
+province (`İstanbul/`, `Ankara/`, `İzmir/`, `Ağrı/`, …), each holding this person's daily file:
+`<Province>/YYYY-MM-DD_<shard>.csv`. A row goes to the folder of the province on its own card, so a district
+route (`sile-kiralik`, part of a split province) still writes to `İstanbul/`. Folders appear with the first
+row of that province; the single-file days before 2026-11-28 (`Hepsiemlak/YYYY-MM-DD_<shard>.csv`) stay as
+they are and are never appended to. `--resume` reads every `*/<file>` of the run plus such a legacy file.
+
+## Inside `scraper.py`
+
+- `/<province>-kiralik?page=N` — 24 `li.listingCard` per server-rendered page; a province above `SPLIT_PAGES`
+  (60) pages is split into the `/<district>-kiralik` links of its first page (`SCOPE_JS`).
+- `EXTRACT_JS` reads each card (id, link, price, date, location, specs) and `parse_card` writes the row; these
+  two break when the markup moves.
+- `Session.fetch` waits 45 s on a Cloudflare "Just a moment..." page (served as HTTP 429), which a real browser
+  usually solves in place; a persistent 429 backs off 35 s → 30 min (`BACKOFF`, ~2.6 h overall) before retiring.
+- `Crawler` queues routes, de-duplicates by `ilanId`, writes the CSV and checkpoints `done`, `progress`,
+  `pages`, `queue`; a resumed route stops at its saved page count, since past the last page the site repeats
+  listings instead of returning an empty one.
 
 ## Site facts (2026-10-23/24, verify before relying on them)
 
-- Protection is Cloudflare. The limiting factor is **requests per IP**, not browser fingerprint: Camoufox,
-  invisible_playwright and CloakBrowser all loaded the pages and all got 429 once the IP went over the
-  limit; curl_cffi and the JSON API (`/api/realty-list/...`) hit it after ~10 requests.
-- One session with a 2–4 s pause ran ~100 pages before a long block on 2026-10-23; five sessions on one IP
-  were blocked within ~1.5 min. Short single challenges clear by themselves.
-- The site has no page cap; İstanbul ≈ 487 pages, Ankara ≈ 479.
+- Cloudflare limits **requests per IP**, not fingerprint: Camoufox, invisible_playwright and CloakBrowser all
+  took 429 past the limit, curl_cffi and the JSON API (`/api/realty-list/...`) after ~10 requests; one session
+  at a 2–4 s pause ran ~100 pages before a long block, five sessions on one IP went within ~1.5 min. No page
+  cap: İstanbul ≈ 487 pages, Ankara ≈ 479.
 
-## Rules
+## How work lands here
 
-1. **Personal-machine problems** (Python version, pip, IDE interpreter, antivirus, sleep settings): fix on
-   that machine, do not commit anything for them.
-2. **Code changes** are committed and pushed directly to `master`. Do not create branches or pull requests.
-   Run `git pull --rebase` right before committing and pushing so four people's agents editing `scraper.py`
-   do not overwrite each other; the commit message says what broke, what changed and the live test result.
-3. **Do not work around the rate limit.** Do not lower `--delay-min`/`--delay-max` defaults, add parallel
-   sessions on one IP, add CAPTCHA solvers, rotate fingerprints or add proxies without the repository owner
-   asking for it. If the log shows 429/`retired`, the answer is to wait and run again, not a code change.
-4. **Keep shared contracts stable:** the CSV columns (`COLUMNS`) and their meaning, output file names,
-   `shards.json` (only the owner rebalances it, for all four at once), and the other people's files.
-5. **Never commit** `checkpoints/`, logs, pid files, cookies, browser profiles, test CSVs, proxy lists or
-   absolute paths/usernames. The only data file a person commits is their own
-   `InflationItems/Datas/04_Housing/Hepsiemlak/YYYY-MM-DD_<name>.csv`.
-6. **Update the docs** in the same change: `README.md` here for user-visible behaviour,
-   `docs/TECH-STACK-SEARCH.md` §3.4 for site findings and scraper behaviour.
+`git pull --rebase`, then one commit to `master` (no branches, no pull requests) naming what broke, what
+changed and the live test result; `README.md` and `docs/TECH-STACK-SEARCH.md` §3.4 change with it. `COLUMNS`,
+the output shape (`04_Housing/Hepsiemlak/<İl>/YYYY-MM-DD_<name>.csv`) and `shards.json` (the owner rebalances
+it for all four) keep their shape; `checkpoints/`, logs, cookies, profiles and test CSVs stay out of git. A 429 in the
+log is the per-IP limit above and clears by waiting, so it is answered by another run, not a code change.
 
 ## Diagnosing
 
-Start from the newest `checkpoints/hepsiemlak_<name>_*.log`, then `checkpoints/YYYY-MM-DD_<name>.json`
-(done routes, per-route page progress, queue) and, if present, `checkpoints/blocked-*.html`.
+Newest `checkpoints/hepsiemlak_<name>_*.log`, then the day's JSON, then `checkpoints/blocked-*.html`.
 
 | Symptom | Likely cause | Where to look |
 |---|---|---|
-| `Timeout ... li.listingCard` on HTTP 200 pages | Card markup/class names changed | Open a listing page, update the selector in `fetch` and `EXTRACT_JS` |
-| Rows with empty price/rooms/area, or `could not parse` | Card fields changed | `EXTRACT_JS`, `parse_card` |
-| A big province crawled without `split into N districts` | District links changed | `SCOPE_JS` (link pattern `^/[a-z0-9-]+-kiralik$`) |
-| `HTTP 429` / `retired` / `Cloudflare challenge ... failed` | Per-IP rate limit | Not a code bug (rule 3) |
-| Launcher says `already running` with nothing running | Stale pid that matches a live python process | `launcher._alive`; delete the pid file |
-| A console window appears | Child process flags | `launcher._spawn` must keep `CREATE_NO_WINDOW` (not `DETACHED_PROCESS`) |
+| `Timeout ... li.listingCard` on HTTP 200 | Card markup/classes changed | Listing page, `fetch`, `EXTRACT_JS` |
+| Empty price/rooms/area or `could not parse` | Card fields changed | `EXTRACT_JS`, `parse_card` |
+| Province crawled without `split into N districts` | District links changed | `SCOPE_JS` (`^/[a-z0-9-]+-kiralik$`) |
+| `HTTP 429` / `retired` / `challenge ... failed` | Per-IP rate limit | Site facts above |
 
 ## Verifying a change
 
-No unit tests, mocks or saved HTML fixtures (repository rule). Run it for real, bounded:
-
-```
-python hepsiemlak_<name>.py --max-listings 100 --output test_<name>.csv
-```
-
-Wait for the background process to exit, then check the log (no tracebacks, `wrote 100 rows`) and the CSV
-(100 rows, the person's first province, no empty price/rooms/area). Delete `test_<name>.csv` from the data
-folder and `checkpoints/test_<name>.json` afterwards.
+Bounded live run only (no unit tests, mocks or saved fixtures here): `python hepsiemlak_<name>.py --max-listings
+100 --output test_<name>.csv`, then the log (`wrote 100 rows`, no traceback) and the rows under
+`Datas/04_Housing/Hepsiemlak/<İl>/test_<name>.csv`; delete those test files and the empty province folders after
+(e.g. `rm -f Datas/04_Housing/Hepsiemlak/*/test_<name>.csv`, `checkpoints/test_<name>.json`).

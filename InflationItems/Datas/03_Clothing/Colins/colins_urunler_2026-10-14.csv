@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Regular Fit Polo Yaka Düz Kadın Kahverengi Kazak,799.99,03,0312219
 Regular Fit Yuvarlak Yaka Düz Kadın Bej Kazak,799.99,03,0312219
 Regular Fit Yuvarlak Yaka Düz Kadın Kahverengi Kazak,399.99,03,0312219
@@ -77,24 +77,24 @@ Kadın Ekru Atkı,599.99,03,0313110
 Kadın Kahverengi Atkı,599.99,03,0313110
 Kadın Kahverengi Atkı,799.99,03,0313110
 Kadın Kirmizi Atkı,799.99,03,0313110
-Kadın Bej Eldiven,249.99,03,0
-Kadın Bej Eldiven,349.99,03,0
-Kadın Çok Renkli Eldiven,119.99,03,0
-Kadın Çok Renkli Eldiven,249.99,03,0
-Kadın Ekru Eldiven,249.99,03,0
-Kadın Kahverengi Eldiven,119.99,03,0
-Kadın Kahverengi Eldiven,349.99,03,0
-Kadın Bej Bere,99.99,03,0
-Kadın Bej Bere,99.99,03,0
-Kadın Bej Bere,199.99,03,0
-Kadın Bej Bere,149.99,03,0
-Kadın Ekru Bere,99.99,03,0
-Kadın Ekru Bere,149.99,03,0
-Kadın Ekru Bere,249.99,03,0
-Kadın Gri Bere,149.99,03,0
-Kadın Gri Bere,249.99,03,0
-Kadın Kahverengi Bere,199.99,03,0
-Kadın Kirmizi Bere,199.99,03,0
+Kadın Bej Eldiven,249.99,03,0313100
+Kadın Bej Eldiven,349.99,03,0313100
+Kadın Çok Renkli Eldiven,119.99,03,0313100
+Kadın Çok Renkli Eldiven,249.99,03,0313100
+Kadın Ekru Eldiven,249.99,03,0313100
+Kadın Kahverengi Eldiven,119.99,03,0313100
+Kadın Kahverengi Eldiven,349.99,03,0313100
+Kadın Bej Bere,99.99,03,0313100
+Kadın Bej Bere,99.99,03,0313100
+Kadın Bej Bere,199.99,03,0313100
+Kadın Bej Bere,149.99,03,0313100
+Kadın Ekru Bere,99.99,03,0313100
+Kadın Ekru Bere,149.99,03,0313100
+Kadın Ekru Bere,249.99,03,0313100
+Kadın Gri Bere,149.99,03,0313100
+Kadın Gri Bere,249.99,03,0313100
+Kadın Kahverengi Bere,199.99,03,0313100
+Kadın Kirmizi Bere,199.99,03,0313100
 Kadın Bej Çorap,69.9,03,0312243
 Kadın Bej Çorap,49.99,03,0312243
 Kadın Bej Çorap,49.99,03,0312243
@@ -164,18 +164,18 @@ Slim Fit Yuvarlak Yaka Düz Kadın Beyaz Kısa Kol Tişört,349.99,03,0312224
 Slim Fit Yuvarlak Yaka Düz Kadın Beyaz Kısa Kol Tişört,149.99,03,0312224
 Slim Fit Yuvarlak Yaka Düz Kadın Kahverengi Kısa Kol Tişört,399.95,03,0312224
 Slim Fit Yuvarlak Yaka Düz Kadın Siyah Kısa Kol Tişört,399.95,03,0312224
-Kadın Kahverengi Kemer,449.95,03,0
-Kadın Kahverengi Kemer,249.99,03,0
-Kadın Siyah Kemer,249.99,03,0
-Kadın Siyah Kemer,249.99,03,0
-Kadın Siyah Kemer,249.99,03,0
-Kadın Siyah Kemer,199.99,03,0
-Kadın Siyah Kemer,349.99,03,0
-Kadın Bej Çanta,999.95,03,0
-Kadın Mavi Çanta,599.99,03,0
-Kadın Siyah Çanta,299.99,03,0
-Kadın Siyah Çanta,699.99,03,0
-Kadın Yeşil Çanta,299.99,03,0
+Kadın Kahverengi Kemer,449.95,03,0313108
+Kadın Kahverengi Kemer,249.99,03,0313108
+Kadın Siyah Kemer,249.99,03,0313108
+Kadın Siyah Kemer,249.99,03,0313108
+Kadın Siyah Kemer,249.99,03,0313108
+Kadın Siyah Kemer,199.99,03,0313108
+Kadın Siyah Kemer,349.99,03,0313108
+Kadın Bej Çanta,999.95,03,0313100
+Kadın Mavi Çanta,599.99,03,0313100
+Kadın Siyah Çanta,299.99,03,0313100
+Kadın Siyah Çanta,699.99,03,0313100
+Kadın Yeşil Çanta,299.99,03,0313100
 Barrel Fit   Kadın İndigo Jean Pantolon,799.99,03,0312216
 Regular Fit   Kadın Siyah Jean Pantolon,599.99,03,0312216
 Regular Fit Kadın Colour Denim Fermuarlı Jean Pantolon,999.99,03,0312216
@@ -706,40 +706,40 @@ Regular Fit Yuvarlak Yaka Düz Erkek Antrasit Kısa Kol Tişört,499.99,03,03121
 Regular Fit Yuvarlak Yaka Düz Erkek Antrasit Uzun Kol Tişört,399.99,03,0312117
 Regular Fit Yuvarlak Yaka Düz Erkek Yeşil Uzun Kol Tişört,299.99,03,0312117
 Regular Fit Orta Bel Düz Erkek Siyah Eşofman Altı,599.99,03,0312120
-Erkek Antrasit Atkı,99.99,03,0
-Erkek Antrasit Atkı,99.99,03,0
-Erkek Antrasit Atkı,99.99,03,0
-Erkek Antrasit Atkı,99.99,03,0
-Erkek Antrasit Atkı,299.99,03,0
-Erkek Çok Renkli Atkı,99.99,03,0
-Erkek Çok Renkli Atkı,399.99,03,0
-Erkek Lacivert Atkı,199.99,03,0
-Erkek Lacivert Atkı,199.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,99.99,03,0
-Erkek Siyah Atkı,199.99,03,0
-Erkek Siyah Atkı,199.99,03,0
-Erkek Siyah Atkı,399.99,03,0
-Erkek Siyah Atkı,299.99,03,0
-Erkek Yeşil Atkı,99.99,03,0
-Erkek Yeşil Atkı,99.99,03,0
-Erkek Yeşil Atkı,99.99,03,0
-Erkek Yeşil Atkı,299.99,03,0
-Erkek Yeşil Atkı,299.99,03,0
-Erkek Yeşil Atkı,299.99,03,0
-Erkek Gri Bere,119.99,03,0
-Erkek Gri Bere,199.99,03,0
-Erkek Sari Bere,199.99,03,0
-Erkek Siyah Bere,149.99,03,0
-Erkek Siyah Eldiven,249.99,03,0
-Erkek Siyah Eldiven,249.99,03,0
-Erkek Siyah Eldiven,349.99,03,0
+Erkek Antrasit Atkı,99.99,03,0313110
+Erkek Antrasit Atkı,99.99,03,0313110
+Erkek Antrasit Atkı,99.99,03,0313110
+Erkek Antrasit Atkı,99.99,03,0313110
+Erkek Antrasit Atkı,299.99,03,0313110
+Erkek Çok Renkli Atkı,99.99,03,0313110
+Erkek Çok Renkli Atkı,399.99,03,0313110
+Erkek Lacivert Atkı,199.99,03,0313110
+Erkek Lacivert Atkı,199.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,99.99,03,0313110
+Erkek Siyah Atkı,199.99,03,0313110
+Erkek Siyah Atkı,199.99,03,0313110
+Erkek Siyah Atkı,399.99,03,0313110
+Erkek Siyah Atkı,299.99,03,0313110
+Erkek Yeşil Atkı,99.99,03,0313110
+Erkek Yeşil Atkı,99.99,03,0313110
+Erkek Yeşil Atkı,99.99,03,0313110
+Erkek Yeşil Atkı,299.99,03,0313110
+Erkek Yeşil Atkı,299.99,03,0313110
+Erkek Yeşil Atkı,299.99,03,0313110
+Erkek Gri Bere,119.99,03,0313100
+Erkek Gri Bere,199.99,03,0313100
+Erkek Sari Bere,199.99,03,0313100
+Erkek Siyah Bere,149.99,03,0313100
+Erkek Siyah Eldiven,249.99,03,0313100
+Erkek Siyah Eldiven,249.99,03,0313100
+Erkek Siyah Eldiven,349.99,03,0313100
 Erkek Antrasit Çorap,89.9,03,0312131
 Erkek Beyaz Çorap,89.9,03,0312131
 Erkek Beyaz Çorap,99.9,03,0312131
@@ -856,8 +856,8 @@ Regular Fit Yuvarlak Yaka Baskılı Erkek Bej Kısa Kol Tişört,199.99,03,03121
 Regular Fit Yuvarlak Yaka Düz Erkek Lacivert Uzun Kol Tişört,499.95,03,0312117
 Regular Fit Yuvarlak Yaka Düz Erkek Lacivert Uzun Kol Tişört,399.99,03,0312117
 Regular Fit Yuvarlak Yaka Düz Erkek Mavi Uzun Kol Tişört,299.99,03,0312117
-Erkek Siyah Çanta,599.99,03,0
-Erkek Yeşil Çanta,299.99,03,0
+Erkek Siyah Çanta,599.99,03,0313100
+Erkek Yeşil Çanta,299.99,03,0313100
 Erkek Kahverengi Kemer,169.95,03,0313108
 Erkek Kahverengi Kemer,349.99,03,0313108
 Erkek Kahverengi Kemer,349.99,03,0313108
@@ -2904,17 +2904,17 @@ Slim Fit Orta Bel Erkek Pamuk Karışımlı Siyah Eşofman Altı,599.99,03,03121
 Regular Fit Orta Bel  Erkek Lacivert Eşofman Altı,599.99,03,0312120
 Slim Fit   Kadın Mavi Tayt,399.95,03,0
 Slim Fit Yüksek Bel  Kadın Siyah Örme Tayt,399.99,03,0
-Erkek Ekose Desenli Çok Renkli Atkı,99.99,03,0
-Erkek Gri Atkı,99.99,03,0
-Erkek Gri Atkı,199.99,03,0
-Erkek Lacivert Akrilik Atkı,99.99,03,0
-Erkek Siyah Akrilik Atkı,199.99,03,0
-Erkek Siyah Çizgili Atkı,99.99,03,0
-Erkek Siyah Düz Atkı,99.99,03,0
-Erkek Siyah İpli Atkı,199.99,03,0
-Erkek Siyah İpli Atkı,199.99,03,0
-Erkek Siyah Yazılı Atkı,199.99,03,0
-İpli Erkek Antrasit Atkı,199.99,03,0
+Erkek Ekose Desenli Çok Renkli Atkı,99.99,03,0313110
+Erkek Gri Atkı,99.99,03,0313110
+Erkek Gri Atkı,199.99,03,0313110
+Erkek Lacivert Akrilik Atkı,99.99,03,0313110
+Erkek Siyah Akrilik Atkı,199.99,03,0313110
+Erkek Siyah Çizgili Atkı,99.99,03,0313110
+Erkek Siyah Düz Atkı,99.99,03,0313110
+Erkek Siyah İpli Atkı,199.99,03,0313110
+Erkek Siyah İpli Atkı,199.99,03,0313110
+Erkek Siyah Yazılı Atkı,199.99,03,0313110
+İpli Erkek Antrasit Atkı,199.99,03,0313110
 Regular Fit  Askılı Kadın Beyaz Atlet,499.99,03,0312224
 Slim Fit   Kadın Antrasit Atlet,399.95,03,0312224
 Slim Fit   Kadın Mavi Atlet,199.99,03,0312224
@@ -2933,11 +2933,11 @@ Slim Fit   Kadın Turuncu Atlet,149.99,03,0312224
 Slim Fit   Kadın Turuncu Atlet,149.99,03,0312224
 Slim Fit  Kolsuz Kadın Kirmizi Atlet,299.99,03,0312224
 Slim Fit   Kadın Kirmizi Atlet,199.99,03,0312224
-Erkek Çok Renkli Bere,149.99,03,0
-Erkek Çok Renkli Pamuklu Bere,149.99,03,0
-Erkek Mavi Bere,199.99,03,0
-Erkek Siyah Baskılı Bere,119.99,03,0
-Erkek Siyah Çizgili Bere,119.99,03,0
+Erkek Çok Renkli Bere,149.99,03,0313100
+Erkek Çok Renkli Pamuklu Bere,149.99,03,0313100
+Erkek Mavi Bere,199.99,03,0313100
+Erkek Siyah Baskılı Bere,119.99,03,0313100
+Erkek Siyah Çizgili Bere,119.99,03,0313100
 Kadın Antrasit Atkı,599.99,03,0313110
 Kadın Bordo Atkı,99.99,03,0313110
 Kadın Bordo Atkı,799.99,03,0313110
@@ -2950,13 +2950,13 @@ Kadın Siyah Atkı,99.99,03,0313110
 Kadın Siyah Atkı,99.99,03,0313110
 Kadın Siyah Atkı,199.99,03,0313110
 Kadın Turuncu Atkı,99.99,03,0313110
-Kadın Siyah Eldiven,249.99,03,0
-Kadın Siyah Eldiven,349.99,03,0
-Erkek Bej Çanta,599.99,03,0
-Erkek Gri Çanta,599.99,03,0
-Kadın Ekru Pul Payetli Bere,149.99,03,0
-Kadın Siyah Bere,99.99,03,0
-Kadın Siyah Bere,199.99,03,0
+Kadın Siyah Eldiven,249.99,03,0313100
+Kadın Siyah Eldiven,349.99,03,0313100
+Erkek Bej Çanta,599.99,03,0313100
+Erkek Gri Çanta,599.99,03,0313100
+Kadın Ekru Pul Payetli Bere,149.99,03,0313100
+Kadın Siyah Bere,99.99,03,0313100
+Kadın Siyah Bere,199.99,03,0313100
 Regular Fit Düşük Bel  Kadın Turuncu Şort,299.99,03,0
 Regular Fit Orta Bel Düz Kadın Taş Şort,499.99,03,0
 Regular Fit Orta Bel Jakarlı Kadın Kahverengi Şort,499.99,03,0
@@ -2994,21 +2994,21 @@ Regular Fit Yüksek Bel Fermuarlı Düz Kadın Bej Şort,799.99,03,0
 Erkek Sari Kemer,199.99,03,0313108
 Erkek Yeşil Kemer,229.95,03,0313108
 Erkek Yeşil Kemer,169.95,03,0313108
-Kadın Bej Kemer,169.95,03,0
-Kadın Bej Kemer,169.95,03,0
-Kadın Bej Kemer,149.99,03,0
-Kadın Bej Kemer,149.99,03,0
-Kadın Bej Kemer,249.99,03,0
-Kadın Bej Kemer,229.95,03,0
-Kadın Ekru Kemer,249.99,03,0
-Kadın Ekru Kemer,199.99,03,0
-Kadın Ekru Kemer,199.99,03,0
-Kadın Gri Kemer,149.99,03,0
-Kadın Gri Kemer,149.99,03,0
-Kadın Gri Kemer,249.99,03,0
+Kadın Bej Kemer,169.95,03,0313108
+Kadın Bej Kemer,169.95,03,0313108
+Kadın Bej Kemer,149.99,03,0313108
+Kadın Bej Kemer,149.99,03,0313108
+Kadın Bej Kemer,249.99,03,0313108
+Kadın Bej Kemer,229.95,03,0313108
+Kadın Ekru Kemer,249.99,03,0313108
+Kadın Ekru Kemer,199.99,03,0313108
+Kadın Ekru Kemer,199.99,03,0313108
+Kadın Gri Kemer,149.99,03,0313108
+Kadın Gri Kemer,149.99,03,0313108
+Kadın Gri Kemer,249.99,03,0313108
 Erkek Mavi Kemer,199.99,03,0313108
 Erkek Çift Taraflı Kahverengi Kemer,149.99,03,0313108
-Kadın Mavi Kemer,199.99,03,0
+Kadın Mavi Kemer,199.99,03,0313108
 Kadın Ekru Kalp Desenli Çorap,49.99,03,0312243
 Kadın Turuncu Çorap,49.99,03,0312243
 Kadın Bej Cüzdan,299.99,03,0
@@ -3110,10 +3110,10 @@ Kadın Sari Terlik,499.99,03,0321206
 Crop Fit   Erkek Bej Shacket,699.99,03,0312117
 Kadın Siyah Terlik,299.99,03,0321206
 Comfort Fit Shirt Neck Ekoseli Erkek Siyah Shacket,699.99,03,0
-Erkek  Bej Şapka,199.99,03,0
-Erkek  Lacivert Şapka,149.99,03,0
-Erkek  Lacivert Şapka,169.95,03,0
-Erkek  Siyah Şapka,199.99,03,0
+Erkek  Bej Şapka,199.99,03,0313100
+Erkek  Lacivert Şapka,149.99,03,0313100
+Erkek  Lacivert Şapka,169.95,03,0313100
+Erkek  Siyah Şapka,199.99,03,0313100
 Erkek Siyah Terlik,299.99,03,0
 Erkek Siyah Terlik,799.99,03,0
 Erkek Siyah Terlik,799.99,03,0
@@ -3127,11 +3127,11 @@ Relax Fit Shirt Neck Düz Kadın Beyaz Kısa Kol Gömlek,399.99,03,0312222
 Slim Fit Kare Yaka Çiçekli Kadın Beyaz Kolsuz Gömlek,399.99,03,0312222
 Slim Fit V Yaka  Kadın Çok Renkli Karpuz Gömlek,199.99,03,0312222
 Slim Fit V Yaka Çiçekli Kadın Yeşil Kısa Kol Gömlek,199.99,03,0312222
-Kadın  Çok Renkli Şapka,149.99,03,0
-Kadın  Siyah Şapka,149.99,03,0
-Kadın  Siyah Şapka,149.99,03,0
-Kadın  Siyah Şapka,149.99,03,0
-Kadın  Turuncu Şapka,149.99,03,0
+Kadın  Çok Renkli Şapka,149.99,03,0313100
+Kadın  Siyah Şapka,149.99,03,0313100
+Kadın  Siyah Şapka,149.99,03,0313100
+Kadın  Siyah Şapka,149.99,03,0313100
+Kadın  Turuncu Şapka,149.99,03,0313100
 Regular Fit     Kadın Yeşil Gömlek,799.99,03,0312222
 Regular Fit V Yaka  Kadın Siyah Kolsuz Gömlek,499.99,03,0312222
 Slim Fit V Yaka Çiçekli Kadın Yeşil Karpuz Gömlek,399.99,03,0312222

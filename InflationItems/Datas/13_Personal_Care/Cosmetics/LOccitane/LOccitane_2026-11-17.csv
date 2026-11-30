@@ -1,5 +1,5 @@
 ﻿product_name,price,category_number,sub_category_number
-Badem Mum,2720.0,13,1312022
+Badem Mum,2720.0,13,0
 Ambre Cade Oda Kokusu,5240.0,13,0
 Elektriklenme Önleyen Saç Losyonu,2020.0,13,1312025
 Saç Dökülmesi Önleyici Serum,2720.0,13,1312025
@@ -30,9 +30,9 @@ Fleurs de Cerisier (Kiraz Çiçeği) EDT Parfüm,1360.0,13,1312019
 Fleurs de Cerisier (Kiraz Çiçeği) Duş Jeli Eko-Yedek,2020.0,13,1312018
 Verveine Agrumes (Citrus Verbena) Saç Kremi,1360.0,13,1312025
 Verveine Agrumes (Citrus Verbena) Şampuan,1360.0,13,1312025
-Cocon de Sérénité Rahatlatıcı Mum,2720.0,13,1312022
+Cocon de Sérénité Rahatlatıcı Mum,2720.0,13,0
 Cocon de Sérénité Rahatlatıcı Roll-on,1400.0,13,1312020
-Cocon de Sérénité Rahatlatıcı Yastık Misti,1680.0,13,1312022
+Cocon de Sérénité Rahatlatıcı Yastık Misti,1680.0,13,0
 Eau d'Iparie EDP Parfüm,4180.0,13,1312019
 Cèdre Encens (Baux) Stick Deodorant,1260.0,13,1312020
 Cèdre Encens (Baux) Stick Deodorant Eko-Yedek,850.0,13,1312020
@@ -71,7 +71,7 @@ Immortelle Harmony Krem Eko-Yedek,10820.0,13,1312022
 Immortelle Harmony Serum,13260.0,13,1312022
 Immortelle Reset Gece Serumu,4540.0,13,1312022
 Immortelle Precious Krem,4460.0,13,1312022
-Immortelle Precious Emülsiyon,4460.0,13,1312022
+Immortelle Precious Emülsiyon,4460.0,13,0
 Immortelle Precious Yoğun Temizleyici Tonik,1820.0,13,1312022
 Immortelle Precious Esansiyel Tonik,1680.0,13,1312022
 Immortelle Precious Göz Balmı,3060.0,13,1312022
@@ -135,7 +135,7 @@ Osmanthus Abricot Vücut Losyonu,1960.0,13,1312022
 Osmanthus Abricot EDT Parfüm,4180.0,13,1312019
 Osmanthus Abricot El Kremi,620.0,13,1312022
 Osmanthus Abricot Duş Jeli,1260.0,13,1312018
-Osmanthus Mum,2720.0,13,1312022
+Osmanthus Mum,2720.0,13,0
 Osmanthus Abricot EDT Parfüm,1360.0,13,1312019
 Osmanthus Duş Yağı,1540.0,13,1312018
 Arındırıcı ve Canlandırıcı Saç Kremi,1740.0,13,1312025
@@ -148,7 +148,7 @@ Arındırıcı ve Canlandırıcı Şampuan,2620.0,13,1312025
 Arındırıcı ve Canlandırıcı Şampuan,1740.0,13,1312025
 Arındırıcı ve Canlandırıcı Saç Toniği,2020.0,13,1312025
 Tazeleyici Aromatik Roll-on Deodorant,1260.0,13,1312020
-Reine Blanche Leke Karşıtı Gece Bakımı,4320.0,13,1312022
+Reine Blanche Leke Karşıtı Gece Bakımı,4320.0,13,0
 Reine Blanche Aydınlatıcı Kağıt Maske,660.0,13,1312022
 Reine Blanche Aydınlatıcı Krem,4460.0,13,1312022
 Reine Blanche Aydınlatıcı Yüz Peelingi,2380.0,13,1312022
@@ -178,19 +178,19 @@ Source Reotier Losyon,1680.0,13,1312022
 Source Reotier Işıltı Veren Krem,2020.0,13,1312022
 Source Reotier Matlaştırıcı Emülsiyon Krem,2020.0,13,1312022
 Tubéreuse Gardénia Oda Kokusu,5240.0,13,0
-Verveine (Verbena) Mum,2720.0,13,1312022
+Verveine (Verbena) Mum,2720.0,13,0
 Verveine (Verbena) Duş Jeli Eko-Yedek,2020.0,13,1312018
 Hacim ve Dolgunluk Veren Saç Kremi,3140.0,13,1312025
 Hacim ve Dolgunluk Veren Saç Kremi,1740.0,13,1312025
 Hacim ve Dolgunluk Veren Saç Kremi Eko-Yedek,2800.0,13,1312025
 Hacim ve Dolgunluk Veren Saç Kremi Seyahat Boy,660.0,13,1312025
-Hacim ve Dolgunluk Veren Saçta Kalan Bakım Ürünü,2020.0,13,1312022
+Hacim ve Dolgunluk Veren Saçta Kalan Bakım Ürünü,2020.0,13,0
 Hacim ve Dolgunluk Veren Şampuan,2620.0,13,1312025
 Hacim ve Dolgunluk Veren Şampuan,1740.0,13,1312025
 Hacim ve Dolgunluk Veren Şampuan Eko-Yedek,2340.0,13,1312025
-Lavande Blanche (Beyaz Lavanta) Mum,2720.0,13,1312022
+Lavande Blanche (Beyaz Lavanta) Mum,2720.0,13,0
 Glycine (Mor Salkım) Vücut Losyonu,1960.0,13,1312022
-Organik Shea Yağı,660.0,13,1312022
+Organik Shea Yağı,660.0,13,0
 Badem Saç & Vücut Misti,2480.0,13,1312019
 Les Terrasses de Forcalquier Oda Kokusu,9000.0,13,0
 Les Restanques de Mane Oda Kokusu,9000.0,13,0
@@ -212,7 +212,7 @@ Shea Ayak Kremi,1880.0,13,1312022
 Shea Vücut Peelingi,2240.0,13,1312022
 Shea El Scrubı,840.0,13,1312022
 Shea Vücut Yağı,2380.0,13,1312022
-Shea Tırnak ve Tırnak Eti Yağı,1040.0,13,1312022
+Shea Tırnak ve Tırnak Eti Yağı,1040.0,13,0
 Shea Nemlendirici Vücut Losyonu,2020.0,13,1312022
 Shea El & Vücut Losyonu,2020.0,13,1312022
 Shea Verbena El Losyonu,2020.0,13,1312022
@@ -240,7 +240,7 @@ Almond Delightful Vücut Kremi,3420.0,13,1312022
 Badem Nemlendirici Vücut Kremi,3620.0,13,1312022
 Badem Nemlendirici Vücut Kremi Eko-Yedek,3280.0,13,1312022
 Badem Vücut Peelingi,2920.0,13,1312022
-Mini Bakım Seti,750.0,13,1312022
+Mini Bakım Seti,750.0,13,0
 Shea Mine Çiçeği Sabun,840.0,13,1312018
 Badem Duş Scrubı,1680.0,13,1312022
 Badem Vücut Yağı,2740.0,13,1312022
@@ -264,7 +264,7 @@ Verveine Mimosa (Mimoza Verbena) Özel Seri EDT Parfüm,4180.0,13,1312019
 Immortelle Divine Yaşlanma Karşıtı Vücut Kremi,4820.0,13,1312022
 Cèdre Gingembre (Cap Cédrat) Duş Jeli Eko-Yedek,2020.0,13,1312018
 Aromakoloji Kepek Önleyici Şampuan,1740.0,13,1312025
-Organik Shea Yağı,2720.0,13,1312022
+Organik Shea Yağı,2720.0,13,0
 Les Terrasses de Forcalquier Oda Kokusu Eko-Yedek,6500.0,13,0
 Badem El Kremi,1320.0,13,1312022
 Onarıcı Koruyucu Saç Misti,2020.0,13,1312025
@@ -313,29 +313,29 @@ Immortelle Divine Yaşlanma Karşıtı El Kremi,3420.0,13,1312022
 Verveine (Verbena) SPF30 Vücut Losyonu,1470.0,13,1312024
 Verveine (Verbena) Icy Soğuk Vücut Krem-Jeli,2020.0,13,1312022
 Lavande (Lavanta) Parfümlü Roll-On,1400.0,13,1312020
-Cocon de Sérénité Rahatlatıcı Mum,2720.0,13,1312022
-Verveine (Verbena) Ev Kokusu,2020.0,13,1312022
-Verveine (Verbena) Mum,2720.0,13,1312022
+Cocon de Sérénité Rahatlatıcı Mum,2720.0,13,0
+Verveine (Verbena) Ev Kokusu,2020.0,13,0
+Verveine (Verbena) Mum,2720.0,13,0
 Immortelle Vitalité Canlandırıcı Şampuan,2560.0,13,1312025
 Immortelle Vitalité Canlandırıcı Şampuan,740.0,13,1312025
 Immortelle Vitalité Dolgunlaştırıcı Saç Maskesi,3260.0,13,1312025
 Immortelle Vitalité İki Fazlı Saç Serumu,2960.0,13,1312025
 Badem Vücut Losyonu,2720.0,13,1312022
-Immortelle Divine Yüz ve Göz Bakım Seti,11440.0,13,1312022
-Immortelle Precious Yüz ve Göz Bakım Seti,7520.0,13,1312022
-Immortelle Reset Yüz ve Göz Bakım Seti,11380.0,13,1312022
-Osmanthus Abricot Hediye Seti,6060.0,13,1312022
-Fleurs de Cerisier Seyahat Boy Hediye Seti,1780.0,13,1312022
-Rose Seyahat Boy Hediye Seti,1780.0,13,1312022
-Néroli & Orchidée Seyahat Boy Hediye Seti,1780.0,13,1312022
-Lavande Blanche Seyahat Boy Hediye Seti,2520.0,13,1312022
+Immortelle Divine Yüz ve Göz Bakım Seti,11440.0,13,0
+Immortelle Precious Yüz ve Göz Bakım Seti,7520.0,13,0
+Immortelle Reset Yüz ve Göz Bakım Seti,11380.0,13,0
+Osmanthus Abricot Hediye Seti,6060.0,13,0
+Fleurs de Cerisier Seyahat Boy Hediye Seti,1780.0,13,0
+Rose Seyahat Boy Hediye Seti,1780.0,13,0
+Néroli & Orchidée Seyahat Boy Hediye Seti,1780.0,13,0
+Lavande Blanche Seyahat Boy Hediye Seti,2520.0,13,0
 El Kremi Tanışma Üçlüsü,1860.0,13,1312022
-Cade Erkek Yüz Bakım İkilisi,3360.0,13,1312022
+Cade Erkek Yüz Bakım İkilisi,3360.0,13,0
 Cèdre Encens Parfüm Hediye Seti,5440.0,13,1312019
 Cèdre Gingembre Parfüm Hediye Seti,5440.0,13,1312019
 Lavande Poivre Noir Parfüm Hediye Seti,5440.0,13,1312019
-Shea Yoğun El ve Ayak Bakım Seti,4040.0,13,1312022
-Shea El Bakım Rutini Seti,3200.0,13,1312022
+Shea Yoğun El ve Ayak Bakım Seti,4040.0,13,0
+Shea El Bakım Rutini Seti,3200.0,13,0
 Rose (Gül) El Sabunu,420.0,13,1312017
 Glycine (Mor Salkım) EDP Parfüm,4180.0,13,1312019
 Verveine (Verbena) Banyo Köpüğü,2100.0,13,1312018
@@ -344,7 +344,7 @@ Cédrat Duş Jeli,1260.0,13,1312018
 Cade Erkek Tıraş Fırçası,2100.0,13,1312001
 Fleurs De Cerisier (Kiraz Çiçeği) Vücut Losyonu,700.0,13,1312022
 Immortelle Reset Gece Serumu Eko-Yedek,5920.0,13,1312022
-Cocon de Sérénité Rahatlatıcı Yastık Misti,1680.0,13,1312022
+Cocon de Sérénité Rahatlatıcı Yastık Misti,1680.0,13,0
 Lavande (Lavanta) Banyo Köpüğü,2100.0,13,1312018
 Verveine (Verbena) Saç & Vücut Misti,1100.0,13,1312019
 Verveine (Verbena) Deodorant Balmı,1260.0,13,1312020
@@ -390,14 +390,14 @@ Dengeleyici Şampuan ve Eko-Yedek Seti,4960.0,13,1312025
 Hacim ve Dolgunluk Şampuan ve Eko-Yedek Seti,4960.0,13,1312025
 Onarıcı Şampuan ve Eko-Yedek Seti,4960.0,13,1312025
 Arındırıcı ve Canlandırıcı Şampuan ve Eko-Yedek Seti,4960.0,13,1312025
-Badem Duş ve Vücut Bakım Rutini Seti,6900.0,13,1312022
-Badem Vücut Bakım Rutini Seti,8220.0,13,1312022
+Badem Duş ve Vücut Bakım Rutini Seti,6900.0,13,0
+Badem Vücut Bakım Rutini Seti,8220.0,13,0
 Rose (Gül) EDT Parfüm,4180.0,13,1312019
-Shea Yüz Bakım Rutini Seti,6840.0,13,1312022
-Shea Vücut Bakım Rutini Seti,6220.0,13,1312022
-Immortelle Divine Yaşlanma Karşıtı Bakım Rutini,11660.0,13,1312022
-Immortelle Precious Yaşlanma Karşıtı Bakım Rutini,6140.0,13,1312022
-Immortelle Harmony Yaşlanma Karşıtı Bakım Rutini,29240.0,13,1312022
+Shea Yüz Bakım Rutini Seti,6840.0,13,0
+Shea Vücut Bakım Rutini Seti,6220.0,13,0
+Immortelle Divine Yaşlanma Karşıtı Bakım Rutini,11660.0,13,0
+Immortelle Precious Yaşlanma Karşıtı Bakım Rutini,6140.0,13,0
+Immortelle Harmony Yaşlanma Karşıtı Bakım Rutini,29240.0,13,0
 Badem Vücut Bakım Yağı ve Eko-Yedek Seti,5220.0,13,1312022
 Badem Vücut Kremi ve Eko-Yedek Seti,6900.0,13,1312022
 Immortelle Reset Serum ve Eko-Yedek Seti,12540.0,13,1312022
@@ -416,16 +416,16 @@ Badem Antep Fıstığı Saç & Vücut Misti,2480.0,13,1312019
 Immortelle Divine Yaşlanma Karşıtı El Kremi,1125.0,13,1312022
 Immortelle Shea Yaşlanma Karşıtı El Kremi ve Tırnak Bakım Yağı İkilisi,3060.0,13,1312022
 Badem Vücut Serumu,4120.0,13,1312022
-Advent Calendar - Yılbaşı Takvimi,7500.0,13,1312022
-Premium Advent Calendar - Yılbaşı Takvimi,12000.0,13,1312022
+Advent Calendar - Yılbaşı Takvimi,7500.0,13,0
+Premium Advent Calendar - Yılbaşı Takvimi,12000.0,13,0
 Badem Duş Köpüğü,1680.0,13,1312018
-Nuit en Pinède Mum,2720.0,13,1312022
+Nuit en Pinède Mum,2720.0,13,0
 Nuit en Pinède Oda Kokusu,5240.0,13,0
 Nuit en Pinède Köpüksü El Kremi,620.0,13,1312022
 Nuit en Pinède Köpüksü El Kremi,1880.0,13,1312022
 Nuit en Pinède Parfümlü El Sabunu,420.0,13,1312017
 Nuit en Pinède Sıvı Sabun,1540.0,13,1312017
-Veillée Pralinée Mum,2720.0,13,1312022
+Veillée Pralinée Mum,2720.0,13,0
 Veillée Pralinée Oda Kokusu,5240.0,13,0
 Veillée Pralinée El Kremi,620.0,13,1312022
 Veillée Pralinée El Kremi,1880.0,13,1312022

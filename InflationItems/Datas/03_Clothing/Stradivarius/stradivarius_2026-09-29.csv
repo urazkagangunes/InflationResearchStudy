@@ -1,4 +1,4 @@
-﻿product_name,price,category_number,sub_category_number
+product_name,price,category_number,sub_category_number
 Vücuda oturan puantiye desenli top - Mor,1190.0,03,0312224
 Vücuda oturan puantiye desenli top - Ekru,1190.0,03,0312224
 Vücuda oturan puantiye detaylı top - Ekru,1190.0,03,0312224
@@ -216,7 +216,7 @@ B01 Basic regular fit ağır t-shirt - Ekru,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Pembe,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Koyu Gri,520.0,03,0312224
 B01 Basic regular fit ağır t-shirt - Mor,520.0,03,0312224
-Nakış işlemeli şapka - Ekru,650.0,03,0
+Nakış işlemeli şapka - Ekru,650.0,03,0313100
 Çapraz belli jort - Beyaz,1890.0,03,0
 "B05 Basic, omuz vatkalı t-shirt - Koyu lacivert",850.0,03,0312224
 "B05 Basic, omuz vatkalı t-shirt - Siyah",850.0,03,0312224
@@ -281,9 +281,9 @@ Volanlı bambu şort etek - Ekru,1290.0,03,0312215
 Volanlı bambu şort etek - Haki,1290.0,03,0312215
 Sırt dekolteli pötikareli kısa elbise - SOLUK EFEKTLİ GRİ DENIM,1790.0,03,0312213
 Büzgülü askılı top - Kiremit rengi,1190.0,03,0312224
-Çiçekli pullu kasket - Ekru,650.0,03,0
-Çiçekli pullu kasket - Siyah,650.0,03,0
-Çiçekli pullu kasket - Kahverengi,650.0,03,0
+Çiçekli pullu kasket - Ekru,650.0,03,0313100
+Çiçekli pullu kasket - Siyah,650.0,03,0313100
+Çiçekli pullu kasket - Kahverengi,650.0,03,0313100
 Göğüs altı kesim kısa kollu gömlek - Açık mavi,1190.0,03,0312222
 Göğüs altı kesim kısa kollu gömlek - Beyaz,1190.0,03,0312222
 Göğüs altı kesim kısa kollu gömlek - Ekru,1190.0,03,0312222
@@ -418,8 +418,8 @@ Sırt dekolteli midi elbise - Mor,1790.0,03,0312213
 Sırt dekolteli midi elbise - Haki,1790.0,03,0312213
 Uzun kollu tül midi elbise - Kahverengi,1790.0,03,0312213
 Suni deri A kesim midi etek - Siyah,1790.0,03,0312215
-Çift saplı şehir tarzı çapraz askılı çanta - Siyah,1290.0,03,0
-Kapaklı ve metal kapamalı çapraz askılı çanta - Siyah,1190.0,03,0
+Çift saplı şehir tarzı çapraz askılı çanta - Siyah,1290.0,03,0313100
+Kapaklı ve metal kapamalı çapraz askılı çanta - Siyah,1190.0,03,0313100
 Korse tarzı üst - Siyah,1290.0,03,0312224
 Korse tarzı üst - Ekru,1290.0,03,0312224
 Korse tarzı üst - Kırmızı,1290.0,03,0312224
@@ -493,9 +493,9 @@ Kare yaka uzun kollu body - Siyah,1090.0,03,0
 Kare yaka uzun kollu body - Ekru,1090.0,03,0
 Kare yaka uzun kollu body - Kahverengi,1090.0,03,0
 Kare yaka uzun kollu body - Mor,1090.0,03,0
-Kapitone zincirli çapraz askılı çanta - Bordo,1090.0,03,0
-Kapitone zincirli çapraz askılı çanta - Siyah,1090.0,03,0
-Kapitone zincirli çapraz askılı çanta - Ekru,1090.0,03,0
+Kapitone zincirli çapraz askılı çanta - Bordo,1090.0,03,0313100
+Kapitone zincirli çapraz askılı çanta - Siyah,1090.0,03,0313100
+Kapitone zincirli çapraz askılı çanta - Ekru,1090.0,03,0313100
 Parıltılı denim şort etek - SOLUK EFEKTLİ ORTA MAVİ DENIM,1990.0,03,0312215
 Vücuda oturan V yaka kısa elbise - Kahverengi,1790.0,03,0312213
 Vücuda oturan V yaka kısa elbise - Siyah,1790.0,03,0312213
@@ -510,12 +510,12 @@ Tül detaylı halter yaka bluz - Koyu bej,1190.0,03,0312222
 Tül detaylı halter yaka bluz - Haki,1190.0,03,0312222
 Metal düğmeli blazer ceket - Lacivert,3290.0,03,0312214
 Metal düğmeli blazer ceket - Haki,3290.0,03,0312214
-"Zımbalı, cepli çapraz askılı çanta - Kırmızı",1190.0,03,0
-Metal rozetli kemer - Altın rengi,850.0,03,0
+"Zımbalı, cepli çapraz askılı çanta - Kırmızı",1190.0,03,0313100
+Metal rozetli kemer - Altın rengi,850.0,03,0313108
 Puantiye desenli asimetrik tül yaka top - Kahverengi,1090.0,03,0312224
-Zincirli ay omuz çantası - Bordo,1090.0,03,0
-Zincirli ay omuz çantası - Siyah,1090.0,03,0
-Zincirli ay omuz çantası - Beyaz,1090.0,03,0
+Zincirli ay omuz çantası - Bordo,1090.0,03,0313100
+Zincirli ay omuz çantası - Siyah,1090.0,03,0313100
+Zincirli ay omuz çantası - Beyaz,1090.0,03,0313100
 Asimetrik tül t-shirt - Siyah,1090.0,03,0312224
 Boncuklu kolye - Gri,650.0,03,0
 Şal yaka suni kürk ceket - Ekru,3290.0,03,0312214
@@ -528,8 +528,8 @@ Pullu kombinli mini elbise - Siyah,1790.0,03,0312213
 Dokulu halter midi elbise - Siyah,1790.0,03,0312213
 Dokulu halter midi elbise - Mor,1790.0,03,0312213
 Teknik rüzgarlık - Siyah,2490.0,03,0312205
-Metal kapamalı omuz çantası - Ekru,1090.0,03,0
-Metal kapamalı omuz çantası - Siyah,1090.0,03,0
+Metal kapamalı omuz çantası - Ekru,1090.0,03,0313100
+Metal kapamalı omuz çantası - Siyah,1090.0,03,0313100
 Oversize suni deri biker ceket - Siyah,3290.0,03,0312214
 Oversize suni deri biker ceket - Haki,3290.0,03,0312214
 Barrel kargo pantolon - Kırmızı,2690.0,03,0312216
@@ -603,7 +603,7 @@ Kapri pantolon - Siyah,1190.0,03,0312216
 Kapri pantolon - Kahverengi,1190.0,03,0312216
 Blonda detaylı askılı body - Ekru,1090.0,03,0
 Blonda detaylı askılı body - Siyah,1090.0,03,0
-Cepli omuz çantası - Karamel,1290.0,03,0
+Cepli omuz çantası - Karamel,1290.0,03,0313100
 Kup detaylı poliamid askılı üst - Siyah,1090.0,03,0312224
 Kup detaylı poliamid askılı üst - Kahverengi,1090.0,03,0312224
 Kup detaylı poliamid askılı üst - Haki,1090.0,03,0312224
@@ -619,9 +619,9 @@ Pullu halter yaka üst - Siyah,1090.0,03,0312224
 Pullu halter yaka üst - Ekru,1090.0,03,0312224
 Pullu halter yaka üst - Pembe,1090.0,03,0312224
 D80 Barrel fit jean - Beyaz,1990.0,03,0312216
-İşlemeli denizci şapkası - Haki,850.0,03,0
-İşlemeli denizci şapkası - Ekru,850.0,03,0
-Taşlı kroşe bere - Kahverengi,510.0,03,0
+İşlemeli denizci şapkası - Haki,850.0,03,0313100
+İşlemeli denizci şapkası - Ekru,850.0,03,0313100
+Taşlı kroşe bere - Kahverengi,510.0,03,0313100
 Dantel detaylı askılı body - Siyah,1090.0,03,0
 Dantel detaylı askılı body - Ekru,1090.0,03,0
 Çiçekli püsküllü pareo - Siyah,1090.0,03,0
@@ -641,8 +641,8 @@ Kalp yaka bandeau - Mor,850.0,03,0
 Kalp yaka bandeau - Siyah,850.0,03,0
 Kalp yaka bandeau - Ekru,850.0,03,0
 Kalp yaka bandeau - Koyu yeşil,850.0,03,0
-Yuvarlak plakalı metal kemer - Gri,650.0,03,0
-Yuvarlak plakalı metal kemer - Altın rengi,650.0,03,0
+Yuvarlak plakalı metal kemer - Gri,650.0,03,0313108
+Yuvarlak plakalı metal kemer - Altın rengi,650.0,03,0313108
 Platform parmak arası sandalet - SİYAH,1990.0,03,0321201
 Dantel pareo - Siyah,850.0,03,0
 Dantel pareo - Ekru,850.0,03,0
@@ -718,8 +718,8 @@ Halter yaka işlemeli ve parıltılı bluz - Siyah,1190.0,03,0312222
 Halter yaka işlemeli ve parıltılı bluz - Kahverengi,710.0,03,0312222
 Halter yaka işlemeli ve parıltılı bluz - Haki,1190.0,03,0312222
 Halter yaka işlemeli ve parıltılı bluz - Mor,1190.0,03,0312222
-Boncuk detaylı bere - Ekru,650.0,03,0
-Boncuk detaylı bere - Haki,650.0,03,0
+Boncuk detaylı bere - Ekru,650.0,03,0313100
+Boncuk detaylı bere - Haki,650.0,03,0313100
 %100 pamuklu barrel pantolon - Beyaz,1990.0,03,0312216
 %100 pamuklu barrel pantolon - Haki,1990.0,03,0312216
 Ajurlu triko elbise - Siyah,1790.0,03,0312213
