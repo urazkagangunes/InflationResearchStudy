@@ -62,7 +62,7 @@ def fetch_gold_prices() -> list[tuple[str, float]]:
     with urllib.request.urlopen(req, timeout=15) as response:
         html = response.read().decode("utf-8", errors="ignore")
 
-    # Pattern matches product item name and unit selling price
+    # First try legacy itemprop pattern, then fall back to HTML table rows.
     pattern = re.compile(
         r'<span\s+itemprop="name"\s+content="([^"]+)".*?'
         r'<span\s+itemprop="price"[^>]*>\s*([0-9.,]+)',
@@ -78,13 +78,39 @@ def fetch_gold_prices() -> list[tuple[str, float]]:
         try:
             price = parse_price(raw_price)
             if price > 0 and name not in seen:
-                # Filter out cross-currency indices like ONS EUR, Altın Gümüş ratio
                 if name in ["Altın Gümüş", "ONS EUR"]:
                     continue
                 results.append((name, price))
                 seen.add(name)
         except ValueError:
             continue
+
+    if results:
+        return results
+
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    for table in soup.select("table"):
+        headers = [th.get_text(" ", strip=True).upper() for th in table.select("tr th")]
+        if not headers or "ALTIN ADI" not in headers[0]:
+            continue
+        for tr in table.select("tr"):
+            cols = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+            if len(cols) < 3:
+                continue
+            name = cols[0].strip()
+            if not name or name in seen or name in ("Altın Gümüş", "ONS EUR"):
+                continue
+            raw_price = re.sub(r"[^0-9.,]", "", cols[2])
+            if not raw_price:
+                continue
+            try:
+                price = parse_price(raw_price)
+                if price > 0:
+                    results.append((name, price))
+                    seen.add(name)
+            except ValueError:
+                continue
 
     return results
 

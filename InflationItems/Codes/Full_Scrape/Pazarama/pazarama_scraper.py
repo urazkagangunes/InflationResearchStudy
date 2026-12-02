@@ -263,6 +263,7 @@ def write_split_csvs(
     mapper: CoicopMapper,
     run_date: str,
     datas_root: Path = DATAS_ROOT,
+    output_tag: str = "",
 ) -> dict[str, tuple[Path, int]]:
     """Write per-COICOP-category CSV files atomically."""
     grouped: dict[str, dict[str, ScrapedProduct]] = {}
@@ -274,11 +275,12 @@ def write_split_csvs(
         if key not in bucket:
             bucket[key] = item
 
+    suffix = f"_{output_tag}" if output_tag else ""
     written: dict[str, tuple[Path, int]] = {}
     for folder, deduped in sorted(grouped.items()):
         out_dir = datas_root / folder / "Pazarama"
         out_dir.mkdir(parents=True, exist_ok=True)
-        target = out_dir / f"pazarama_{run_date}.csv"
+        target = out_dir / f"pazarama_{run_date}{suffix}.csv"
 
         tmp_path: Path | None = None
         try:
@@ -357,6 +359,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Enable Playwright fallback when HTTP requests fail",
     )
+    parser.add_argument(
+        "--shard-index",
+        type=int,
+        default=0,
+        help="0-based shard index when splitting across servers (default: 0)",
+    )
+    parser.add_argument(
+        "--shard-count",
+        type=int,
+        default=1,
+        help="Total number of shards (default: 1)",
+    )
+    parser.add_argument(
+        "--output-tag",
+        default="",
+        help="Optional filename suffix before .csv (e.g. s0 -> pazarama_YYYY-MM-DD_s0.csv)",
+    )
     return parser
 
 
@@ -370,7 +389,11 @@ def main() -> int:
 
     log.info("Fetching Pazarama category sitemap...")
     categories = fetch_categories(session, prefixes=prefixes, limit=args.limit_categories)
-    log.info("Discovered %d categories to scrape.", len(categories))
+    if args.shard_count > 1:
+        categories = [c for i, c in enumerate(categories) if i % args.shard_count == args.shard_index]
+        log.info("Shard %d/%d selected %d categories.", args.shard_index + 1, args.shard_count, len(categories))
+    else:
+        log.info("Discovered %d categories to scrape.", len(categories))
 
     all_products: list[ScrapedProduct] = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
@@ -399,7 +422,7 @@ def main() -> int:
         log.error("No products scraped; skipping CSV export.")
         return 1
 
-    written = write_split_csvs(all_products, mapper, run_date=args.date)
+    written = write_split_csvs(all_products, mapper, run_date=args.date, output_tag=args.output_tag)
     total_rows = sum(count for _, count in written.values())
     log.info("Wrote %d deduplicated products across %d COICOP category folders:", total_rows, len(written))
     for folder, (path, count) in sorted(written.items()):
