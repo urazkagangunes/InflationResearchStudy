@@ -12,7 +12,21 @@ The research project started in February 2026 and is ongoing, with prices collec
 <!-- MONTHLY_INFLATION_START -->
 ## Monthly Inflation (TÜİK-Weighted CPI)
 
-_Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml). Results are written to [`Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)._
+> Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml) | CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)
+
+| Month | Status | MoM % | YoY % | YTD % | Index (`2026-02=100`) | Coverage % | Matched Products | Days |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2026-12` | provisional | **+0.03%** | – | – | 108.45 | 86.6% | 465,186 | 2 |
+| `2026-11` | provisional | **+0.66%** | – | – | 108.41 | 92.0% | 673,546 | 30 |
+| `2026-10` | final | **+0.79%** | – | – | 107.71 | 56.3% | 233,774 | 31 |
+| `2026-09` | final | **+1.24%** | – | – | 106.86 | 55.3% | 186,222 | 30 |
+| `2026-08` | final | **+0.00%** | – | – | 105.55 | 39.9% | 40,363 | 31 |
+| `2026-07` | final | **-0.74%** | – | – | 105.55 | 39.5% | 43,455 | 31 |
+| `2026-06` | final | **+2.03%** | – | – | 106.34 | 55.4% | 96,823 | 30 |
+| `2026-05` | final | **+0.80%** | – | – | 104.22 | 55.2% | 296,956 | 31 |
+| `2026-04` | final | **+1.95%** | – | – | 103.40 | 54.9% | 188,246 | 30 |
+| `2026-03` | final | **+1.42%** | – | – | 101.42 | 35.5% | 65,792 | 31 |
+| `2026-02` | final | **–** | – | – | 100.00 | –% | – | 28 |
 <!-- MONTHLY_INFLATION_END -->
 
 ## What is collected
