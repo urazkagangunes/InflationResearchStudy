@@ -312,6 +312,52 @@ def write_split_csvs(
     return written
 
 
+def merge_shard_csvs(run_date: str, datas_root: Path = DATAS_ROOT) -> dict[str, tuple[Path, int]]:
+    """Merge pazarama_<run_date>_s*.csv shard files into pazarama_<run_date>.csv."""
+    merged: dict[str, tuple[Path, int]] = {}
+    for pazarama_dir in sorted(datas_root.glob("*/Pazarama")):
+        shard_files = sorted(pazarama_dir.glob(f"pazarama_{run_date}_s*.csv"))
+        if not shard_files:
+            continue
+        deduped: dict[str, dict[str, str]] = {}
+        for sf in shard_files:
+            with open(sf, encoding="utf-8-sig", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    pname = (row.get("product_name") or "").strip()
+                    if not pname:
+                        continue
+                    key = norm_tr(pname)
+                    if key not in deduped:
+                        deduped[key] = {
+                            "product_name": pname,
+                            "price": (row.get("price") or "").strip(),
+                            "category_number": (row.get("category_number") or "").strip(),
+                            "sub_category_number": (row.get("sub_category_number") or "").strip(),
+                        }
+        target = pazarama_dir / f"pazarama_{run_date}.csv"
+        tmp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                "w",
+                encoding="utf-8-sig",
+                newline="",
+                dir=pazarama_dir,
+                delete=False,
+            ) as fh:
+                tmp_path = Path(fh.name)
+                writer = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(deduped.values())
+            os.replace(tmp_path, target)
+            for sf in shard_files:
+                sf.unlink(missing_ok=True)
+            merged[pazarama_dir.parent.name] = (target, len(deduped))
+        finally:
+            if tmp_path is not None and tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
+    return merged
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Pazarama multi-category price scraper")
     parser.add_argument(
@@ -376,11 +422,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="",
         help="Optional filename suffix before .csv (e.g. s0 -> pazarama_YYYY-MM-DD_s0.csv)",
     )
+    parser.add_argument(
+        "--merge-date",
+        default=None,
+        help="Merge existing pazarama_<DATE>_s*.csv shards into pazarama_<DATE>.csv and exit",
+    )
     return parser
 
 
 def main() -> int:
     args = build_arg_parser().parse_args()
+    if args.merge_date:
+        merged = merge_shard_csvs(args.merge_date)
+        total_rows = sum(count for _, count in merged.values())
+        log.info("Merged %d deduplicated products across %d COICOP folders for %s:", total_rows, len(merged), args.merge_date)
+        for folder, (path, count) in sorted(merged.items()):
+            log.info("  %s -> %s (%d rows)", folder, path.relative_to(REPO_ROOT), count)
+        return 0 if merged else 1
+
     prefixes = {p.upper() for p in args.prefix} if args.prefix else None
 
     mapper = CoicopMapper()
