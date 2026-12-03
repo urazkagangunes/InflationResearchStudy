@@ -20,7 +20,7 @@
 "Meyve, Sebze",Salatalık Yerli Kg,"87,90",01,0117222
 "Meyve, Sebze",Havuç Kg,"49,90",01,0117410
 "Meyve, Sebze",Şeftali Kg,"99,90",01,0116351
-"Meyve, Sebze",Nektari Kg,"59,90",01,
+"Meyve, Sebze",Nektari Kg,"59,90",01,0121001
 "Meyve, Sebze",Limon Adet,"13,90",01,0116221
 "Meyve, Sebze",Domates Çeri Kg,"99,90",01,0117241
 "Meyve, Sebze",Lahana Kırmızı Kg,"64,90",01,0117123
@@ -103,7 +103,7 @@
 "Süt, Kahvaltılık",Pınar Laktozsuz Süt 200 ml,"28,00",01,0114111
 "Süt, Kahvaltılık",Torku Tam Yağlı Beyaz Peynir 900 gr,"289,00",01,0114501
 "Süt, Kahvaltılık",Pınar Süt 200 ML Tam Yağlı,"27,50",01,0114111
-"Süt, Kahvaltılık",Pınar Çocuk Süt 200 ml,"30,00",01,
+"Süt, Kahvaltılık",Pınar Çocuk Süt 200 ml,"30,00",01,0114111
 "Süt, Kahvaltılık",Pınar Organik Süt 200 ml,"29,50",01,0114111
 "Süt, Kahvaltılık",Sütaş Çikolatalı Süt 180 ML,"15,00",01,0114703
 "Süt, Kahvaltılık",İçim İçimino Çilekli Süt 180 ML,"15,50",01,0114703
@@ -116,7 +116,7 @@
 "Süt, Kahvaltılık",Pınar Laktozsuz Süt 1 lt,"72,00",01,0114111
 "Süt, Kahvaltılık",SÜTAŞ BÜYÜMİX 6LI,"42,00",01,01
 "Süt, Kahvaltılık",Pınar Çocuk Süt 500 ml,"53,00",01,0114111
-"Süt, Kahvaltılık",PINAR PROTEINLI VANİLYALI SÜT 500 GR,"79,00",01,
+"Süt, Kahvaltılık",PINAR PROTEINLI VANİLYALI SÜT 500 GR,"79,00",01,0114703
 "Süt, Kahvaltılık",Gürsoy Dore Sütlü Fındık Ezmesi 350 Gr,"250,00",01,0118401
 "Süt, Kahvaltılık",Hünnap Glutensiz Keçi Sütlü Çikolatalı Gevr.240 Gr,"130,00",01,0118512
 "Süt, Kahvaltılık",Sütaş Süt 200 ml,"16,00",01,0114111
@@ -129,7 +129,7 @@
 "Süt, Kahvaltılık",Pınar Proteinli Kakolu Süt 500 gr,"79,00",01,0114111
 "Süt, Kahvaltılık",Kazdal Günlük Süt 5 Kg,"445,00",01,0114111
 "Süt, Kahvaltılık",Royal Naturel Peynir 450 Gr,"199,00",01,0114501
-"Süt, Kahvaltılık",MURATBEY LOR PEYNİR 500GR,"105,00",01,
+"Süt, Kahvaltılık",MURATBEY LOR PEYNİR 500GR,"105,00",01,0114505
 "Süt, Kahvaltılık",Pınar Labne Peynir 400 gr,"119,00",01,0114504
 "Süt, Kahvaltılık",İçim Labne 400 gr,"139,00",01,0114504
 "Süt, Kahvaltılık",Kebir Kolot Peyniri 400 gr,"235,00",01,0114501
@@ -142,7 +142,7 @@
 "Süt, Kahvaltılık",Eritme Dil Peyniri Kg,"360,00",01,0114505
 "Süt, Kahvaltılık",Beyaz Peynir Naturel Gündoğdu Ezine kg,"499,00",01,0114505
 "Süt, Kahvaltılık",Eski Kaşar Kars kg,"570,00",01,0114502
-"Süt, Kahvaltılık",Sütaş Süzme Peynir 500 gr,"150,00",01,
+"Süt, Kahvaltılık",Sütaş Süzme Peynir 500 gr,"150,00",01,0114501
 "Süt, Kahvaltılık",İçim Süzme Beyaz Peynir 500 gr,"129,00",01,0114501
 "Süt, Kahvaltılık",Pınar Süzme Peynir Az Yağlı Az Tuzlu 500 gr,"159,00",01,0114501
 "Süt, Kahvaltılık",Kebir Tel Peyniri 500 gr,"298,00",01,0114505
@@ -160,7 +160,7 @@
 "Süt, Kahvaltılık",Pınar Labne 750 gr,"270,00",01,0114504
 "Süt, Kahvaltılık",Rizze Kolot Peynir 750 Gr,"375,00",01,0114501
 "Süt, Kahvaltılık",Sütaş Labne Peynir 200 gr,"69,00",01,0114504
-"Süt, Kahvaltılık",Muratbey Misto Peynir 200 Gr,"165,00",01,
+"Süt, Kahvaltılık",Muratbey Misto Peynir 200 Gr,"165,00",01,0114501
 "Süt, Kahvaltılık",Muratbey Topi Peynir 200 gr,"159,00",01,0114501
 "Süt, Kahvaltılık",Muratbey Tel Peyniri 200 Gr,"185,00",01,0114505
 "Süt, Kahvaltılık",Kelloggs Cornflakes 400 gr,"155,00",01,0111401
@@ -172,7 +172,7 @@
 "Süt, Kahvaltılık",Pınar Taze Beyaz Peynir 180 Gr,"80,00",01,0114501
 "Süt, Kahvaltılık",Pınar Labne Peynir 180 gr,"80,00",01,0114504
 "Süt, Kahvaltılık",İçim President Cheddarlı Üçgen Peynir 100 Gr,"53,00",01,0114504
-"Süt, Kahvaltılık",Sütaş Süzme Peynir 900 gr,"265,00",01,
+"Süt, Kahvaltılık",Sütaş Süzme Peynir 900 gr,"265,00",01,0114501
 "Süt, Kahvaltılık",Cebeci Tam Yağlı Beyaz Peynir 900 gr,"259,00",01,0114501
 "Süt, Kahvaltılık",Pınar Süzme Peynir 1000 Gr,"269,00",01,0114501
 "Süt, Kahvaltılık",Ova Kaşar Peyniri 1 kg,"609,00",01,0114502
@@ -195,7 +195,7 @@
 "Süt, Kahvaltılık",Kebir Kuymak Peynir 500 Gr,"285,00",01,0114501
 "Süt, Kahvaltılık",Rizze Telli Peynir 500 Gr,"290,00",01,0114501
 "Süt, Kahvaltılık",Eker Klasik Beyaz Peynir 500 Gr,"385,00",01,0114501
-"Süt, Kahvaltılık",Torku Süzme Peynir 450 gr,"139,00",01,
+"Süt, Kahvaltılık",Torku Süzme Peynir 450 gr,"139,00",01,0114501
 "Süt, Kahvaltılık",İçim Tereyağı 225 gr,"199,00",01,0115211
 "Süt, Kahvaltılık",Tahsildaroğlu Klasik İnek Peyniri 450 Gr,"385,00",01,0114501
 "Süt, Kahvaltılık",Tahsildaroğlu Keçi Peyniri 450 Gr,"495,00",01,0114505
@@ -217,7 +217,7 @@
 "Süt, Kahvaltılık",Ekici İzmir Tulum Peyniri 300 Gr,"300,00",01,0114503
 "Süt, Kahvaltılık",OVA BEYAZ PEYNIR 700 GR PLS,"305,00",01,0114501
 "Süt, Kahvaltılık",Pınar Krem Peynir Ceddarlı 270 Gr,"122,00",01,0114504
-"Süt, Kahvaltılık",Sütaş Süzme Peynir 250 gr,"80,00",01,
+"Süt, Kahvaltılık",Sütaş Süzme Peynir 250 gr,"80,00",01,0114501
 "Süt, Kahvaltılık",Sütaş Beyaz Peynir 250 gr,"87,50",01,0114501
 "Süt, Kahvaltılık",Kebir Rendelenmiş Kuymak Peyniri 250 Gr,"160,00",01,0114501
 "Süt, Kahvaltılık",Rizze Telli Peynir 750 Gr,"365,00",01,0114501
@@ -237,7 +237,7 @@
 "Süt, Kahvaltılık",İçim Süzme Beyaz Peynir 900 gr,"249,00",01,0114501
 "Süt, Kahvaltılık",Sütaş Beyaz Peynir 900 gr,"285,00",01,0114501
 "Süt, Kahvaltılık",Beşler Gold Fermente Sucuk 300 gr,"410,00",01,0112311
-"Süt, Kahvaltılık",Pınar Labne Peynir 8x20 gr,"95,00",01,
+"Süt, Kahvaltılık",Pınar Labne Peynir 8x20 gr,"95,00",01,0114504
 "Süt, Kahvaltılık",Sütaş Üçgen Peynir 8*15 Gr,"47,50",01,0114504
 "Süt, Kahvaltılık",Ova Lor Minci 1 kg,"215,00",01,0114505
 "Süt, Kahvaltılık",Kaanlar Beyaz Peynir Kahvaltılık 1 Kg Pt,"299,00",01,0114501
@@ -256,7 +256,7 @@
 "Süt, Kahvaltılık",Torku Üçgen Peynir 100 gr,"57,00",01,0114504
 "Süt, Kahvaltılık",TekSüt Tam Yağlı Beyaz Peynir 900 Gr,"285,00",01,0114501
 "Süt, Kahvaltılık",KAHVALTI DUNYASI TULUM PEY 1 KG,"525,00",01,0114503
-"Süt, Kahvaltılık",KURUT PEYNIR KG,"285,00",01,
+"Süt, Kahvaltılık",KURUT PEYNIR KG,"285,00",01,0114501
 "Süt, Kahvaltılık",Buhara Haşhaş Ezmesi 500 gr,"279,00",01,0119402
 "Süt, Kahvaltılık",Beyaz Peynir Gezici Mega Köy Peyniri Kg,"420,00",01,0114501
 "Süt, Kahvaltılık",Zeytin Kg 320-350,"215,00",01,0117476
@@ -361,7 +361,7 @@
 "Süt, Kahvaltılık",Pınar Aç Bitir Hindi Salam Büyük Dilim 60 gr,"29,90",01,0112392
 "Süt, Kahvaltılık",Pınar Yörük Salam 700 gr,"182,00",01,0112312
 "Süt, Kahvaltılık",Erpiliç Piliç Salam 750 gr,"115,00",01,0112392
-"Süt, Kahvaltılık",Lezita Piliç Salam 800 gr,"130,00",01,
+"Süt, Kahvaltılık",Lezita Piliç Salam 800 gr,"130,00",01,0112392
 "Süt, Kahvaltılık",Acılı Ezme kg,"350,00",01,0119195
 "Süt, Kahvaltılık",Haydari kg,"360,00",01,0119195
 "Süt, Kahvaltılık",Havuç Taratör Kg,"250,00",01,0117410
@@ -437,7 +437,7 @@
 "Süt, Kahvaltılık",TORKU RULO TEREYAĞI 1 KG,"810,00",01,0115211
 "Süt, Kahvaltılık",Ordu Bal Çiftliği Süzme Bal 850 Gr + 225 Gr Hediye,"219,00",01,0118313
 "Süt, Kahvaltılık",Karali Çiçek Balı 850 Gr,"365,00",01,0118313
-"Süt, Kahvaltılık",Balparmak Yayla Ova Balı 850 gr,"699,00",01,
+"Süt, Kahvaltılık",Balparmak Yayla Ova Balı 850 gr,"699,00",01,0118313
 "Süt, Kahvaltılık",Balparmak Süzme Çiçek Balı 850 gr,"790,00",01,0118313
 "Süt, Kahvaltılık",BALPARMAK 90GR TUP BAL,"109,00",01,0118313
 "Süt, Kahvaltılık",Balparmak Çıt Kapak Çiçek Balı 600 gr,"449,00",01,0118313
@@ -575,7 +575,7 @@
 "Süt, Kahvaltılık",Nestle Nesfit Çilekli Bar 23.5 gr,"42,00",01,0118512
 "Süt, Kahvaltılık",Kelloggs Special K Kırmızı Meyveli 400 gr,"225,00",01,0111401
 "Süt, Kahvaltılık",Kelloggs Special K Sade 420 gr,"129,00",01,0111401
-"Süt, Kahvaltılık",Nestle Nesquik Mısır Gevreği 450 gr,"129,00",01,
+"Süt, Kahvaltılık",Nestle Nesquik Mısır Gevreği 450 gr,"129,00",01,0111401
 "Süt, Kahvaltılık",Nestle Nesquik Çokokare Gevrek 310 gr,"145,00",01,0111401
 "Süt, Kahvaltılık",Nestle Nesquik Duo 310 gr,"175,00",01,01
 "Süt, Kahvaltılık",Nestle Nesquik Çilekkare 310 gr,"175,00",01,01
@@ -596,7 +596,7 @@
 "Süt, Kahvaltılık",Algida Cornetto Kaymak 125 ml,"50,00",01,0118601
 "Süt, Kahvaltılık",Golf Bravo Badem Belçika Çikolatalı 100 ml,"85,00",01,0118601
 "Süt, Kahvaltılık",Algida Magnum Clasic 100 ml,"90,00",01,0118601
-"Süt, Kahvaltılık",Algida Magnum Utopya Caramel 85 ML,"90,00",01,
+"Süt, Kahvaltılık",Algida Magnum Utopya Caramel 85 ML,"90,00",01,0118601
 "Süt, Kahvaltılık",Algida Classic Vanilya 65 ml,"20,00",01,0118601
 "Süt, Kahvaltılık",GOLF ROKO 65ML CIKOLATALI,"40,00",01,0118601
 "Süt, Kahvaltılık",Koska Dondurma Külahı 10 lu 36 gr,"29,00",01,01
@@ -639,15 +639,15 @@
 "Süt, Kahvaltılık",Fiskobirlik Şekerli Yer Fıstığı Ezmesi 300 Gr,"110,00",01,0116886
 "Süt, Kahvaltılık",Ülker Terem Gurme Kase 250 gr,"85,00",01,01
 "Süt, Kahvaltılık",BECEL KASE 250GR,"75,00",01,0115301
-"Süt, Kahvaltılık",Nestle gold flakes honey 225 gr,"165,00",01,
+"Süt, Kahvaltılık",Nestle gold flakes honey 225 gr,"165,00",01,0111401
 "Süt, Kahvaltılık",Kebir Kaymak 200 gr,"168,00",01,0114331
 "Süt, Kahvaltılık",FKB ŞEKERLİ FINDIK EZMESİ 180 GR,"199,00",01,0118401
 "Süt, Kahvaltılık",MARMARABIRLIK ÇİZİK ZEYTİN 850 GR 321-380,"230,00",01,0117476
-"Süt, Kahvaltılık",CUMHURİYET SEÇME PASTIRMA 100 GR,"315,00",01,
+"Süt, Kahvaltılık",CUMHURİYET SEÇME PASTIRMA 100 GR,"315,00",01,0112312
 "Süt, Kahvaltılık",Danone Hüpper Puding 70 Gr,"40,00",01,0114701
 "Süt, Kahvaltılık",Yayla Mısır ve Pirinç Patlağı 64 Gr,"22,00",01,0111394
 "Süt, Kahvaltılık",Pınar Bitkisel İçecek Yulaflı 1 Lt,"115,00",01,0114201
-"Süt, Kahvaltılık",PASTIRMA KG,"2,950",01,
+"Süt, Kahvaltılık",PASTIRMA KG,"2,950",01,0112312
 "Süt, Kahvaltılık",Eker Çikolatalı Puding 500 Gr,"110,00",01,0114701
 "Süt, Kahvaltılık",Eker Çikolatalı Puding Kral Şakir 65 Gr,"31,00",01,0114701
 "Süt, Kahvaltılık",Yeşil Mavi Yoğurt Bidon 5 kg,"312,00",01,0114601
@@ -692,7 +692,7 @@
 "Süt, Kahvaltılık",Muratbey Sürmeli Beyaz Peynir 700 gr,"249,00",01,0114501
 "Süt, Kahvaltılık",Muratbey Burgu Peyniri 200 gr,"159,00",01,0114505
 "Süt, Kahvaltılık",Royal Kaşar Peyniri 1 kg,"569,00",01,0114502
-"Süt, Kahvaltılık",Torku Lor Peyniri 500 gr,"99,00",01,
+"Süt, Kahvaltılık",Torku Lor Peyniri 500 gr,"99,00",01,0114505
 "Süt, Kahvaltılık",İçim Beyaz Peynir 500 gr,"165,00",01,0114501
 "Süt, Kahvaltılık",Bafra Telli Peynir 500 gr,"240,00",01,0114501
 "Süt, Kahvaltılık",İçim Süzme Beyaz Peynir 250 gr,"83,00",01,0114501
@@ -718,7 +718,7 @@
 "Süt, Kahvaltılık",PINAR PROTEİNLİ SUT 500 ML ÇİLEKLİ,"79,00",01,0114111
 "Süt, Kahvaltılık",MURATBEY ANADOLU LEZZETLERİ 200GR,"185,00",01,01
 "Süt, Kahvaltılık",İçim Kefir 1 lt,"95,00",01,0114605
-"Süt, Kahvaltılık",Danone Laktozsuz Süt 1 Lt,"69,90",01,
+"Süt, Kahvaltılık",Danone Laktozsuz Süt 1 Lt,"69,90",01,0114111
 "Süt, Kahvaltılık",Eti Lifalif Müsli Yulaflı 250 Gr,"170,00",01,0111401
 "Süt, Kahvaltılık",Rizze Tereyağı 700 Gr,"399,00",01,0115211
 "Süt, Kahvaltılık",Kazova Manda Yoğurdu Kova 700 Gr,"199,00",01,0114601
@@ -741,23 +741,23 @@
 "Süt, Kahvaltılık",Aytaç Yarım Yağlı Süt 1 lt,"53,90",01,0114201
 "Süt, Kahvaltılık",Pınar Protein Süt Yer Fıstığı ve Muz Aromalı 500ml,"79,00",01,0116886
 "Süt, Kahvaltılık",Kazdal Günlük Süt 3 L,"269,00",01,0114111
-"Süt, Kahvaltılık",ICIM DEVAM COCUK SÜTÜ 1 LT,"75,00",01,
+"Süt, Kahvaltılık",ICIM DEVAM COCUK SÜTÜ 1 LT,"75,00",01,0119212
 "Süt, Kahvaltılık",Eker Sütlaç 500 Gr,"110,00",01,0114701
 "Süt, Kahvaltılık",Torku Yoğurt 900 gr,"87,00",01,0114601
 "Süt, Kahvaltılık",Ekici Süzme Peynir 250 gr,"109,00",01,0114501
 "Süt, Kahvaltılık",Sütaş Çeçil Peyniri 200 Gr,"149,00",01,0114505
 "Süt, Kahvaltılık",Ayca Az Yağlı Beyaz Peynir 800 gr,"195,00",01,0114501
-"Süt, Kahvaltılık",Ekici Üçgen Peynir 100 gr,"60,00",01,
+"Süt, Kahvaltılık",Ekici Üçgen Peynir 100 gr,"60,00",01,0114504
 "Süt, Kahvaltılık",Beyaz Peynir Ekici Tam Yağlı Kg,"375,00",01,0114501
 "Süt, Kahvaltılık",Laz Peyniri Kg,"350,00",01,0114501
 "Süt, Kahvaltılık",Sütaş Beyaz Peynir500 gr,"165,00",01,0114501
 "Süt, Kahvaltılık",Ekici Klasik Beyaz Peynir 450 Gr,"349,00",01,0114501
-"Süt, Kahvaltılık",İçim President Kaşar 600 Gr,"330,00",01,
+"Süt, Kahvaltılık",İçim President Kaşar 600 Gr,"330,00",01,0114502
 "Süt, Kahvaltılık",Ekici Tel Peyniri 200 gr,"155,00",01,0114505
 "Süt, Kahvaltılık",Pınar Yoğurt 750 gr,"80,00",01,0114601
 "Süt, Kahvaltılık",İçim Üçgen Peynir 100 Gr,"46,00",01,0114504
 "Süt, Kahvaltılık",Pınar Üçgen Peynir 100 gr,"55,00",01,0114504
-"Süt, Kahvaltılık",PEYNIR MAYASI-TRAKYA 100ML,"85,00",01,
+"Süt, Kahvaltılık",PEYNIR MAYASI-TRAKYA 100ML,"85,00",01,0119902
 "Süt, Kahvaltılık",Sütaş Dilimli Tost Peyniri 60 Gr,"37,00",01,01
 "Süt, Kahvaltılık",Öner Az Tuzlu Zeytin 800 gr,"180,00",01,0117476
 "Süt, Kahvaltılık",Ovit Siyah Zeytin Elit 230-260 900 Gr,"390,00",01,0117476
@@ -772,7 +772,7 @@
 "Süt, Kahvaltılık",Eker Süzme Yoğurt 500 Gr,"127,00",01,0114601
 "Süt, Kahvaltılık",Pınar Tereyağ 200 Gr,"165,00",01,0115211
 "Süt, Kahvaltılık",BECEL KASE TEREYAĞ KEYFİ 250 GR,"70,00",01,0115211
-"Süt, Kahvaltılık",Balparmak Çiçek Yayla Balı 460 gr,"500,00",01,
+"Süt, Kahvaltılık",Balparmak Çiçek Yayla Balı 460 gr,"500,00",01,0118313
 "Süt, Kahvaltılık",Danone Hüpper Yoğurt 67 gr,"42,00",01,0114601
 "Süt, Kahvaltılık",Penguen Çilek Reçeli 800 gr,"190,00",01,0118391
 "Süt, Kahvaltılık",Üçel Reçel Ayva 1500 Gr Cam,"260,00",01,0118391
@@ -801,7 +801,7 @@
 "Süt, Kahvaltılık",Tariş Zeytin Sele 291-320 1000Gr,"295,00",01,0117476
 "Süt, Kahvaltılık",Danet Dana Kangal Sucuk 300 Gr,"389,00",01,0112311
 "Süt, Kahvaltılık",Beşler Kasap Dana Sucuk 400 Gr,"459,00",01,0112311
-"Süt, Kahvaltılık",Torku Pastırma Çemensiz 100 Gr,"199,00",01,
+"Süt, Kahvaltılık",Torku Pastırma Çemensiz 100 Gr,"199,00",01,0112312
 "Süt, Kahvaltılık",İçim Kaymaklı Tava Yoğurt 1 kg,"125,00",01,0114601
 "Süt, Kahvaltılık",Sana Margarin 6 lı,"270,00",01,0115301
 "Süt, Kahvaltılık",Sütaş Tereyağ Yayık 450 gr,"375,00",01,0115211
@@ -812,16 +812,16 @@
 "Süt, Kahvaltılık",Filiz Helva Sade Paket 40 Gr,"9,00",01,
 "Süt, Kahvaltılık",Üçel Tahin Helva Kakaolu/Sade,"335,00",01,0118408
 "Süt, Kahvaltılık",Metin Tahin 550 Gr Cam,"99,00",01,0118408
-"Süt, Kahvaltılık",Metin Sade Helva 350 Gr,"115,00",01,
+"Süt, Kahvaltılık",Metin Sade Helva 350 Gr,"115,00",01,0118916
 "Süt, Kahvaltılık",Sarelle Diyabetik Kakaolu Fındık Ezmesi 350 gr,"240,00",01,0118401
 "Süt, Kahvaltılık",Sarelle Bitter Fındık Ezmesi 350 Gr,"199,00",01,0118401
 "Süt, Kahvaltılık",Antebella Fıstık Kreması 200 Gr,"350,00",01,0114331
 "Süt, Kahvaltılık",Ülker Çokokrem 650 Gr Pt Kavanoz,"199,00",01,
 "Süt, Kahvaltılık",Kelloggs Special K Çikolatalı 400 gr,"230,00",01,0111401
-"Süt, Kahvaltılık",Kellogs Granola Klasik 340 Gr,"160,00",01,
+"Süt, Kahvaltılık",Kellogs Granola Klasik 340 Gr,"160,00",01,0111401
 "Süt, Kahvaltılık",Nestle Nesfit Sade 504 Gr,"180,00",01,
 "Süt, Kahvaltılık",Algida Maraş Sade Çifte Dövülmüş 500 ml,"225,00",01,0118601
-"Süt, Kahvaltılık",Algida Magnum Utopya Berry 85 ML,"85,00",01,
+"Süt, Kahvaltılık",Algida Magnum Utopya Berry 85 ML,"85,00",01,0118601
 "Süt, Kahvaltılık",Algida Maraş Vişne Limon 460 ML,"100,00",01,0118601
 "Süt, Kahvaltılık",Cartedor Cls. Üçlü Çikolata 850 ML,"265,00",01,0118601
 "Süt, Kahvaltılık",Algida Cartedor Classıc Barista 850 ml,"275,00",01,0118601
@@ -1361,7 +1361,7 @@ Genel Gıda,Moonlife Donuk Vişne 350 Gr,"385,00",01,0116351
 Genel Gıda,Eti Form Çörek Otlu 40 Gr,"16,00",01,0111392
 Genel Gıda,Pınar Donuk Pizzatto Alaturka 430 Gr,"175,00",01,0119145
 Genel Gıda,Tokana Özel Mantı 400 Gr,"230,00",01,0119195
-Genel Gıda,Kale Bakliyat Sargılı Şeker Kg,"95,00",01,
+Genel Gıda,Kale Bakliyat Sargılı Şeker Kg,"95,00",01,0118995
 Genel Gıda,Yayla Pilavlık Pirinç 2 kg,"210,00",01,0111121
 Genel Gıda,No Gluten Mısır Gevreği 250 Gr,"100,00",01,0111401
 Genel Gıda,Sadıkoğlu Lüx Baldo Pirinç 5 kg,"590,00",01,0111121
@@ -1545,7 +1545,7 @@ Genel Gıda,Sadıkoğlu Osmancık Pirinç 2 kg,"235,00",01,0111121
 Genel Gıda,Burcu Bezelye Konserve 830 gr,"75,00",01,0117923
 Genel Gıda,Duru Pratik Haşlanmış Garnitür 400 Gr,"55,00",01,0117923
 Genel Gıda,Duru Pratik Barbunya Pilaki 400 Gr,"69,00",01,0119195
-Genel Gıda,Duru Pratik Kısır 250 Gr,"55,00",01,
+Genel Gıda,Duru Pratik Kısır 250 Gr,"55,00",01,0119195
 Genel Gıda,Duru Pratik Nohutlu Bulgur Pilavı 250 Gr,"49,00",01,0119195
 Genel Gıda,Duru Pratik Kavurmalı Bulgur Pilavı 250 Gr,"70,00",01,0111192
 Genel Gıda,Duru Pratik Garnitürlü Bulgur Pilavı 250 Gr,"50,00",01,0119195
@@ -1696,7 +1696,7 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Çaykur Altınbaş Klasik 500 gr,"249,00",01,0123021
 İçecekler,Kızılay Maden Suyu Karpuz Çilek 200 ml,"14,90",01,0125002
 İçecekler,Nestle Salep 17 gr,"12,50",01,0119904
-İçecekler,Coca Cola Şekersiz Pet 1 lt,"70,00",01,
+İçecekler,Coca Cola Şekersiz Pet 1 lt,"70,00",01,0126003
 İçecekler,Fanta Portakal Pet 1 lt,"55,00",01,0126002
 İçecekler,Nescafe Gold 2 gr,"12,50",01,0122012
 İçecekler,Dimes Meyve Suyu Karışık 200 ml,"18,50",01,0121001
@@ -1785,7 +1785,7 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Ülker Pastil IHL.Limon 22 Gr,"50,00",01,0116221
 İçecekler,"Ülker Cafe Crown Sade 3 Ü 1 Arada 17,5 gr","12,00",01,0122012
 İçecekler,Cappy Karışık Meyve 200 ml,"16,50",01,0121001
-İçecekler,Cappy Atom 200 ml,"16,50",01,
+İçecekler,Cappy Atom 200 ml,"16,50",01,0121001
 İçecekler,Burn Enerji İçeceği 500 ml,"85,00",01,0126002
 İçecekler,Cola Turka 1.5 lt,"57,00",01,0126003
 İçecekler,Cola Turka 1 lt,"53,00",01,0126003
@@ -1936,7 +1936,7 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Kaan Melisa Çayı 20 Gr,"135,00",01,0123021
 İçecekler,DIMES 700ML SIKMA KARIŞIK CAM,"190,00",01,0121001
 İçecekler,Jacobs Velvet Gold Kahve 100 Gr,"415,00",01,0122012
-İçecekler,DOGUŞ RİZE K.TİRYAKİ ÇAYI 500 GR,"179,00",01,
+İçecekler,DOGUŞ RİZE K.TİRYAKİ ÇAYI 500 GR,"179,00",01,0123021
 İçecekler,DOGUŞ ÇAY 20LI 50GR KUŞBURNU SÜZEN POŞ.,"75,00",01,0123021
 İçecekler,DOGUŞ ÇAY 20LI 35GR KARANFIL,"75,00",01,0123021
 İçecekler,İÇİM VİŞNE MEYVELİ İÇECEK 330 ML,"35,00",01,0126002
@@ -2000,7 +2000,7 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Nescafe Gold Eko Paket 100 gr,"350,00",01,0122012
 İçecekler,"Meysu Cola 2,5 Lt","69,90",01,0126003
 İçecekler,Tarihi Harput Dibek Kahvesi Fıstıklı 250 Gr,"159,00",01,0122011
-İçecekler,Red Bull Enerji Summer 250 ml,"65,00",01,
+İçecekler,Red Bull Enerji Summer 250 ml,"65,00",01,0126002
 İçecekler,"Pınar Frii Kırmızı Orman 0,25 Lt","40,00",01,01
 İçecekler,"Pınar Limonata 0,33 Lt","24,00",01,0116221
 İçecekler,Eker Ayran 1000 ML,"69,00",01,0114605
@@ -2052,12 +2052,12 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Çaykur Altınbaş Kolay Bardak Poşet Çay 200 r,"299,00",01,0123021
 İçecekler,Çaykur Altınbaş Çay 200 gr,"110,00",01,0123021
 İçecekler,Tirebolu Tr28 Çay 1000 Gr,"245,00",01,0123021
-İçecekler,Cappy Atom 330 ml Kutu,"53,00",01,
+İçecekler,Cappy Atom 330 ml Kutu,"53,00",01,0121001
 İçecekler,Çamlıca Gazoz Cam 200 ml,"23,00",01,0126002
 İçecekler,Fuse Tea 330 ml Limon,"50,00",01,0123034
 İçecekler,Çamlıca Gazoz Portakal 1.5 lt,"58,00",01,0126002
 İçecekler,Cappy Limonata 1 lt,"39,90",01,0121001
-İçecekler,Doğadan Kiraz Saplı Form Çayı 20 li,"110,00",01,
+İçecekler,Doğadan Kiraz Saplı Form Çayı 20 li,"110,00",01,0123021
 İçecekler,Doğadan Yeşil Çay Limon 20 li,"110,00",01,0123021
 İçecekler,Doğuş Tiryaki Çay 1 kg,"315,00",01,0123021
 İçecekler,Meysu Meyve Suyu Mango 1 Lt,"60,00",01,0121001
@@ -2066,7 +2066,7 @@ Genel Gıda,Duru Pratik Sebzeli Bulgur Pilavı 250 Gr,"50,00",01,0111192
 İçecekler,Doğadan Rezene Bitki Çayı 20 Adet 36 gr,"110,00",01,0123021
 İçecekler,Mehmet Efendi Colombian Filtre Kahve 80 gr,"105,00",01,0122011
 İçecekler,Çaykur Altınbaş Demlik Poşet Çay 200 gr,"155,00",01,0123021
-İçecekler,Sütaş Salep 1 lt,"95,00",01,
+İçecekler,Sütaş Salep 1 lt,"95,00",01,0119904
 İçecekler,Ülker Cafe Crown 3 Ü 1 Arada Action 170 gr,"79,00",01,0122012
 İçecekler,Ülker Cafe Crown Türk Kahvesi 100 Gr,"82,00",01,0122011
 İçecekler,Ülker Cafe Crown Latte 272 Gr + Bardak Hed.,"129,00",01,0114703
@@ -2116,7 +2116,7 @@ Unlu Mamuller,Kale Baget Ekmek,"20,00",01,0111311
 Unlu Mamuller,Ülker Kakao 25 gr,"30,00",01,0118512
 Unlu Mamuller,Ülker Kakao 50 gr,"60,00",01,0118512
 Unlu Mamuller,Uno Tost Ekmeği Büyük 550 Gr,"97,50",01,0111311
-Unlu Mamuller,Dr.Oetker Krem Şanti 144 Gr + Pudra Şekeri 150 Gr,"69,00",01,
+Unlu Mamuller,Dr.Oetker Krem Şanti 144 Gr + Pudra Şekeri 150 Gr,"69,00",01,0119904
 Unlu Mamuller,Dr.Oetker Vanilin 15 Lİ 75 gr,"27,90",01,0119902
 Unlu Mamuller,Ak Un Lüks 1 kg,"42,50",01,0111211
 Unlu Mamuller,Sadıkoğlu İrmik 500 gr,"32,00",01,0111211
@@ -2314,7 +2314,7 @@ Unlu Mamuller,Derhan 2 NO YAŞ PASTA,"850,00",01,0111392
 Unlu Mamuller,Derhan Laz Böreği,"450,00",01,0119192
 Unlu Mamuller,KENTON PUDING 3AL 2 ÖDE 300 Gr,"69,90",01,0114701
 Unlu Mamuller,Yufka Çayeli 6 Yaprak 800 Gr,"120,00",01,0111392
-Unlu Mamuller,Kale Bakliyat Mısır Unu kg,"40,00",01,
+Unlu Mamuller,Kale Bakliyat Mısır Unu kg,"40,00",01,0111211
 Unlu Mamuller,Dr.Oetker Puding Kakaolu 147 gr,"42,90",01,0119904
 Unlu Mamuller,Kale Tam Buğday Ekmek 270 gr,"25,00",01,0111311
 Unlu Mamuller,Yufka Çayeli 3 Yaprak 400 Gr,"60,00",01,0111392
@@ -2520,7 +2520,7 @@ Unlu Mamuller,Dr.Oetker Krem Şanti 72 gr,"45,00",01,0119904
 "Kişisel Bakım, Kozmetik",Axe Deo 150ml Leather Cookıes,"189,00",01,
 "Kişisel Bakım, Kozmetik",Neutrogena Krem Yoğun Bakım 300 ml,"249,00",01,0114601
 "Kişisel Bakım, Kozmetik",Dalin Kulak Çubuk 100 lü,"89,00",01,
-"Kişisel Bakım, Kozmetik",Dove Cream Bar 90gr Fresh Touch,"45,00",01,
+"Kişisel Bakım, Kozmetik",Dove Cream Bar 90gr Fresh Touch,"45,00",01,0118512
 "Kişisel Bakım, Kozmetik",Carelly Pamuk Kulak Çubuğu 100lü,"35,00",01,
 "Kişisel Bakım, Kozmetik",Duru Şampuan Güçlü Ve Parlak 400ml,"99,00",01,
 "Kişisel Bakım, Kozmetik",Axe Deo 150ml Jungle Fresh,"189,00",01,
