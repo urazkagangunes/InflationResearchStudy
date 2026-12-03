@@ -132,11 +132,11 @@ Patlıcan Bostan Kg,157.50,01,0117234
 Lolorosso Adet,83.95,0,0
 Enginar Adet,94.50,01,0117312
 Kabak Dolmalık Kg,146.95,01,0117253
-Kabak Tatlı (Butternut) Kg,59.95,0,0
+Kabak Tatlı (Butternut) Kg,59.95,0,0117253
 Eurofresh Yıkanmış Karnabahar 500 G,139.95,01,0117131
 Migros Yemeye Hazır Karışık Kap Salata 200 G,83.95,0,0
 Biber Yeşil Kapya Kg,104.95,01,0117215
-Kuzu Kulağı Demet,52.50,0,0
+Kuzu Kulağı Demet,52.50,0,0112230
 Biber Yakan Kurutulmuş 50 G,188.95,01,0117215
 Biber Meksika 150 G,121.95,01,0117215
 Freshes Haşlanmış Kırmızı Küp Pancar 200 G,104.95,01,0117923
@@ -163,11 +163,11 @@ Vak-Mak Mini Koçanda Mısır Haşlanmış Yemeye Hazır,178.50,01,0117923
 Si&Ha Kurutulmuş Dolmalık Patlıcan 25'li,262.50,01,0117234
 Erüst Fencel Adet,225.95,0,0
 Tasconi Organik Yemeye Hazır Kuru Domates 100 G,188.95,01,0117241
-Garliko Kurutulmuş Domates 200 G,241.50,0,0
+Garliko Kurutulmuş Domates 200 G,241.50,0,0117241
 Soğan Frenk - Şiniklav 25 G,230.95,01,0117431
 Dünya Hayat Kurutulmuş Patlıcan 70 G,262.50,01,0117234
 Dünya Hayat Kurutulmuş Dolmalık Biber 25'li 60 G,262.50,01,0117211
-Domates Kurusu 100 G,157.50,0,0
+Domates Kurusu 100 G,157.50,0,0117241
 Tasconi Yemeye Hazır Kuru Domates 100 G,125.95,01,0117241
 Alaşehir Asma Yaprağı 455 G,293.95,0,0
 Freshes Haşlanmış Kırmızı Pancar 400 G,157.50,01,0117923
@@ -469,7 +469,7 @@ Dardanel Siyah Havyar 100 G,784.90,01,0113315
 Migros Karides 400 G,534.40,01,0113191
 Marisfera Dondurulmuş Yerli Et Karides 100/200 1 Kg,884.90,01,0112214
 Dardanel Soğutulmuş Balık Somon Füme 80 G,249.90,01,0113315
-Omega 61 Dondurulmuş Karadeniz Somon Fileto 500 G,519.90,0,0
+Omega 61 Dondurulmuş Karadeniz Somon Fileto 500 G,519.90,0,0118601
 Dardanel Çim Çim Karides 250 G,379.90,01,0113315
 Alabalık Kg,349.90,01,0113191
 Fish Point Dondurulmuş Deluxe Türk Somonu Dilim 500 G,599.90,01,0113121
@@ -737,7 +737,7 @@ Başyazıcıoğlu İnan Dana Pastırma 120 G,299.00,01,0112312
 Etenfes Dana Füme Et Dilimli 70 G,232.00,01,0112312
 Polonez Dana Sucuk Yarım Kg,2025.00,01,0112311
 Polonez Acılı Sucuk Kg,2025.00,01,0112311
-Beşler Yarım Kangal 260 G,329.00,0,0
+Beşler Yarım Kangal 260 G,329.00,0,0112311
 Polonez Dana Jambon 90 G,149.00,01,0112312
 Polonez Dana Kasap Sucuk Kg,2299.00,01,0112311
 Beşler Vakumlu Sucuk 220 G,299.00,01,0112311
@@ -833,7 +833,7 @@ Baltalı % 100 Pastörize Keçi Sütü 1L,279.00,01,0114111
 Sütaş Latte 1 L,189.00,01,0114703
 Sek Yeni Nesil Pastörize Günlük Süt 500 Ml,65.95,01,0114111
 İçim Süt 200 Ml,25.50,01,0114111
-İçim Fit Protein Kahveli Laktozsuz Süt 400 Ml,77.95,0,0
+İçim Fit Protein Kahveli Laktozsuz Süt 400 Ml,77.95,0,0122011
 Alpro Yulaf İçeceği 1 L,149.90,01,0111401
 Pınar Denge Laktozsuz Süt 200 ml,33.95,01,0114111
 İçim İçimino Muzlu Süt 180 Ml,21.50,01,0114703
@@ -905,7 +905,7 @@ Milupa Çocuk Devam Sütü İçime Hazır 200 Ml 6'lı Paket 1 Yaş+,213.95,01,0
 Alpro Vanilya Badem İçeceği 1 L,159.90,01,0114201
 Bactolac Sıvı Formda Probiyotik 1 L,520.00,0,0
 Sek Protein Hindistan Cevizi Aromalı Süt 330 Ml,88.95,01,0114703
-Pınar Protein Kahveli Süt 500 ml,98.95,0,0
+Pınar Protein Kahveli Süt 500 ml,98.95,0,0122011
 Tire Süt Kooperatifi Organik Pastörize Süt 1 L,156.00,01,0114111
 Tire Süt Kooperatifi Pastörize Süt 1000 Ml,143.50,01,0114111
 Nilky Yulaflı İçecek 1L,181.95,01,0114201
@@ -993,7 +993,7 @@ Pınar Yüksek Proteinli Süzme Peynir 500 G,218.95,01,0114501
 Pınar Labne 3x180 G,276.90,01,0114504
 Teksüt Yarım Yağlı Dilimli Taze Kaşar Peynir 200 G,172.25,01,0114502
 Torku Süzme Peynir 450 G,193.95,01,0114501
-Karper Sade 6'lı 108 G,75.95,0,0
+Karper Sade 6'lı 108 G,75.95,0,0116541
 Tahsildaroğlu Klasik İnek Peyniri Kg,779.00,01,0114501
 La Vache Qui Rit Sürülebilir Lor Peyniri 150 G,98.95,01,0114505
 Bahçıvan Örgü Peyniri 200 G,272.50,01,0114505
@@ -1292,7 +1292,7 @@ Yörsan Susurluk Kaymaklı Tava Yoğurt 1 Kg,145.00,05,0540314
 Activia Shot X2 Probiyotik Ahududu & Hibiskus 4 x 80 Ml,143.95,01,0123021
 Activia Sade Laktozsuz Probiyotik Yoğurt 4 x 100 G,125.95,01,0114601
 Sek Yarım Yağlı Yoğurt 1500 G,104.95,01,0114601
-Activia Shot X2 Probiyotik Sade 4 x 80 Ml,140.95,0,0
+Activia Shot X2 Probiyotik Sade 4 x 80 Ml,140.95,0,0114601
 Torku %3 Yağlı Yoğurt 2 Kg,212.50,01,0114601
 İçim Kaymaksız Yoğurt 2000 G,183.95,01,0114601
 Activia İyi Hisset Probiyotik Bowl Yaban Mersini 150 G,54.50,01,0116451
@@ -1314,7 +1314,7 @@ Eker Bidon Yoğurt 2 Kg,213.50,01,0114601
 Activia Doğal Probiyotik Kayısılı Yoğurt 4 x 100 G,125.95,01,0114601
 Eker Orman Meyveli Probiyotik Yoğurt 4x100g,118.95,01,0114601
 Sütaş Babymix Sade 4X100 G,94.00,0,0
-Sütaş Hüptrik Çilek 3 x 35 G,18.95,0,0
+Sütaş Hüptrik Çilek 3 x 35 G,18.95,0,0116451
 Activia x2 Probiyotik Shot Sade 80 Ml,42.95,0,0
 Arslan Tam Yağlı Kaymaklı Yoğurt 1.4 Kg,249.90,01,0114601
 Activia Yaban Mersinli Probiyotik Yoğurt 4 x 100 G,125.95,01,0114601
@@ -1330,10 +1330,10 @@ Uluova Kaymaklı Jersey Yoğurdu 900 G,209.90,01,0114601
 Nilky Probiyo Sade 400 G,118.31,0,0
 Eker Şeftali Kayısılı Yoğurt 65 G,38.95,01,0114601
 Eker Probiyotik Yoğurt 500 G,79.95,01,0114601
-Activia Shot+ Nar Ve Çilek 80 Ml,44.95,0,0
+Activia Shot+ Nar Ve Çilek 80 Ml,44.95,0,0116451
 Eker Süzme Yoğurt 900 G,254.95,01,0114601
 Eker Efsane Yoğurt 250 G,38.95,01,0114601
-Activia Shot Çilek Muz 80 Ml,41.95,0,0
+Activia Shot Çilek Muz 80 Ml,41.95,0,0116451
 Activia Shot+ Kara Mürver Ve Yaban Mersinli 80 Ml,44.95,0,0
 Eker Çırpılmış Yoğurt 850 G,99.95,01,0114601
 Sek Çiftlik Kaymaksız Yoğurt 450 G,68.95,01,0114601
@@ -1352,7 +1352,7 @@ Eker Kayısılı Probiyotik Yoğurt 4X100 G,118.95,01,0114601
 Mövenpick Çilekli Fermente Süt Ürünü 100 G,49.95,01,0114111
 Danone Meyveli Çilekli Yoğurt 400 G,84.90,01,0114601
 Uluova Kaymaklı İnek Yoğurdu 900 G,159.90,01,0114601
-Danone Süprix Toy Story 90 G,64.95,0,0
+Danone Süprix Toy Story 90 G,64.95,0,0114601
 Nilky Ananaslı Probiyo 140 G,52.46,0,0
 İçim Doğal Yoğurt Yarım Yağlı 2000 G,157.50,01,0114601
 Sek Ekşi Lezzet Yoğurt 750 G,118.95,01,0114601
@@ -1382,11 +1382,11 @@ Eker Çilekli Yoğurt 65 G,38.95,01,0114601
 Danone Hüpper Çilek Aromalı Yoğurt 67 G,42.50,01,0114601
 Sek Çiftlik Kaymaksız Yoğurt 900 G,116.50,01,0114601
 Velioğlu Kaymaklı Çömlek Yoğurt Kg,399.95,01,0114601
-Danone Yocrush İkili Renk Topçuk 150 G,54.90,0,0
+Danone Yocrush İkili Renk Topçuk 150 G,54.90,0,0114601
 Eker Çilekli Probiyotik Yoğurt 400 G,107.50,01,0114601
 Danone Yocrush Kakaolu Gevrek 150 G,54.90,01,0111401
 Eker İncirli Yulaflı Probiyotik Yoğurt 125 G,43.50,01,0114601
-Danone Yocrush Renkli Halka 149 G,54.90,0,0
+Danone Yocrush Renkli Halka 149 G,54.90,0,0114601
 İçim İçimino Bisküvili Büyüme Küpü 6x40 G,49.90,01,0111393
 Eker İncirli & Yulaflı Probiyotik Yoğurt 4 x 100 G,118.95,01,0114601
 Eker Hurmalı Chialı Probiyotik Yoğurt 125 G,43.50,01,0114601
@@ -1396,7 +1396,7 @@ Activia x2 Probiyotik Shot Ahududu Hibiskus 80 Ml,42.95,01,0123021
 Danone Danino Bisküvili 6 x 40 G,61.90,01,0111393
 Activia Mix & Go Çilekli Çiyalı Yulaflı Granola Yoğurt 183 G,64.90,01,0114601
 Activia Mix & Go Kakao Fındık Yulaflı Granola & Yoğurt 183 G,64.90,01,0118512
-Danone Danino Çilekli 6 x 40 G,61.90,0,0
+Danone Danino Çilekli 6 x 40 G,61.90,0,0116451
 Eker Granolalı Çırpılmış Yoğurt 175 G,57.50,01,0114601
 Eker Kaymaklı Yoğurt 500 G,83.95,01,0114601
 Mövenpick Şeftali & Çarkıfelekli Fermente Süt Ürünü 100 G,49.95,01,0114111
@@ -1532,7 +1532,7 @@ Fora Yeşil Çizik Zeytin 291-350 Ad/Kg 1 Kg,295.00,01,0117476
 Fora Kuru Sele Siyah Zeytin 350 G,215.00,01,0117476
 Cem Dilimli Kavanoz Siyah Zeytin 300 G,155.00,01,0117476
 Cem Gemlik Sele Zeytin 201-230 Ad/Kg,615.00,01,0117476
-Hisarönü Kuru Domatesli Tapenade 180 G,99.90,0,0
+Hisarönü Kuru Domatesli Tapenade 180 G,99.90,0,0117241
 Cem Gemlik Sele Siyah Zeytin 261 - 290 Ad/Kg,415.00,01,0117476
 Sera Gurme Zeytin Harmanı 1 Kg,499.00,01,0117476
 Bağcı Yeşil Zeytin Soslu Kg,520.00,01,0117476
@@ -1660,7 +1660,7 @@ Danette Çikolatalı Puding 4 x 100 G,113.95,01,0114701
 Eker Kazandibi 150 G,61.50,01,0114701
 Sek Laktozsuz Kahve Kreması 10 Adet x 15 Ml,90.95,01,0122012
 Dr.Oetker Bitter Çikolatalı Sos 122 G,61.00,01,0119396
-Danone Bitkisel Yağlı Kremsos 500 Ml,69.90,0,0
+Danone Bitkisel Yağlı Kremsos 500 Ml,69.90,0,0114331
 Eti Petito Sosbom Sütlü 48 G,30.00,0,0
 Eti Süt Burger Çilekli Krema Dolgulu Ballı Kek 35 G,23.00,01,0111392
 Fo Orman Meyveli Dondurma Sosu 350 G,197.95,01,0118601
@@ -1670,7 +1670,7 @@ Fo Frambuaz Topping 1 Kg,479.95,01,0116451
 Fo Bitter Çikolatalı Toping 350 G,159.50,01,0118512
 Milka Choco Snack Sütlü Çikolata Kaplı Dolgulu Kakaolu Kek 27 G,67.50,01,0111392
 Danette Topper Selection Antep Fıstıklı & Baklava Parçaları 122 G,90.95,01,0111398
-Ozmo Cool Çilekli 30 G,22.00,0,0
+Ozmo Cool Çilekli 30 G,22.00,0,0116451
 Danone Hüpper Çikolatalı Puding 70 G,42.50,01,0114701
 Danette Topper Selection Fındık Brownie 124 G,90.95,01,0111392
 Danette Topper Selection Wafer Mix 122 G,90.95,01,0111396
@@ -1811,14 +1811,14 @@ Nestle Nesquik Duo Sütlü Kakaolu Buğday ve Mısır Gevreği 310 G,139.97,01,0
 Seyidoğlu Cevizli Helva Vakumlu 350 G,126.50,01,0118916
 Züber Nutzilla Kakaolu Fındık Kreması 315 G,599.95,01,0118593
 Sarelle Şeker İlavesiz Kakaolu Fındık Ezmesi 350 G,218.50,01,0118593
-Balparmak Apitera Zen 7 x 7 G,179.95,0,0
+Balparmak Apitera Zen 7 x 7 G,179.95,0,0118313
 Nutella & Go Kakaolu Fındık Kreması ve Grissini 28 G,30.25,01,0111394
 Tat Ekstra Geleneksel Ayva Reçeli 380 G,104.95,01,0118391
 Master Pieces Yaban Mersinli Granola 300 G,200.00,01,0111401
 Koska Fıstıklı Helva Paket 500 G,377.95,01,0118916
 Pol’s Gurme Serisi Yerli Susam Ermenek Helvası 300 g,159.95,01,0118916
 Tamek Kayısı Reçeli 380 G,109.95,01,0118391
-Balparmak Apitera Up 7x7 G,179.95,0,0
+Balparmak Apitera Up 7x7 G,179.95,0,0118313
 Balparmak Çıt Kapak Çam Balı 350 G,439.95,01,0118313
 Balparmak Arı Serisi Çıtkapak Çiçek Balı 250 G,289.00,01,0118313
 Beeo Polen 150 G,614.90,0,0
@@ -1903,7 +1903,7 @@ Tat Geleneksel İncir Reçeli 380 G,104.95,01,0118391
 Koska Gurme Fıstıklı Helva 400 G,773.95,01,0118916
 Koska Fıstıklı Blok Helva Kg,692.95,01,0118916
 Gigi's Ballı Tarçınlı Yer Fıstığı Ezmesi 200 G,179.90,01,0118401
-Balparmak Apitera Mur 7x7 G,179.90,0,0
+Balparmak Apitera Mur 7x7 G,179.90,0,0118313
 Züber Peanutzilla Kakaolu Fıstık Kreması 315 G,459.95,01,0118401
 Jif Kakaolu Yer Fıstığı Ezmesi 425 G,495.00,01,0118401
 Master Nut Leblebi Ezmesi 300 G,124.95,01,0116897
@@ -2089,7 +2089,7 @@ Migros Antep Fıstıklı Tahin Helvası 500 G,165.00,01,0118916
 Balparmak Yayla Çiçek Balı 225 G,277.95,01,0118313
 Koska Kakaolu Helva Paket 200 G,88.45,01,0118916
 Balparmak Çıt Kapak Yayla Çiçek Balı 350 G,448.95,01,0118313
-Balparmak Apitera Propolis 7 x 7 G,179.95,0,0
+Balparmak Apitera Propolis 7 x 7 G,179.95,0,0118313
 Noi Badem Ezmesi 170 G,406.50,01,0118401
 Tamek Vişne Reçeli 380 G,177.95,01,0118391
 Datçam Kekik Balı 420 G,299.93,01,0118313
@@ -2194,7 +2194,7 @@ Kartad Antep Fıstıklı Tahin Helvası 250 G,149.93,01,0118916
 Kartad Uşak Coğrafi İşaretli Sarı Haşhaş Ezme 500 G,202.43,01,0119195
 Kartad Cam Kavanoz Tahin 500 G,172.43,01,0118408
 Moms Glutensiz Kakao-Fındık Granola 40 G,69.90,01,0111401
-Anadolu Lezzetleri Hatay Kıtır Kabak Tatlısı 800 G,369.95,0,0
+Anadolu Lezzetleri Hatay Kıtır Kabak Tatlısı 800 G,369.95,0,0117253
 Filiz Burgu Makarna 500 G,37.95,01,0111501
 Filiz Spagetti (Çubuk) Makarna 500 G,37.95,01,0111501
 Filiz Fiyonk Makarna 500 G,37.95,01,0111501
@@ -2303,7 +2303,7 @@ Barilla Tortiglioni (Kalın Kesme) Makarna 500 G,65.95,01,0111501
 Indomie Gurme Soya Soslu Hazır Noodle 80 G,26.95,01,0119195
 Nuhun Ankara Sebzeli Nuhun Gemisi Makarna 350 G,45.95,01,0111501
 Un Do Tre Dana Etli Tortellini 300 G,294.95,01,0111501
-Bonatelli Organik Vegan Tam Buğday Çubuk 400 G,259.95,0,0
+Bonatelli Organik Vegan Tam Buğday Çubuk 400 G,259.95,0,0111501
 Barilla Glutensiz Fusilli 400 G,219.95,01,0111501
 Bonatelli Organik Kırmızı Mercimekli Çubuk Makarna 400 G,259.95,01,0111501
 Pastavilla Bronz Kalıp Rigatoni 500 G,94.95,01,0111501
@@ -2314,7 +2314,7 @@ Yayla Glutensiz Zengin Mısır Pirinç Fusilli 400 G,109.95,01,0111501
 Veronelli Spaghetti Makarna 500 G,50.95,01,0111501
 Nuhun Ankara Kepekli Burgu 350 G,45.95,01,0111501
 Bonatelli Organik Zerdeçallı Çubuk Makarna 400 G,259.95,01,0111501
-Pastavilla Bronz Kalıp Rotini 500 G,94.95,0,0
+Pastavilla Bronz Kalıp Rotini 500 G,94.95,0,0111392
 Knorr Ranch Mac & Cheese Çabuk Makarna 212 G,124.95,01,0119396
 Veronellı Penne Makarna 500 G,50.95,01,0111501
 Knorr Çabuk Makarna Mac & Cheese Chili Heat 212 G,124.95,01,0111501
@@ -2324,7 +2324,7 @@ Un Do Tre Tricolore Peynirli Tortellini 300 G,259.95,01,0111211
 Veronelli Rigatoni 500 G,50.95,01,0111501
 Knorr Çabuk Makarna Pesto Fusilli (Bardak) 65 G,69.95,01,0119396
 Makaroma Tri Color Sebzeli Burgu Rotini Makarna 350 G,67.95,01,0111501
-Knorr Çabuk Mac & Cheese Peynirli Makarna 212 G,124.95,0,0
+Knorr Çabuk Mac & Cheese Peynirli Makarna 212 G,124.95,0,0111501
 Veronellı Burgu Makarna500 G,50.95,01,0111501
 Schar Glutensiz Kalem Makarna 250 G,194.95,01,0111501
 Schar Glutensiz Burgu Makarna 250 G,194.95,01,0111501
@@ -2334,7 +2334,7 @@ Nuh'Un Ankara Tam Buğday Spaghetti Makarna 500 G,52.95,01,0111501
 Veronelli Lazanya 500 G,154.95,01,0111501
 Riscossa Spaghetti 500 G,119.95,01,0111501
 Dudomi Körili Noodle 5 x 70 G Paket,59.15,01,0119195
-Dudomi Tavuk Çeşnili 5 x 70 G Paket,59.15,0,0
+Dudomi Tavuk Çeşnili 5 x 70 G Paket,59.15,0,0112246
 Dudomi Körili Noodle 70G Poşet,13.65,01,0119195
 Garofalo High Protein Fusilli Makarna 500 G,199.95,01,0111501
 Nuhun Ankara Tam Buğday Penne Makarna 500 G,52.95,01,0111501
@@ -2347,11 +2347,11 @@ Garofalo Penne Ziti Rigate 500 G,149.95,01,0111501
 Veronelli Arpa Şehriye 500 G,50.95,01,0111502
 Nuh'un Ankara Kelebek Makarna 500 G,37.95,01,0111501
 Dudomi Tavuk Çeşnili Noodle 60 G Bardak,27.97,01,0119195
-Pastavilla Bronz Kalıp Linguini 500 G,94.95,0,0
+Pastavilla Bronz Kalıp Linguini 500 G,94.95,0,0111392
 Yayla Glutensiz Mısır Pirinç Fusilli 400 G,65.95,01,0111501
 Barilla Castellane Makarna 500 G,119.95,01,0111501
-Pastavilla Tricolor Rotini 400 G,65.95,0,0
-Pastavilla Junior Sevimli Rakamlar 350G,44.95,0,0
+Pastavilla Tricolor Rotini 400 G,65.95,0,0111392
+Pastavilla Junior Sevimli Rakamlar 350G,44.95,0,0111392
 Yayla Glutensiz Karabuğday Penne 400 G,109.95,01,0111501
 Pastavilla Tam Buğday Spagetti 350 G,52.95,01,0111501
 Barilla Mezze Penne Tricolore (Üç Renkli Kalem) Makarna 500 G,134.95,01,0111501
@@ -2365,7 +2365,7 @@ Riscossa Farfalle Kelebek Makarna 500 G,119.95,01,0111501
 Dudomi Kremalı Körili Tavuk Çeşnili Noodle Bardak 80 G,34.97,01,0119195
 Happy Roots Üzüm Çekirdekli Siyez Makarna 200 G,124.95,01,0111501
 Barilla Casarecce Makarna 500 G,134.95,01,0111501
-Makaroma Caserecce 500G,76.95,0,0
+Makaroma Caserecce 500G,76.95,0,0111501
 Makaroma Linguine (Yassı Spagetti) Makarna 500 G,54.95,01,0111501
 Barilla Mantı Makarna (Pipe Rigate) 500 G,65.95,01,0111501
 Arbella Plus Glutensiz Burgu 400 G,129.95,01,0111501
@@ -2396,8 +2396,8 @@ Makaroma Tagliatelle 500 G,139.95,01,0111501
 Barilla Kalpli Makarna (Pasta Love) 400 G,134.95,01,0111392
 Barilla F1 Gran Ruote Özel Seri Makarna 500 G,134.95,01,0111501
 Pastavilla Tagliatelle 400 G,129.95,01,0111501
-Pastavilla Junior Sebzeli Uzay Serisi 350G,44.95,0,0
-Granoro Dedicato Gnocchi 500 G,160.00,0,0
+Pastavilla Junior Sebzeli Uzay Serisi 350G,44.95,0,0111392
+Granoro Dedicato Gnocchi 500 G,160.00,0,0111501
 Un Do Tre Peynirli Ravioli 300 G,279.95,01,0111211
 "Migros Baldo Pirinç 2,5 Kg",199.95,01,0111121
 Migros Pilavlık Bulgur 1000 G,34.00,01,0111192
@@ -2409,11 +2409,11 @@ Yayla Kırmızı Mercimek 1 Kg,119.95,01,0117643
 Hasata Mardin Kırmızı Mercimek 1 Kg,119.95,01,0117643
 Yayla Basmati Pirinç 1 Kg,199.95,01,0111121
 Migros Osmancık Pirinç 2.5 Kg,159.00,01,0111121
-Migros Köftelik Bulgur 1 Kg,34.00,0,0
+Migros Köftelik Bulgur 1 Kg,34.00,0,0111192
 Yayla Aşurelik Buğday 1 Kg,63.95,01,0114701
 Duru Pilavlık Bulgur 1 Kg,75.95,01,0111192
 Migros Nohut 1000 G,62.95,01,0117632
-Duru Köftelik İnce Bulgur (Çiğköftelik) 1 Kg,75.95,0,0
+Duru Köftelik İnce Bulgur (Çiğköftelik) 1 Kg,75.95,0,0111192
 Yayla Zenginleştirilmiş Osmancık Pirinç 1 Kg,94.95,01,0111121
 Reis Royal Basmati Pirinç (Superior) 500 G,181.97,01,0111121
 Reis Royal Beyaz Nohut 500 G,164.47,01,0117632
@@ -2462,7 +2462,7 @@ Hasata Gönen Baldo Pirinç 2 Kg,369.95,01,0111121
 Hasata Kadim Kinoa Tohumu 250 G,99.95,01,0111401
 Hasata Kadim Chia Tohumu 250 G,99.95,01,0111401
 Cityfarm Organik Kuru Fasulye 1 Kg,251.95,01,0117611
-Duru Köftelik Bulgur 1 Kg,75.95,0,0
+Duru Köftelik Bulgur 1 Kg,75.95,0,0111192
 Yayla Gurme Jasmine Pirinç 500 G,86.95,01,0111121
 Reis Royal Beyaz Kinoa 500 G,204.37,01,0111401
 Tat Yasemin Pirinç 1 Kg,180.95,01,0111121
@@ -2482,7 +2482,7 @@ Yayla Barbunya 500 G,85.95,01,0117611
 Tat Pilavlık Bulgur 1 Kg,66.95,01,0111192
 Yayla Zenginleştirilmiş Baldo Pirinç 1 Kg,164.95,01,0111121
 Yayla Sarı Mercimek 1 Kg,120.95,01,0117643
-Hasata Köftelik Antep Bulguru 1 Kg,79.95,0,0
+Hasata Köftelik Antep Bulguru 1 Kg,79.95,0,0111192
 Migros İri Dermason Fasulye 1 Kg,99.95,01,0117611
 Duru Dermason Fasulye 1 Kg,129.95,01,0117611
 Anadolu Lezzetleri Mardin Pilavlık Bulgur 1 Kg,39.95,01,0111192
@@ -2507,9 +2507,9 @@ Anadolu Lezzetleri Amik Ovası Karakılçık Pilavlık Bulgur 500 G,104.95,01,01
 Tilda Yasemin Pirinci 1 Kg,320.00,01,0111121
 M Life Beyaz Kinoa 500 G,124.95,01,0111401
 Tat Yeşil Mercimek 1 Kg,124.95,01,0117643
-Torku Köftelik Bulgur 1 Kg,69.95,0,0
+Torku Köftelik Bulgur 1 Kg,69.95,0,0111192
 Yayla Gurme Siyah Pirinç 500 G,109.95,01,0111121
-Duru Kepekli Köftelik Bulgur 1 Kg,75.95,0,0
+Duru Kepekli Köftelik Bulgur 1 Kg,75.95,0,0111192
 Duru Osmancık Pirinç 1 Kg,142.95,01,0111121
 Duru Kepekli Pilavlık Bulgur 1 Kg,75.95,01,0111192
 Duru Baldo Pirinç 1 Kg,164.95,01,0111121
@@ -2522,7 +2522,7 @@ Yayla Zenginleştirilmiş Osmancık Pirinç 2 Kg,264.95,01,0111121
 Si&Ha Keten Tohumu 100 G,64.95,01,0119402
 M Life Bio Organik Pirinç 1 Kg,231.95,01,0111121
 Ml Life Bio Organik Nohut 1 Kg,179.95,01,0117632
-Yayla Köftelik Bulgur 1 Kg,65.95,0,0
+Yayla Köftelik Bulgur 1 Kg,65.95,0,0111192
 Tat Koçbaşı Nohut 8.5 Mm 1 Kg,125.95,01,0117632
 Tilda Basmati Pirinç Kahverengi 1 Kg,360.00,01,0111121
 Doyum Osmancık Pirinç 1 Kg,127.95,01,0111121
@@ -2531,7 +2531,7 @@ Yayla Ekstra Zenginleştirilmiş Baldo Pirinç 2 Kg,359.95,01,0111121
 Yayla Esmerim Baldo Pirinç 1 Kg,154.95,01,0111121
 Doyum Baldo Pirinç 1 Kg,167.95,01,0111121
 Duru Keten Tohumu 250 G,34.95,01,0119402
-Tat Köftelik Bulgur 1 Kg,66.95,0,0
+Tat Köftelik Bulgur 1 Kg,66.95,0,0111192
 Reis Royal Kepekli Pirinç 500 G,118.97,01,0111121
 Yayla Gurme Risotto Pirinç 500 G,134.95,01,0111121
 Yayla Gurme Basmati Pirinç 500 G,119.95,01,0111121
@@ -2557,11 +2557,11 @@ Yayla Uzun Tane Pirinç 2 Kg,229.95,01,0111121
 Duru Yerli Yeşil Mercimek 1 Kg,144.95,01,0117643
 Tat Kırmızı Mercimek 1 Kg,151.95,01,0117643
 Yayla Zenginleştirilmiş Baldo Pirinç 2 Kg,319.95,01,0111121
-Anadolu Lezzetleri Karakılçık Köftelik Bulgur 500 G,104.95,0,0
-Duru İçli Köftelik Bulgur 1 Kg,75.95,0,0
+Anadolu Lezzetleri Karakılçık Köftelik Bulgur 500 G,104.95,0,0111192
+Duru İçli Köftelik Bulgur 1 Kg,75.95,0,0111192
 Doyum Organik Fasulye 1 Kg,204.37,01,0117611
 Tat Pilavlık Bulgur 2 Kg,119.95,01,0111192
-Doyum Organik Köftelik Bulgur 1 Kg,111.27,0,0
+Doyum Organik Köftelik Bulgur 1 Kg,111.27,0,0111192
 Doyum Organik Sarı Mercimek 1 Kg,184.77,01,0117643
 Yayla Tam Tane Pilavlık Bulgur 1 Kg,65.95,01,0111192
 M Life Bio Organik Yeşil Mercimek 1 Kg,211.95,01,0117643
@@ -2573,7 +2573,7 @@ Yayla Yerli Pirinç Osmancık Bölgesi Mahsulü 2 Kg,244.95,01,0111121
 Duru Chia Tohumu Aç - Kat 10 x 8 G,39.95,01,0111401
 Hasata Kadim Maş Fasulyesi 500 G,89.95,01,0117611
 Reis Dermason Fasulye 1 Kg,300.95,01,0117611
-Reis Köftelik Bulgur 1 Kg,94.95,0,0
+Reis Köftelik Bulgur 1 Kg,94.95,0,0111192
 Reis Yeşil Mercimek 1 Kg,189.95,01,0117643
 Reis Kuru Fasulye 1 Kg,262.95,01,0117611
 Yayla Gurme Fit Karışık Sebzeli Bulgur 360 G,79.95,01,0117923
@@ -2775,7 +2775,7 @@ Bağdat Toz Soğan Tuzluklu 38 G,94.95,01,0119402
 Knorr Beşamel Sos 70 G,79.95,01,0119396
 Bağdat Cajun Patates Çeşnisi Dünya Lezzetleri 50 G,114.95,01,0119402
 Bağdat Haşhaş Mavi 80 G,79.95,01,0119402
-Tirmata Köftelik Ekmek Kırıntısı 200 G,69.95,0,0
+Tirmata Köftelik Ekmek Kırıntısı 200 G,69.95,0,0111311
 Bağdat Karabiber Tane 60 G,129.95,01,0119402
 Green Life Hindistan Cevizi 45 G,48.95,01,0116811
 Bağdat Sarımsak Toz 70 G,74.95,0,0
@@ -2846,7 +2846,7 @@ Dünya Hayat Kekik 25 G,141.95,01,0119402
 Deva Zencefil 50 G,56.95,01,0119402
 Bağdat Karabiber Tane Değirmen,189.95,01,0119402
 Bağdat Biberiye 35 G,54.95,01,0119402
-Dünya Hayat Tatlı Toz Kırmızı Biber 125 G,156.95,0,0
+Dünya Hayat Tatlı Toz Kırmızı Biber 125 G,156.95,0,0119402
 Bağdat Kırmızı Toz Tatlı Biber Tuzluklu Cam 44 G,114.95,01,0119904
 Green Life Deniz Tuzu ve Baharat Pul Biberli 85 G,148.95,01,0119402
 Bağdat Tatlı Biber 75 G,97.95,01,0117215
@@ -2897,7 +2897,7 @@ Bağdat Fesleğen Tuzluklu Kapak Cam 16 G,79.95,05,0540301
 Bağdat Tüsü Aromalı Tatlı Toz Biber Tuzluklu Cam 44 G,119.95,01,0119402
 Hayfene Kek Pasta Baharatı 40 G,164.95,01,0111392
 Bizim Mutfak Çıtır Pane Harcı 88 G,56.95,01,0119402
-Green Life Tatlı Toz Kırmızı Biber 70 G,75.95,0,0
+Green Life Tatlı Toz Kırmızı Biber 70 G,75.95,0,0119402
 Billur Tuz İyotlu Sofra Tuzu Karton 500 G,52.46,01,0119311
 Bağdat Köri 70 G,74.95,01,0119402
 Green Life Sumak 70 G,78.95,01,0119402
@@ -2908,14 +2908,14 @@ Müsan Kahramanmaraş Acı Kırmızı Pul Biber 200 G,219.95,01,0119402
 Bağdat Sumak 80 G,109.95,01,0119402
 Efsina Deniz Tuzu Granül Sofrada Öğütme 110 G,214.95,01,0119311
 Efsina Himalaya Tuzu İnce Silindir Kutu 500 G,224.95,01,0119311
-Knorr Patates Püresi 60 G,71.95,0,0
+Knorr Patates Püresi 60 G,71.95,0,0117511
 Knorr Fırında Tavuk Çeşnisi Baharat&Sarımsak 34 G,67.95,01,0119402
 Knorr Fırında Tavuk Çeşnisi Kekikli Fesleğenli Susamlı 29 G,67.95,01,0119402
 Bağdat Köfte Harcı 90 G,59.95,01,0119402
 Mayi Sofrada Öğütme Doğal Kaynak Tuzu 500 G,162.95,01,0119311
 Efsina İyotlu İnce Kaya Tuzu (Tuzluk) 250 G,179.95,05,0540301
 Bağdat Karışık Tane Biber Değirmenli Kapak ( Cam Kavanoz ),189.95,01,0117215
-Aiko Panko Japon Usulü Çıtır Ekmek Kırıntısı 200 G,144.95,0,0
+Aiko Panko Japon Usulü Çıtır Ekmek Kırıntısı 200 G,144.95,0,0111311
 Purelife Himalaya Tuzu Beyaz İyotlu İnce 500 G,259.95,01,0119311
 Salina İyotlu Tuz 750 G,30.95,01,0119311
 Bağdat Cajun Baharatı 80 G,94.95,01,0119402
@@ -3024,7 +3024,7 @@ Turşucu Hakan Kornişon Turşusu 1 Kg,286.95,01,0117992
 Duru Haşlanmış Nohut 400 G,49.95,01,0117923
 Burcu Kimchi 200 G,161.95,0,0
 Yayla Haşlanmış Suyu Süzülmüş Maş Fasulyesi 150 G,64.95,01,0117923
-Superfresh Meksika Fasulyeli Ton 150 G,165.95,0,0
+Superfresh Meksika Fasulyeli Ton 150 G,165.95,0,0113315
 Burcu Mısır (Cam) 320 G,86.95,0,0
 Berrak Taneli Mısır 340 G,76.95,0,0
 Sera Fasulye Turşusu 700 G,254.95,01,0117992
@@ -3102,7 +3102,7 @@ Fide Acılı Ton Balığı 2 x 160 G,239.95,01,0113315
 Tat Acı Biber Salçası Cam 550 G,149.95,01,0117995
 Çubuk Turşusu Kg,555.00,01,0117992
 De&Co Mısır Koçanı 425 G,122.95,01,0117312
-Deli Chef Kurutulmuş Domates 280 G,109.95,0,0
+Deli Chef Kurutulmuş Domates 280 G,109.95,0,0117241
 Tamek Doğranmış Domates 400 G,64.95,01,0117241
 Melis Kırmızı Soğan Turşusu 340 G,127.95,01,0117992
 Melis Közlenmiş Dilmli Jalapeno Biber Turşusu 340G,123.95,01,0117992
@@ -3481,7 +3481,7 @@ Vitleaf Smart Mix Glutensiz Akıllı Toz Karışım 35 G,50.00,01,0119904
 Noı Badem Unu 250 G,399.95,01,0111211
 Oneva Badem Unu 350 G,452.95,01,0111211
 Oneva Hindistan Cevizi Unu 200 G,172.95,0,0
-Reis Glutensiz Kırmızı Mercimek Unu 500 G,149.95,0,0
+Reis Glutensiz Kırmızı Mercimek Unu 500 G,149.95,0,0117643
 Schar Mix B Glutensiz Ekmek Unu 1 Kg,287.95,01,0111311
 Schar Mix C Patisserie Glutensiz Un 1 Kg,319.95,01,0111211
 Schar Mix B Glutensiz Ekmek Unu 500 G,149.95,01,0111311
@@ -3534,7 +3534,7 @@ Magic Bake Savoiardi Kedi Dili Sade 200 G,82.50,01,0111393
 Dr.Oetker Pastacı Kreması Instant Vanilya Aromalı 55 G,24.95,01,0114331
 Dr.Oetker Şekerli Vanilin 5'li Paket 25 G,13.00,01,0119902
 Dr.Oetker Toz Jelatin 6 G,14.95,01,0119904
-Uno 3 Kat Pastaban Kakaolu 320 G,149.50,0,0
+Uno 3 Kat Pastaban Kakaolu 320 G,149.50,0,0111392
 Dr.Oetker Pişmeli Pastacı Kreması Kakaolu 144 G,36.95,01,0114331
 Pakmaya Sade Krem Şanti Tekli 75 G,44.50,01,0119904
 Mc Robin Trileçe Keki Karamel Sosu 400 G,139.95,01,0114701
@@ -3568,7 +3568,7 @@ Dr.Oetker Tavada Bazlama Akdeniz 440 G,73.95,01,0111311
 Pakmaya Bitter Vermisel Çikolata 50 G,107.50,01,0118512
 Kenton Pasta Süs Çubuk Renkli ve Kahve 40 G,72.50,01,0122011
 Emsal Toz Badem 100 G,134.95,01,0116811
-Pakmaya Limon Frambuaz Nane Aromalı Kokolin Vermisel 50 G,105.50,0,0
+Pakmaya Limon Frambuaz Nane Aromalı Kokolin Vermisel 50 G,105.50,0,0116221
 Dr.Oetker Çilekli Köstebek Pasta 430 G,179.50,01,0111392
 Dr.Oetker Keçiboynuzu Unu 100 G,37.95,0,0
 Kenton Tatlı Şefi Şeker Hamuru Beyaz 200 G,74.50,01,0118995
@@ -3603,7 +3603,7 @@ Dr.Oetker Tavada Bazlama Sade 440 G,73.95,01,0111311
 Pakmaya Pasta Kreması Çikolatalı 162 G,73.50,01,0119904
 Dr.oetker Dekor Mavi Kristal 10 G,28.50,0,0
 Pakmaya Pasta Kreması Vanilyalı 140 G,73.50,01,0119904
-Uno 3 Kat Pastaban Sade 320 G,149.50,0,0
+Uno 3 Kat Pastaban Sade 320 G,149.50,0,0111392
 Pakmaya Şeker İlavesiz Sütlü Pul Çikolata 70 G,139.95,01,0118995
 Pakmaya Sütlü Pul Çikolata 100 G,139.95,01,0118512
 Pakmaya Beyaz Pul Çikolata 100 G,139.95,01,0118512
@@ -3699,7 +3699,7 @@ Vitleaf Vegan Omletlik Toz Karışım 5 x 10 G,127.95,01,0119904
 Veggy Tofu 200 G,209.00,0,0
 Kent Boringer Stevia Toz Tatlandırıcı 500 G,521.95,01,0118121
 Takita Stevia Zero Küp Tatlandırıcı 225 G,409.95,01,0118121
-Veggy Zeytinli Tofu 200 G,235.00,0,0
+Veggy Zeytinli Tofu 200 G,235.00,0,0117476
 Trakya Çiftliği Vegan Krem Sade 200 G,209.90,13,1312023
 Trakya Çiftliği Vegan Sade 100 G,125.90,0,0
 Vegan Pizza Peyniri 200 G,252.90,01,0119145
@@ -3834,7 +3834,7 @@ Datçam Palamutbükü Mandalina Gazozu 200 Ml,69.90,01,0126002
 Kayısı Kola Reyhan Aromalı İçecek 250 Ml,30.50,01,0126003
 Çamlıca Frambuaz Aromalı Gazoz Cam Şişe 6x200 Ml,110.00,01,0126002
 "Uludağ Daha Az Kalori Efsane Gazoz 1,5 Lt",81.50,01,0126002
-Uludağ Efsane Portakal Pet 1 L,67.50,0,0
+Uludağ Efsane Portakal Pet 1 L,67.50,0,0116231
 Kayısı Kola Portakal Aromalı Gazlı İçecek 250 Ml,30.50,01,0126003
 Coca-Cola Orijinal Tat Kutu 330 Ml,55.50,01,0126003
 Nontoxx Guava & Kivi Aromalı İçecek 250 Ml,58.90,01,0126002
@@ -3881,19 +3881,19 @@ Gorilla Energy Drink Mango Hindistan Cevizi 500 Ml,70.00,01,0116811
 Gorilla Energy Drink Nar Ahududu 500 Ml,70.00,0,0
 Borjomi Limonatı Tarhun Aromalı Gazlı İçecek 330 Ml,119.50,01,0126002
 Yedigün Kutu 330 Ml,52.50,01,0126002
-Black Bruin 1 Litre,70.00,0,0
+Black Bruin 1 Litre,70.00,0,0126002
 Borjomi Limonatı Pear Armut Aromalı Gazlı İçecek 330 Ml,119.50,01,0126002
 Red Bull Enerji İçeceği 355 Ml,95.50,01,0126002
 Pepsi Kola Kutu 330 Ml,52.50,01,0126003
 Dydo Joozy Liçi Aromalı Gazlı İçecek 330 Ml,42.00,01,0126002
 "Yedigün Portakal 2,5 L",80.00,01,0126002
 Çamlıca Limon Aromalı Gazoz 1 L,55.00,01,0126002
-"Çamlıca Portakal 1,5 L",65.50,0,0
+"Çamlıca Portakal 1,5 L",65.50,0,0116231
 Coca-Cola Light Kutu 6 x 250 Ml,300.00,01,0126003
-"Uludağ Efsane Portakal 1,5 L Pet",81.50,0,0
+"Uludağ Efsane Portakal 1,5 L Pet",81.50,0,0116231
 Fanta Portakal Aromalı Kutu 6 x 250 Ml,300.00,01,0126002
 Sprite Limon Aromalı Gazoz Kutu 6 x 250 Ml,300.00,01,0126002
-Uludağ Efsane Portakal Az Şekerli 1.5 L,81.50,0,0
+Uludağ Efsane Portakal Az Şekerli 1.5 L,81.50,0,0116231
 Migros Ayran 1500 Ml,65.50,01,0114605
 Capri-sun Safari Fruits 200 Ml,20.50,0,0
 Sütaş Pratik Şişe Ayran 2 L,105.00,01,0114605
@@ -4023,7 +4023,7 @@ Doğanay Şalgam Suyu Sade 300 Ml,34.00,01,0126002
 Tamek Karışık Meyve Nektarı 1 Lt,75.00,01,0121001
 Dimes Karışık Meyve Nektarı 200 Ml,20.00,01,0121001
 Eker Havuç Zerdecal Mandalina Kefir 290 Ml,61.95,01,0114605
-Sizzle-Pop Stay Funny Havuç Kırmızı Elma Çilek 200 Ml,19.50,0,0
+Sizzle-Pop Stay Funny Havuç Kırmızı Elma Çilek 200 Ml,19.50,0,0116451
 İçim Orman Meyveli Kefir 1 L,116.95,01,0114605
 M Life Organik Elma Suyu 330 Ml,108.50,01,0121001
 Migros %100 Karışık Meyve Suyu 1 L,62.50,01,0121001
@@ -4055,7 +4055,7 @@ Oddly.Zip %100 Portakal Suyu Cam 250 Ml,85.95,01,0121001
 Cappy Kayısı Nektarı Kutu 330 Ml,55.95,01,0121001
 Oddly.Zip Limonlu Çilekli İçecek Cam 250 Ml,59.90,01,0126002
 Vai Vai Easy Mix 500 Ml,749.95,0,0
-Oddly.Zip %100 Nar ve Yaban Mersin Suyu Cam 250 Ml,85.95,0,0
+Oddly.Zip %100 Nar ve Yaban Mersin Suyu Cam 250 Ml,85.95,0,0116591
 Dimes Cool Lime Mix Şekersiz 1 L,175.00,01,0121001
 Dimes Cool Sour Mix 310 Ml,60.00,01,0121001
 Dimes Cool Sour Yeşil Elma Mix 310 Ml,60.00,01,0121001
@@ -4064,9 +4064,9 @@ Loco Snap Green One Salatalık Üzüm Zencefil 250 Ml,99.95,01,0119402
 Cappy Karışık Meyve Nektarı Cam Şişe 250 Ml,65.50,01,0121001
 Dimes Orman Meyveli Aromalı İçecek 1 L,80.00,01,0121001
 Exotic Portakal Havuç Suyu 300 Ml,105.00,01,0121001
-Zel Kolajen İksir 250 Ml,109.50,0,0
+Zel Kolajen İksir 250 Ml,109.50,0,0126003
 Lavi Yaban Mersini ve Mandalina Meyveli İçecek 1 L,69.50,01,0126002
-Limmo Dondurulmuş Limon Meyveli Püre 300 Ml,139.95,0,0
+Limmo Dondurulmuş Limon Meyveli Püre 300 Ml,139.95,0,0118601
 Dimes Sıkma Portakal Suyu 250 Ml,95.00,01,0121001
 Dimes Tropikal Meyveler İçecek 1 L,80.00,01,0121001
 Exotic Portakal Nar Suyu 300 Ml,115.00,01,0121001
@@ -4077,7 +4077,7 @@ Elite Detox Super Hero (Chia) 200 Ml,89.90,01,0119402
 Dimes %100 Tropik Meyveler 1 L,135.00,01,0121001
 Elite Organik Smoothie Passion Red 414 Ml,136.50,01,0121001
 Pupple Bubble Tea Karpuz Nane Aromalı 400 Ml,99.90,0,0
-Loco No:08 Liçi Çilek Ananas 450 Ml,695.95,0,0
+Loco No:08 Liçi Çilek Ananas 450 Ml,695.95,0,0116451
 Loco Snap Red One Satsuma Kavun Jalapeno 250 Ml,99.95,01,0117992
 Lavi Yuzu ve Ananas Aromalı İçecek 1 L,69.50,01,0126002
 Pupple Bubble Tea Mango Misket Limonu 400 Ml,99.50,0,0
@@ -4173,7 +4173,7 @@ Organuca Sebze Meyve İçecek Salatalık Ispanak Nane 250 Ml,135.00,01,0126002
 Organuca Sebze Meyve İçecek Ananas Mango Havuç 250 Ml,135.00,01,0126002
 Easy Mix Grass Karışık Meyveli İçecek 500 Ml,649.95,01,0126002
 Powerade Ice Blast Sporcu İçeceği Pet 500 ML,70.00,01,0126002
-Loco Snap Dark Green One Kuzu Kulağı Lime Yuzu 250 Ml,99.95,0,0
+Loco Snap Dark Green One Kuzu Kulağı Lime Yuzu 250 Ml,99.95,0,0112230
 Elite Organic 1-Daily Shot 60 Ml,94.50,0,0
 Migros Limonata Şekersiz 1 L,32.00,01,0126002
 Sek Probiyotik Ananaslı Kefir 250ml,44.95,01,0114605
@@ -4191,7 +4191,7 @@ Lipton Earl Grey Demlik Poşet Çay 100'lü 320 G,272.97,01,0123021
 Lipton Papatya Çayı Bardak Poşet 20'li 30 G,134.95,01,0123021
 Lipton Ice Tea Şeftali 6 x 330 Ml,169.90,01,0123034
 Lipton Demlik Poşet Çay Yellow Label 100'lü,272.97,01,0123021
-Pin Beyaz Şeftali 1 L,69.90,0,0
+Pin Beyaz Şeftali 1 L,69.90,0,0116351
 Lipton Bardak Poşet Bitki Çayı Ihlamur 20'li,134.95,01,0123021
 Lipton Ice Tea Limon Aromalı Soğuk Çay Kutu 6 x 330 Ml,169.90,01,0123034
 Lipton Ice Tea Sofra Şeftali Aromalı Soğuk Çay Pet 2 L,85.00,01,0123034
@@ -4216,7 +4216,7 @@ Doğadan Ayvalı Ihlamur Bitki Çayı 18'li 28.8 G,79.95,01,0123021
 Pin Hibiscus Çayı 1 L,69.90,01,0123021
 Migros Bergamot Aromalı Siyah Çay 500 G,154.95,01,0123021
 Doğadan Yumuşak İçimli Yeşil Çay 18'li 19.8 G,79.95,01,0123021
-Lipton Slim Plus Kiraz Saplı 20'li 36 G,134.95,0,0
+Lipton Slim Plus Kiraz Saplı 20'li 36 G,134.95,0,0123021
 "Doğadan Probiyotikli Açai Ananaslı Yeşil Çay 14'lü 23,8 G",79.95,01,0123021
 Lipton Dökme Çay Earl Grey 500 G,334.95,01,0123021
 Dünya Hayat Hibisküs 50 G,56.95,01,0123021
@@ -4387,7 +4387,7 @@ Lipton Golden Ceylon Bardak Poşet Çay 25'li 50 G,179.95,01,0123021
 Herby Yeşil Çay Mango & Ananas 18'li 27 G,129.95,01,0123021
 Lipton Yellow Label Çay 1 Kg,449.95,01,0123021
 Pin Cool Lime 250 Ml Cam,70.25,0,0
-Fusetea Kavun Çilek Pet 1.5 L,64.90,0,0
+Fusetea Kavun Çilek Pet 1.5 L,64.90,0,0116451
 Doğuş Black Label Bardak Poşet Çay 100'lü 200 G,237.97,01,0123021
 Ahmad Tea Ceylon Tea Dökme Çay 400 G,719.95,01,0123021
 "Didi Bergamot Aromalı Soğuk Çay 2,5 L",77.50,01,0123034
@@ -4462,7 +4462,7 @@ Doğuş Earl Grey Demlik Poşet Çay 100'lü 320 G,299.95,01,0123021
 Mesh Stick Yeşil Çay 16'lı 32 G,114.95,01,0123021
 Çaykur Rize Turist Çay 1 Kg,449.95,01,0123021
 Doğuş Black Label Demlik Poşet Çay 100'lü 320 G,299.95,01,0123021
-Migros Süzen Poşet 25 x 2 G,42.95,0,0
+Migros Süzen Poşet 25 x 2 G,42.95,0,0123021
 "Lipton Ice Tea Yeşil Çay Pet 1,5 L",81.00,01,0123034
 Ofçay Tiryaki Dökme Çay 1 Kg,389.95,01,0123021
 Efor Harman Siyah Çay 500 G,129.95,01,0123021
@@ -4545,7 +4545,7 @@ Tchibo Gold Selection Çekirdek Kahve 500 G,699.95,01,0122011
 Jacobs Capsule Lungo 6 Classico 10'lu 52 G,288.95,0,0
 Starbucks Caffe Mocha Premium Kahve Karışımı 22 G,36.95,01,0122011
 Tchibo Latin Grande Çekirdek Kahve 500 G,1299.95,01,0122011
-Tchibo Gold Ekonomik Paket 150 G,469.95,0,0
+Tchibo Gold Ekonomik Paket 150 G,469.95,0,0122012
 Jacobs Capsule Espresso 10 Intenso 10'lu 52 G,288.95,01,0122011
 Tchibo Exclusive Well Balanced Taste Filtre Kahve 250 G,349.95,01,0122011
 Nescafe Classic 2 G,13.50,01,0122012
@@ -4571,7 +4571,7 @@ Shazel Yeşil Kahve Slim & Fit 14'lü Kutu 42 G,84.50,01,0122011
 İstanbul Türk Kahvesi 100 G,79.95,01,0122011
 Tahmis Dibek Kahvesi Paket 100 G,119.95,01,0122011
 Cafe Crown Espresso Çekirdek Kahve 1 Kg,1450.00,01,0122011
-Tchibo Gold Ekonomik Paket 75 G,249.95,0,0
+Tchibo Gold Ekonomik Paket 75 G,249.95,0,0122012
 L'or Espresso 07 Splendente Kapsül Kahve 10'lu 52 G,328.95,01,0122011
 Migros Salep'lı İçecek Tozu 20 G,4.90,01,0119904
 Nescafe Classic Ekopaket 300 G,589.95,01,0122012
@@ -4679,8 +4679,8 @@ Migros Latte Kahveli Sütlü İçecek 250 Ml,107.50,01,0114703
 The Whirl Laktozsuz Şekersiz Latte 250 Ml,149.95,01,0114703
 Starbucks Chilled Classics Cappucino 220 Ml,189.95,0,0
 The Whirl White Chocolate Mocha 250 Ml,149.95,01,0122011
-The Whirl Salted Caramel 250 Ml,149.95,0,0
-The Whirl Cold Brew 250 Ml,149.95,0,0
+The Whirl Salted Caramel 250 Ml,149.95,0,0122011
+The Whirl Cold Brew 250 Ml,149.95,0,0122011
 Migros Filtre Kahve Etiyopya 225 G,269.95,01,0122011
 Kocatepe Dibek Türk Kahvesi 100 G,155.50,01,0122011
 Migros Latte Sütlü Çözünebilir Kahveli Toz Karışımı 17 G,7.50,01,0119904
@@ -4743,7 +4743,7 @@ Tchibo Privat Kaffee African Blue Çekirdek Kahve 500 G,1299.95,01,0122011
 Nescafé Classic Kahve 200 G,599.95,01,0122012
 Tchibo Barista Classic Filtre Kahve 250 G,629.95,01,0122011
 Tchibo Gold Selection Kavanoz 50 G,269.95,05,0540102
-Cafe Crown Gold Ekonomik Paket 100 G,324.50,0,0
+Cafe Crown Gold Ekonomik Paket 100 G,324.50,0,0122012
 Atatürk Orman Çiftliği Espresso 500 G,779.95,01,0122011
 Nescafé Gold 200 G,974.95,01,0122012
 The Whirl Balanced 423°F Öğütülmüş Filtre Kahve 250 G,759.95,01,0122011
@@ -4776,7 +4776,7 @@ Nescafé Classic 100 G,329.95,01,0122012
 Tchibo Gold Selection Kavanoz 100 G,439.95,05,0540102
 Starbucks House Blend Öğütülmüş Kahve 200 G,624.95,01,0122011
 İstanbul Kahve Express Filtre Kahve Süt Aromalı 8 G,15.95,01,0122011
-Davidoff Rich Aroma 100 G,649.95,0,0
+Davidoff Rich Aroma 100 G,649.95,0,0122011
 Moliendo Blonde Espresso Blend Çekirdek Kahve 250 G,624.95,01,0122011
 Davidoff Colombia Çözünebilir Kahve 90 G,649.95,01,0122011
 Moliendo Hindiba Hazır Kahve 150 G,230.00,01,0122012
@@ -4891,11 +4891,11 @@ Uludağ Doğal Maden Suyu 6X200 Ml,79.95,01,0125002
 Avoya Sade Maden Suyu 6 x 200 Ml,85.00,01,0125002
 Sırma Maden Suyu 1 L,43.50,01,0125002
 Sırma B+ Karadut Frenk Üzümü Maden Suyu 6 x 200 Ml,88.75,01,0125002
-Sırma C+ Limon Aromalı 6 x 200 Ml,88.75,0,0
+Sırma C+ Limon Aromalı 6 x 200 Ml,88.75,0,0116221
 Kızılay Maden Suyu Afyon 6 x 200 Ml,69.95,01,0125002
 Saka Doğal Maden Suyu 6 x 200 Ml,78.25,01,0125002
 Sırma Maden Suyu 6 x 200 Ml,82.50,01,0125002
-Frutti Elma 6 x 200 Ml,99.90,0,0
+Frutti Elma 6 x 200 Ml,99.90,0,0116311
 Uludağ Frutti Karpuz - Çilek 6X200 Ml,99.90,01,0126002
 Sırma Koruk Aromalı Doğal Maden Suyu 6 x 200 Ml,88.75,01,0125002
 Damla Minera Mineralli Su 6 x 200 Ml,80.95,01,0125002
@@ -4912,12 +4912,12 @@ Kınık Karadut & Frenk Üzümü Maden Suyu 6 x 200 Ml,64.90,01,0125002
 Uludağ Frutti Extra Mandalinalı Pet 1 L,62.50,01,0126002
 Avoya Blend Vişne Limon Meyveli Maden Suyu 250 Ml,49.00,01,0126002
 Uludağ Frutti Extra Yeşil Limon 250 Ml,40.95,01,0126002
-Sırma Churchill 250 Ml,33.90,0,0
+Sırma Churchill 250 Ml,33.90,0,0125002
 Sırma C+ Elmalı Doğal Maden Suyu 6x200 Ml,88.75,01,0125002
 Avoya Blend Hibisküs Meyveli Maden Suyu 250 Ml,49.00,01,0123021
 Uludağ Premium 6X250 Ml,296.50,01,0125002
 Migros Çilek Aromalı Doğal Zengin Mineralli Gazlı İçecek 6 x 200 Ml,62.00,01,0126002
-Sırma Karma Portakal Çiçeği ve Misket Limonu Aromalı 250 Ml,36.95,0,0
+Sırma Karma Portakal Çiçeği ve Misket Limonu Aromalı 250 Ml,36.95,0,0116231
 Uludağ Frutti Extra Yeşil Limon Pet 1 L,62.50,01,0126002
 Saka Maden Suyu Çilek Karpuz B+ 200 Ml,16.95,01,0125002
 Uludağ Frutti Ahududu Aromalı Gazlı İçecek 6 x 200 Ml,99.90,01,0126002
@@ -4943,7 +4943,7 @@ Damla Minera Elmalı Maden Suyu Cam Şişe 6x200 ML,109.00,01,0125002
 Avoya Meyveli Elma & Adaçayı Maden Suyu 6 x 200 Ml,121.50,01,0123021
 Avoya Blend Greyfurt & Portakal Meyveli Maden Suyu 250 Ml,49.00,01,0126002
 Avoya Blend Misket Limonu Zencefil Portakal Çiçeği Maden Suyu 4 x 250 Ml,188.50,01,0125002
-Freşa Extra Karadut Frenk Üzümü 6 x 200 Ml,111.50,0,0
+Freşa Extra Karadut Frenk Üzümü 6 x 200 Ml,111.50,0,0116511
 Uludağ Frutti Mango & Ananas Aromalı Gazlı İçecek 6 x 200 Ml,99.90,01,0126002
 Uludağ Frutti Extra Orman Meyveli Pet 1 L,62.50,01,0126002
 Avoya Meyveli Çilek & Gül Maden Suyu 6 x 200 Ml,121.50,01,0125002
@@ -5178,7 +5178,7 @@ Master Nut Fındık İçi 65 G,83.93,01,0116843
 Jumbo Kaju Kavrulmuş Kg,1299.90,01,0116811
 Jumbo Yer Fıstığı Tuzlu Kg,269.90,01,0116886
 Karışık Extra Kg Mck,1449.90,0,0
-Peyman Çitliyo Kara Şimşek Bol Tuzlu 180 G,39.90,0,0
+Peyman Çitliyo Kara Şimşek Bol Tuzlu 180 G,39.90,0,0116898
 Siyah Ayçekirdek Tuzlu 500 G,89.90,0,0
 Master Nut Kavrulmuş İç Fındık 130 G,164.50,01,0116843
 Master Farm Natura Karışık Kuruyemiş 180 G,169.95,01,0116886
@@ -5862,7 +5862,7 @@ Servet Yer Fıstıklı Bar 3 x 20 G,74.95,01,0111401
 Züber Yer Fıstıklı Kuruyemiş Bar 3 x 30 G,99.95,01,0111401
 Milka Lila Pause Bar Çikolata 34 G,36.90,01,0118512
 Servet Susamlı Bar 3 x 20 G,74.95,01,0118512
-Eti Canga 45 G,19.90,0,0
+Eti Canga 45 G,19.90,0,0118512
 Ülker Laviva Dolgulu ve Bisküvili Çikolata 35 G,31.50,01,0111393
 Kahve Dünyası Nello Fındık Ezmeli Sütlü Çikolata 33 G,49.50,01,0122011
 Torku Miniki Sütlü Nuga Bar 240 G,101.95,01,0118512
@@ -6176,9 +6176,9 @@ Eti Form Kepekli Domatesli 5'li 200 G,80.00,0,0
 Eti Benimo Kombo Kremalı 96 G,28.90,0,0
 Eti Benimo Kombo Cookie 84 G,28.90,01,0111393
 Torku Tam Buğdaylı Bisküvi 393 G,54.90,01,0111393
-Torku Premio XL Özel Süt Kremalı Bisküvi 176 G,51.90,0,0
+Torku Premio XL Özel Süt Kremalı Bisküvi 176 G,51.90,0,0111393
 Eti Burçak Kakao Kremalı Bisküvi 100 G,29.90,01,0111393
-Eti Kremalı Fındıklı 61 G,18.90,0,0
+Eti Kremalı Fındıklı 61 G,18.90,0,0114331
 Lotus Biscoff Orjinal Karamelize Bisküvi 124 G,149.90,01,0111393
 Eti Pronot Kakaolu Glutensiz Kurabiye 85 G,84.90,01,0111393
 Migros Fındıklı Bisküvi 100 G,17.50,01,0111393
@@ -6479,7 +6479,7 @@ Eti Gong Yerfıstığı Kaplamalı 30 G,24.90,01,0111393
 Eti Gong Süt Mısır & Acılı 68 G,36.00,01,0114111
 Eti Gong Ballı Hardallı Mısır ve Pirinç Patlağı 68 G,36.00,01,0111394
 Eti Gong Pops Peynir Acı 50 G,45.00,01,0111393
-Cevizli Sucuk 450 G,239.95,0,0
+Cevizli Sucuk 450 G,239.95,0,0112311
 Ülker Yupo Jelly Şeftali Halkası 70 G,31.95,01,0118995
 Haribo Ekşi Mix Doypack 175 G,89.95,01,0118995
 Haribo Altın Ayıcık Maxi Poşet 200 G,89.95,01,0118995
@@ -6606,7 +6606,7 @@ Açıkel Antep Fıstıklı Hindistan Cevizli Sultan Lokum 275G,317.45,01,0118991
 Olips Mini Mints Karpuz Aromalı Şeker 12.5 G,52.95,01,0118995
 Jelibon Sour Patch Kids Karpuz Şekerleme 80 G,65.45,01,0118995
 Ülker Yupo Jelly Kolalı 80 G,31.95,01,0118995
-Takita Çilek Aromalı Şekersiz Tablet Şeker 12 G,109.45,0,0
+Takita Çilek Aromalı Şekersiz Tablet Şeker 12 G,109.45,0,0116451
 Haribo Futbool Pro 160 G,79.95,01,0118995
 Haribo Tv Keyif Paketi 357 G,249.95,01,0118995
 Bebeto Sour Blast Licorice Elma 180 G,66.30,01,0116311
@@ -6640,7 +6640,7 @@ Kral Fındık Ezmeli Rulo Glütensiz Pestil 50 G,99.95,01,0118991
 Unibon Hot Wheels Candy Truck Lolipop 17 G,99.95,01,0118995
 Polo Naneli Şeker 34 G,31.45,01,0118995
 Topitop Meyve Aromalı Lolipop 8'li Poşet 11 G,116.45,01,0118995
-Olips Mini Mints Nane Aromalı Şekersiz Şeker 12.5 G,52.95,0,0
+Olips Mini Mints Nane Aromalı Şekersiz Şeker 12.5 G,52.95,0,0118995
 Chupa Chups Fizzy Drinks Lolipop 15 G,20.95,01,0118995
 Jelibon Sour Patch Kids Karışık Meyve Şeker 160 G,118.45,01,0118995
 Olips Limon Portakal Aromalı Şeker 28 G,38.95,01,0118995
@@ -6706,7 +6706,7 @@ First Infinity 60 Dakika Nane Aromalı Sakız 11S 29.7 G,47.45,01,0118994
 First Infinity 60 Dakika Yeşil Nane Aromalı Sakız 27 G,77.95,01,0118994
 First Sensations Yeşil Nane Aromalı Sakız 27 G,77.95,01,0118994
 Tipitip Karışık Meyve Ve Mentol Aromalı Sakız 27 G,58.95,01,0118994
-Ülker Yıldız Damla Sakızlı Şekersiz 3'lü Sakız 21 G,32.95,0,0
+Ülker Yıldız Damla Sakızlı Şekersiz 3'lü Sakız 21 G,32.95,0,0118994
 First Sour Patch Kids Kırmızı Meyve Aromalı Sakız 27 G,77.95,01,0118994
 Oneo Slims 60 Dakika Yeşil Nane Aromalı Sakız 27 G,39.95,01,0118994
 Ülker Oneo Yeşil Nane Aromalı Draje Sakız Yeşil Şişe 60 G,52.45,01,0118994
@@ -6845,7 +6845,7 @@ Cornetto Disc Antep Fıstıklı - Çikolatalı 130Ml,75.00,01,0118601
 Algida Boom Boom 80 Ml,50.00,01,0118601
 Cornetto Disc Vanilya Karamel 130 Ml,75.00,01,0118601
 Magnum Mini Badem 6 x 55 Ml,325.00,01,0118601
-Koska Dondurma Külahı 10'lu 36 G,39.95,0,0
+Koska Dondurma Külahı 10'lu 36 G,39.95,0,0118601
 Cornetto Classico Çikolata 125 Ml,50.00,01,0118601
 Migros Ekstra Çilek Mango Böğürtlen 6 x 60 Ml,269.00,0,0
 Migros Stick Antep Fıstık & Klasik 6'lı 360 Ml,225.00,01,0116854
@@ -6939,7 +6939,7 @@ Golf Roko Çikolata 65 Ml,40.00,01,0118601
 Migros Ekstra Sütlü Çikolatalı Kahveli Dondurulmuş Tatlı Bar 6 x 40 Ml,220.00,01,0117923
 Kechy Gurme Mini Stick Mp Badem 360 Ml,457.95,01,0116811
 Migros Ekstra Stick Matcha Çilek 100 Ml,75.00,05,0540104
-Drancor Vanilla With Condensed Milk 80 G,101.95,0,0
+Drancor Vanilla With Condensed Milk 80 G,101.95,0,0118601
 Drancor Kakaolu Çikolata Plombir 80 G,99.95,01,0118601
 Drancor Plombir Vanilla Külahlı Dondurma 80 G,101.95,01,0118601
 Mg Ice World Poşet Buz 550 G,54.95,0,0
@@ -6983,7 +6983,7 @@ Feast Patates İnce Çubuk 1 Kg,326.95,01,0117511
 SuperFresh Peynir & Ispanak Dolgulu Çıtır Toplar 360 G,115.47,01,0114501
 Feast Dondurulmuş Patatesli Mısır Kroket 450 G,199.95,01,0117923
 Feast Dondurulmuş Crinky Patates 1 Kg,319.95,01,0117923
-Feast Peynirli Çubuk 300 G,305.95,0,0
+Feast Peynirli Çubuk 300 G,305.95,0,0111394
 Feast Parmak Patates 1 Kg,326.95,01,0117923
 Feast Gurme Churros Kesim Patates 1 Kg,326.95,01,0111392
 Superfresh Kumpir Kroket 260 G,118.97,01,0119195
@@ -7149,7 +7149,7 @@ Feast Gurme Soğan Halka 450 G,179.95,0,0
 Fish Point Karides ve Midye Deniz Ürünleri Paella 400 G,249.95,01,0113191
 Kebapçızade Hasan Usta Izgara Kanat 250 G,239.95,01,0112593
 Kebapçızade Hasan Usta Tandır Kebap 160 G,299.95,01,0112593
-Chefista Dondurulmuş Tavuklu Pad Thai 340 G,247.46,0,0
+Chefista Dondurulmuş Tavuklu Pad Thai 340 G,247.46,0,0118601
 Yeşil Kayseri Yağlaması 2 x 200 G,259.95,0,0
 Galez Dana Etli Mini İçli Köfte 200 G,179.95,01,0112593
 Galez Etli Nohutlu Yuvarlama 400 G,429.95,01,0117632
@@ -7245,7 +7245,7 @@ Tukaş Fasülye Pilaki 400 G,81.95,01,0119195
 Dardanel Kolajenli Somon Çorba 340 Ml,284.95,01,0119161
 Bizim Mutfak Mercimek Çorbası 65 G,43.95,01,0119161
 Yayla Tavuk Suyu Çorbası 250 Ml,74.95,01,0119161
-Zel Zeytinyağlı Sumaklı Kuru Biber Dolma 200 G,139.95,0,0
+Zel Zeytinyağlı Sumaklı Kuru Biber Dolma 200 G,139.95,0,0115131
 Tamek Yaprak Sarma 400 G,157.95,01,0119195
 Tat Zeytinyağlı Yaprak Sarma 200 G,149.95,01,0119195
 Gurmepack Hünkar Beğendi 250 G,349.00,0,0
@@ -7339,7 +7339,7 @@ Közlenmiş Biber Kg,1150.00,01,0117923
 Kadınbudu Köfte Kg,1725.00,01,0112593
 Biber Yoğurtlu Kg,1150.00,01,0114601
 Patlıcan Ezmesi Kg,1235.00,0,0
-Domates Kurusu Kg,1150.00,0,0
+Domates Kurusu Kg,1150.00,0,0117241
 Çiğ Köfte Seti Orta Boy,390.00,01,0119195
 İtalyan Salata Kg,1235.00,0,0
 Haydari Kg,1065.00,01,0119195
@@ -7368,7 +7368,7 @@ Mezzet Şakşuka 200 G,109.95,0,0
 Mücver Kg,1075.00,0,0
 Gurumen Amerikan Salata 200 G,135.95,0,0
 Gurumen Peynir Dolgulu Makedon Biber 290 G,194.95,01,0114501
-Gurumen Domates Kurusu 290 G,194.95,0,0
+Gurumen Domates Kurusu 290 G,194.95,0,0117241
 Yeşil Şef Klasik Humus 200 G,149.95,01,0119195
 Arnavut Ciğeri Kg,2015.00,01,0112593
 Gurmepack Patlıcanlı Atom 200 G,101.40,01,0117234
@@ -7477,7 +7477,7 @@ Uno Ekşi Mayalı Tam Buğday Ekmek 450 G,106.50,01,0119902
 Kepekli Ekmek Adet,59.90,01,0111311
 Ekmek Dünyası Favori Ayvalık Tostu Ekmeği 500 G,93.50,01,0111311
 Untad Büyük Tost Ekmeği 670 G,123.95,01,0111311
-Uno Denge Tam Buğdaylı & Çiya Tohumlu 400 G,106.50,0,0
+Uno Denge Tam Buğdaylı & Çiya Tohumlu 400 G,106.50,0,0111311
 Untad Lavaş 8'li 560 G,149.50,01,0111311
 Untad Special Tahıl Ekmeği 480 G,121.50,01,0111311
 Uno Premium Susamlı Hamburger Ekmeği 4'lü 340 G,106.50,01,0111311
@@ -7523,7 +7523,7 @@ Lavalia 30 Cm Tortilla 9'lu 825 G,151.95,01,0111311
 Ekmek Dünyası Favori Çikolata Dolgulu Sandviç 110G,57.95,01,0111311
 Unİstanbul Tortifit Keten Tohumlu Lavaş 6'lı 210 G,199.95,01,0111311
 Gözleme 200 G,66.50,01,0119195
-Untad Italian Piadina Usulü Sade Mayalı 375 G,95.95,0,0
+Untad Italian Piadina Usulü Sade Mayalı 375 G,95.95,0,0118601
 Untad Sandviç Eko Paket 6 x 65 G,113.50,01,0119195
 Ekmek Dünyası Favori Lavaş 200 G,79.95,01,0111311
 Aly Taco Shells 135 G,144.50,0,0
@@ -7709,7 +7709,7 @@ Kenton Puding Çikolatalı Fındıklı Çikolata Aşkı 100 G,43.50,01,0114701
 Kenton Puding Çikolatalı 100 G,43.50,01,0114701
 Pakmaya Şeker İlavesiz Kakaolu Puding Toz Karışım 54 G,36.45,01,0118995
 Pakmaya Tavuk Göğsü 130 G,32.50,01,0114701
-Dr.Oetker Cool Dream Çilek Aromalı 64 G,39.95,0,0
+Dr.Oetker Cool Dream Çilek Aromalı 64 G,39.95,0,0116451
 Dr.Oetker Çikolatalı Creme Ole 114 G,55.00,01,0118512
 Dr.Oetker Çikolata Parçalı Vanilinli Creme Ole 91 G,55.00,01,0119902
 Dr.Oetker Muzlu Creme Ole 99 G,55.00,0,0
@@ -7872,7 +7872,7 @@ Hipp Organik 5 Tahıllı Kaşık Maması 200 G,199.95,01,0119212
 Hipp Organik Çarkıfelek Karışık Meyve Püresi 100 G,149.95,01,0119212
 Hipp Organik Yulaflı Tahıl Bazlı Ek Gıda 200 G,199.95,01,0119212
 Gerber Organik Muzlu Havuçlu Balkabağı Püresi 90 G,164.95,01,0117253
-Gerber Organik Yulaflı Elma Mango Püresi 110 G,219.95,0,0
+Gerber Organik Yulaflı Elma Mango Püresi 110 G,219.95,0,0116311
 Bebelac Gold Konfor 3 Devam Sütü 1+ Yaş 350 G,569.95,01,0119212
 Gerber Organic Yulaflı Elma ve Yaban Mersini Püre 110 G,189.95,01,0116451
 Sma Optipro Probiyotik 1 Bebek Devam Sütü 1200 G,1849.95,01,0119212
@@ -7908,7 +7908,7 @@ Hipp Organik Armutlu Şeftali Püresi 125 G,104.95,01,0119212
 Hipp Organik Armut Püresi 125 G,94.95,01,0119212
 Philips Avent 12+ Ay Pipetli Bardak Pembe 300 Ml,949.95,05,0540102
 Gurvita Baby Kuzu İlikli Kemik Sulu Tatlı Patates 165 G,209.00,01,0112230
-Humm Organic Organik Glutensiz Çilekli Mini Küpler 30G,119.95,0,0
+Humm Organic Organik Glutensiz Çilekli Mini Küpler 30G,119.95,0,0116451
 Humm Organic Mangolu Meyve Küpü 30 G,119.95,0,0
 Humm Organic Organik Grissini Zeytinli 55 G,129.95,01,0111394
 Humm Organic Ballı Kinoalı Kurabiye 55 G,129.95,01,0111393

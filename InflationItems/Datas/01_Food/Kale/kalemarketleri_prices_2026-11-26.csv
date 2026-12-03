@@ -87,7 +87,7 @@ Banvit Baget Kg,119.00,01,0111311
 Gedik Tavuk Baget Kg,130.00,01,0111311
 Banvit Izgara Kanat Kg,225.00,01,0112246
 Gedik Bütün Poşet Tavuk Kg,155.00,01,0112246
-Gedik Tavuk Izgara Tava Kg,319.00,0,0
+Gedik Tavuk Izgara Tava Kg,319.00,0,0112246
 Gedik Tavuk Izgara Kanat Kg,269.00,01,0112246
 FADEN Tab.Izgara Kanat,289.00,01,0112246
 Faden Tab.Pirzola,270.00,01,01
@@ -401,7 +401,7 @@ Yoğurt Süzme kg,250.00,01,0114601
 Yeşil Mavi Bidon Yoğurt 1 Kg,80.00,01,0114601
 Sütaş Kaymaksız Yoğurt 1 kg,95.00,01,0114601
 ICIM YOGURT HOMOJEN 1KG DOĞAL,97.00,01,0114601
-Eker Kaymaklı Tava Yoğurt 1000 Gr,135.00,0,0
+Eker Kaymaklı Tava Yoğurt 1000 Gr,135.00,0,0114601
 ICIM YOGURT HOMOJEN 1200GR,112.00,01,0114601
 Eker Efsane Yoğurt 750 Gr,98.00,01,0114601
 Sütaş Kaymaksız Yoğurt 500 gr,49.50,01,0114601
@@ -410,10 +410,10 @@ SÜTAŞ SÜZME YOĞURT 375 GR,78.00,01,0114601
 İçim Kefir 250 ml,43.00,01,0114605
 Eker Probiyotik Yoğurt Çilekli 4*100 Gr,105.00,01,0114601
 Sütaş Minimix Çilek Aromalı Yoğurt 90gr 2 li,50.00,01,0114601
-"Kebir Kova Yoğurt 1,750 Gr",180.00,0,0
-YEŞİL MAVİ YOĞURT 1.000GR KOVA,83.00,0,0
-Yeşil Mavi Kova Yoğurt 2 kg,139.00,0,0
-Eker Yoğurt 2 Kg Kova,159.00,0,0
+"Kebir Kova Yoğurt 1,750 Gr",180.00,0,0114601
+YEŞİL MAVİ YOĞURT 1.000GR KOVA,83.00,0,0114601
+Yeşil Mavi Kova Yoğurt 2 kg,139.00,0,0114601
+Eker Yoğurt 2 Kg Kova,159.00,0,0114601
 İçim Yoğurt 2 kg,129.00,01,0114601
 "Yeşil Mavi Yoğurt Bidon 2,5 kg",185.00,01,0114601
 Aytaç Kokteyl Sosis 225 gr,75.00,01,0112511
@@ -2016,9 +2016,9 @@ Doğadan Çay Form Kayısı 20 Li,110.00,01,0123021
 Cappy 330 ml Şeftali Nektarı,55.00,01,0121001
 Fuse Tea 330 ml Limon,50.00,01,0123034
 Cappy Limonata 1 lt,39.90,01,0121001
-Doğadan Kiraz Saplı Form Çayı 20 li,110.00,0,0
+Doğadan Kiraz Saplı Form Çayı 20 li,110.00,0,0123021
 Doğadan Yeşil Çay Limon 20 li,110.00,01,0123021
-Doğuş Çay Form Kiraz Saplı 20 li 40GR,90.00,0,0
+Doğuş Çay Form Kiraz Saplı 20 li 40GR,90.00,0,0123021
 Doğuş Karadeniz Kırmızı Dem Çayı 1 kg,425.00,01,0123021
 Red Bull Pink Ahududulu Enerji İçeceği 250 ml,60.00,01,0126002
 Doğadan Rezene Bitki Çayı 20 Adet 36 gr,110.00,01,0123021

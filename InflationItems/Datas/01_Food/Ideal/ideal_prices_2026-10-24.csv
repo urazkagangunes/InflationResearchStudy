@@ -157,7 +157,7 @@ Pınar Sucuk 300gr Mangal Keyfi,284.9,01,0112311
 Pınar Sucuk Şölen 180gr,279.9,01,0112311
 Pınar Sucuk Kangal 225gr Klasik,445.9,01,0112311
 Pınar Hindi Salam Etli Fıstıklı,995.0,01,0112392
-Pınar Şölen Salam Macar Etli Fıstıklı,1695.0,01,
+Pınar Şölen Salam Macar Etli Fıstıklı,1695.0,01,0112312
 Pınar Salam Macar 250gr Kahvaltılık,376.9,01,0112312
 Pınar Sosis 225gr Uzun Soyulmuş,345.9,01,0112511
 Pınar Sosis 215gr Minik Kokteyl,345.9,01,0112511
@@ -681,7 +681,7 @@ Kızılay 6x200ml Maden Suyu Cam,67.9,01,0125002
 Kızılay 200ml Maden Suyu Cam,14.95,01,0125002
 Torku Şeker Toz 3kg,179.9,01,0118121
 Mutlu Makarna 500gr Boncuk,28.9,01,0111501
-Mutlu Mak.500gr Ince Uzun,28.9,01,
+Mutlu Mak.500gr Ince Uzun,28.9,01,0111501
 Hasata 1kg Derinkuyu Kuru Fasulye,164.9,01,0117611
 Hasata 1kg Kırşehir Koçbaşı Nohut,167.9,01,0117632
 Hasata 1kg Nohut Beyaz,199.9,01,0117632
@@ -789,7 +789,7 @@ Reis 1kg Osmancık Pirinç,184.9,01,0111121
 Jacobs Monarch 2gr Stik,11.9,01,
 "Ülker Cafecrown 17,5 Gr 3ü1a Sade",14.9,01,
 Kahve Dünyası Türk Kahvesi 100gr Orta Kavrulmuş,59.9,01,0122011
-Mehmet Efendi 250gr Filtre Expresso,349.9,01,
+Mehmet Efendi 250gr Filtre Expresso,349.9,01,0122011
 Mehmet Efendi 250gr Filtre Kahve Brazılıan,299.9,01,0122011
 Mehmet Efendi 250gr Filtre Kahve Colombian,349.9,01,0122011
 Nescafe Mp 10lu 3ü1a Extra 17gr,129.9,01,0122012
@@ -846,7 +846,7 @@ Beta Champıon 48li Demlik Poşet,279.9,01,0123021
 Beta Taç Yaprak 48li Demlik Poşet,185.0,01,0123021
 Doğuş Bardak 25li Gurme Poşet Çay,104.9,01,0123021
 Didi Soğuk Çay 1lt Limon,49.9,01,0123034
-Doğuş Pşt.20li Form Kayısılı,79.9,01,
+Doğuş Pşt.20li Form Kayısılı,79.9,01,0123021
 Doğuş Pşt.20li Zencefil Limon,79.9,01,0119402
 Doğuş Pşt.20li Ballı Zencefil Ihlamur,59.9,01,0123021
 "Fuse Tea 1,5lt Şeftali",84.9,01,0123034
@@ -991,9 +991,9 @@ Tadım Ayçekirdek 180gr Siyah,45.0,01,
 Nestle Çik.kare 60gr Beyaz Çikolatalı,79.9,01,0118512
 Tadım Kaju Işlenmiş 140gr,140.0,01,0116811
 Tadım Tadımca 30gr Sportif,26.0,01,
-Tadım Karışık Festival 180gr,229.9,01,
-Tadım Karışık Naturel 75gr,79.9,01,
-Tadım Karışık Festival 75gr,89.9,01,
+Tadım Karışık Festival 180gr,229.9,01,0116886
+Tadım Karışık Naturel 75gr,79.9,01,0116886
+Tadım Karışık Festival 75gr,89.9,01,0116886
 Tadım Badem Içi Çiğ 90gr,142.0,01,0116811
 Ülker Dankek 160gr Lokmalık H.cevizli 804-03,46.9,01,0111392
 Ülker 9kat Tat 114gr Ince Ince Fındıklı Gofret,27.9,01,0111396
@@ -1097,7 +1097,7 @@ Vivident Bottle Extra 12lı 66gr,99.9,01,0118994
 Ülker Olala Sufle Kek 70gr,36.9,01,0111392
 M&ms Chocolate Draje 45gr,72.0,01,0118995
 Eti Petito Çubuk Çikolata 15gr.      X144,18.8,01,0118512
-Eti Petito Ayıcık 32gr 9808   X16,46.5,01,
+Eti Petito Ayıcık 32gr 9808   X16,46.5,01,0118512
 Eti Petito Pati 18gr,18.8,01,
 Eti Lifalif 350gr Yulaf Ezmesi Meyveli,148.0,01,0111401
 Tadelle Kingsize 52gr Bar Çikolata,64.9,01,0111396
@@ -1143,7 +1143,7 @@ Eti Canga 45gr Bar Sütlü,24.9,01,0118512
 Vivident Storming Karpuz 18lı 33gr,59.9,01,0118994
 Vivident Storming Damla Sakızlı 18lı 33gr,59.9,01,0118994
 Ülker Oneo Slims 14gr Nane,17.9,01,
-Ülker Oneo Slims 14gr Yeşil Nane,17.9,01,
+Ülker Oneo Slims 14gr Yeşil Nane,17.9,01,0118994
 Ülker Dankek Pöti 35gr H.cevizli 817-02,9.95,01,0111392
 Ülker Dankek 200gr Çaysaati Kakaolu,63.9,01,0111392
 Şölen Ozmo Egg Tekli Yumurta 20gr,49.9,01,0114811
@@ -1210,8 +1210,8 @@ Patos Süper Rolls Acı 135gr,70.0,01,0117998
 First Sensations 14 Lü Keskin Nane,49.9,01,0118994
 Tadım Sultaniye Kuru Üzüm 140gr,53.0,01,0116711
 Tadım Beyaz Leblebi 90gr,44.9,01,0116897
-Tadım Karışık Klasik 180gr,145.0,01,
-Tadım Karışık Klasik 75gr,57.9,01,
+Tadım Karışık Klasik 180gr,145.0,01,0116886
+Tadım Karışık Klasik 75gr,57.9,01,0116886
 Tadım Badem Içi 90gr,145.0,01,0116811
 Tadım Sarı Leblebi 90grçifte Kavrulmuş,43.9,01,0116897
 Tadım Fındık Içi 90gr,125.0,01,0116843
@@ -1264,7 +1264,7 @@ Dr.oetker Kakao 100 Gr,151.0,01,0118512
 Ülker Toz Kakao 50gr Poşet 6520-5,65.0,01,0118512
 Ülker Toz Kakao 25gr Poşet 606-00,32.5,01,0118512
 Ülker 9kat Tat 39gr Muzlu 861-02,14.5,01,
-Ülker 9kat Tat 39gr Fındıklı 861-03,14.5,01,
+Ülker 9kat Tat 39gr Fındıklı 861-03,14.5,01,0111396
 Ülker Rulokat 170gr Fındıklı Tnk.kutu,65.9,01,
 Ülker Gofret 220gr Fındıklı,45.9,01,0111396
 Milka Çikolata Tablet 100gr Çikolata Rüyası,99.9,01,0118512
@@ -1273,7 +1273,7 @@ Mars 51gr Bar Karamel,55.0,01,0118512
 Nestle Çik.baton 30gr Beyaz,45.0,01,
 Eti Çik.karam 60gr %54 Bit.antep Fıstık,109.9,01,0116854
 Eti Çik.içi Bol 30gr Bol Antep Fıstık 9772,60.3,01,0116854
-Eti Çik.kare Karam 60gr %45 Kakaolu,69.95,01,
+Eti Çik.kare Karam 60gr %45 Kakaolu,69.95,01,0118512
 Eti Çik.kare Keyfi 60gr Antep Fıstıklı,109.9,01,0116854
 Milka Çik.tablet 100gr Çilek Yoğurt,99.9,01,0118512
 Milka Çik.tablet 100gr.happy Cows,99.9,01,0118512
@@ -1783,7 +1783,7 @@ Maydonoz Demet,24.9,01,0119401
 Lahana Kırmızı,39.9,01,0117123
 Lahana Beyaz,29.9,01,0117123
 Kereviz,99.9,01,0117410
-Karnıbahar Kg,69.9,01,
+Karnıbahar Kg,69.9,01,0117131
 Karalahana  Demet,49.9,01,
 Kabak,79.9,01,0117253
 Ispanak Kg,79.9,01,0117151
@@ -2185,11 +2185,11 @@ Bizim Köy Gezen 10 Lu Yumurta 63-72gr,96.9,01,0114811
 "Binboğa 1,5kg Çiçek Bal",865.0,01,0118313
 Binboğa 32gr Kavanoz Bal,43.9,01,0118313
 Balparmak Tüp 40gr Yayla Çiçek Balı,74.9,01,0118313
-Balparmak 650gr Çiçek,599.9,01,
+Balparmak 650gr Çiçek,599.9,01,0118313
 Binboğa Tüp Bal 40gr Çiçek Rafadan Tayfa,44.9,01,0118313
 Balparmak Yayla Ova 350gr Çıt Çiçek Balı,389.9,01,0118313
-Balparmak Propolis-8 Apitera 7x7gr,179.9,01,
-Binboğa Çıt Kapak 325gr Çiçek Galaktik Tayfa,215.0,01,
+Balparmak Propolis-8 Apitera 7x7gr,179.9,01,0118313
+Binboğa Çıt Kapak 325gr Çiçek Galaktik Tayfa,215.0,01,0118313
 Binboğa 240gr Çiçek Balı,159.9,01,0118313
 Binboğa 460gr Çiçek Balı,279.9,01,0118313
 Binboğa 850gr Çiçek Balı,499.9,01,0118313
@@ -2206,7 +2206,7 @@ Balparmak 225gr Çiçek Balı,299.9,01,0118313
 Balparmak 850gr Çiçek Balı,799.9,01,0118313
 Anavarza 850gr Çiçek Balı,495.0,01,0118313
 Anavarza 220gr Çiçek Balı,220.0,01,0118313
-Anavarza 325gr Çıt Kapak Çiçek,365.0,01,
+Anavarza 325gr Çıt Kapak Çiçek,365.0,01,0118313
 Happy Life Organik Yumurta 10lu 50-60gr,129.9,01,0114811
 Happy Life 15li Organik Yumurta,179.9,01,0114811
 Keskinoğlu Yumurta 10lu Free Range Kahve,124.9,01,0122011
