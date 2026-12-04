@@ -87,7 +87,7 @@ def collect_city(context, *, city: str, region_id: int, stay: StayConfig = STAY)
             context.note(item=(hotel.get("data") or {}).get("name") or hotel_id,
                          price=offer.nightly if offer else "", code=HOTEL_CODE if offer else "", result=reason)
             if offer is not None:
-                rows.append(ResultRow(offer.label() + " | taxes included", offer.nightly, HOTEL_CODE))
+                rows.append(ResultRow(offer.label(observation_date=context.run_date) + " | taxes included", offer.nightly, HOTEL_CODE))
         if len(hotels) < stay.results_per_page:
             complete = True
             break

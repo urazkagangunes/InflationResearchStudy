@@ -185,7 +185,7 @@ def fetch_metro(ev: Path, observed: datetime, config_path: Path | None = None) -
             if not seat_prices:
                 continue
             fare = min(seat_prices)
-            name = f"Metro Turizm; {cohort['departure_label']} - {destination['label']}; hareket {day.isoformat()} {trip['STOPHOUR']}; 1 yetişkin tek yön; {trip['BUSTYPE']}; sefer {trip['SEFERNO']}; uygun boş koltuk fiyatı"
+            name = f"Metro Turizm; {cohort['departure_label']} - {destination['label']}; hareket +{(day - observed.date()).days} gün {trip['STOPHOUR']}; 1 yetişkin tek yön; {trip['BUSTYPE']}; sefer {trip['SEFERNO']}; uygun boş koltuk fiyatı"
             observations.append((name, fare))
             chosen = {"route": f"{cohort['departure']} - {code}", "journey_date": day.isoformat(), "departure_time": trip["STOPHOUR"], "trip_number": trip["SEFERNO"], "bus_class": trip["BUSTYPE"], "available_seats": len(seat_prices), "lowest_available_seat_price_try": str(fare), "trip_response_sha256": hashlib.sha256(result.content).hexdigest(), "seat_response_sha256": hashlib.sha256(seats.content).hexdigest()}
             journey_evidence.append(chosen)

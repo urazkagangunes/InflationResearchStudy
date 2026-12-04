@@ -43,11 +43,11 @@ class HotelOffer:
     def ref(self) -> str:
         return f"enuygun.com/otel/detay/{self.slug}/"
 
-    def label(self) -> str:
+    def label(self, *, observation_date: date) -> str:
         nights = f"{self.nights} night" + ("s" if self.nights != 1 else "")
         terms = "refundable" if self.refundable else "non-refundable"
         return (f"{self.hotel} | {self.city} | {self.room} | {self.board}, {terms} | "
-                f"check-in {self.checkin:%Y-%m-%d}, {nights}, {self.adults} adults | {self.ref}")
+                f"check-in +{(self.checkin - observation_date).days} days, {nights}, {self.adults} adults | {self.ref}")
 
 
 def search_payload(region_id: int, checkin: date, checkout: date, *, adults: int, limit: int, sorting: int,

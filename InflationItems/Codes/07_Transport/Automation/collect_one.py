@@ -134,7 +134,10 @@ def main():
     instance = module.ArabamScraper() if args.source == 'Arabam' else module.AkakceScraper()
     instance.run(max_pages=2 if args.source == 'Arabam' else 1)
     instance.export_csv()
-    records = instance.data if args.source == 'Arabam' else instance.data_current
+    if args.source == 'Arabam':
+        instance.export_prices(data / '07_Transport/VehiclePrices/Arabam')
+        return 0
+    records = instance.data_current
     if not records:
         raise ValueError('Collector returned no prices; no daily CSV created')
     rows = []

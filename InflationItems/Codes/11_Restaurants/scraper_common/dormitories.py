@@ -166,8 +166,8 @@ def label(source: DormSource, fee: DormFee, year: str) -> str:
     if source.months == 1 and source.basis == "month":
         basis = "monthly fee per person"
     else:
-        basis = (f"{_tl(fee.fee)} per {source.basis} ÷ {source.months.normalize():f} months, per person")
-    return f"{source.university} | {fee.dorm} | {fee.room} | {basis} | {year} | {source.ref}"
+        basis = (f"per {source.basis} ÷ {source.months.normalize():f} months, per person")
+    return f"{source.university} | {fee.dorm} | {fee.room} | {basis} | current academic year | {source.ref}"
 
 
 def collect_university(context, source: dict, *, ownership: str) -> Outcome:
@@ -197,7 +197,7 @@ def collect_university(context, source: dict, *, ownership: str) -> Outcome:
     for fee in fees:
         price = monthly(fee.fee, dorm)
         context.note(item=f"{fee.dorm} | {fee.room}", price=price, code=code,
-                     result="kept" if usable else "outdated_table", published=fee.fee_text)
+                     result="kept" if usable else "outdated_table", published=f"{year}; {fee.fee_text}")
         if not usable:
             continue
         text = label(dorm, fee, year)
