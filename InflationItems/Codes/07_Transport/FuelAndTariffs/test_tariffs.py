@@ -23,14 +23,14 @@ class TariffTests(unittest.TestCase):
             with self.subTest(value=bad), self.assertRaises(ValueError):
                 common.money(bad)
 
-    def test_petrol_excludes_old_records_and_labels_source_date(self):
+    def test_petrol_excludes_old_records_without_putting_date_in_identity(self):
         root = ET.fromstring('''<Result>
         <PetrolPiyasasiIllereGoreAkaryakitFiyatlari><Tarih>2016-06-10 00:00:00.0</Tarih><YakitTipi>Motorin</YakitTipi><Il>ANKARA</Il><FirmaMarkasi>OLD</FirmaMarkasi><Fiyat>3.8</Fiyat></PetrolPiyasasiIllereGoreAkaryakitFiyatlari>
         <PetrolPiyasasiIllereGoreAkaryakitFiyatlari><Tarih>2026-10-22 00:00:00.0</Tarih><YakitTipi>Kurşunsuz Benzin 95 Oktan</YakitTipi><Il>ANKARA</Il><FirmaMarkasi>NEW</FirmaMarkasi><Fiyat>77.26</Fiyat></PetrolPiyasasiIllereGoreAkaryakitFiyatlari></Result>''')
         rows, stale = epdk.parse_petrol(root, date(2026, 10, 22))
         self.assertEqual(stale, 1)
         self.assertEqual(len(rows), 1)
-        self.assertIn('kaynak tarihi: 2026-10-22', rows[0]['product_name'])
+        self.assertEqual('EPDK | ANKARA | NEW | Kurşunsuz Benzin 95 Oktan | TL/litre', rows[0]['product_name'])
         self.assertEqual(rows[0]['sub_category_number'], 722201)
 
     def test_lpg_excludes_bottled_and_bulk(self):
@@ -38,6 +38,8 @@ class TariffTests(unittest.TestCase):
         rows = epdk.parse_lpg(root, 6, date(2026, 10, 22))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['sub_category_number'], 722301)
+        next_day = epdk.parse_lpg(root, 6, date(2026, 10, 23))
+        self.assertEqual(rows[0]['product_name'], next_day[0]['product_name'])
         payload = ET.fromstring(epdk.payload(54, ['22/10/2026', 341]))
         self.assertEqual([n.text for n in payload.iter('parametreler')], ['22/10/2026', '341'])
 

@@ -86,7 +86,7 @@ def parse_quotes(payload: dict, html: str, journey_day: date, route: dict, confi
         baggage = "; ".join(bag_labels) if bag_labels else "dahil bagaj belirtilmedi"
         airline = payload["airlines"][segment["marketing_airline"]]["name"]
         depart_time = segment["departure_datetime"]["time"]
-        name = f"Enuygun; {airline} {segment['flight_number']}; {segment['origin']} - {segment['destination']}; hareket {journey_day.isoformat()} {depart_time}; 1 yetişkin tek yön direkt; ekonomi {segment['class']}; {baggage}; canlı arama toplamı"
+        name = f"Enuygun; {airline} {segment['flight_number']}; {segment['origin']} - {segment['destination']}; hareket +{(journey_day - observed.astimezone(TSI).date()).days} gün {depart_time}; 1 yetişkin tek yön direkt; ekonomi {segment['class']}; {baggage}; canlı arama toplamı"
         observations.append((name, price))
         details.append({"quote_id": quote_id, "origin": segment["origin"], "destination": segment["destination"], "departure": segment["departure_datetime"], "arrival": segment["arrival_datetime"], "cabin_class": segment["cabin_class"], "fare_class": segment["class"], "price_try": str(price), "baggage": bags, "enabled_select_button": True, "provider_reported_seat_count": segment.get("available_seats")})
     if not observations or len({name for name, _ in observations}) != len(observations):

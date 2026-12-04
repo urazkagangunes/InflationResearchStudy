@@ -1,0 +1,3 @@
+product_name,price,category_number,sub_category_number,province,distributor,tier,price_per_m3,price_per_kwh,unit,vat_included,components,valid_from,source_url,collected_at
+Doğal gaz İstanbul İGDAŞ Konut Kademe-1,1.31048355,4,0452101,İstanbul,İGDAŞ,Konut Kademe-1,13.943545,1.31048355,TL/kWh,false,,2026-12-01,https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/perakende-satis-fiyatlari,2026-12-02T21:37:20+00:00
+Doğal gaz İstanbul İGDAŞ Konut Kademe-2,2.00362265,4,0452101,İstanbul,İGDAŞ,Konut Kademe-2,21.318545,2.00362265,TL/kWh,false,,2026-12-01,https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/perakende-satis-fiyatlari,2026-12-02T21:37:20+00:00

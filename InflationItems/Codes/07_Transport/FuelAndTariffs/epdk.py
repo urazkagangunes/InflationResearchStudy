@@ -57,7 +57,7 @@ def parse_petrol(root, day, max_age_days=0):
         city, brand = clean(item.findtext('Il')), clean(item.findtext('FirmaMarkasi'))
         if not city or not brand:
             raise ValueError('EPDK il/firma kimliği eksik')
-        rows.append(row(f'EPDK | {city} | {brand} | {fuel} | TL/litre | kaynak tarihi: {date}',
+        rows.append(row(f'EPDK | {city} | {brand} | {fuel} | TL/litre',
                         item.findtext('Fiyat'), kind, decimal='dot'))
     return rows, stale
 
@@ -71,7 +71,7 @@ def parse_lpg(root, province, day):
         brand = clean(item.findtext('c2'))
         if not brand:
             raise ValueError('EPDK LPG firma adı eksik')
-        rows.append(row(f'EPDK | il kodu {province} | {brand} | Otogaz | TL/litre | sorgu tarihi: {day}',
+        rows.append(row(f'EPDK | il kodu {province} | {brand} | Otogaz | TL/litre',
                         item.findtext('c3'), 'lpg', decimal='dot'))
     return rows
 

@@ -314,7 +314,7 @@ def _load_store_csv(fpath: Path, store: str, sector: str, tuik_code: str) -> pd.
 
 
 # Stores permanently excluded from inflation calculation (volatile/unreliable pricing)
-_SKIP_STORES: set[str] = {"EnglishHome"}
+_SKIP_STORES: set[str] = {"EnglishHome", "Diagnostic&Surgical Services"}
 
 # ── Sector-based auto-discovery registry ─────────────────────────────────────
 
@@ -1112,8 +1112,19 @@ def _load_day(date_str: str) -> tuple[str, pd.DataFrame, dict[str, float]]:
     return date_str, df, _rent_city_prices(date_str)
 
 
-def _load_month_average(month: str, until: datetime, workers: int) -> dict | None:
-    """Average price per (store, product) and rent per (source, city) over the month's days."""
+def _load_month_average(
+    month: str,
+    until: datetime,
+    workers: int,
+    anchor: dict | None = None,
+    compute_chain: bool = False,
+) -> dict | None:
+    """Average price per (store, product) and rent per (source, city) over the month's days.
+
+    When `compute_chain=True`, also compounds day-over-day TÜİK-weighted CPI links across the
+    month starting from `anchor` (the last available day of the preceding month) in the same
+    single streaming pass over the daily files.
+    """
     from concurrent.futures import ProcessPoolExecutor
 
     start = datetime.strptime(month + "-01", "%Y-%m-%d")
@@ -1126,13 +1137,72 @@ def _load_month_average(month: str, until: datetime, workers: int) -> dict | Non
     acc: pd.DataFrame | None = None
     rent_acc: dict[str, list[float]] = {}
     days_with_data: list[str] = []
+    last_day_df: pd.DataFrame | None = None
+    last_day_rent: dict[str, float] = {}
+
+    prev_day_str: str | None = anchor.get("last_day") if (compute_chain and anchor) else None
+    prev_day_df: pd.DataFrame | None = anchor.get("last_day_df") if (compute_chain and anchor) else None
+    prev_day_rent: dict[str, float] = dict(anchor.get("last_day_rent") or {}) if (compute_chain and anchor) else {}
+    chain_full = 1.0
+    chain_prod = 1.0
+    chain_rent = 1.0
+    has_chain_full = False
+    has_chain_prod = False
+    has_chain_rent = False
+    chain_n_days = 0
+    chain_nodes_full: dict[str, float] = {}
+    chain_nodes_prod: dict[str, float] = {}
+
     with ProcessPoolExecutor(max_workers=workers) as ex:
         for date_str, df, rent in ex.map(_load_day, days):
             for city, price in rent.items():
                 rent_acc.setdefault(city, []).append(price)
+            if rent:
+                last_day_rent = rent
             if df.empty:
                 continue
             days_with_data.append(date_str)
+            last_day_df = df
+
+            if compute_chain:
+                if prev_day_df is not None and not prev_day_df.empty:
+                    prod_deduped, _, _, _, _, _, _ = _compute_metrics(df, prev_day_df)
+                    own = (
+                        prod_deduped[
+                            prod_deduped["item_code"].astype(str).str[:2]
+                            == prod_deduped["tuik_category"].astype(str)
+                        ]
+                        if not prod_deduped.empty
+                        else prod_deduped
+                    )
+                    cpi_d = _tuik_cpi(own)
+                    rent_d = (
+                        _rent_change(rent, prev_day_rent, prev_day_str or "")
+                        if (rent and prev_day_rent)
+                        else None
+                    )
+                    cpi_d_full = _tuik_cpi(own, rent_d) if rent_d is not None else cpi_d
+                    if cpi_d_full["headline"] is not None:
+                        chain_full *= 1.0 + cpi_d_full["headline"] / 100.0
+                        has_chain_full = True
+                        chain_n_days += 1
+                    if cpi_d["headline"] is not None:
+                        chain_prod *= 1.0 + cpi_d["headline"] / 100.0
+                        has_chain_prod = True
+                    if rent_d is not None:
+                        chain_rent *= 1.0 + rent_d / 100.0
+                        has_chain_rent = True
+                    for code, val in cpi_d_full["nodes"].items():
+                        if val is not None and pd.notna(val):
+                            chain_nodes_full[code] = chain_nodes_full.get(code, 1.0) * (1.0 + val / 100.0)
+                    for code, val in cpi_d["nodes"].items():
+                        if val is not None and pd.notna(val):
+                            chain_nodes_prod[code] = chain_nodes_prod.get(code, 1.0) * (1.0 + val / 100.0)
+                prev_day_str = date_str
+                prev_day_df = df
+                if rent:
+                    prev_day_rent = rent
+
             part = df[_MONTH_KEYS + ["product_key", "item_code", "price"]].assign(n=1)
             part = part.rename(columns={"price": "price_sum"})
             acc = part if acc is None else (
@@ -1144,12 +1214,25 @@ def _load_month_average(month: str, until: datetime, workers: int) -> dict | Non
     if acc is None:
         return None
     acc["price"] = acc["price_sum"] / acc["n"]
+    chained = None
+    if compute_chain:
+        chained = {
+            "headline": (chain_full - 1.0) * 100.0 if has_chain_full else None,
+            "headline_products": (chain_prod - 1.0) * 100.0 if has_chain_prod else None,
+            "rent": (chain_rent - 1.0) * 100.0 if has_chain_rent else None,
+            "n_days": chain_n_days,
+            "nodes": {c: (f - 1.0) * 100.0 for c, f in chain_nodes_full.items()},
+            "nodes_products": {c: (f - 1.0) * 100.0 for c, f in chain_nodes_prod.items()},
+        }
     logger.info("  %s: %d days with data, %d (store, product) pairs", month, len(days_with_data), len(acc))
     return {
         "prices": acc.drop(columns=["price_sum", "n"]),
         "rent": {c: sum(v) / len(v) for c, v in rent_acc.items()},
         "n_days": len(days_with_data),
         "last_day": max(days_with_data),
+        "last_day_df": last_day_df,
+        "last_day_rent": last_day_rent,
+        "chained": chained,
     }
 
 
@@ -1159,6 +1242,9 @@ def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFra
     rent_inf = _rent_change(cur["rent"], prev["rent"], _month_add(month, -1))
     cpi = _tuik_cpi(product_deduped)
     cpi_full = _tuik_cpi(product_deduped, rent_inf) if rent_inf is not None else cpi
+    chained = cur.get("chained") or {}
+    ch_nodes = chained.get("nodes") or {}
+    ch_nodes_prod = chained.get("nodes_products") or {}
 
     row = {
         "month": month,
@@ -1172,8 +1258,12 @@ def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFra
         "n_products_unclassified": cpi_full["n_unclassified"],
         "coverage_pct": round(cpi_full["coverage_pct"], 2),
         "cpi_mom": cpi_full["headline"],
+        "chained_cpi_mom": chained.get("headline"),
         "cpi_mom_products": cpi["headline"],
+        "chained_cpi_mom_products": chained.get("headline_products"),
         "rent_mom": rent_inf,
+        "chained_rent_mom": chained.get("rent"),
+        "chained_n_days": chained.get("n_days"),
         "basic_index_mom": basic_idx,
         "avg_inflation_mom": avg_inf,
         "tuik_weighted_products_mom": tuik_w,
@@ -1183,6 +1273,8 @@ def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFra
     }
     for code in _MAIN_CODES:
         row[f"mom_{code}"] = cpi_full["nodes"].get(code)
+    for code in _MAIN_CODES:
+        row[f"chained_mom_{code}"] = ch_nodes.get(code)
 
     detail = pd.DataFrame(
         [
@@ -1193,7 +1285,9 @@ def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFra
                 "name_tr": CODE_NAMES.get(code, ("", ""))[0],
                 "weight": WEIGHT_TREE.get(code),
                 "mom_pct": cpi_full["nodes"].get(code),
+                "chained_mom_pct": ch_nodes.get(code),
                 "mom_products_pct": cpi["nodes"].get(code),
+                "chained_mom_products_pct": ch_nodes_prod.get(code),
             }
             for code in sorted(WEIGHT_TREE)
         ]
@@ -1202,7 +1296,7 @@ def _monthly_change(month: str, cur: dict, prev: dict) -> tuple[dict, pd.DataFra
 
 
 def _rebuild_chain(df: pd.DataFrame) -> pd.DataFrame:
-    """Chain MoM changes into index levels (base month = 100) and derive YoY / YTD.
+    """Chain Normal and Chained MoM changes into index levels (base month = 100) and derive YoY / YTD.
 
     Missing division changes are imputed with the headline change for that month
     so division indices stay chained. A month without a headline change breaks
@@ -1210,33 +1304,70 @@ def _rebuild_chain(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.sort_values("month").reset_index(drop=True)
     level: float | None = None
+    ch_level: float | None = None
+    ch_prod_level: float | None = None
     group_level: dict[str, float | None] = {c: None for c in _MAIN_CODES}
-    idx, gidx = [], {c: [] for c in _MAIN_CODES}
+    ch_group_level: dict[str, float | None] = {c: None for c in _MAIN_CODES}
+    idx, ch_idx, ch_prod_idx = [], [], []
+    gidx = {c: [] for c in _MAIN_CODES}
+    ch_gidx = {c: [] for c in _MAIN_CODES}
+
     for _, r in df.iterrows():
         mom = r.get("cpi_mom")
+        ch_mom = r.get("chained_cpi_mom")
+        ch_prod_mom = r.get("chained_cpi_mom_products")
+
         if r["month"] == _FIRST_MONTH:
             level = 100.0
+            ch_level = 100.0
+            ch_prod_level = 100.0
             group_level = {c: 100.0 for c in _MAIN_CODES}
-        elif level is None or mom is None or pd.isna(mom):
-            level = None
-            group_level = {c: None for c in _MAIN_CODES}
+            ch_group_level = {c: 100.0 for c in _MAIN_CODES}
         else:
-            level = level * (1 + mom / 100)
-            for c in _MAIN_CODES:
-                g = r.get(f"mom_{c}")
-                g = mom if g is None or pd.isna(g) else g
-                group_level[c] = group_level[c] * (1 + g / 100) if group_level[c] is not None else None
+            if level is None or mom is None or pd.isna(mom):
+                level = None
+                group_level = {c: None for c in _MAIN_CODES}
+            else:
+                level = level * (1 + mom / 100)
+                for c in _MAIN_CODES:
+                    g = r.get(f"mom_{c}")
+                    g = mom if g is None or pd.isna(g) else g
+                    group_level[c] = group_level[c] * (1 + g / 100) if group_level[c] is not None else None
+
+            if ch_level is None or ch_mom is None or pd.isna(ch_mom):
+                ch_level = None
+                ch_group_level = {c: None for c in _MAIN_CODES}
+            else:
+                ch_level = ch_level * (1 + ch_mom / 100)
+                for c in _MAIN_CODES:
+                    cg = r.get(f"chained_mom_{c}")
+                    cg = ch_mom if cg is None or pd.isna(cg) else cg
+                    ch_group_level[c] = ch_group_level[c] * (1 + cg / 100) if ch_group_level[c] is not None else None
+
+            if ch_prod_level is None or ch_prod_mom is None or pd.isna(ch_prod_mom):
+                ch_prod_level = None
+            else:
+                ch_prod_level = ch_prod_level * (1 + ch_prod_mom / 100)
+
         idx.append(level)
+        ch_idx.append(ch_level)
+        ch_prod_idx.append(ch_prod_level)
         for c in _MAIN_CODES:
             gidx[c].append(group_level[c])
+            ch_gidx[c].append(ch_group_level[c])
+
     df["index"] = idx
+    df["chained_index"] = ch_idx
+    df["chained_index_products"] = ch_prod_idx
     for c in _MAIN_CODES:
         df[f"index_{c}"] = gidx[c]
+    for c in _MAIN_CODES:
+        df[f"chained_index_{c}"] = ch_gidx[c]
 
     by_month = df.set_index("month")
 
     def _ratio(col: str, month: str, base_month: str) -> float | None:
-        if base_month not in by_month.index:
+        if base_month not in by_month.index or col not in by_month.columns:
             return None
         a, b = by_month.at[month, col], by_month.at[base_month, col]
         if a is None or b is None or pd.isna(a) or pd.isna(b) or b == 0:
@@ -1245,6 +1376,8 @@ def _rebuild_chain(df: pd.DataFrame) -> pd.DataFrame:
 
     df["cpi_yoy"] = [_ratio("index", m, _month_add(m, -12)) for m in df["month"]]
     df["cpi_ytd"] = [_ratio("index", m, f"{int(m[:4]) - 1}-12") for m in df["month"]]
+    df["chained_cpi_yoy"] = [_ratio("chained_index", m, _month_add(m, -12)) for m in df["month"]]
+    df["chained_cpi_ytd"] = [_ratio("chained_index", m, f"{int(m[:4]) - 1}-12") for m in df["month"]]
     for c in _MAIN_CODES:
         df[f"yoy_{c}"] = [_ratio(f"index_{c}", m, _month_add(m, -12)) for m in df["month"]]
     return df
@@ -1264,35 +1397,74 @@ def _update_main_readme(df: pd.DataFrame) -> None:
     def _f(v, nd=2, signed=False):
         if v is None or pd.isna(v):
             return "–"
-        return f"{float(v):+.{nd}f}%" if signed else f"{float(v):.{nd}f}"
+        val = float(val_raw) if (val_raw := v) is not None else 0.0
+        if abs(val) < 1e-12:
+            val = 0.0
+        return f"{val:+.{nd}f}%" if signed else f"{val:.{nd}f}"
 
     def _n(v):
         return "–" if v is None or pd.isna(v) else f"{int(v):,}"
 
     lines = [
         start_marker,
-        "## Monthly Inflation (TÜİK-Weighted CPI)",
+        "## Monthly Inflation (TÜİK-Weighted CPI — Normal vs. Chained)",
         "",
         "> Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml) | "
-        "CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)",
+        "CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv) | "
+        "Methodology: [Normal vs. Chained Monthly Inflation](#normal-monthly-average-vs-chained-monthly-inflation)",
         "",
-        "| Month | Status | MoM % | YoY % | YTD % | Index (`2026-02=100`) | Coverage % | Matched Products | Days |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Month | Status | Normal MoM % | Chained MoM % | Normal Ex-Rent % | Chained Ex-Rent % | Normal Index (`2026-02=100`) | Chained Index (`2026-02=100`) | Coverage % | Matched Products | Days |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for _, r in df.sort_values("month", ascending=False).head(13).iterrows():
+    sorted_df = df.sort_values("month", ascending=False)
+    for _, r in sorted_df.head(13).iterrows():
         lines.append(
-            f"| `{r['month']}` | {r.get('status', '–')} | **{_f(r.get('cpi_mom'), signed=True)}** | "
-            f"{_f(r.get('cpi_yoy'), signed=True)} | {_f(r.get('cpi_ytd'), signed=True)} | "
-            f"{_f(r.get('index'))} | {_f(r.get('coverage_pct'), 1)}% | "
-            f"{_n(r.get('n_products_matched'))} | {_n(r.get('n_days'))} |"
+            f"| `{r['month']}` | {r.get('status', '–')} | "
+            f"**{_f(r.get('cpi_mom'), signed=True)}** | **{_f(r.get('chained_cpi_mom'), signed=True)}** | "
+            f"{_f(r.get('cpi_mom_products'), signed=True)} | {_f(r.get('chained_cpi_mom_products'), signed=True)} | "
+            f"{_f(r.get('index'))} | {_f(r.get('chained_index'))} | "
+            f"{_f(r.get('coverage_pct'), 1)}% | {_n(r.get('n_products_matched'))} | {_n(r.get('n_days'))} |"
         )
+
+    # Render Category-by-Category Normal vs. Chained breakdown for the latest complete month
+    valid_months = sorted_df[sorted_df["cpi_mom"].notna()]
+    complete_months = valid_months[
+        (valid_months["status"] == "final") | (valid_months["n_days"].fillna(0) >= 25)
+    ]
+    cat_row = complete_months.iloc[0] if not complete_months.empty else (valid_months.iloc[0] if not valid_months.empty else None)
+    if cat_row is not None:
+        m_label = cat_row["month"]
+        lines.extend([
+            "",
+            f"### Category Breakdown (`{m_label}`) — Normal vs. Chained Inflation",
+            "",
+            f"> Full COICOP subclass breakdown CSV: [`turkey_cpi_monthly_{m_label}.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly_{m_label}.csv)",
+            "",
+            "| Code | Category | Weight | Normal MoM % | Chained MoM % |",
+            "| :---: | :--- | :---: | :---: | :---: |",
+        ])
+        for code in _MAIN_CODES:
+            en_name = CODE_NAMES.get(code, ("", code))[1] or TUIK_WEIGHTS[code]["name"]
+            wt = TUIK_WEIGHTS[code]["weight"]
+            norm_v = _f(cat_row.get(f"mom_{code}"), signed=True)
+            chain_v = _f(cat_row.get(f"chained_mom_{code}"), signed=True)
+            lines.append(f"| `{code}` | {en_name} | `{wt:.2f}%` | **{norm_v}** | **{chain_v}** |")
+        lines.append(
+            f"| **Total** | **Monthly Headline Inflation (Full CPI, incl. Rent)** | **`100.00%`** | "
+            f"**{_f(cat_row.get('cpi_mom'), signed=True)}** | **{_f(cat_row.get('chained_cpi_mom'), signed=True)}** |"
+        )
+        lines.append(
+            f"| **Ex-Rent** | **Monthly Inflation (Products Only, excl. Rent)** | — | "
+            f"**{_f(cat_row.get('cpi_mom_products'), signed=True)}** | **{_f(cat_row.get('chained_cpi_mom_products'), signed=True)}** |"
+        )
+
     lines.append(end_marker)
     block = "\n".join(lines)
 
     before = text.split(start_marker, 1)[0]
     after = text.split(end_marker, 1)[1]
     readme_path.write_text(before + block + after, encoding="utf-8")
-    logger.info("Updated root README.md with monthly CPI table")
+    logger.info("Updated root README.md with monthly Normal vs Chained CPI tables")
 
 
 def _write_step_summary(df: pd.DataFrame) -> None:
@@ -1309,15 +1481,15 @@ def _write_step_summary(df: pd.DataFrame) -> None:
         return "" if v is None or pd.isna(v) else str(int(v))
 
     lines = [
-        "## Web-based CPI (TÜİK 2026 weights)",
+        "## Web-based CPI (TÜİK 2026 weights — Normal vs. Chained)",
         "",
-        "| Month | Status | MoM % | YoY % | YTD % | Index | Coverage % | Matched products | Days |",
+        "| Month | Status | Normal MoM % | Chained MoM % | Normal Index | Chained Index | Coverage % | Matched products | Days |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for _, r in df.sort_values("month", ascending=False).head(13).iterrows():
         lines.append(
-            f"| {r['month']} | {r['status']} | {f(r.get('cpi_mom'))} | {f(r.get('cpi_yoy'))} | "
-            f"{f(r.get('cpi_ytd'))} | {f(r.get('index'))} | {f(r.get('coverage_pct'), 1)} | "
+            f"| {r['month']} | {r['status']} | {f(r.get('cpi_mom'))} | {f(r.get('chained_cpi_mom'))} | "
+            f"{f(r.get('index'))} | {f(r.get('chained_index'))} | {f(r.get('coverage_pct'), 1)} | "
             f"{n(r.get('n_products_matched'))} | {n(r.get('n_days'))} |"
         )
     with open(path, "a", encoding="utf-8") as fh:
@@ -1377,20 +1549,23 @@ def calculate_monthly_cpi(
     _OUT_DIR.mkdir(parents=True, exist_ok=True)
     cache: dict[str, dict | None] = {}
 
-    def month_avg(month: str) -> dict | None:
-        if month not in cache:
-            cache[month] = _load_month_average(month, now, workers)
+    def month_avg(month: str, anchor: dict | None = None, compute_chain: bool = False) -> dict | None:
+        if month not in cache or (compute_chain and cache[month] is not None and cache[month].get("chained") is None):
+            cache[month] = _load_month_average(month, now, workers, anchor=anchor, compute_chain=compute_chain)
         return cache[month]
 
     new_rows = []
     for month in targets:
         status = "final" if now >= _month_end(month) + timedelta(days=_FINAL_AFTER_DAYS) else "provisional"
         if month == _FIRST_MONTH:
-            cur = month_avg(month)
+            cur = month_avg(month, anchor=None, compute_chain=False)
             new_rows.append({"month": month, "status": status, "n_days": cur["n_days"] if cur else 0,
                              "data_until": cur["last_day"] if cur else None})
             continue
-        prev, cur = month_avg(_month_add(month, -1)), month_avg(month)
+        prev = month_avg(_month_add(month, -1), anchor=None, compute_chain=False)
+        cur = month_avg(month, anchor=prev, compute_chain=True)
+        if prev is not None:
+            prev["last_day_df"] = None
         # Keep the cache to the two months a sequential backfill needs.
         for k in [k for k in cache if k < _month_add(month, -1)]:
             del cache[k]
@@ -1404,10 +1579,12 @@ def calculate_monthly_cpi(
         new_rows.append(row)
         detail.to_csv(_OUT_DIR / f"turkey_cpi_monthly_{month}.csv", index=False, encoding="utf-8")
         logger.info(
-            "%s [%s]: CPI MoM %s (products only %s, rent %s), coverage %.1f%%, %d products matched",
+            "%s [%s]: Normal MoM %s | Chained MoM %s (products: normal %s, chained %s; rent %s), coverage %.1f%%, %d products matched",
             month, status,
             f"{row['cpi_mom']:.2f}%" if row["cpi_mom"] is not None else "N/A",
+            f"{row['chained_cpi_mom']:.2f}%" if row.get("chained_cpi_mom") is not None else "N/A",
             f"{row['cpi_mom_products']:.2f}%" if row["cpi_mom_products"] is not None else "N/A",
+            f"{row['chained_cpi_mom_products']:.2f}%" if row.get("chained_cpi_mom_products") is not None else "N/A",
             f"{row['rent_mom']:.2f}%" if row["rent_mom"] is not None else "N/A",
             row["coverage_pct"], row["n_products_matched"],
         )
@@ -1415,10 +1592,22 @@ def calculate_monthly_cpi(
     new_df = pd.DataFrame(new_rows)
     keep = existing[~existing["month"].isin(new_df["month"])] if not existing.empty else existing
     out = pd.concat([keep, new_df], ignore_index=True) if not keep.empty else new_df
-    derived = (["index", "cpi_yoy", "cpi_ytd"] + [f"index_{c}" for c in _MAIN_CODES]
-               + [f"yoy_{c}" for c in _MAIN_CODES])
+    derived = (
+        ["index", "chained_index", "chained_index_products", "cpi_yoy", "cpi_ytd", "chained_cpi_yoy", "chained_cpi_ytd"]
+        + [f"index_{c}" for c in _MAIN_CODES]
+        + [f"chained_index_{c}" for c in _MAIN_CODES]
+        + [f"yoy_{c}" for c in _MAIN_CODES]
+    )
     out = _rebuild_chain(out.drop(columns=[c for c in derived if c in out.columns]))
-    lead = ["month", "status", "cpi_mom", "cpi_yoy", "cpi_ytd", "index", "coverage_pct"]
+    lead = [
+        "month", "status",
+        "cpi_mom", "chained_cpi_mom",
+        "cpi_mom_products", "chained_cpi_mom_products",
+        "cpi_yoy", "chained_cpi_yoy",
+        "cpi_ytd", "chained_cpi_ytd",
+        "index", "chained_index", "chained_index_products",
+        "coverage_pct",
+    ]
     out = out[[c for c in lead if c in out.columns] + [c for c in out.columns if c not in lead]]
     out.to_csv(_MONTHLY_SUMMARY, index=False, encoding="utf-8")
     logger.info("Updated monthly summary: %s", _MONTHLY_SUMMARY)

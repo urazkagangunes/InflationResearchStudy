@@ -232,7 +232,7 @@ def collect(output_root, evidence_root):
         deposit = amount(offer["provision"]["price"])
         service = amount(offer["price"].get("service", 0), allow_zero=True)
         name = (f"Enuygun / Windy Car | İstanbul Yenikapı aynı ofisten alım-iade | Hyundai i20 veya benzeri; ekonomik; benzin; otomatik | "
-                f"{payload['pickUpDate']} 10:00 - {payload['dropOffDate']} 10:00; 1 gün; sürücü 30 yaş; ek sürücü yok | "
+                f"+1 gün 10:00 - +2 gün 10:00; 1 gün; sürücü 30 yaş; ek sürücü yok | "
                 f"{offer['limitedKm']} km; en az {offer['minDriverLicenceYear']} yıl ehliyet; depozito {deposit} TL hariç | "
                 "Ek hizmet seçilmemiş ön teklif toplamı; KDV ayrımı açıklanmıyor")
         product = dict(zip(FIELDS, [name, str(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)), "07", "0724401"]))

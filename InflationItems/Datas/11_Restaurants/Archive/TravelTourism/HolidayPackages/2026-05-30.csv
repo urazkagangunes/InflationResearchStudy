@@ -1,110 +1,110 @@
-product_name,price,category_number,sub_category_number
-Bursa Çıkışlı Isparta Gül Hasadı Salda Gölü Ve Pamukkale Turu,4999.00,11,
-Bursa Çıkışlı Karadeniz Rüyası Ve Batum Turu,17000.00,11,
-Karadeniz Rüyası - Batum Turu,17049.72,11,
-Ankara Çıkışlı Klasik Gap Turu - 3 Gece,12959.00,11,
-Adana Çıkışlı Klasik Gap Turu - 3 Gece,12959.00,11,
-Ankara Çıkışlı Kuzey Yıldızı Doğu Karadeniz - Batum Turu,13495.00,11,
-İzmir Çıkışlı Fethiye - Akyaka - Gökova Turu,16339.00,11,
-Ankara Çıkışlı Rüya Gibi Gap Ve Doğu Anadolu Turu,16495.00,11,
-Bursa Çıkışlı Rüya Gibi Doğu Karadeniz Batum Turu,16495.00,11,
-Ankara Çıkışlı Klasik Gap Turu - 4 Gece,16499.00,11,
-Adana Çıkışlı Klasik Gap Turu - 4 Gece,16499.00,11,
-Ankara Çıkışlı Karadeniz Rüyası - Batum Turu,16499.73,11,
-İzmir Çıkışlı Marmaris - Bodrum - Datça - Gökova Turu,17689.00,11,
-Bursa Çıkışlı Marmaris - Bodrum - Datça - Gökova Turu,17689.00,11,
-İzmir Çıkışlı Uçaklı Butik Gap Turu,17999.00,11,
-Ankara Çıkışlı Otobüslü Doğu Karadeniz Yaylaları Ve Batum Tiflis Kars Erzurum Turu - (5 Gece),19995.00,11,
-Uçaklı Gap Turu,19999.00,11,
-İzmir Çıkışlı Uçaklı Gap Turu,19999.00,11,
-Uçaklı Gap Turu - 3 Gece,20999.00,11,
-Ankara Çıkışlı Uçaklı Klasik Gap Turu - 3 Gece,21019.00,11,
-Ankara Çıkışlı Uçaklı Kuzey Mezopotamya Gap Turu,21795.00,11,
-İzmir Çıkışlı Uçaklı Klasik Gap Turu - 3 Gece,22099.00,11,
-Uçaklı Klasik Gap Turu - 3 Gece,22099.00,11,
-Ankara Çıkışlı Uçaklı Fethiye - Akyaka - Gökova Turu,22339.00,11,
-Ankara Çıkışlı Uçaklı Klasik Gap Turu - 4 Gece,22499.00,11,
-Ankara Çıkışlı Uçaklı Gap Turu,22990.00,11,
-Uçaklı Fethiye - Akyaka - Gökova Turu,23339.00,11,
-İzmir Çıkışlı Uçaklı Klasik Gap Turu - 4 Gece,23509.00,11,
-Ankara Çıkışlı Uçaklı Marmaris - Bodrum - Datça - Gökova Turu,23689.00,11,
-Uçaklı Kuzey Mezopotamya Gap Turu,23795.00,11,
-İzmir Çıkışlı Sueno İspanya - Endülüs Turu - Tüm Turlar Fiyata Dahil!,749.00,11,
-Monaco F1 Grand Prıx Turu - Formula 1 Final Yarış Bileti Dahil!,1899.00,11,
-Moskova - St. Petersburg Turu,1199.00,11,
-Antalya Çıkışlı Güney İtalya - Roma - Amalfi - Puglia Turu,849.00,11,
-Bodrum Çıkışlı Egenin Zarafet Cenneti Kos Adası Turu,199.00,11,
-Bodrum Çıkışlı Leros Adası Turu,235.00,11,
-Kuşadası Çıkışlı Ege’nin Gizli Cenneti Samos Adası Turu,239.00,11,
-Bodrum Çıkışlı Egenin Zarafet Cenneti Kos Adası Turu - Kos Adası Şehir Turu Dahil!,279.00,11,
+﻿product_name,price,category_number,sub_category_number
+Bursa Çıkışlı Isparta Gül Hasadı Salda Gölü Ve Pamukkale Turu,4999.00,11,0
+Bursa Çıkışlı Karadeniz Rüyası Ve Batum Turu,17000.00,11,0
+Karadeniz Rüyası - Batum Turu,17049.72,11,0
+Ankara Çıkışlı Klasik Gap Turu - 3 Gece,12959.00,11,0
+Adana Çıkışlı Klasik Gap Turu - 3 Gece,12959.00,11,0
+Ankara Çıkışlı Kuzey Yıldızı Doğu Karadeniz - Batum Turu,13495.00,11,0
+İzmir Çıkışlı Fethiye - Akyaka - Gökova Turu,16339.00,11,0
+Ankara Çıkışlı Rüya Gibi Gap Ve Doğu Anadolu Turu,16495.00,11,0
+Bursa Çıkışlı Rüya Gibi Doğu Karadeniz Batum Turu,16495.00,11,0
+Ankara Çıkışlı Klasik Gap Turu - 4 Gece,16499.00,11,0
+Adana Çıkışlı Klasik Gap Turu - 4 Gece,16499.00,11,0
+Ankara Çıkışlı Karadeniz Rüyası - Batum Turu,16499.73,11,0
+İzmir Çıkışlı Marmaris - Bodrum - Datça - Gökova Turu,17689.00,11,0
+Bursa Çıkışlı Marmaris - Bodrum - Datça - Gökova Turu,17689.00,11,0
+İzmir Çıkışlı Uçaklı Butik Gap Turu,17999.00,11,0
+Ankara Çıkışlı Otobüslü Doğu Karadeniz Yaylaları Ve Batum Tiflis Kars Erzurum Turu - (5 Gece),19995.00,11,0
+Uçaklı Gap Turu,19999.00,11,0
+İzmir Çıkışlı Uçaklı Gap Turu,19999.00,11,0
+Uçaklı Gap Turu - 3 Gece,20999.00,11,0
+Ankara Çıkışlı Uçaklı Klasik Gap Turu - 3 Gece,21019.00,11,0
+Ankara Çıkışlı Uçaklı Kuzey Mezopotamya Gap Turu,21795.00,11,0
+İzmir Çıkışlı Uçaklı Klasik Gap Turu - 3 Gece,22099.00,11,0
+Uçaklı Klasik Gap Turu - 3 Gece,22099.00,11,0
+Ankara Çıkışlı Uçaklı Fethiye - Akyaka - Gökova Turu,22339.00,11,0
+Ankara Çıkışlı Uçaklı Klasik Gap Turu - 4 Gece,22499.00,11,0
+Ankara Çıkışlı Uçaklı Gap Turu,22990.00,11,0
+Uçaklı Fethiye - Akyaka - Gökova Turu,23339.00,11,0
+İzmir Çıkışlı Uçaklı Klasik Gap Turu - 4 Gece,23509.00,11,0
+Ankara Çıkışlı Uçaklı Marmaris - Bodrum - Datça - Gökova Turu,23689.00,11,0
+Uçaklı Kuzey Mezopotamya Gap Turu,23795.00,11,0
+İzmir Çıkışlı Sueno İspanya - Endülüs Turu - Tüm Turlar Fiyata Dahil!,749.00,11,0
+Monaco F1 Grand Prıx Turu - Formula 1 Final Yarış Bileti Dahil!,1899.00,11,0
+Moskova - St. Petersburg Turu,1199.00,11,0
+Antalya Çıkışlı Güney İtalya - Roma - Amalfi - Puglia Turu,849.00,11,0
+Bodrum Çıkışlı Egenin Zarafet Cenneti Kos Adası Turu,199.00,11,0
+Bodrum Çıkışlı Leros Adası Turu,235.00,11,0
+Kuşadası Çıkışlı Ege’nin Gizli Cenneti Samos Adası Turu,239.00,11,0
+Bodrum Çıkışlı Egenin Zarafet Cenneti Kos Adası Turu - Kos Adası Şehir Turu Dahil!,279.00,11,0
 Sharm El Sheikh Turu - Transfer Saatine Kadar Otel Kullanımı - 5 Gece,499.00,11,1120101
-Ankara Çıkışlı Budva Turu,599.00,11,
-Büyük Orta Avrupa Turu,599.00,11,
-Benelüx - Paris Turu,699.00,11,
-Kosovalı Büyük Balkanlar Turu - Ekstra Turlar - Akşam Yemekleri Ve Balkan Gecesi Dahil!,699.00,11,
-Deluxe Büyük Orta Avrupa Turu,1099.00,11,
-Doğu Amerika New York - Orlando - Miami Turu,3097.00,11,
-San Francisco - Las Vegas - Los Angeles - New York Büyük Amerika Turu,4263.00,11,
-Ayvalık Çıkışlı Midilli Adası Turu,240.00,11,
-Yunanistan İncileri Turu,399.00,11,
-İzmir Çıkışlı Budva Turu,449.00,11,
-Kuşadası Çıkışlı Samos Adası Turu - 1 Gece,239.00,11,
-Kuşadası Çıkışlı Samos Turu,245.00,11,
-Kuşadası Çıkışlı Samos Adası Turu - 2 Gece,269.00,11,
-Kuşadası Çıkışlı Samos Adası Turu,349.00,11,
-Budva Panorama Turu,699.00,11,
-İzmir Çıkışlı Uçaklı Kuzey Mezopotamya Gap Turu,23995.00,11,
-İzmir Çıkışlı Uçaklı Gap Turu - Dara Antik Kenti Ve Beyazsu Turu Dahil!,23999.00,11,
-Ankara Çıkışlı Uçaklı Gap Turu - 4 Gece,23999.00,11,
-Uçaklı Klasik Gap Turu - 4 Gece,24499.00,11,
-Ankara Çıkışlı Uçaklı Rüya Gibi Gap Ve Doğu Anadolu Turu,26295.00,11,
-Uçaklı Rüya Gibi Gap - Doğu Anadolu Turu,26295.00,11,
-Ankara Çıkışlı Gap Turu - 3 Gece,9499.00,11,
-Gap Turu - 3 Gece,10999.00,11,
-İzmir Çıkışlı Uçaklı Deluxe Gap Rüyası Turu,24999.00,11,
-Ankara Çıkışlı Uçaklı Büyük Gap Turu,25990.00,11,
-Uçakli Büyük Gap Turu,26990.00,11,
-Ankara Çıkışlı Uçaklı Karadeniz - Yaylalar - Batum Turu,25499.99,11,
-Uçaklı Karadeniz - Yaylalar - Batum Turu,25499.99,11,
-Antalya Çıkışlı Uçaklı Karadeniz - Yaylalar - Batum Turu,27259.99,11,
-Karadeniz Yaylalar Ve Batum Turu - 3 Gece,9999.00,11,
-Uçaklı Kuzey Yıldızı Doğu Karadeniz Yaylaları Ve Batum Turu,17990.00,11,
-Ankara Çıkışlı Uçaklı Kuzey Yıldızı Doğu Karadeniz Yaylalar Ve Batum Turu,17990.00,11,
-Eskişehir Çıkışlı Karadeniz Fırtınası - Batum Turu,8995.00,11,
-Bursa Çıkışlı Karadeniz Fırtınası - Batum Turu,9990.00,11,
-Karadeniz Fırtınası Ve Batum Turu,9995.00,11,
-Uçaklı Karadeniz Yaylaları Ve Batum Turu,15990.00,11,
-Ankara Çıkışlı Uçaklı Karadeniz Yaylaları Ve Batum Turu,18495.00,11,
-Batı Ve Orta Karadeniz Amasra Safranbolu Kastamonu Sinop Samsun Amasya Turu (2 Gece),7995.00,11,
-İzmir Çıkışlı Batı Karadeniz Turu,9499.00,11,
-Ankara Çıkışlı Karadeniz Fırtınası - Batum Turu,9995.00,11,
-Uçaklı Karadeniz Yaylalar Ve Batum Turu,18999.00,11,
-Ankara Çıkışlı Uçaklı Karadeniz - Batum Turu,19499.00,11,
-Adana Çıkışlı Uçaklı Karadeniz Ve Batum Turu 3 Gece,19999.00,11,
-Ankara Çıkışlı Uçaklı Karadeniz Yaylalar Ve Batum Turu,19999.00,11,
-Kastamonu - Kanyonlar - Safranbolu - Zonguldak Turu,3999.00,11,
-Orta Karadeniz Amasya - Samsun - Sinop - Kastamonu Turu,4995.00,11,
-Kastamonu Kanyonlar Safranbolu Ve Zonguldak Turu,4999.00,11,
-İzmir Çıkışlı Abant Gölü - Yedigöller - Maşukiye - Ormanya - Ağva - Şile Turu,5999.00,11,
-Batı Karadeniz Turu,7499.00,11,
-Eskişehir Çıkışlı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,
-Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,
-Uçaklı Bambaşka Batum - Tiflis - Kars - Erzurum - Doğu Ekspresi Turu,18495.00,11,
-Ankara Çıkışlı Uçaklı Bambaşka Batum -Tiflis - Kars - Erzurum Doğu Ekspresi Turu,18495.00,11,
-Ankara Çıkışlı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,
-İzmir Çıkışlı Uçaklı Bambaşka Batum - Tiflis - Kars - Erzurum - Doğu Ekspresi Turu,20995.00,11,
-Uçaklı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,26295.00,11,
-Ankara Çıkışlı Uçaklı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,26295.00,11,
-Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,18495.00,11,
-Ankara Çıkışlı Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,18495.00,11,
-İzmir Çıkışlı Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,20495.00,11,
-İzmir Çıkışlı Uçaklı Doğu Ekspresi İle Doğu Anadolu Turu,20999.00,11,
-Uçaklı Doğu Ekspresi İle Doğu Anadolu İncileri Turu,16999.00,11,
-İzmir Çıkışlı Uçaklı Doğu Ekspresi İle Doğu Anadolu İncileri Turu,16999.00,11,
-Uçak Ve Doğu Ekspresi İle Van - Kars - Erzurum Turu,21899.99,11,
-Ankara Çıkışlı Uçak Ve Doğu Ekspresi İle Van - Kars - Erzurum Turu,21899.99,11,
-Günübirlik Eskişehir - Odunpazarı Turu,1500.00,11,
-Günübirlik Çanakkale - Şehitlik Turu,1500.00,11,
-Günübirlik Abant - Gölcük Gölü Turu,1400.00,11,
-Günübirlik Maşukiye - Ormanya - Cam Teras Turu,1400.00,11,
-Günübirlik Cumalıkızık - Gölyazı - Mudanya Trilye Turu,1450.00,11,
+Ankara Çıkışlı Budva Turu,599.00,11,0
+Büyük Orta Avrupa Turu,599.00,11,0
+Benelüx - Paris Turu,699.00,11,0
+Kosovalı Büyük Balkanlar Turu - Ekstra Turlar - Akşam Yemekleri Ve Balkan Gecesi Dahil!,699.00,11,0
+Deluxe Büyük Orta Avrupa Turu,1099.00,11,0
+Doğu Amerika New York - Orlando - Miami Turu,3097.00,11,0
+San Francisco - Las Vegas - Los Angeles - New York Büyük Amerika Turu,4263.00,11,0
+Ayvalık Çıkışlı Midilli Adası Turu,240.00,11,0
+Yunanistan İncileri Turu,399.00,11,0
+İzmir Çıkışlı Budva Turu,449.00,11,0
+Kuşadası Çıkışlı Samos Adası Turu - 1 Gece,239.00,11,0
+Kuşadası Çıkışlı Samos Turu,245.00,11,0
+Kuşadası Çıkışlı Samos Adası Turu - 2 Gece,269.00,11,0
+Kuşadası Çıkışlı Samos Adası Turu,349.00,11,0
+Budva Panorama Turu,699.00,11,0
+İzmir Çıkışlı Uçaklı Kuzey Mezopotamya Gap Turu,23995.00,11,0
+İzmir Çıkışlı Uçaklı Gap Turu - Dara Antik Kenti Ve Beyazsu Turu Dahil!,23999.00,11,0
+Ankara Çıkışlı Uçaklı Gap Turu - 4 Gece,23999.00,11,0
+Uçaklı Klasik Gap Turu - 4 Gece,24499.00,11,0
+Ankara Çıkışlı Uçaklı Rüya Gibi Gap Ve Doğu Anadolu Turu,26295.00,11,0
+Uçaklı Rüya Gibi Gap - Doğu Anadolu Turu,26295.00,11,0
+Ankara Çıkışlı Gap Turu - 3 Gece,9499.00,11,0
+Gap Turu - 3 Gece,10999.00,11,0
+İzmir Çıkışlı Uçaklı Deluxe Gap Rüyası Turu,24999.00,11,0
+Ankara Çıkışlı Uçaklı Büyük Gap Turu,25990.00,11,0
+Uçakli Büyük Gap Turu,26990.00,11,0
+Ankara Çıkışlı Uçaklı Karadeniz - Yaylalar - Batum Turu,25499.99,11,0
+Uçaklı Karadeniz - Yaylalar - Batum Turu,25499.99,11,0
+Antalya Çıkışlı Uçaklı Karadeniz - Yaylalar - Batum Turu,27259.99,11,0
+Karadeniz Yaylalar Ve Batum Turu - 3 Gece,9999.00,11,0
+Uçaklı Kuzey Yıldızı Doğu Karadeniz Yaylaları Ve Batum Turu,17990.00,11,0
+Ankara Çıkışlı Uçaklı Kuzey Yıldızı Doğu Karadeniz Yaylalar Ve Batum Turu,17990.00,11,0
+Eskişehir Çıkışlı Karadeniz Fırtınası - Batum Turu,8995.00,11,0
+Bursa Çıkışlı Karadeniz Fırtınası - Batum Turu,9990.00,11,0
+Karadeniz Fırtınası Ve Batum Turu,9995.00,11,0
+Uçaklı Karadeniz Yaylaları Ve Batum Turu,15990.00,11,0
+Ankara Çıkışlı Uçaklı Karadeniz Yaylaları Ve Batum Turu,18495.00,11,0
+Batı Ve Orta Karadeniz Amasra Safranbolu Kastamonu Sinop Samsun Amasya Turu (2 Gece),7995.00,11,0
+İzmir Çıkışlı Batı Karadeniz Turu,9499.00,11,0
+Ankara Çıkışlı Karadeniz Fırtınası - Batum Turu,9995.00,11,0
+Uçaklı Karadeniz Yaylalar Ve Batum Turu,18999.00,11,0
+Ankara Çıkışlı Uçaklı Karadeniz - Batum Turu,19499.00,11,0
+Adana Çıkışlı Uçaklı Karadeniz Ve Batum Turu 3 Gece,19999.00,11,0
+Ankara Çıkışlı Uçaklı Karadeniz Yaylalar Ve Batum Turu,19999.00,11,0
+Kastamonu - Kanyonlar - Safranbolu - Zonguldak Turu,3999.00,11,0
+Orta Karadeniz Amasya - Samsun - Sinop - Kastamonu Turu,4995.00,11,0
+Kastamonu Kanyonlar Safranbolu Ve Zonguldak Turu,4999.00,11,0
+İzmir Çıkışlı Abant Gölü - Yedigöller - Maşukiye - Ormanya - Ağva - Şile Turu,5999.00,11,0
+Batı Karadeniz Turu,7499.00,11,0
+Eskişehir Çıkışlı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,0
+Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,0
+Uçaklı Bambaşka Batum - Tiflis - Kars - Erzurum - Doğu Ekspresi Turu,18495.00,11,0
+Ankara Çıkışlı Uçaklı Bambaşka Batum -Tiflis - Kars - Erzurum Doğu Ekspresi Turu,18495.00,11,0
+Ankara Çıkışlı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,18795.00,11,0
+İzmir Çıkışlı Uçaklı Bambaşka Batum - Tiflis - Kars - Erzurum - Doğu Ekspresi Turu,20995.00,11,0
+Uçaklı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,26295.00,11,0
+Ankara Çıkışlı Uçaklı Rüya Gibi Doğunun Hazineleri Ve Doğu Ekspresi Turu,26295.00,11,0
+Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,18495.00,11,0
+Ankara Çıkışlı Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,18495.00,11,0
+İzmir Çıkışlı Uçaklı Kafkas Üçgeni Doğu Ekspresi Van - Nahçıvan - Kars Turu,20495.00,11,0
+İzmir Çıkışlı Uçaklı Doğu Ekspresi İle Doğu Anadolu Turu,20999.00,11,0
+Uçaklı Doğu Ekspresi İle Doğu Anadolu İncileri Turu,16999.00,11,0
+İzmir Çıkışlı Uçaklı Doğu Ekspresi İle Doğu Anadolu İncileri Turu,16999.00,11,0
+Uçak Ve Doğu Ekspresi İle Van - Kars - Erzurum Turu,21899.99,11,0
+Ankara Çıkışlı Uçak Ve Doğu Ekspresi İle Van - Kars - Erzurum Turu,21899.99,11,0
+Günübirlik Eskişehir - Odunpazarı Turu,1500.00,11,0
+Günübirlik Çanakkale - Şehitlik Turu,1500.00,11,0
+Günübirlik Abant - Gölcük Gölü Turu,1400.00,11,0
+Günübirlik Maşukiye - Ormanya - Cam Teras Turu,1400.00,11,0
+Günübirlik Cumalıkızık - Gölyazı - Mudanya Trilye Turu,1450.00,11,0

@@ -1,355 +1,355 @@
-product_name,price,category_number,sub_category_number
-444 6,661,11,
-Mercimek Çorbası,110,11,
-Sebzeli Balık Çorbası,150,11,
+﻿product_name,price,category_number,sub_category_number
+444 6,661,11,0
+Mercimek Çorbası,110,11,0
+Sebzeli Balık Çorbası,150,11,0
 Serpme Kahvaltı,1250,11,1111148
-Hellimli Sucuk Izgara,200,11,
-Menemen,150,11,
-Hellim Izgara,230,11,
-Zerdeçallı Peynir Eritme,255,11,
-Kavurmalı Yumurtra,260,11,
-Pişi,90,11,
-Sosisli Sebzeli Omlet,200,11,
-Karışık Omlet,230,11,
-Sahanda Yumurta,130,11,
-Sucuklu Yumurta,240,11,
-Sahanda Sucuk,235,11,
-Sade Omlet,150,11,
-Peynirli Omlet,210,11,
-Haşlanmış Yumurta,40,11,
-Kalamar Izgara,415,11,
-Karides Güveç,450,11,
-Kalamar Tava,415,11,
-Tereyağlı Karides,395,11,
-Paçanga Böreği,180,11,
-Patates Tava,155,11,
-Füme Somon Salata,490,11,
-Marine Soğan Salatası,240,11,
-Beykoz Salata,290,11,
-Roka Domates Salatası,240,11,
-Akdeniz Salata,240,11,
-Tavuklu Salata,365,11,
-Ton Balıklı Salata,405,11,
-Çoban Salata,240,11,
-Muammara,150,11,
-Kuru Cacık,130,11,
-Pembe Sultan,150,11,
-Biber Borani,150,11,
-Şakşuka,150,11,
-Havuç Tarator,150,11,
-Köz Patlıcanlı Haydari,150,11,
-Pancar Turşusu,150,11,
-Kabak Tarator,150,11,
-Mütebbel,150,11,
-Közlenmiş Biber,150,11,
-Humus,155,11,
-Acılı Ezme,150,11,
-Girit Ezmesi,215,11,
-Atom,150,11,
-Dövme Patlıcan Salatası,150,11,
-Somon Şiş,790,11,
-Somon Izgara,790,11,
-Çipura Izgara,515,11,
-Izgara Bonfile,960,11,
-Çökertme,930,11,
-Balık Kokoreç,610,11,
-Tavuk Şinitzel,450,11,
-Tavuk But Izgara,410,11,
-Köri Soslu Tavuk,405,11,
-Fish&Chips,365,11,
-Spagetti Bolonez,310,11,
-Deniz Mahsüllü Spagetti,450,11,
-Fettuccine Alfredo,430,11,
-Penne Arabiatta,295,11,
+Hellimli Sucuk Izgara,200,11,0
+Menemen,150,11,0
+Hellim Izgara,230,11,0
+Zerdeçallı Peynir Eritme,255,11,0
+Kavurmalı Yumurtra,260,11,0
+Pişi,90,11,0
+Sosisli Sebzeli Omlet,200,11,0
+Karışık Omlet,230,11,0
+Sahanda Yumurta,130,11,0
+Sucuklu Yumurta,240,11,0
+Sahanda Sucuk,235,11,0
+Sade Omlet,150,11,0
+Peynirli Omlet,210,11,0
+Haşlanmış Yumurta,40,11,0
+Kalamar Izgara,415,11,0
+Karides Güveç,450,11,0
+Kalamar Tava,415,11,0
+Tereyağlı Karides,395,11,0
+Paçanga Böreği,180,11,0
+Patates Tava,155,11,0
+Füme Somon Salata,490,11,0
+Marine Soğan Salatası,240,11,0
+Beykoz Salata,290,11,0
+Roka Domates Salatası,240,11,0
+Akdeniz Salata,240,11,0
+Tavuklu Salata,365,11,0
+Ton Balıklı Salata,405,11,0
+Çoban Salata,240,11,0
+Muammara,150,11,0
+Kuru Cacık,130,11,0
+Pembe Sultan,150,11,0
+Biber Borani,150,11,0
+Şakşuka,150,11,0
+Havuç Tarator,150,11,0
+Köz Patlıcanlı Haydari,150,11,0
+Pancar Turşusu,150,11,0
+Kabak Tarator,150,11,0
+Mütebbel,150,11,0
+Közlenmiş Biber,150,11,0
+Humus,155,11,0
+Acılı Ezme,150,11,0
+Girit Ezmesi,215,11,0
+Atom,150,11,0
+Dövme Patlıcan Salatası,150,11,0
+Somon Şiş,790,11,0
+Somon Izgara,790,11,0
+Çipura Izgara,515,11,0
+Izgara Bonfile,960,11,0
+Çökertme,930,11,0
+Balık Kokoreç,610,11,0
+Tavuk Şinitzel,450,11,0
+Tavuk But Izgara,410,11,0
+Köri Soslu Tavuk,405,11,0
+Fish&Chips,365,11,0
+Spagetti Bolonez,310,11,0
+Deniz Mahsüllü Spagetti,450,11,0
+Fettuccine Alfredo,430,11,0
+Penne Arabiatta,295,11,0
 Pizza Margarita,375,11,1111231
-Dondurma Porsiyon,150,11,
-Sansebastian,200,11,
-Magnolia Çeşitleri,170,11,
-Kabak Tatlısı (Dondurmalı),200,11,
-Fırında Helva,180,11,
-Çikolatalı Kestaneli Sufle,180,11,
-Pişmaniyeli Cheesecake,180,11,
-Sarıyer Cola,70,11,
-Soğukçay Şeftali 330Ml,70,11,
-Soğukçay Limon 330 Ml,70,11,
-Sarıyer Portakal,70,11,
-Gazoz,70,11,
-Sade Soda,25,11,
+Dondurma Porsiyon,150,11,0
+Sansebastian,200,11,0
+Magnolia Çeşitleri,170,11,0
+Kabak Tatlısı (Dondurmalı),200,11,0
+Fırında Helva,180,11,0
+Çikolatalı Kestaneli Sufle,180,11,0
+Pişmaniyeli Cheesecake,180,11,0
+Sarıyer Cola,70,11,0
+Soğukçay Şeftali 330Ml,70,11,0
+Soğukçay Limon 330 Ml,70,11,0
+Sarıyer Portakal,70,11,0
+Gazoz,70,11,0
+Sade Soda,25,11,0
 Ayran,40,11,1111155
-Churchill,50,11,
-Ev Yapımı Limonata,90,11,
+Churchill,50,11,0
+Ev Yapımı Limonata,90,11,0
 Bardak Çay,20,11,1112120
 Fincan Çay,35,11,1112120
-Türk Kahvesi,80,11,
-Menü son güncelleme: 12 Şubat,2026,11,
-12 Şubat,2026,11,
-Balık & Deniz Ürünleri İftar Menüsü ₺₺ Pul Balık İftar Menüsü,490,11,
+Türk Kahvesi,80,11,0
+Menü son güncelleme: 12 Şubat,2026,11,0
+12 Şubat,2026,11,0
+Balık & Deniz Ürünleri İftar Menüsü ₺₺ Pul Balık İftar Menüsü,490,11,0
 Kartal - İstanbul 4.3 1 ürün Pizza & Makarna İftar Menüsü ₺₺ Hr. Italy İftar Menüsü,850,11,1111231
-Pul Balık İftar Menüsü,490,11,
-Hr. Italy İftar Menüsü,850,11,
-0212 528 03,90,11,
-00 - 00:00 Perşembe 12:00 - 00:00 Cuma 12:00 - 00:00 Cumartesi 12:00 - 00:00 Pazar 12:00 - 00:00 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2200,11,
-Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2200,11,
-İftar Menüsü Kişi Başı Fix Menü,2200,11,
-Kişi Başı Fix Menü,2200,11,
-Menü son güncelleme: 13 Şubat,2026,11,
-13 Şubat,2026,11,
-Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,
-Bakırköy - İstanbul 4,2650,11,
-Bakırköy - İstanbul 4 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Oba Sultan Cafe Restoran İftar Menüsü,1750,11,
-Şazeli Florya İftar Menüsü,3200,11,
-Ziya Şark Sofrası Florya İftar Menüsü,2650,11,
-Oba Sultan Cafe Restoran İftar Menüsü,1750,11,
-0312 329 40,49,11,
+Pul Balık İftar Menüsü,490,11,0
+Hr. Italy İftar Menüsü,850,11,0
+0212 528 03,90,11,0
+00 - 00:00 Perşembe 12:00 - 00:00 Cuma 12:00 - 00:00 Cumartesi 12:00 - 00:00 Pazar 12:00 - 00:00 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2200,11,0
+Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2200,11,0
+İftar Menüsü Kişi Başı Fix Menü,2200,11,0
+Kişi Başı Fix Menü,2200,11,0
+Menü son güncelleme: 13 Şubat,2026,11,0
+13 Şubat,2026,11,0
+Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,0
+Bakırköy - İstanbul 4,2650,11,0
+Bakırköy - İstanbul 4 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Oba Sultan Cafe Restoran İftar Menüsü,1750,11,0
+Şazeli Florya İftar Menüsü,3200,11,0
+Ziya Şark Sofrası Florya İftar Menüsü,2650,11,0
+Oba Sultan Cafe Restoran İftar Menüsü,1750,11,0
+0312 329 40,49,11,0
 i (3) İftar Menüleri Ekmek Arası veya Lavaş Dürüm Döner Döner (Ekmek arası veya Lavaş) - Patates Kızartması - Tatlı - Günün Çorbası - Ayran veya Cola - Su,300,11,1111155
 Pilav Üstü veya Servis Döner Döner (Pilav üstü veya Porsiyon servis) - Patates Kızartması - Tatlı - Günün Çorbası - Ayran veya Cola - Su,350,11,1111155
 İskender veya Köfte Ekmek İskender veya Köfte Ekmek - Patates Kızartması - Tatlı - Günün Çorbası - Ayran veya Cola - Su,370,11,1111155
 İftar Menüleri Ekmek Arası veya Lavaş Dürüm Döner Döner (Ekmek arası veya Lavaş) - Patates Kızartması - Tatlı - Günün Çorbası - Ayran veya Cola - Su,300,11,1111155
 Ekmek Arası veya Lavaş Dürüm Döner Döner (Ekmek arası veya Lavaş) - Patates Kızartması - Tatlı - Günün Çorbası - Ayran veya Cola - Su,300,11,1111155
-Menü son güncelleme: 27 Şubat,2026,11,
-27 Şubat,2026,11,
-Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,
-Tuzla - İstanbul 4 10 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,
-Sincan - Ankara 4.9 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,
-Uzun Yayla Döner İftar Menüsü,1100,11,
-Il Pollo Del Capo Sincan İftar Menüsü,390,11,
-EtYe Kassap İftar Menüsü,1500,11,
-stü Döner - Kiremitte Köfte - İskender Kebap - Izgara Köfte - Döner Beyti - Ciğer - Adana Kebap - Kebap Beyti veya Kapalı Kaşarlı Döner seçeneklerinden biri,950,11,
-Menü 2 Tavuk Kanat - Kaşarlı Pide - Tavuk Şiş - Kıymalı Pide - Kiremitte Tavuk veya Mantarlı Pide seçeneklerinden biri,850,11,
-Menü 3 Kuşbaşılı Pide - Karışık Pide - Kuşbaşılı Kaşarlı Pide veya Kıymalı Kaşarlı Pide seçeneklerinden biri,900,11,
-Menü son güncelleme: 19 Şubat,2026,11,
-19 Şubat,2026,11,
-Menü son güncelleme: 24 Şubat,2026,11,
-24 Şubat,2026,11,
-Köfte İftar Menüsü ₺₺ Sultanahmet Köftecisi İftar Menüsü,1100,11,
-Fatih - İstanbul 4.1 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,
-Üsküdar - İstanbul 4.3 9 ürün Türk Mutfağı İftar Menüsü ₺₺₺ Aziyade Restaurant İftar Menüsü,1690,11,
-Sultanahmet Köftecisi İftar Menüsü,1100,11,
-Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,
-Aziyade Restaurant İftar Menüsü,1690,11,
+Menü son güncelleme: 27 Şubat,2026,11,0
+27 Şubat,2026,11,0
+Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,0
+Tuzla - İstanbul 4 10 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,0
+Sincan - Ankara 4.9 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,0
+Uzun Yayla Döner İftar Menüsü,1100,11,0
+Il Pollo Del Capo Sincan İftar Menüsü,390,11,0
+EtYe Kassap İftar Menüsü,1500,11,0
+stü Döner - Kiremitte Köfte - İskender Kebap - Izgara Köfte - Döner Beyti - Ciğer - Adana Kebap - Kebap Beyti veya Kapalı Kaşarlı Döner seçeneklerinden biri,950,11,0
+Menü 2 Tavuk Kanat - Kaşarlı Pide - Tavuk Şiş - Kıymalı Pide - Kiremitte Tavuk veya Mantarlı Pide seçeneklerinden biri,850,11,0
+Menü 3 Kuşbaşılı Pide - Karışık Pide - Kuşbaşılı Kaşarlı Pide veya Kıymalı Kaşarlı Pide seçeneklerinden biri,900,11,0
+Menü son güncelleme: 19 Şubat,2026,11,0
+19 Şubat,2026,11,0
+Menü son güncelleme: 24 Şubat,2026,11,0
+24 Şubat,2026,11,0
+Köfte İftar Menüsü ₺₺ Sultanahmet Köftecisi İftar Menüsü,1100,11,0
+Fatih - İstanbul 4.1 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,0
+Üsküdar - İstanbul 4.3 9 ürün Türk Mutfağı İftar Menüsü ₺₺₺ Aziyade Restaurant İftar Menüsü,1690,11,0
+Sultanahmet Köftecisi İftar Menüsü,1100,11,0
+Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,0
+Aziyade Restaurant İftar Menüsü,1690,11,0
 Menü Dönerler (5) Pideler (10) İçecekler (10) Dönerler Tavuk Döner Servis,200,11,1111133
-İskender (Tavuk Dönerden),250,11,
-Sandviç Ekmek Arası Tavuk Döner,150,11,
-Lavaş Arası Dürüm Tavuk Döner,150,11,
-1 KG Tavuk Döner,1000,11,
+İskender (Tavuk Dönerden),250,11,0
+Sandviç Ekmek Arası Tavuk Döner,150,11,0
+Lavaş Arası Dürüm Tavuk Döner,150,11,0
+1 KG Tavuk Döner,1000,11,0
 Pideler Kıymalı Pide,260,11,1111133
-Karışık Pide,350,11,
-Kuşbaşı Üstü Kaşarlı Pide,340,11,
-Kaşarlı Pide,280,11,
-Lahmacun İnce hamurlu - bol malzemeli,160,11,
-Kuşbaşılı Pide,320,11,
-Kıymalı Yumurtalı Pide,270,11,
-Kıymalı Yumurtalı Kaşarlı Pide,300,11,
-Kıymalı Kaşarlı Pide,290,11,
-Kaşarlı Sucuklu Pide,310,11,
+Karışık Pide,350,11,0
+Kuşbaşı Üstü Kaşarlı Pide,340,11,0
+Kaşarlı Pide,280,11,0
+Lahmacun İnce hamurlu - bol malzemeli,160,11,0
+Kuşbaşılı Pide,320,11,0
+Kıymalı Yumurtalı Pide,270,11,0
+Kıymalı Yumurtalı Kaşarlı Pide,300,11,0
+Kıymalı Kaşarlı Pide,290,11,0
+Kaşarlı Sucuklu Pide,310,11,0
 İçecekler Büyük Ayran,40,11,1111155
 Küçük Ayran,30,11,1111155
-Şalgam,50,11,
-Su,15,11,
-Coca Cola,70,11,
-Fanta,70,11,
-Uludağ Gazoz,70,11,
-1 Lt Coca Cola,90,11,
-2.5 Lt Kola,120,11,
-Dönerler Tavuk Döner Servis,200,11,
-Tavuk Döner Servis,200,11,
-Kıymalı Pide,260,11,
+Şalgam,50,11,0
+Su,15,11,0
+Coca Cola,70,11,0
+Fanta,70,11,0
+Uludağ Gazoz,70,11,0
+1 Lt Coca Cola,90,11,0
+2.5 Lt Kola,120,11,0
+Dönerler Tavuk Döner Servis,200,11,0
+Tavuk Döner Servis,200,11,0
+Kıymalı Pide,260,11,0
 Büyük Ayran,40,11,1111155
-Döner & Pide İftar Menüsü ₺₺ Yaprak Dönercisi İftar Menüsü,290,11,
-Ankara 4 ürün Kebap & Izgara İftar Menüsü ₺₺ Cadde Döner & Kebap İftar Menüsü,850,11,
-Yaprak Dönercisi İftar Menüsü,290,11,
-Cadde Döner & Kebap İftar Menüsü,850,11,
-0312 316 25,25,11,
-n İftar Menüsü Fix Cağ Kebap Menüsü,1250,11,
-Fix Cağ Kebap Menüsü,1250,11,
-Menü son güncelleme: 25 Şubat,2026,11,
-25 Şubat,2026,11,
-0533 233 32,39,11,
-Ramazan İftar Menüleri Masabaşı Döner,1330,11,
-İskender,1400,11,
-Külbastı,1480,11,
-Sac Tava,1480,11,
-Ali Nazik,1525,11,
-Yaprak Kebap,1500,11,
-Masabaşı Spesiyal,2100,11,
-Tavuk Ürünleri (Pirzola/Şiş/Külbastı) Seçmeli Tavuk Ana Yemekleri + Tüm İkramlar,1350,11,
-Mahalle Kebabı,1540,11,
-Ciğer Şiş,1470,11,
-Çöp Şiş,1470,11,
-Adana Kebap,1450,11,
-Masabaşı Döner,1330,11,
-Kış Tadım Menüsü Giritli'nin hoşlukları - özel başlangıçları - sıcakları ve tatlıları,3500,11,
-Gölyazı Havyar Tarama - Nohut Ekmeği,240,11,
-Girit Ezme & Tuzlu Kornet,240,11,
-Lakerda & İncirli Mısır Ekmeği,290,11,
-Levrek & Tartolet,290,11,
-Mevsim Meyveli Cacık,490,11,
-Yerli Kalamar & Humus,740,11,
-Mudanya Açıklarından & Levrek Tartar,840,11,
-Pancar & Vişne,490,11,
-Ahtapot Carpaccio,840,11,
-Semizotu & Ekşi Elma,490,11,
-Girit Ezme,490,11,
-Fava (Mashed Broad Beans),360,11,
-Patlıcan Herse / Ezme,360,11,
-Köpeoğlu,360,11,
-Humus / Atom / Deniz Börülcesi,360,11,
-Levrek Marin,740,11,
-Karides Söğüş,840,11,
-Midye İsli / Çiroz Uskumru,740,11,
-Lakerda Torik,300,11,
-Yaprak Sarma,360,11,
-Kabak Çiçeği Adet,100,11,
-Domates Salatası / Şefin Salatası / Avokadolu Salata,540,11,
-Yeşil Salata / Roka Salata / Kaşık Salata,440,11,
-Balık Çorbası,440,11,
+Döner & Pide İftar Menüsü ₺₺ Yaprak Dönercisi İftar Menüsü,290,11,0
+Ankara 4 ürün Kebap & Izgara İftar Menüsü ₺₺ Cadde Döner & Kebap İftar Menüsü,850,11,0
+Yaprak Dönercisi İftar Menüsü,290,11,0
+Cadde Döner & Kebap İftar Menüsü,850,11,0
+0312 316 25,25,11,0
+n İftar Menüsü Fix Cağ Kebap Menüsü,1250,11,0
+Fix Cağ Kebap Menüsü,1250,11,0
+Menü son güncelleme: 25 Şubat,2026,11,0
+25 Şubat,2026,11,0
+0533 233 32,39,11,0
+Ramazan İftar Menüleri Masabaşı Döner,1330,11,0
+İskender,1400,11,0
+Külbastı,1480,11,0
+Sac Tava,1480,11,0
+Ali Nazik,1525,11,0
+Yaprak Kebap,1500,11,0
+Masabaşı Spesiyal,2100,11,0
+Tavuk Ürünleri (Pirzola/Şiş/Külbastı) Seçmeli Tavuk Ana Yemekleri + Tüm İkramlar,1350,11,0
+Mahalle Kebabı,1540,11,0
+Ciğer Şiş,1470,11,0
+Çöp Şiş,1470,11,0
+Adana Kebap,1450,11,0
+Masabaşı Döner,1330,11,0
+Kış Tadım Menüsü Giritli'nin hoşlukları - özel başlangıçları - sıcakları ve tatlıları,3500,11,0
+Gölyazı Havyar Tarama - Nohut Ekmeği,240,11,0
+Girit Ezme & Tuzlu Kornet,240,11,0
+Lakerda & İncirli Mısır Ekmeği,290,11,0
+Levrek & Tartolet,290,11,0
+Mevsim Meyveli Cacık,490,11,0
+Yerli Kalamar & Humus,740,11,0
+Mudanya Açıklarından & Levrek Tartar,840,11,0
+Pancar & Vişne,490,11,0
+Ahtapot Carpaccio,840,11,0
+Semizotu & Ekşi Elma,490,11,0
+Girit Ezme,490,11,0
+Fava (Mashed Broad Beans),360,11,0
+Patlıcan Herse / Ezme,360,11,0
+Köpeoğlu,360,11,0
+Humus / Atom / Deniz Börülcesi,360,11,0
+Levrek Marin,740,11,0
+Karides Söğüş,840,11,0
+Midye İsli / Çiroz Uskumru,740,11,0
+Lakerda Torik,300,11,0
+Yaprak Sarma,360,11,0
+Kabak Çiçeği Adet,100,11,0
+Domates Salatası / Şefin Salatası / Avokadolu Salata,540,11,0
+Yeşil Salata / Roka Salata / Kaşık Salata,440,11,0
+Balık Çorbası,440,11,0
 Levrek Simit / Levrek Pazı Sarma Adet,340,11,1112113
-Sıcak Mevsim Otları,440,11,
-Ballı Börek,540,11,
-Rum Böreği / Rum Çiçeği Adet,240,11,
-Deniz Mahsülleri Beyti / Deniz Mahsüllü İçli Köfte,590,11,
-Karides Mantı,540,11,
-Kabak Tempura,440,11,
-Gofret Patates,490,11,
-Kalamar & Mevsim Mantarları,890,11,
-Kalamar Tava / Deniz Mahsüllü Taze Makarna,840,11,
-Ahtapot,890,11,
-Karides Cızlama / Izgara / Tempura,840,11,
-Balık Kokoreç,790,11,
-Balık Kokoreç Humus,740,11,
-Midye Tempura,690,11,
-Gofret Patates Denizden,840,11,
-Pancar / Bal Kabağı / Acı Çikolata,550,11,
-Limoncello Tiramisu / Karamel / Giritli Baklava,550,11,
-Türk Kahveli Dondurma,350,11,
-Efe Gold,3200,11,
-Sâki Premium 100 Ay,10000,11,
-Trilye Restaurant İftar Menüsü,4900,11,
-0346 225 65,65,11,
-Et Döner (Tam) Közlenmiş domates ve biber ile,450,11,
-Et Döner (Az) Küçük porsiyon et döner,350,11,
-Pilav Üstü Et Döner (Tam) Tereyağlı pilav ile servis edilir,550,11,
-Pilav Üstü Et Döner (Az) Küçük porsiyon pilav üstü,440,11,
-Sivas Köfte (Tam) Geleneksel Sivas köftesi,480,11,
-Sivas Köfte (Az) Küçük porsiyon köfte,360,11,
-Adana Kebap (Tam) Zırh kıyması acılı kebap,490,11,
-Izgara Biftek (Tam) Dana biftek - közlenmiş sebzelerle,720,11,
-Tavuk Şiş (Tam) Porsiyon tavuk şiş,350,11,
-Tavuk Kanat (Tam) Izgara tavuk kanat,420,11,
-Tavuk Çorbası Sebzeli tavuk suyu çorba,180,11,
-Pirinç Pilavı (Tam) Tereyağlı,175,11,
-Patates Kızartması Ketçap ve mayonez ile,180,11,
-Burma Kadayıf Cevizli Sivas usulü,220,11,
-Hamaylı Kaymaklı ve fıstıklı özel tatlı,240,11,
-Fırın Sütlaç Geleneksel fırın sütlaç,230,11,
-Kalburabastı Kaymak ile servis edilir,220,11,
-Fatih - İstanbul 4.1 1 ürün Fast Food İftar Menüsü ₺₺ Ankara Meydan Döner İftar Menüsü,300,11,
-Çankaya - Ankara 4.9 3 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,
-Ankara Meydan Döner İftar Menüsü,300,11,
-0 (212) 497 13,13,11,
-Üsküdar - İstanbul 4.3 9 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,
-3 Aşamalı Menü 1 Başlangıç - 1 Ana Yemek - 1 Tatlı,6200,11,
-4 Aşamalı Menü 2 Başlangıç - 1 Ana Yemek - 1 Tatlı,6700,11,
-Tadım Menüsü Şefin özel seçimi,7200,11,
-Ezogelin,220,11,
-Kelle Paça,285,11,
-Köz Patlıcan Çorbası,265,11,
-Kendi Suyunda Kelle Paça (Yeni),310,11,
-Etli Bamya Çorbası,335,11,
-Köfte Şiş,530,11,
-Tavuk Şiş,550,11,
-Ali Nazik Tavuk Şiş,550,11,
-Sebzeli Kebap,590,11,
-Adana (180 g),600,11,
-Fıstıklı Kebap (Yeni),610,11,
-Mardin Kebabı (Yeni),620,11,
-Çıtır Kanat (Acı sos ile - Yeni),620,11,
-Adana İskender (180 g),630,11,
-Ali Nazik Adana,640,11,
-Emektar Kebap (Pastırmalı Fıstıklı Adana - 180 g),650,11,
-Antep Usulü Ali Nazik (Yeni),660,11,
-Kuzu Ciğer Şiş,660,11,
-Beyti Sarma,690,11,
-Köz Sebzeli Kebap (Yeni),690,11,
-Köz Patlıcanlı Beyti Sarma,700,11,
-Ali Nazik Beyti Sarma,710,11,
-Terbiyeli Kuzu Şiş,760,11,
-Jet Kebap (250 g zırh kıyması - Yeni),770,11,
-Ali Nazik Kuzu Şiş,790,11,
-Antep Usulü Ali Nazik Kuzu Şiş,800,11,
-Dana Lokum Şiş,810,11,
-Kuzu İncik Tandır,810,11,
-Keşkek Yatağında Tandır,840,11,
-Karışık Emektar Izgara (Etli Keşkek - Adana - Emektar - İçli Köfte - Fındık Lahmacun),1100,11,
-Küşleme (Yeni),950,11,
-Lokum Şaşlık,960,11,
-Kuzu Pirzola,970,11,
-Antep Fıstıklı Soslu İçli Köfte,155,11,
-Haşlama İçli Köfte (Yeni),155,11,
+Sıcak Mevsim Otları,440,11,0
+Ballı Börek,540,11,0
+Rum Böreği / Rum Çiçeği Adet,240,11,0
+Deniz Mahsülleri Beyti / Deniz Mahsüllü İçli Köfte,590,11,0
+Karides Mantı,540,11,0
+Kabak Tempura,440,11,0
+Gofret Patates,490,11,0
+Kalamar & Mevsim Mantarları,890,11,0
+Kalamar Tava / Deniz Mahsüllü Taze Makarna,840,11,0
+Ahtapot,890,11,0
+Karides Cızlama / Izgara / Tempura,840,11,0
+Balık Kokoreç,790,11,0
+Balık Kokoreç Humus,740,11,0
+Midye Tempura,690,11,0
+Gofret Patates Denizden,840,11,0
+Pancar / Bal Kabağı / Acı Çikolata,550,11,0
+Limoncello Tiramisu / Karamel / Giritli Baklava,550,11,0
+Türk Kahveli Dondurma,350,11,0
+Efe Gold,3200,11,0
+Sâki Premium 100 Ay,10000,11,0
+Trilye Restaurant İftar Menüsü,4900,11,0
+0346 225 65,65,11,0
+Et Döner (Tam) Közlenmiş domates ve biber ile,450,11,0
+Et Döner (Az) Küçük porsiyon et döner,350,11,0
+Pilav Üstü Et Döner (Tam) Tereyağlı pilav ile servis edilir,550,11,0
+Pilav Üstü Et Döner (Az) Küçük porsiyon pilav üstü,440,11,0
+Sivas Köfte (Tam) Geleneksel Sivas köftesi,480,11,0
+Sivas Köfte (Az) Küçük porsiyon köfte,360,11,0
+Adana Kebap (Tam) Zırh kıyması acılı kebap,490,11,0
+Izgara Biftek (Tam) Dana biftek - közlenmiş sebzelerle,720,11,0
+Tavuk Şiş (Tam) Porsiyon tavuk şiş,350,11,0
+Tavuk Kanat (Tam) Izgara tavuk kanat,420,11,0
+Tavuk Çorbası Sebzeli tavuk suyu çorba,180,11,0
+Pirinç Pilavı (Tam) Tereyağlı,175,11,0
+Patates Kızartması Ketçap ve mayonez ile,180,11,0
+Burma Kadayıf Cevizli Sivas usulü,220,11,0
+Hamaylı Kaymaklı ve fıstıklı özel tatlı,240,11,0
+Fırın Sütlaç Geleneksel fırın sütlaç,230,11,0
+Kalburabastı Kaymak ile servis edilir,220,11,0
+Fatih - İstanbul 4.1 1 ürün Fast Food İftar Menüsü ₺₺ Ankara Meydan Döner İftar Menüsü,300,11,0
+Çankaya - Ankara 4.9 3 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,0
+Ankara Meydan Döner İftar Menüsü,300,11,0
+0 (212) 497 13,13,11,0
+Üsküdar - İstanbul 4.3 9 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,0
+3 Aşamalı Menü 1 Başlangıç - 1 Ana Yemek - 1 Tatlı,6200,11,0
+4 Aşamalı Menü 2 Başlangıç - 1 Ana Yemek - 1 Tatlı,6700,11,0
+Tadım Menüsü Şefin özel seçimi,7200,11,0
+Ezogelin,220,11,0
+Kelle Paça,285,11,0
+Köz Patlıcan Çorbası,265,11,0
+Kendi Suyunda Kelle Paça (Yeni),310,11,0
+Etli Bamya Çorbası,335,11,0
+Köfte Şiş,530,11,0
+Tavuk Şiş,550,11,0
+Ali Nazik Tavuk Şiş,550,11,0
+Sebzeli Kebap,590,11,0
+Adana (180 g),600,11,0
+Fıstıklı Kebap (Yeni),610,11,0
+Mardin Kebabı (Yeni),620,11,0
+Çıtır Kanat (Acı sos ile - Yeni),620,11,0
+Adana İskender (180 g),630,11,0
+Ali Nazik Adana,640,11,0
+Emektar Kebap (Pastırmalı Fıstıklı Adana - 180 g),650,11,0
+Antep Usulü Ali Nazik (Yeni),660,11,0
+Kuzu Ciğer Şiş,660,11,0
+Beyti Sarma,690,11,0
+Köz Sebzeli Kebap (Yeni),690,11,0
+Köz Patlıcanlı Beyti Sarma,700,11,0
+Ali Nazik Beyti Sarma,710,11,0
+Terbiyeli Kuzu Şiş,760,11,0
+Jet Kebap (250 g zırh kıyması - Yeni),770,11,0
+Ali Nazik Kuzu Şiş,790,11,0
+Antep Usulü Ali Nazik Kuzu Şiş,800,11,0
+Dana Lokum Şiş,810,11,0
+Kuzu İncik Tandır,810,11,0
+Keşkek Yatağında Tandır,840,11,0
+Karışık Emektar Izgara (Etli Keşkek - Adana - Emektar - İçli Köfte - Fındık Lahmacun),1100,11,0
+Küşleme (Yeni),950,11,0
+Lokum Şaşlık,960,11,0
+Kuzu Pirzola,970,11,0
+Antep Fıstıklı Soslu İçli Köfte,155,11,0
+Haşlama İçli Köfte (Yeni),155,11,0
 Çiğ Köfte,185,11,1111207
-Közlenmiş Sebze Tabağı,190,11,
-Kale Biberi,250,11,
-Etli Keşkek,255,11,
-Kağıtta Pastırma,260,11,
-Antibiyotik (Yeni - Yoğurt - Köz. Arpacık Soğan - Sarımsak),270,11,
-Beğendili Tiftik Et (Yeni),290,11,
-Tereyağlı Fırın Sarımsak (Yeni),270,11,
-Lahmacun,250,11,
-Kış Lahmacunu (Yeni),250,11,
-Fındık Lahmacun (4 adet),250,11,
-Atom Lahmacun,260,11,
-Kıymalı Pide,410,11,
-Peynirli Pide,420,11,
-Küflü Peynirli Pide (Yeni),440,11,
-Kuşbaşılı Pide,450,11,
-Karışık Pide (Kıymalı - Peynirli - Kuşbaşılı),460,11,
-Lahmacun Üstü Adana,850,11,
-Kemalpaşa,220,11,
-Fırın Sütlaç,220,11,
-Sütlü Kadayıf (Yeni),220,11,
-Soğuk Tahinli Pide,245,11,
-Emektar Baklava (Yeni),250,11,
-Havuç Dilim Baklava (Yeni),250,11,
-Kabak Tatlısı,250,11,
-Fırın Kabak (Yeni),260,11,
-Özel Şöbiyet (Yeni),310,11,
-Soda,50,11,
-Su,60,11,
-Turşu Suyu / Limon / Şeftali,70,11,
+Közlenmiş Sebze Tabağı,190,11,0
+Kale Biberi,250,11,0
+Etli Keşkek,255,11,0
+Kağıtta Pastırma,260,11,0
+Antibiyotik (Yeni - Yoğurt - Köz. Arpacık Soğan - Sarımsak),270,11,0
+Beğendili Tiftik Et (Yeni),290,11,0
+Tereyağlı Fırın Sarımsak (Yeni),270,11,0
+Lahmacun,250,11,0
+Kış Lahmacunu (Yeni),250,11,0
+Fındık Lahmacun (4 adet),250,11,0
+Atom Lahmacun,260,11,0
+Kıymalı Pide,410,11,0
+Peynirli Pide,420,11,0
+Küflü Peynirli Pide (Yeni),440,11,0
+Kuşbaşılı Pide,450,11,0
+Karışık Pide (Kıymalı - Peynirli - Kuşbaşılı),460,11,0
+Lahmacun Üstü Adana,850,11,0
+Kemalpaşa,220,11,0
+Fırın Sütlaç,220,11,0
+Sütlü Kadayıf (Yeni),220,11,0
+Soğuk Tahinli Pide,245,11,0
+Emektar Baklava (Yeni),250,11,0
+Havuç Dilim Baklava (Yeni),250,11,0
+Kabak Tatlısı,250,11,0
+Fırın Kabak (Yeni),260,11,0
+Özel Şöbiyet (Yeni),310,11,0
+Soda,50,11,0
+Su,60,11,0
+Turşu Suyu / Limon / Şeftali,70,11,0
 Kutu İçecekler (Cola - Fanta - Ayran - Şalgam vb.),95,11,1111155
-0 530 844 18,38,11,
-Blv,875,11,
-Tavuklu Menü,865,11,
-Izgara Köfte Menü,840,11,
-Karışık Izgara Menü,1315,11,
-Lokum & Yaprak Menü,1185,11,
-Pirzola Menü,1185,11,
-Pide Menü,815,11,
-Cıvıklı Menü,895,11,
-Menü İftar Menüleri (8) Tüm Menülerde Bulunanlar (11) İftar Menüleri Adana Menü,875,11,
-İftar Menüleri Adana Menü,875,11,
-Adana Menü,875,11,
-Fatih - İstanbul 4.1 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,
-0505 417 55,50,11,
-Menü Ramazan İftar Menüleri (4) Ramazan İftar Menüleri Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,
-Tavuk Menü Tavuk Kanat veya Tavuk Şiş - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,650,11,
-Kebap Menü Adana Kebap veya Beyti Kebap veya Köfte - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,700,11,
-Kavurma Menü Kavurma - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,800,11,
-Ramazan İftar Menüleri Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,
-Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,
-0534 712 76,68,11,
-ba 08:30 - 20:00 Perşembe 08:30 - 20:00 Cuma 08:30 - 20:00 Cumartesi 08:30 - 20:00 Pazar 08:30 - 20:00 Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü,990,11,
-Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü,990,11,
-İftar Menüsü İftar Menüsü,990,11,
-İftar Menüsü,990,11,
-Menü son güncelleme: 15 Şubat,2026,11,
-15 Şubat,2026,11,
-dviç İstanbul 4 54 ürün Kebap & Izgara ₺₺ Lale 1973 Çayeli Çayeli - Rize 4,1950,11,
-Ağababa Döner Kadıköy İftar Menüsü,1950,11,
-li Sokağı No: 32 - 06680 Çankaya/Ankara Çankaya - Ankara Sosyal Medya Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,
-Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,
-2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,
-Deniz Mahsülleri Fix Menü,4900,11,
+0 530 844 18,38,11,0
+Blv,875,11,0
+Tavuklu Menü,865,11,0
+Izgara Köfte Menü,840,11,0
+Karışık Izgara Menü,1315,11,0
+Lokum & Yaprak Menü,1185,11,0
+Pirzola Menü,1185,11,0
+Pide Menü,815,11,0
+Cıvıklı Menü,895,11,0
+Menü İftar Menüleri (8) Tüm Menülerde Bulunanlar (11) İftar Menüleri Adana Menü,875,11,0
+İftar Menüleri Adana Menü,875,11,0
+Adana Menü,875,11,0
+Fatih - İstanbul 4.1 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,0
+0505 417 55,50,11,0
+Menü Ramazan İftar Menüleri (4) Ramazan İftar Menüleri Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,0
+Tavuk Menü Tavuk Kanat veya Tavuk Şiş - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,650,11,0
+Kebap Menü Adana Kebap veya Beyti Kebap veya Köfte - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,700,11,0
+Kavurma Menü Kavurma - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,800,11,0
+Ramazan İftar Menüleri Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,0
+Pide Menü Kuşbaşılı Pide veya Kıymalı Pide - Çorba - İftarlık - İkramlar - Soğuk İçecek - Tatlı,600,11,0
+0534 712 76,68,11,0
+ba 08:30 - 20:00 Perşembe 08:30 - 20:00 Cuma 08:30 - 20:00 Cumartesi 08:30 - 20:00 Pazar 08:30 - 20:00 Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü,990,11,0
+Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü,990,11,0
+İftar Menüsü İftar Menüsü,990,11,0
+İftar Menüsü,990,11,0
+Menü son güncelleme: 15 Şubat,2026,11,0
+15 Şubat,2026,11,0
+dviç İstanbul 4 54 ürün Kebap & Izgara ₺₺ Lale 1973 Çayeli Çayeli - Rize 4,1950,11,0
+Ağababa Döner Kadıköy İftar Menüsü,1950,11,0
+li Sokağı No: 32 - 06680 Çankaya/Ankara Çankaya - Ankara Sosyal Medya Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,0
+Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,0
+2026 Kesin İftar Menüsü Deniz Mahsülleri Fix Menü,4900,11,0
+Deniz Mahsülleri Fix Menü,4900,11,0
 avuk Menüleri (2) Et Menüleri Servis Et Döner (100g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),490,11,1111155
 Et İskender (80g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),490,11,1111155
 Tavuk Menüleri Servis Tavuk Döner (100g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),290,11,1111155
@@ -357,76 +357,76 @@ Tavuk İskender (80g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su 
 Et Menüleri Servis Et Döner (100g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),490,11,1111155
 Servis Et Döner (100g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),490,11,1111155
 Servis Tavuk Döner (100g) Mercimek Çorbası - Kutu İçecek veya Açık Ayran - Su - Hurma - Tatlı veya Patates Kızartması (Seçmeli),290,11,1111155
-Menü son güncelleme: 20 Şubat,2026,11,
-20 Şubat,2026,11,
-Kebap & Izgara İftar Menüsü ₺₺ Cadde Döner & Kebap İftar Menüsü,850,11,
-0 532 636 90,89,11,
-Lahmacun,1200,11,
-0216 420 49,29,11,
-00 - 23:00 Cuma 08:00 - 23:00 Cumartesi 08:00 - 23:00 Pazar 08:00 - 23:00 Menü İftar Menüsü (1) Ana Menü (5) İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,
-Menü İftar Menüsü (1) Ana Menü (5) İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,
-İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,
-Ercağ Cağ Kebap İftar Menüsü,950,11,
-0 (212) 323 40,50,11,
-Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Tavuk Menü A,1750,11,
-Kebap Menü,2000,11,
-Tandır Menü,2250,11,
-Ramazan İftar Menüleri Tavuk Menü,1750,11,
-Tavuk Menü,1750,11,
-90 212 326 46,20,11,
-Çeşm-i Nigâr Çorbası Mardin kırmızı mercimek - mercimek kıtırı - naneli tereyağı (5 - 17),970,11,
-Kelle Söğüş Uykuluk kreması - soğan turşusu - ot salatası (3 - 5 - 6 - 11),2300,11,
-Lakerda Kırmızı soğan püresi - naneli yoğurt buzlaması (1 - 4 - 5 - 7 - 8 - 10 - 12),1450,11,
-Bostana Salatası Roka - kırmızı marul - pancar turşusu - mandıra peyniri - kurutulmuş domates (5 - 17),1350,11,
-Yazok Etli Börek Pastırma - isli patlıcan - zahterli yoğurt (1 - 5 - 6 - 9 - 10 - 11),1600,11,
-Yaprak Dana Ciğer (100 g) Peynirli baklava böreği - sumaklı Kapıdağ mor soğanı (1 - 3 - 5 - 11),1650,11,
-Kesme Mantı Zırh kıyması - domates ezmesi - Bolu keş peyniri - manda kaymaklı yoğurt (1 - 5 - 6 - 10),1900,11,
-Zemher-i Lahana Keme mantarı - kereviz püresi - pekmezli soğan sos (3 - 5 - 7 - 10 - 17),1200,11,
-Hünkâr Beğendi 2.0 (120 g) Kuzu kol - badıncan çıtırdatması (1 - 3 - 5 - 6 - 11 - 13),3950,11,
-Yorumumuzla Piliç Topkapı İç pilav - patates ezmesi - kaymaklı ıspanak - kafes sos (3 - 5 - 6 - 10 - 11),3200,11,
-Kuzu İncik (140 g) Keşkek - Geyve ayvası - kuru erik - isot yağı (1 - 3 - 5 - 6 - 11 - 13),4200,11,
-Düve Bonfile (160 g) Müceddere pilavı - havuç püresi - kuşkonmaz - ilik sos (1 - 3 - 5 - 6 - 11 - 13),4600,11,
-Testi Kebabı (140 g) Kuzu but - kök sebzeler - Dane-i sade pilav (1 - 5 - 6 - 7 - 11),4250,11,
-Karadeniz Kalkan (140 g) Vişne püresi - patates oturtma - rezene salatası - zencefilli ak sos (4 - 5 - 6 - 8 - 11 - 12),4500,11,
-Türlü Çörek mantarı köftesi - kara nohut - maş fasulyesi (Vegan) (3 - 6),2600,11,
+Menü son güncelleme: 20 Şubat,2026,11,0
+20 Şubat,2026,11,0
+Kebap & Izgara İftar Menüsü ₺₺ Cadde Döner & Kebap İftar Menüsü,850,11,0
+0 532 636 90,89,11,0
+Lahmacun,1200,11,0
+0216 420 49,29,11,0
+00 - 23:00 Cuma 08:00 - 23:00 Cumartesi 08:00 - 23:00 Pazar 08:00 - 23:00 Menü İftar Menüsü (1) Ana Menü (5) İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,0
+Menü İftar Menüsü (1) Ana Menü (5) İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,0
+İftar Menüsü Ercağ Cağ Kebap İftar Menüsü,950,11,0
+Ercağ Cağ Kebap İftar Menüsü,950,11,0
+0 (212) 323 40,50,11,0
+Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Tavuk Menü A,1750,11,0
+Kebap Menü,2000,11,0
+Tandır Menü,2250,11,0
+Ramazan İftar Menüleri Tavuk Menü,1750,11,0
+Tavuk Menü,1750,11,0
+90 212 326 46,20,11,0
+Çeşm-i Nigâr Çorbası Mardin kırmızı mercimek - mercimek kıtırı - naneli tereyağı (5 - 17),970,11,0
+Kelle Söğüş Uykuluk kreması - soğan turşusu - ot salatası (3 - 5 - 6 - 11),2300,11,0
+Lakerda Kırmızı soğan püresi - naneli yoğurt buzlaması (1 - 4 - 5 - 7 - 8 - 10 - 12),1450,11,0
+Bostana Salatası Roka - kırmızı marul - pancar turşusu - mandıra peyniri - kurutulmuş domates (5 - 17),1350,11,0
+Yazok Etli Börek Pastırma - isli patlıcan - zahterli yoğurt (1 - 5 - 6 - 9 - 10 - 11),1600,11,0
+Yaprak Dana Ciğer (100 g) Peynirli baklava böreği - sumaklı Kapıdağ mor soğanı (1 - 3 - 5 - 11),1650,11,0
+Kesme Mantı Zırh kıyması - domates ezmesi - Bolu keş peyniri - manda kaymaklı yoğurt (1 - 5 - 6 - 10),1900,11,0
+Zemher-i Lahana Keme mantarı - kereviz püresi - pekmezli soğan sos (3 - 5 - 7 - 10 - 17),1200,11,0
+Hünkâr Beğendi 2.0 (120 g) Kuzu kol - badıncan çıtırdatması (1 - 3 - 5 - 6 - 11 - 13),3950,11,0
+Yorumumuzla Piliç Topkapı İç pilav - patates ezmesi - kaymaklı ıspanak - kafes sos (3 - 5 - 6 - 10 - 11),3200,11,0
+Kuzu İncik (140 g) Keşkek - Geyve ayvası - kuru erik - isot yağı (1 - 3 - 5 - 6 - 11 - 13),4200,11,0
+Düve Bonfile (160 g) Müceddere pilavı - havuç püresi - kuşkonmaz - ilik sos (1 - 3 - 5 - 6 - 11 - 13),4600,11,0
+Testi Kebabı (140 g) Kuzu but - kök sebzeler - Dane-i sade pilav (1 - 5 - 6 - 7 - 11),4250,11,0
+Karadeniz Kalkan (140 g) Vişne püresi - patates oturtma - rezene salatası - zencefilli ak sos (4 - 5 - 6 - 8 - 11 - 12),4500,11,0
+Türlü Çörek mantarı köftesi - kara nohut - maş fasulyesi (Vegan) (3 - 6),2600,11,0
 Kelle Söğüş - Lakerda - Zemher-i Lahana - Patates Dolması - Boza Buzlaması - Karadeniz Kalkan veya Kuzu İncik - Nazende Kabak - Baklavalı Dondurma - Çay/Kahve,11000,11,1112120
-El Yapımı Baklava Tabağı Tahin buzlaması - taze kaymak (1 - 5 - 7 - 10 - 11 - 13 - 17),1300,11,
-Saray Puding Çikolata - süt - badem (1 - 5 - 6 - 10 - 11 - 13 - 17),1100,11,
-Nazende Kabak Çıtır ceviz - kavrulmuş susam (5 - 6 - 10 - 17),950,11,
-Sütlü Aş Portakal - yufka kıtırı (1 - 5 - 6 - 11 - 17),950,11,
-Fıstıklı Katmer Maraş kesme dondurma - Antep fıstığı (1 - 5 - 6 - 10 - 11 - 17),1700,11,
-Çikolatalı,350,11,
-Sütlü,350,11,
-Tahinli,350,11,
-Limonlu Sorbe,350,11,
-Boza Sorbe,350,11,
+El Yapımı Baklava Tabağı Tahin buzlaması - taze kaymak (1 - 5 - 7 - 10 - 11 - 13 - 17),1300,11,0
+Saray Puding Çikolata - süt - badem (1 - 5 - 6 - 10 - 11 - 13 - 17),1100,11,0
+Nazende Kabak Çıtır ceviz - kavrulmuş susam (5 - 6 - 10 - 17),950,11,0
+Sütlü Aş Portakal - yufka kıtırı (1 - 5 - 6 - 11 - 17),950,11,0
+Fıstıklı Katmer Maraş kesme dondurma - Antep fıstığı (1 - 5 - 6 - 10 - 11 - 17),1700,11,0
+Çikolatalı,350,11,0
+Sütlü,350,11,0
+Tahinli,350,11,0
+Limonlu Sorbe,350,11,0
+Boza Sorbe,350,11,0
 Menü İftar Menüleri (3) İftar Menüleri Menü 1 (2 Lahmacun) 2 Lahmacun - Çorba - Tarator - Salata - Çiğ Köfte - Soft İçecek - Sınırsız Çay,600,11,1111207
-Menü 2 (1,650,11,
+Menü 2 (1,650,11,0
 Menü 3 (1 Karışık Pide) 1 Karışık Pide - Çorba - Tarator - Salata - Çiğ Köfte - Soft İçecek - Sınırsız Çay,750,11,1111207
 İftar Menüleri Menü 1 (2 Lahmacun) 2 Lahmacun - Çorba - Tarator - Salata - Çiğ Köfte - Soft İçecek - Sınırsız Çay,600,11,1111207
 Menü 1 (2 Lahmacun) 2 Lahmacun - Çorba - Tarator - Salata - Çiğ Köfte - Soft İçecek - Sınırsız Çay,600,11,1111207
-Menü son güncelleme: 18 Şubat,2026,11,
-18 Şubat,2026,11,
-Bakırköy - İstanbul 4.4 1 ürün Etli Ekmek İftar Menüsü ₺₺ İkonya Etliekmek İftar Menüsü,550,11,
-Etimesgut - Ankara 3,2650,11,
-İkonya Etliekmek İftar Menüsü,550,11,
-0541 318 64,48,11,
+Menü son güncelleme: 18 Şubat,2026,11,0
+18 Şubat,2026,11,0
+Bakırköy - İstanbul 4.4 1 ürün Etli Ekmek İftar Menüsü ₺₺ İkonya Etliekmek İftar Menüsü,550,11,0
+Etimesgut - Ankara 3,2650,11,0
+İkonya Etliekmek İftar Menüsü,550,11,0
+0541 318 64,48,11,0
 Menü Izgaralar & Kebaplar (6) İkramlar (6) Izgaralar & Kebaplar Karışık Izgara,700,11,1111132
-Beyti Kebap,650,11,
-Adana Kebap,550,11,
-Köfte,550,11,
-Ciğer,550,11,
-Tavuk Şiş,450,11,
+Beyti Kebap,650,11,0
+Adana Kebap,550,11,0
+Köfte,550,11,0
+Ciğer,550,11,0
+Tavuk Şiş,450,11,0
 Izgaralar & Kebaplar Karışık Izgara,700,11,1111132
-Karışık Izgara,700,11,
-0 532 309 22,54,11,
-Men ftar Mens (1) ftariyelik (10) Meze ve Balang (5) Scaklar (2) Tatl (1) Merubatlar (2) ftar Mens ftar Mens,1960,11,
-ftar Mens ftar Mens,1960,11,
-İftar Menüsü,1960,11,
-12 ubat,2026,11,
-azeli Florya ftar Mens,3200,11,
-konya Etliekmek ftar Mens,550,11,
-Ziya ark Sofras Florya ftar Mens,2650,11,
+Karışık Izgara,700,11,0
+0 532 309 22,54,11,0
+Men ftar Mens (1) ftariyelik (10) Meze ve Balang (5) Scaklar (2) Tatl (1) Merubatlar (2) ftar Mens ftar Mens,1960,11,0
+ftar Mens ftar Mens,1960,11,0
+İftar Menüsü,1960,11,0
+12 ubat,2026,11,0
+azeli Florya ftar Mens,3200,11,0
+konya Etliekmek ftar Mens,550,11,0
+Ziya ark Sofras Florya ftar Mens,2650,11,0
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,790,11,1111155
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,830,11,1111155
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,860,11,1111155
@@ -434,842 +434,842 @@ Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su -
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,930,11,1111155
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,990,11,1111155
 Tüm menülerde: Mercimek çorbası - 1 Adet Tatlı - İftariyelik - 1 Adet Su - 1 Adet İçecek (Tercihen Kola - Fanta veya Ayran) standart olarak sunulmaktadır,1240,11,1111155
-Fast Food İftar Menüsü ₺₺ Ankara Meydan Döner İftar Menüsü,300,11,
-0312 342 05,87,11,
-Isıt Ye Döner (Dondurulmuş) Peçenek Döner lezzeti artık sofranızda. Şoklanarak dondurulmuş,2800,11,
-Porsiyon Döner 140gr. %100 yerli dana eti - özel marine - kuzu kuyruk yağı ile,520,11,
-Kapalı Döner,570,11,
-Kıymalı Pide,380,11,
-Kuşbaşılı Pide,420,11,
-Kaşarlı Pide,420,11,
-Sucuklu Pide,420,11,
-Karışık Pide,420,11,
-Patates,120,11,
-Mercimek Çorbası (Tam) İlikli kemik suyu ve yayla tereyağı ile,120,11,
-Mercimek Çorbası (Yarım) İlikli kemik suyu ve yayla tereyağı ile,100,11,
-Kadayıf Tatlısı,150,11,
-Sütlaç,150,11,
+Fast Food İftar Menüsü ₺₺ Ankara Meydan Döner İftar Menüsü,300,11,0
+0312 342 05,87,11,0
+Isıt Ye Döner (Dondurulmuş) Peçenek Döner lezzeti artık sofranızda. Şoklanarak dondurulmuş,2800,11,0
+Porsiyon Döner 140gr. %100 yerli dana eti - özel marine - kuzu kuyruk yağı ile,520,11,0
+Kapalı Döner,570,11,0
+Kıymalı Pide,380,11,0
+Kuşbaşılı Pide,420,11,0
+Kaşarlı Pide,420,11,0
+Sucuklu Pide,420,11,0
+Karışık Pide,420,11,0
+Patates,120,11,0
+Mercimek Çorbası (Tam) İlikli kemik suyu ve yayla tereyağı ile,120,11,0
+Mercimek Çorbası (Yarım) İlikli kemik suyu ve yayla tereyağı ile,100,11,0
+Kadayıf Tatlısı,150,11,0
+Sütlaç,150,11,0
 Yayık Ayranı,70,11,1111155
-Kola,70,11,
+Kola,70,11,0
 Soğuk Çay,70,11,1112120
-Şıra,70,11,
+Şıra,70,11,0
 Kapalı Ayran,60,11,1111155
-Şalgam,60,11,
-Gazoz,60,11,
-Maden Suyu,40,11,
-Su,20,11,
-0535 873 07,95,11,
+Şalgam,60,11,0
+Gazoz,60,11,0
+Maden Suyu,40,11,0
+Su,20,11,0
+0535 873 07,95,11,0
 meli) (1) İftariyelikler (5) Salata & Meze (3) Çorba (1) Ara Sıcak (2) Tatlı (Seçmeli) (2) İçecekler (4) Ana Yemek (Seçmeli) Sac Tava veya Kuzu Tandır,1100,11,1111152
-Kebap & Izgara Cezbet Kebap İftar Menüsü 4,95,11,
-Ana Yemek (Seçmeli) Sac Tava veya Kuzu Tandır,1100,11,
-Sac Tava veya Kuzu Tandır,1100,11,
-Etli Ekmek İftar Menüsü ₺₺ İkonya Etliekmek İftar Menüsü,550,11,
-Etimesgut - Ankara 3.8 1 ürün Kebap & Izgara İftar Menüsü ₺₺ Yıldız Sofrası İftar Menüsü,550,11,
-Altındağ - Ankara 4.1 8 ürün Kebap & Izgara İftar Menüsü ₺₺ Koru Özen Restaurant & Cafe İftar Menüsü,600,11,
-Çankaya - Ankara 4.1 4 ürün Kebap & Izgara İftar Menüsü ₺₺ Antepli Çıtırcım Pide İftar Menüsü,600,11,
-Etimesgut - Ankara 4,550,11,
-Ayaş - Ankara 4.7 7 ürün Kebap & Izgara İftar Menüsü ₺₺ Köz Evi Kasap & Restaurant İftar Menüsü,790,11,
-Yenimahalle - Ankara 4.7 8 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Anzelha İftar Menüsü,799,11,
-Etimesgut - Ankara 4.6 7 ürün Kebap & Izgara İftar Menüsü ₺₺ Çakı Restoran İftar Menüsü,1960,11,
-Yıldız Sofrası İftar Menüsü,550,11,
-Koru Özen Restaurant & Cafe İftar Menüsü,600,11,
-Antepli Çıtırcım Pide İftar Menüsü,600,11,
-Ayaş İşyurtları Kurumu Sosyal Tesisi İftar Menüsü,550,11,
-Köz Evi Kasap & Restaurant İftar Menüsü,790,11,
-Anzelha İftar Menüsü,799,11,
-Çakı Restoran İftar Menüsü,1960,11,
-(0216) 420 52,52,11,
-0533 080 48,29,11,
+Kebap & Izgara Cezbet Kebap İftar Menüsü 4,95,11,0
+Ana Yemek (Seçmeli) Sac Tava veya Kuzu Tandır,1100,11,0
+Sac Tava veya Kuzu Tandır,1100,11,0
+Etli Ekmek İftar Menüsü ₺₺ İkonya Etliekmek İftar Menüsü,550,11,0
+Etimesgut - Ankara 3.8 1 ürün Kebap & Izgara İftar Menüsü ₺₺ Yıldız Sofrası İftar Menüsü,550,11,0
+Altındağ - Ankara 4.1 8 ürün Kebap & Izgara İftar Menüsü ₺₺ Koru Özen Restaurant & Cafe İftar Menüsü,600,11,0
+Çankaya - Ankara 4.1 4 ürün Kebap & Izgara İftar Menüsü ₺₺ Antepli Çıtırcım Pide İftar Menüsü,600,11,0
+Etimesgut - Ankara 4,550,11,0
+Ayaş - Ankara 4.7 7 ürün Kebap & Izgara İftar Menüsü ₺₺ Köz Evi Kasap & Restaurant İftar Menüsü,790,11,0
+Yenimahalle - Ankara 4.7 8 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Anzelha İftar Menüsü,799,11,0
+Etimesgut - Ankara 4.6 7 ürün Kebap & Izgara İftar Menüsü ₺₺ Çakı Restoran İftar Menüsü,1960,11,0
+Yıldız Sofrası İftar Menüsü,550,11,0
+Koru Özen Restaurant & Cafe İftar Menüsü,600,11,0
+Antepli Çıtırcım Pide İftar Menüsü,600,11,0
+Ayaş İşyurtları Kurumu Sosyal Tesisi İftar Menüsü,550,11,0
+Köz Evi Kasap & Restaurant İftar Menüsü,790,11,0
+Anzelha İftar Menüsü,799,11,0
+Çakı Restoran İftar Menüsü,1960,11,0
+(0216) 420 52,52,11,0
+0533 080 48,29,11,0
 Menü İftar Menüleri (4) İftar Menüleri Kuzu Ciğer Menü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,699,11,1112120
 Adana Kebap Menüsü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,449,11,1112120
 Tavuk Şiş Menüsü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,349,11,1112120
 2 Lahmacun Menü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,299,11,1112120
 İftar Menüleri Kuzu Ciğer Menü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,699,11,1112120
 Kuzu Ciğer Menü Mercimek Çorbası - Sarıyer Kola (330 ml) - Sınırsız Salata - Çay ve Su,699,11,1112120
-Çankaya - Ankara 4.9 3 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,
-0212 229 04 70 - 0534 918 25,25,11,
-27 ubat,2026,11,
-Sultanahmet Kftecisi ftar Mens,1100,11,
-Kuleli Yakamoz Restaurant ftar Mens,2500,11,
-Aziyade Restaurant ftar Mens,1690,11,
-0850 888 88,63,11,
-Eko İskender) 1 adet ana yemek seçmeli,799,11,
-det Lahmacun) 1 adet ana yemek seçmeli,985,11,
-ya Tavuk Şiş) 1 adet ana yemek seçmeli,995,11,
-r veya Beyti) 1 adet ana yemek seçmeli,1085,11,
-Usulü Güveç) 1 adet ana yemek seçmeli,1285,11,
-Kuzu Pirzola) 1 adet ana yemek seçmeli,1850,11,
-0 (216) 318 95 05 - 0 (530) 315 16,85,11,
-Menü İftar Menüsü (9) İftar Menüsü Menü Fiyatı (Kişi Başı),2500,11,
-İftar Menüsü Menü Fiyatı (Kişi Başı),2500,11,
-Menü Fiyatı (Kişi Başı),2500,11,
-Fatih - İstanbul 4.1 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺ Aziyade Restaurant İftar Menüsü,1690,11,
-Eyüp - İstanbul 3.7 7 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,
-(0216) 493 59,30,11,
-Menü Döner Menüsü (5) Izgara Menüsü (5) Döner Menüsü Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,
-ecek Seçmeli içecek ve su - Günün Meyvesi - Günün Tatlısı Izgara Menüsü Ana Yemek - Tavuk Şiş - Tavuk Pirzola - Izgara Köfte veya Adana-Urfa Kebap Seçmeli,1100,11,
-Döner Menüsü Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,
-Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,
-Ana Yemek - Tavuk Şiş - Tavuk Pirzola - Izgara Köfte veya Adana-Urfa Kebap Seçmeli,1100,11,
-Hafta İçi,1600,11,
-Hafta Sonu,1800,11,
-Günün Çorbası,345,11,
-Roka Salatası,595,11,
-Domates Salatası Kolomb’un Anadolu’ya hediyesi,595,11,
-Kaşık Salatası,545,11,
-Soğan Salatası,545,11,
-Sürk Salatası Dünyanın yüzde 75’i sadece 12 bitkiyle beslenirken - bu salata en az 12 bitki içeriyor,595,11,
-Köz Acı Biber Tabağı,575,11,
-Humus Dünyanın en değerli susamı olan Manavgat altın susamdan çekilmiş tahinden,595,11,
-Zeytinyağlı Sirkeli Kereviz,595,11,
-Zeytinyağlı Sarma,595,11,
-Kış Zeytinyağlısı,595,11,
-Natolia Ev Yoğurdu Kendi çiftliğimizin probiyotik kaynağı,140,11,
-Natolia Ev Turşusu,315,11,
-Köy Peynirli Acılı Semsek,895,11,
-Dana Kaburga Kaşarlı,990,11,
-Ödemiş Pidesi İsmail Töngül Amca’nın Hatırasına,895,11,
-Fıstıklı,315,11,
-Sade,265,11,
-Fiirik,295,11,
-Kayseri Yağlama,845,11,
-Kokoreç 200gr,1350,11,
-Ciğer 150gr,895,11,
-Acılı Patates,645,11,
-Yanık Tereyağlı Mantı,725,11,
-Antakya Patates Köftesi,725,11,
-Mantarlı Pilav,725,11,
-Asma Yapraklı Mücver,575,11,
-Kuru Dolma,645,11,
-Köfte & Zeytinyağında Patates 200gr - 4 parça. Zeytin Anadolu’nun endemik bitkisidir,950,11,
-Uzun Pişmiş Kaburgadan Domatesli Ankara Tava 180gr,1950,11,
-Küşleme Tabağı & Tereyağlı Pide 250gr,1950,11,
-Urfa Eti & Domates Ezmesi - Soğan Piyazı 180gr,1790,11,
-Kuzu Tandır & Tereyağlı Pirinç Pilavı | Firik Pilavı 200gr,2350,11,
-Acılı Tavuk & Közlenmiş Sebze 280gr,1100,11,
-Nohut & Et,1190,11,
-Şaşlık 200gr,1690,11,
-Kilis Tava,1250,11,
-Soslu Ev Mantısı,950,11,
-Tavuk Tava 200gr,1100,11,
-Bonfile & Közlenmiş Patates Püre & Mevsim Yeşilleri 180gr,1950,11,
-Bonfile Tava 200gr,1750,11,
-Kavurmalı Bulgur Pilavı,1350,11,
-Rize Kavurmalı İspir Fasülye & Tereyağlı Pilav,1350,11,
-Fındıklı Kadayıf Dolma,595,11,
-Hamsiköy Sütlaç,745,11,
-Kabak Tatlısı,595,11,
-Katmer,695,11,
-Edirne Badem Helvası,595,11,
-Kemalpaşa,595,11,
-Soda 250ml,145,11,
+Çankaya - Ankara 4.9 3 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,0
+0212 229 04 70 - 0534 918 25,25,11,0
+27 ubat,2026,11,0
+Sultanahmet Kftecisi ftar Mens,1100,11,0
+Kuleli Yakamoz Restaurant ftar Mens,2500,11,0
+Aziyade Restaurant ftar Mens,1690,11,0
+0850 888 88,63,11,0
+Eko İskender) 1 adet ana yemek seçmeli,799,11,0
+det Lahmacun) 1 adet ana yemek seçmeli,985,11,0
+ya Tavuk Şiş) 1 adet ana yemek seçmeli,995,11,0
+r veya Beyti) 1 adet ana yemek seçmeli,1085,11,0
+Usulü Güveç) 1 adet ana yemek seçmeli,1285,11,0
+Kuzu Pirzola) 1 adet ana yemek seçmeli,1850,11,0
+0 (216) 318 95 05 - 0 (530) 315 16,85,11,0
+Menü İftar Menüsü (9) İftar Menüsü Menü Fiyatı (Kişi Başı),2500,11,0
+İftar Menüsü Menü Fiyatı (Kişi Başı),2500,11,0
+Menü Fiyatı (Kişi Başı),2500,11,0
+Fatih - İstanbul 4.1 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺ Aziyade Restaurant İftar Menüsü,1690,11,0
+Eyüp - İstanbul 3.7 7 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Şazeli Florya İftar Menüsü,3200,11,0
+(0216) 493 59,30,11,0
+Menü Döner Menüsü (5) Izgara Menüsü (5) Döner Menüsü Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,0
+ecek Seçmeli içecek ve su - Günün Meyvesi - Günün Tatlısı Izgara Menüsü Ana Yemek - Tavuk Şiş - Tavuk Pirzola - Izgara Köfte veya Adana-Urfa Kebap Seçmeli,1100,11,0
+Döner Menüsü Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,0
+Ana Yemek - Porsiyon Döner - İskender veya Pilavüstü Döner Seçmeli,1200,11,0
+Ana Yemek - Tavuk Şiş - Tavuk Pirzola - Izgara Köfte veya Adana-Urfa Kebap Seçmeli,1100,11,0
+Hafta İçi,1600,11,0
+Hafta Sonu,1800,11,0
+Günün Çorbası,345,11,0
+Roka Salatası,595,11,0
+Domates Salatası Kolomb’un Anadolu’ya hediyesi,595,11,0
+Kaşık Salatası,545,11,0
+Soğan Salatası,545,11,0
+Sürk Salatası Dünyanın yüzde 75’i sadece 12 bitkiyle beslenirken - bu salata en az 12 bitki içeriyor,595,11,0
+Köz Acı Biber Tabağı,575,11,0
+Humus Dünyanın en değerli susamı olan Manavgat altın susamdan çekilmiş tahinden,595,11,0
+Zeytinyağlı Sirkeli Kereviz,595,11,0
+Zeytinyağlı Sarma,595,11,0
+Kış Zeytinyağlısı,595,11,0
+Natolia Ev Yoğurdu Kendi çiftliğimizin probiyotik kaynağı,140,11,0
+Natolia Ev Turşusu,315,11,0
+Köy Peynirli Acılı Semsek,895,11,0
+Dana Kaburga Kaşarlı,990,11,0
+Ödemiş Pidesi İsmail Töngül Amca’nın Hatırasına,895,11,0
+Fıstıklı,315,11,0
+Sade,265,11,0
+Fiirik,295,11,0
+Kayseri Yağlama,845,11,0
+Kokoreç 200gr,1350,11,0
+Ciğer 150gr,895,11,0
+Acılı Patates,645,11,0
+Yanık Tereyağlı Mantı,725,11,0
+Antakya Patates Köftesi,725,11,0
+Mantarlı Pilav,725,11,0
+Asma Yapraklı Mücver,575,11,0
+Kuru Dolma,645,11,0
+Köfte & Zeytinyağında Patates 200gr - 4 parça. Zeytin Anadolu’nun endemik bitkisidir,950,11,0
+Uzun Pişmiş Kaburgadan Domatesli Ankara Tava 180gr,1950,11,0
+Küşleme Tabağı & Tereyağlı Pide 250gr,1950,11,0
+Urfa Eti & Domates Ezmesi - Soğan Piyazı 180gr,1790,11,0
+Kuzu Tandır & Tereyağlı Pirinç Pilavı | Firik Pilavı 200gr,2350,11,0
+Acılı Tavuk & Közlenmiş Sebze 280gr,1100,11,0
+Nohut & Et,1190,11,0
+Şaşlık 200gr,1690,11,0
+Kilis Tava,1250,11,0
+Soslu Ev Mantısı,950,11,0
+Tavuk Tava 200gr,1100,11,0
+Bonfile & Közlenmiş Patates Püre & Mevsim Yeşilleri 180gr,1950,11,0
+Bonfile Tava 200gr,1750,11,0
+Kavurmalı Bulgur Pilavı,1350,11,0
+Rize Kavurmalı İspir Fasülye & Tereyağlı Pilav,1350,11,0
+Fındıklı Kadayıf Dolma,595,11,0
+Hamsiköy Sütlaç,745,11,0
+Kabak Tatlısı,595,11,0
+Katmer,695,11,0
+Edirne Badem Helvası,595,11,0
+Kemalpaşa,595,11,0
+Soda 250ml,145,11,0
 Acılı Ayran 'kendi çiftliğimizden' 250ml,215,11,1111155
 Ayran 250ml,175,11,1111155
-Reyhan Şerbeti 250ml,195,11,
-Zencefilli Gazoz 200ml,195,11,
+Reyhan Şerbeti 250ml,195,11,0
+Zencefilli Gazoz 200ml,195,11,0
 Ballı Soğuk Çay 250ml,215,11,1112120
-Limonata 250ml,195,11,
-Şalgam 330ml,185,11,
+Limonata 250ml,195,11,0
+Şalgam 330ml,185,11,0
 Demleme Çay,95,11,1112120
-Türk Kahvesi,155,11,
-Filtre Kahve,155,11,
-Kuzu Kulağı & Yeşil Elma 250ml - Kuzukulağı - Yeşil Elma - Limonotu,325,11,
-5 Baharat & Vişne 250ml - Baharatlı Vişne Cordial - Çarkıfelek - Limonotu,325,11,
-Elma & Karamel 250ml - Yeşil Elma - Karamel - Limonotu,325,11,
-Armut & Melisa 250ml - Armut Oleo - Melisa Limon Çayı - Narenciye Asitleri - Soda,325,11,
-Nar & Bergamot 250ml - Nar - Bergamot Cordial - Narenciye Asitleri - Limonotu,325,11,
-Tuzlu Greyfurt 250ml - Tuzlu Greyfurt - Vanilya Cordial - Limonotu - Zencefilli Gazoz,325,11,
-Menü son güncelleme: 23 Şubat,2026,11,
-23 Şubat,2026,11,
-Balık & Deniz Ürünleri ₺₺₺₺ Giritli Balık Restoran Mudanya - Bursa 4,4900,11,
-Çankaya - Ankara 4,5800,11,
-Ömür Akkor - Mandarin Oriental Bosphorus İftar Menüsü,5800,11,
-28 Ocak,2025,11,
-0545 282 97,34,11,
-mbe 08:00 - 19:00 Cuma 08:00 - 19:00 Cumartesi 08:00 - 19:00 Pazar Kapalı Menü İftar Menüleri (4) İftariyelikler / İkramlar (5) İftar Menüleri Et Menü,420,11,
-Tavuklu Menü,350,11,
-Köfteli Menü,380,11,
-Bakliyat / Sebze Menü,300,11,
-Menü İftar Menüleri (4) İftariyelikler / İkramlar (5) İftar Menüleri Et Menü,420,11,
-İftar Menüleri Et Menü,420,11,
-Et Menü,420,11,
-Ev Yemekleri İftar Menüsü ₺₺ Sevgi Sofrası İftar Menüsü,570,11,
-Çankaya - Ankara 4.4 2 ürün Ev Yemekleri İftar Menüsü ₺ Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,
-Yenimahalle - Ankara 4.2 5 ürün Ev Yemekleri İftar Menüsü ₺₺ Çiçek Lokantası Söğütözü İftar Menüsü,2150,11,
-Sevgi Sofrası İftar Menüsü,570,11,
-Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,
-Çiçek Lokantası Söğütözü İftar Menüsü,2150,11,
-0539 438 68,21,11,
-martesi 00:00 - 23:59 Pazar 00:00 - 23:59 Menü Ana Yemekler (2) Başlangıçlar ve İkramlar (5) Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,
-1 - 5 Kebap - Saç Tava veya 1 - 5 Büryan ( Seçmeli ),900,11,
-Menü Ana Yemekler (2) Başlangıçlar ve İkramlar (5) Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,
-Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,
-Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,
-Bakırköy - İstanbul 4.4 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,
-Yenimahalle - Ankara 4.3 2 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,
-Ankara Konağı İftar Menüsü,1250,11,
-0312 284 34,34,11,
-mbe 07:00 - 22:00 Cuma 07:00 - 22:00 Cumartesi 07:00 - 22:00 Pazar Kapalı Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,
-Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,
-2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,
-Geleneksel Set Menü,2150,11,
-Yenimahalle - Ankara 4.2 5 ürün Ev Yemekleri İftar Menüsü ₺₺ Ağaç Ören Ev Yemekleri İftar Menüsü,300,11,
-Ağaç Ören Ev Yemekleri İftar Menüsü,300,11,
-30 Ocak,2026,11,
-30 Ocak,2025,11,
-90 551 447 45,45,11,
-Menü Tadım Menüsü (3) Vejetaryen Tadım Menüsü (3) Glütensiz - Laktozsuz - Yemişsiz Tadım Menüsü (3) Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,
-Vejetaryen Tadım Menüsü Tadım Menüsü Fiyatı,7000,11,
-Glütensiz - Laktozsuz - Yemişsiz Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,
-Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,
-Tadım Menüsü Fiyatı,7500,11,
-Tadım Menüsü Fiyatı,7000,11,
-3 Mart,2026,11,
-0312 442 29,45,11,
-"i Dolma"" - ""anaYemekler"": ""Fırında İncik - Fırında Gerdan - Sac Tava - Kaburga Dolma - Karışık Izgara"" - ""tatli"": ""Dondurmalı İrmik - Baklava - Güllaç - Hurma""",3450,11,
-Menü son güncelleme: 17 Şubat,2026,11,
-17 Şubat,2026,11,
-00 Cuma 18:30 - 23:00 Cumartesi 18:30 - 23:00 Pazar Kapalı Menü Tadım Menüsü (1) Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,
-Menü Tadım Menüsü (1) Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,
-Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,
-14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,
-(0312) 441 09,30,11,
-Menü son güncelleme: 26 Şubat,2026,11,
-26 Şubat,2026,11,
-Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,
-Sincan - Ankara 4,810,11,
-Sayıştay Gölbaşı Eğitim ve Sosyal Tesisleri İftar Menüsü,810,11,
-0312 517 06 06 - 0505 244 11,65,11,
-(0312) 700 00,44,11,
-Menü İftar Menüleri (7) İftar Menüleri AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,
-KEBAP MENÜ Adana Kebap - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,600,11,
-KÖFTE MENÜ Kiremitte Köfte - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,600,11,
-TAVUK ŞİŞ MENÜ Tavuk Şiş - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,550,11,
-PİDE MENÜ Pide - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Günün Tatlısı,600,11,
-İftar Menüleri AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,
-AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,
-Menü son güncelleme: 16 Şubat,2026,11,
-16 Şubat,2026,11,
+Türk Kahvesi,155,11,0
+Filtre Kahve,155,11,0
+Kuzu Kulağı & Yeşil Elma 250ml - Kuzukulağı - Yeşil Elma - Limonotu,325,11,0
+5 Baharat & Vişne 250ml - Baharatlı Vişne Cordial - Çarkıfelek - Limonotu,325,11,0
+Elma & Karamel 250ml - Yeşil Elma - Karamel - Limonotu,325,11,0
+Armut & Melisa 250ml - Armut Oleo - Melisa Limon Çayı - Narenciye Asitleri - Soda,325,11,0
+Nar & Bergamot 250ml - Nar - Bergamot Cordial - Narenciye Asitleri - Limonotu,325,11,0
+Tuzlu Greyfurt 250ml - Tuzlu Greyfurt - Vanilya Cordial - Limonotu - Zencefilli Gazoz,325,11,0
+Menü son güncelleme: 23 Şubat,2026,11,0
+23 Şubat,2026,11,0
+Balık & Deniz Ürünleri ₺₺₺₺ Giritli Balık Restoran Mudanya - Bursa 4,4900,11,0
+Çankaya - Ankara 4,5800,11,0
+Ömür Akkor - Mandarin Oriental Bosphorus İftar Menüsü,5800,11,0
+28 Ocak,2025,11,0
+0545 282 97,34,11,0
+mbe 08:00 - 19:00 Cuma 08:00 - 19:00 Cumartesi 08:00 - 19:00 Pazar Kapalı Menü İftar Menüleri (4) İftariyelikler / İkramlar (5) İftar Menüleri Et Menü,420,11,0
+Tavuklu Menü,350,11,0
+Köfteli Menü,380,11,0
+Bakliyat / Sebze Menü,300,11,0
+Menü İftar Menüleri (4) İftariyelikler / İkramlar (5) İftar Menüleri Et Menü,420,11,0
+İftar Menüleri Et Menü,420,11,0
+Et Menü,420,11,0
+Ev Yemekleri İftar Menüsü ₺₺ Sevgi Sofrası İftar Menüsü,570,11,0
+Çankaya - Ankara 4.4 2 ürün Ev Yemekleri İftar Menüsü ₺ Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,0
+Yenimahalle - Ankara 4.2 5 ürün Ev Yemekleri İftar Menüsü ₺₺ Çiçek Lokantası Söğütözü İftar Menüsü,2150,11,0
+Sevgi Sofrası İftar Menüsü,570,11,0
+Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,0
+Çiçek Lokantası Söğütözü İftar Menüsü,2150,11,0
+0539 438 68,21,11,0
+martesi 00:00 - 23:59 Pazar 00:00 - 23:59 Menü Ana Yemekler (2) Başlangıçlar ve İkramlar (5) Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,0
+1 - 5 Kebap - Saç Tava veya 1 - 5 Büryan ( Seçmeli ),900,11,0
+Menü Ana Yemekler (2) Başlangıçlar ve İkramlar (5) Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,0
+Ana Yemekler Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,0
+Büryan - Kebap - Şiş veya Et Döner ( Seçmeli ),700,11,0
+Bakırköy - İstanbul 4.4 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,0
+Yenimahalle - Ankara 4.3 2 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,0
+Ankara Konağı İftar Menüsü,1250,11,0
+0312 284 34,34,11,0
+mbe 07:00 - 22:00 Cuma 07:00 - 22:00 Cumartesi 07:00 - 22:00 Pazar Kapalı Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,0
+Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,0
+2026 Kesin İftar Menüsü Geleneksel Set Menü,2150,11,0
+Geleneksel Set Menü,2150,11,0
+Yenimahalle - Ankara 4.2 5 ürün Ev Yemekleri İftar Menüsü ₺₺ Ağaç Ören Ev Yemekleri İftar Menüsü,300,11,0
+Ağaç Ören Ev Yemekleri İftar Menüsü,300,11,0
+30 Ocak,2026,11,0
+30 Ocak,2025,11,0
+90 551 447 45,45,11,0
+Menü Tadım Menüsü (3) Vejetaryen Tadım Menüsü (3) Glütensiz - Laktozsuz - Yemişsiz Tadım Menüsü (3) Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,0
+Vejetaryen Tadım Menüsü Tadım Menüsü Fiyatı,7000,11,0
+Glütensiz - Laktozsuz - Yemişsiz Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,0
+Tadım Menüsü Tadım Menüsü Fiyatı,7500,11,0
+Tadım Menüsü Fiyatı,7500,11,0
+Tadım Menüsü Fiyatı,7000,11,0
+3 Mart,2026,11,0
+0312 442 29,45,11,0
+"i Dolma"" - ""anaYemekler"": ""Fırında İncik - Fırında Gerdan - Sac Tava - Kaburga Dolma - Karışık Izgara"" - ""tatli"": ""Dondurmalı İrmik - Baklava - Güllaç - Hurma""",3450,11,0
+Menü son güncelleme: 17 Şubat,2026,11,0
+17 Şubat,2026,11,0
+00 Cuma 18:30 - 23:00 Cumartesi 18:30 - 23:00 Pazar Kapalı Menü Tadım Menüsü (1) Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,0
+Menü Tadım Menüsü (1) Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,0
+Tadım Menüsü 14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,0
+14 Kursluk Tadım Menüsü Deneyimi Misafir başı fiyatıdır,16500,11,0
+(0312) 441 09,30,11,0
+Menü son güncelleme: 26 Şubat,2026,11,0
+26 Şubat,2026,11,0
+Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,0
+Sincan - Ankara 4,810,11,0
+Sayıştay Gölbaşı Eğitim ve Sosyal Tesisleri İftar Menüsü,810,11,0
+0312 517 06 06 - 0505 244 11,65,11,0
+(0312) 700 00,44,11,0
+Menü İftar Menüleri (7) İftar Menüleri AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,0
+KEBAP MENÜ Adana Kebap - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,600,11,0
+KÖFTE MENÜ Kiremitte Köfte - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,600,11,0
+TAVUK ŞİŞ MENÜ Tavuk Şiş - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,550,11,0
+PİDE MENÜ Pide - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Günün Tatlısı,600,11,0
+İftar Menüleri AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,0
+AYAŞ GÜVECİ MENÜ Ayaş Güveci - Mercimek Çorba - İftariye Tabağı - Salata - Meze - İçecek - Pilav - Günün Tatlısı,700,11,0
+Menü son güncelleme: 16 Şubat,2026,11,0
+16 Şubat,2026,11,0
 Çay Günün her saati özel harman taze çay,25,11,1112120
-Oralet Kivi - Karadut - Portakal,20,11,
-Ballı Sıcak Süt Süt ve Bal,75,11,
+Oralet Kivi - Karadut - Portakal,20,11,0
+Ballı Sıcak Süt Süt ve Bal,75,11,0
 Karışık Tost Bazlama ekmeğinde salça - kasap sucuk ve kaşar,120,11,1112108
 Kavurmalı Tost Bazlama ekmeğinde dana kavurma - kaşar ve salçalı,150,11,1112108
 Kaşarlı Tost Bazlama ekmeğinde kaşar ve salçalı,100,11,1112108
-Sandviç Ton Balıklı - Kaşar Salamlı - Izgara Tavuklu - Dana Jambonlu - Zeytin Ezmeli seçenekleriyle,75,11,
-Gözleme Haşhaşlı - Ispanaklı - Peynirli - Patatesli seçenekleriyle,100,11,
-Karışık Kuruyemiş 5 Farklı günlük taze kuruyemiş tabağı,150,11,
-Cips Tabağı Doritos - Lays - Ruffles,70,11,
-Meyve Tabağı 2 Kişilik Mevsim meyveleri,100,11,
-Çekirdek,40,11,
-Türk Kahvesi,70,11,
-Dibek Kahvesi Süt ile hazırlanır,80,11,
-Menengiç Kahvesi Süt ile hazırlanır,80,11,
-Filtre Kahve French Press ile servis edilir,80,11,
-Espresso Taze çekirdekten öğütülmüş kokusu üstünde,80,11,
-Redbul Buzla servis edilir,90,11,
-Redbul Kokteyl Limon- Çilek- Muz-Karpuz-Kavun seçeneklerinden biriyle veya istediğiniz meyvelerle karışım yapılır,100,11,
-Valens Frozen Çilek-Kavun-Karpuz-Muz seçenekleriyle,100,11,
-Soğuk Granül Kahve Kahve severlerin vazgeçilmezi,100,11,
-Cold Brew,120,11,
-6 Şubat,2026,11,
-0312 284 14,44,11,
-Ciğer Şiş 5 Şiş,550,11,
-Ciğer Şiş 5 Şiş,730,11,
-Çöp Şiş Yarım Porsiyon,550,11,
-Ciğer Şiş 5 Şiş: 730 - Çöp Şiş Yarım Porsiyon,730,11,
-Yürek Şiş 5 Şiş,550,11,
-Ciğer Şiş 5 Şiş: 730 - Çöp Şiş Yarım Porsiyon: 730 - Yürek Şiş 5 Şiş,730,11,
-Adana Kebap 1 Şiş,550,11,
-L Çöp Şiş Yarım Porsiyon: 730 - Yürek Şiş 5 Şiş: 730 - Adana Kebap 1 Şiş,730,11,
-Urfa Kebap Yarım Porsiyon,550,11,
-ürek Şiş 5 Şiş: 730 - Adana Kebap 1 Şiş: 730 - Urfa Kebap Yarım Porsiyon,730,11,
-Tavuk Şiş 2 Şiş,550,11,
-dana Kebap 1 Şiş: 730 - Urfa Kebap Yarım Porsiyon: 730 - Tavuk Şiş 2 Şiş,650,11,
-Tavuk Kanat 1 Şiş,550,11,
-rfa Kebap Yarım Porsiyon: 730 - Tavuk Şiş 2 Şiş: 650 - Tavuk Kanat 1 Şiş,700,11,
-Patlıcanlı Kebap 1 Şiş,650,11,
-L Tavuk Şiş 2 Şiş: 650 - Tavuk Kanat 1 Şiş: 700 - Patlıcanlı Kebap 1 Şiş,775,11,
-Beyti,775,11,
-Izgara Köfte,650,11,
-Karışık Izgara,730,11,
-İçli Köfte (1 Adet),150,11,
-5 Şiş,550,11,
-Çöp Şiş Yarım Porsiyon,730,11,
-Yarım Porsiyon,550,11,
-Yürek Şiş 5 Şiş,730,11,
-Adana Kebap 1 Şiş,730,11,
-1 Şiş,550,11,
-Urfa Kebap Yarım Porsiyon,730,11,
-Tavuk Şiş 2 Şiş,650,11,
-2 Şiş,550,11,
-Tavuk Kanat 1 Şiş,700,11,
-Patlıcanlı Kebap 1 Şiş,775,11,
-1 Şiş,650,11,
-Et Tantuni Dürüm,400,11,
-Et Somun Ekmek Tantuni,430,11,
-Tavuk Tantuni Dürüm,375,11,
-Somun Ekmek Tavuk Tantuni,400,11,
-Yoğurtlu Et Tantuni,500,11,
-Yoğurtlu Tavuk Tantuni,450,11,
-Mercimek Çorbası,150,11,
-Patates Kızartması,60,11,
-Künefe,220,11,
-Künefe (Dondurmalı),270,11,
-Havuç Dilim Baklava,240,11,
-Baklava (Dondurmalı),290,11,
-Dondurma,50,11,
-Cola / Fanta / Meyve Suyu,100,11,
+Sandviç Ton Balıklı - Kaşar Salamlı - Izgara Tavuklu - Dana Jambonlu - Zeytin Ezmeli seçenekleriyle,75,11,0
+Gözleme Haşhaşlı - Ispanaklı - Peynirli - Patatesli seçenekleriyle,100,11,0
+Karışık Kuruyemiş 5 Farklı günlük taze kuruyemiş tabağı,150,11,0
+Cips Tabağı Doritos - Lays - Ruffles,70,11,0
+Meyve Tabağı 2 Kişilik Mevsim meyveleri,100,11,0
+Çekirdek,40,11,0
+Türk Kahvesi,70,11,0
+Dibek Kahvesi Süt ile hazırlanır,80,11,0
+Menengiç Kahvesi Süt ile hazırlanır,80,11,0
+Filtre Kahve French Press ile servis edilir,80,11,0
+Espresso Taze çekirdekten öğütülmüş kokusu üstünde,80,11,0
+Redbul Buzla servis edilir,90,11,0
+Redbul Kokteyl Limon- Çilek- Muz-Karpuz-Kavun seçeneklerinden biriyle veya istediğiniz meyvelerle karışım yapılır,100,11,0
+Valens Frozen Çilek-Kavun-Karpuz-Muz seçenekleriyle,100,11,0
+Soğuk Granül Kahve Kahve severlerin vazgeçilmezi,100,11,0
+Cold Brew,120,11,0
+6 Şubat,2026,11,0
+0312 284 14,44,11,0
+Ciğer Şiş 5 Şiş,550,11,0
+Ciğer Şiş 5 Şiş,730,11,0
+Çöp Şiş Yarım Porsiyon,550,11,0
+Ciğer Şiş 5 Şiş: 730 - Çöp Şiş Yarım Porsiyon,730,11,0
+Yürek Şiş 5 Şiş,550,11,0
+Ciğer Şiş 5 Şiş: 730 - Çöp Şiş Yarım Porsiyon: 730 - Yürek Şiş 5 Şiş,730,11,0
+Adana Kebap 1 Şiş,550,11,0
+L Çöp Şiş Yarım Porsiyon: 730 - Yürek Şiş 5 Şiş: 730 - Adana Kebap 1 Şiş,730,11,0
+Urfa Kebap Yarım Porsiyon,550,11,0
+ürek Şiş 5 Şiş: 730 - Adana Kebap 1 Şiş: 730 - Urfa Kebap Yarım Porsiyon,730,11,0
+Tavuk Şiş 2 Şiş,550,11,0
+dana Kebap 1 Şiş: 730 - Urfa Kebap Yarım Porsiyon: 730 - Tavuk Şiş 2 Şiş,650,11,0
+Tavuk Kanat 1 Şiş,550,11,0
+rfa Kebap Yarım Porsiyon: 730 - Tavuk Şiş 2 Şiş: 650 - Tavuk Kanat 1 Şiş,700,11,0
+Patlıcanlı Kebap 1 Şiş,650,11,0
+L Tavuk Şiş 2 Şiş: 650 - Tavuk Kanat 1 Şiş: 700 - Patlıcanlı Kebap 1 Şiş,775,11,0
+Beyti,775,11,0
+Izgara Köfte,650,11,0
+Karışık Izgara,730,11,0
+İçli Köfte (1 Adet),150,11,0
+5 Şiş,550,11,0
+Çöp Şiş Yarım Porsiyon,730,11,0
+Yarım Porsiyon,550,11,0
+Yürek Şiş 5 Şiş,730,11,0
+Adana Kebap 1 Şiş,730,11,0
+1 Şiş,550,11,0
+Urfa Kebap Yarım Porsiyon,730,11,0
+Tavuk Şiş 2 Şiş,650,11,0
+2 Şiş,550,11,0
+Tavuk Kanat 1 Şiş,700,11,0
+Patlıcanlı Kebap 1 Şiş,775,11,0
+1 Şiş,650,11,0
+Et Tantuni Dürüm,400,11,0
+Et Somun Ekmek Tantuni,430,11,0
+Tavuk Tantuni Dürüm,375,11,0
+Somun Ekmek Tavuk Tantuni,400,11,0
+Yoğurtlu Et Tantuni,500,11,0
+Yoğurtlu Tavuk Tantuni,450,11,0
+Mercimek Çorbası,150,11,0
+Patates Kızartması,60,11,0
+Künefe,220,11,0
+Künefe (Dondurmalı),270,11,0
+Havuç Dilim Baklava,240,11,0
+Baklava (Dondurmalı),290,11,0
+Dondurma,50,11,0
+Cola / Fanta / Meyve Suyu,100,11,0
 Ayran / Yayık Ayran / Şalgam,100,11,1111155
-Limonlu Soda,40,11,
-Soda,30,11,
-0312 426 23,83,11,
-Carpaccio Roka - Çıtır Parmesan ve Sızma Zeytinyağı (100 gr),1250,11,
-Dana Füme Roka - Çeri Domates - Parmesan ve Sızma Zeytinyagı,1600,11,
-Füme Rib Eye Roka - Parmesan - Çeri Domates ve Sızma Zeytinyağı (150 gr),1400,11,
-Steak Tartar Dijon Hardal - Deniz Tuzu - Konyak - Kapari ve Sızma Zeytinyağı (150 gr),1450,11,
-NUSR-ET Special Sushi Avokado sos - krem peynir - çıtır patates ve parmesan peynir/3 adet,750,11,
-Karides Jumbo Karides Chimmichurri ve Tereyağı,1450,11,
-TACO BURGER Fırınlanmış Dana Kaburga - Guacamole Sos - Peynir Kreması - Acı Biber,950,11,
-NUSR-ET Mangal Sucuk,700,11,
-Yeşillikleri - Kuru Üzüm - Kuru Yaban Mersini - Nar - Ceviz - Nar Ekşisi - Soya Filizi - Çeri Domates - Kibrit Elma - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,690,11,
-Roka Salatası Organik Domates - Rendelenmiş Parmesan Peyniri - Soğan - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,
-Avokado Salatası Akdeniz Yeşillikleri - Parmesan - Koçan Mısır - Nar Taneleri - Çeri Domates - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,720,11,
-Çoban Salatası Domates - Salatalık - Biber - Soğan - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,
-Yeşillikleri - Kuru Üzüm - Kuru Yaban Mersini - Nar - Ceviz - Nar Ekşisi - Soya Filizi - Çeri Domates - Kibrit Elma - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,
-Asado 8 saat Fırınlanmış Dana Kaburga - Paylaşmanız için,7600,11,
-Sırt Dana Sırtı Fırın . Çıtır Çıtır Paylaşmanız için,7500,11,
-Nusr-Et Special Tereyağında Pişen Özel Dilimlenmiş Bonfile ile benzersiz bir gösteri! Paylaşmanız için,7900,11,
-Lokum Adı Üstünde,1700,11,
-Dana Bonfile İster sade - ister Hardal Soslu tercih edebilirsiniz. (200 gr),1800,11,
-Dana Antrikot Dana Antrikot (200gr),1775,11,
-Şaşlık Özel Trakya Soğanı ve Sosu. 300gr,1700,11,
-Nusr-Et Spagetti İncecik Kesilmiş ve Yumuşacık - 200 gr olarak sunulur,1600,11,
-New York Steak (300 gr),1950,11,
-Nusr-Et Kobe (200 gr),2750,11,
-Tomahawk Ünlü Nusr-Et Tomahawk - 600 gr'lık bir Lezzet Şöleni,2950,11,
-Kuzu New York (200 gr),1450,11,
-Kuzu Küşneme (200 gr),1450,11,
-Kuzu Pirzola (300 gr),1700,11,
-Kafes Unutulmaz bir gösteri!,4650,11,
-Nusr-Et Burger Peynirli Dana Burger Dana Füme - Karamelize Sogan - Çedar Peyniri ve Patates Kızartması,1250,11,
-Lokum Burger Özel Dilimlenmiş Dana Bonfile Parçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması,850,11,
-Avokado Burger 100 gr burger köftesi 1 adet avakado ve cheddar peyniri yanında patates kızartması ile,650,11,
-Köfte ''Boşnak Kaşarlı'',700,11,
-Parmak Köfte ''Cevapi'' Dana Döş - Soğan - Karabiber - Karbonat - Tuz - Un,650,11,
-BarbeQ Burger Dana Burger (200 gr,760,11,
-Wowww Menü Nusr-Et Burger (200 gr.) - Patates Tava - Baklava - Soft İçecek,1100,11,
-Izgara Somon (250 gr),1100,11,
-Patates Püresi Süt ve Muskat Tuzu ile Marine Edilmiş Patates Püresi,265,11,
-Ispanak Sotelenmiş ve püre edilmiş körpe ıspanak,280,11,
-Patates Tava,200,11,
-Soğan Çiçeği Tartar sos ile servis edilir,325,11,
-Mantar Kültür Mantarı - İstiridye Mantarı - Kurutulmuş Domates ve Sarımsak ile,280,11,
-Mozarella Stick,290,11,
-Havuç Dilimi İmza Baklavamız - Kaymaklı Dondurma ve Şovuyla Birlikte Sunulur!,430,11,
-Dondurma Kaymaklı Dondurma,275,11,
-(0312) 235 06,33,11,
-Menü İftar Menüsü (7) İftar Menüsü Kişi Başı Fix İftar Menüsü,1100,11,
-İftar Menüsü Kişi Başı Fix İftar Menüsü,1100,11,
-Kişi Başı Fix İftar Menüsü,1100,11,
+Limonlu Soda,40,11,0
+Soda,30,11,0
+0312 426 23,83,11,0
+Carpaccio Roka - Çıtır Parmesan ve Sızma Zeytinyağı (100 gr),1250,11,0
+Dana Füme Roka - Çeri Domates - Parmesan ve Sızma Zeytinyagı,1600,11,0
+Füme Rib Eye Roka - Parmesan - Çeri Domates ve Sızma Zeytinyağı (150 gr),1400,11,0
+Steak Tartar Dijon Hardal - Deniz Tuzu - Konyak - Kapari ve Sızma Zeytinyağı (150 gr),1450,11,0
+NUSR-ET Special Sushi Avokado sos - krem peynir - çıtır patates ve parmesan peynir/3 adet,750,11,0
+Karides Jumbo Karides Chimmichurri ve Tereyağı,1450,11,0
+TACO BURGER Fırınlanmış Dana Kaburga - Guacamole Sos - Peynir Kreması - Acı Biber,950,11,0
+NUSR-ET Mangal Sucuk,700,11,0
+Yeşillikleri - Kuru Üzüm - Kuru Yaban Mersini - Nar - Ceviz - Nar Ekşisi - Soya Filizi - Çeri Domates - Kibrit Elma - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,690,11,0
+Roka Salatası Organik Domates - Rendelenmiş Parmesan Peyniri - Soğan - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,0
+Avokado Salatası Akdeniz Yeşillikleri - Parmesan - Koçan Mısır - Nar Taneleri - Çeri Domates - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,720,11,0
+Çoban Salatası Domates - Salatalık - Biber - Soğan - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,0
+Yeşillikleri - Kuru Üzüm - Kuru Yaban Mersini - Nar - Ceviz - Nar Ekşisi - Soya Filizi - Çeri Domates - Kibrit Elma - Sızma Zeytinyağı - Limon Sos ve Nar Ekşisi,620,11,0
+Asado 8 saat Fırınlanmış Dana Kaburga - Paylaşmanız için,7600,11,0
+Sırt Dana Sırtı Fırın . Çıtır Çıtır Paylaşmanız için,7500,11,0
+Nusr-Et Special Tereyağında Pişen Özel Dilimlenmiş Bonfile ile benzersiz bir gösteri! Paylaşmanız için,7900,11,0
+Lokum Adı Üstünde,1700,11,0
+Dana Bonfile İster sade - ister Hardal Soslu tercih edebilirsiniz. (200 gr),1800,11,0
+Dana Antrikot Dana Antrikot (200gr),1775,11,0
+Şaşlık Özel Trakya Soğanı ve Sosu. 300gr,1700,11,0
+Nusr-Et Spagetti İncecik Kesilmiş ve Yumuşacık - 200 gr olarak sunulur,1600,11,0
+New York Steak (300 gr),1950,11,0
+Nusr-Et Kobe (200 gr),2750,11,0
+Tomahawk Ünlü Nusr-Et Tomahawk - 600 gr'lık bir Lezzet Şöleni,2950,11,0
+Kuzu New York (200 gr),1450,11,0
+Kuzu Küşneme (200 gr),1450,11,0
+Kuzu Pirzola (300 gr),1700,11,0
+Kafes Unutulmaz bir gösteri!,4650,11,0
+Nusr-Et Burger Peynirli Dana Burger Dana Füme - Karamelize Sogan - Çedar Peyniri ve Patates Kızartması,1250,11,0
+Lokum Burger Özel Dilimlenmiş Dana Bonfile Parçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması,850,11,0
+Avokado Burger 100 gr burger köftesi 1 adet avakado ve cheddar peyniri yanında patates kızartması ile,650,11,0
+Köfte ''Boşnak Kaşarlı'',700,11,0
+Parmak Köfte ''Cevapi'' Dana Döş - Soğan - Karabiber - Karbonat - Tuz - Un,650,11,0
+BarbeQ Burger Dana Burger (200 gr,760,11,0
+Wowww Menü Nusr-Et Burger (200 gr.) - Patates Tava - Baklava - Soft İçecek,1100,11,0
+Izgara Somon (250 gr),1100,11,0
+Patates Püresi Süt ve Muskat Tuzu ile Marine Edilmiş Patates Püresi,265,11,0
+Ispanak Sotelenmiş ve püre edilmiş körpe ıspanak,280,11,0
+Patates Tava,200,11,0
+Soğan Çiçeği Tartar sos ile servis edilir,325,11,0
+Mantar Kültür Mantarı - İstiridye Mantarı - Kurutulmuş Domates ve Sarımsak ile,280,11,0
+Mozarella Stick,290,11,0
+Havuç Dilimi İmza Baklavamız - Kaymaklı Dondurma ve Şovuyla Birlikte Sunulur!,430,11,0
+Dondurma Kaymaklı Dondurma,275,11,0
+(0312) 235 06,33,11,0
+Menü İftar Menüsü (7) İftar Menüsü Kişi Başı Fix İftar Menüsü,1100,11,0
+İftar Menüsü Kişi Başı Fix İftar Menüsü,1100,11,0
+Kişi Başı Fix İftar Menüsü,1100,11,0
 Kişi Başı İftar Menüsü Limitsiz içecekler (çay - kahve - Osmanlı şerbetleri) ve KDV dahildir,6250,11,1112120
-Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,
-Eyüp - İstanbul 3,3750,11,
-Tepe Restaurant | Lounge Sarıyer İftar Menüleri,3750,11,
-0 (216) 630 11,11,11,
+Türk Mutfağı İftar Menüsü ₺₺₺₺ Kuleli Yakamoz Restaurant İftar Menüsü,2500,11,0
+Eyüp - İstanbul 3,3750,11,0
+Tepe Restaurant | Lounge Sarıyer İftar Menüleri,3750,11,0
+0 (216) 630 11,11,11,0
 Biber - Pirinç Pilavı | Tatlılar: Künefe - Kabak Tatlısı - Güllaç | İçecekler: Demirhindi - Meyan Kökü - Şalgam - Ayran - Gazoz - Maden Suyu - Su - Çay - Kahve,2550,11,1111155
-0216 736 56,40,11,
-enüsü Lavanda Bostanı’ndan Pancar & Keçi Peyniri Tart - Lüfer - Kuzu Kestanesi Çorbası - Agnolotti - Süt Oğlak - Artizan Peynirler - Soğuk Çikolata-Frambuaz,4950,11,
-Manda Sütü Burrata Siyah trüf mantarı - erken hasat zeytinyağı - köy ekmeği kıtırı,2300,11,
-Dana Carpaccio Siyah trüf mantarı - trüflü sos - ceviz - parmesan ve körpe roka,2300,11,
-Piemonte Usulü Carne Cruda Siyah trüf mantarlı dana eti tartar,2300,11,
-Ev Yapımı Tagliolini Siyah trüf mantarı - çiğ tereyağı sos,1800,11,
-Trüf Kokulu Manda Kaymaklı Dondurma Siyah trüf mantarı - tuzlu karamel,1600,11,
-Trüf lavesi Dilediğiniz herhangi bir tabağın üzerinde,1600,11,
-Lavanda Bostanı’ndan Pancar & Keçi Peyniri Tart Yabani roka - fesleğen - kiraz domates,950,11,
-Derisi Alevlenmiş Boğaz’dan Lüfer Lavanda Bostanı’ndan taze otlar - Bodrum mandalinası - tane hardal - çam fıstığı - safran aioli,1250,11,
-skenderun’dan Kızıl Karides & Avokado Salatalığa sarılmış karides ve avokado - yeşil elma - lime - mayonez,1600,11,
-Dana Carpaccio Trüflü sos - ceviz - parmesan - körpe roka,1500,11,
-Manda Sütü Burrata Fırınlanmış armut - yabani roka - fesleğen - badem - incir sızması,1500,11,
-Peynir Tabağı Tangala ve Miralem peynirleri - 18 aylık Grana Padano,1400,11,
-*Şarküteri Tabağı Prosciutto Crudo di Parma - talyan salam - bresaola (Domuz ürünü içerir),1900,11,
-Trüf Kokulu Zonguldak Kuzu Kestanesi Çorbası Kuzugöbeği mantarı,1150,11,
-Lavanda Bostanı’ndan Roka - Kale & Fesleğen Çorbası Çam fıstığı gremolata - fırında kiraz domatesler,950,11,
-Közde Kuşkonmaz Bottarga - greyfurt ve frenk soğanlı beurre blanc,1400,11,
-Kuzey Ege’den Körpe Kalamar Fasülye kreması ve çıtırı - kiraz domates - fesleğen pesto,1350,11,
-Babakale’den Sıcak Tütsülenmiş Ahtapot Nohut püresi - ekşili semizotu - çıtır nohut,1500,11,
-Bıldırcın Cognac ile flambé - kuzugöbeği mantarı - mısır polentası,1450,11,
-Bakır Tavada Yabani Porcini Mantarı (2 Kişilik) Ulupelit ve Şile Ormanlarından,2200,11,
-Bakır Tavada Yabani Porcini Mantarı (Tagliatelle ile),2600,11,
-Hindiba Salatası Rezene - turp - semizotu - greyfurt - tane hardal ve bal vinegret,760,11,
-Semizotu Salatası Avokado - körpe marul - kereviz sapı - lime - rezene - kiraz domates,780,11,
-Yabani Pirinç Salatası Körpe marul - roka - yeşil elma - rezene - ceviz - kavrulmuş susam vinegret,760,11,
-Agnolotti Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük,1300,11,
-Büyük,1700,11,
-gnolotti Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük: - Büyük,1300,11,
-Ravioli Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük,1300,11,
-ioli Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük: - Büyük,1300,11,
-Safranlı Trofie Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük,1200,11,
-Büyük,1550,11,
-afranlı Trofie Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük: - Büyük,1200,11,
-Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük,1150,11,
-Büyük,1500,11,
-200 - Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük: - Büyük,1150,11,
-Pappardelle Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük,1250,11,
-Büyük,1600,11,
-Pappardelle Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük: - Büyük,1250,11,
-Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük,1300,11,
-Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük,1300,11,
-Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük,1200,11,
-Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük: - Büyük,1150,11,
-Fırınlanmış satır kıymasından ragù Bolognese. Küçük,1150,11,
-Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük,1250,11,
-Safran ve Körpe Kalamar Risotto Küçük,1300,11,
-Safran ve Körpe Kalamar Risotto Küçük: - Büyük,1300,11,
-Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük,1200,11,
-L 1.300 - Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük: - Büyük,1200,11,
-Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük,1250,11,
-00 - Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük: - Büyük,1250,11,
-Küçük,1300,11,
-Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük: - Büyük,1200,11,
-Mascarpone - tütsülenmiş dana döş. Küçük,1200,11,
-Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük: - Büyük,1250,11,
-Şile köylerinden yabani mantarlar. Küçük,1250,11,
-Şile Köylerinden Süt Oğlak 160 gr,1900,11,
-Özel Besi Köy Pilici 310 gr. Kök sebze püresi - kuruyemişli siyez bulguru - tatlı-ekşi karalahana,1450,11,
-Bakır Tavada Deniz Mahsülleri (2 Kişilik) Yaz domatesleri sosu - ahtapot - karides - kalamar - kum midyesi - zeytin ve kapari,3500,11,
-Bakır Tavada Deniz Mahsülleri (Taglioni ile),3800,11,
-Kuzey Ege’den Lahoz Fileto 180 gr. Bisque sos - trüf kokulu nohut - kuzugöbeği mantarı - kuşkonmaz,2300,11,
-Şile Kıyı’dan Olta Levrek 180 gr,2500,11,
-Dana Bonfile 190 gr,1700,11,
-Kuzu Pirzola 280 gr,1800,11,
-Dana Antrikot 280 gr. Trüflü patates kreması - yabani porcini mantarı ve sote pazı,2000,11,
-0531 835 34,88,11,
-3) Tatlılar (1) İçecekler (3) İftar Menü Seçenekleri İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,
-İftar Et Menü İftariye - Başlangıç - Çorba - Ana Yemek (Et) - Salata - Tatlı ve İçecek dahildir,1750,11,
-İftar Menü Seçenekleri İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,
-İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,
-Ankara ve İstanbul Ramazan Pide Fiyatları,2026,11,
-250 gram ramazan pidesi,25,11,
-Bazı fırınlarda 300 gram pide,30,11,
-300 gram pide,30,11,
-Özel üretim yapan işletmelerde 350 gram pide,35,11,
-350 gram pide,35,11,
-2026 Ramazan ayında Türkiye’nin hiçbir yerinde sade ramazan pidesinin kilogram fiyatı,100,11,
-90 (533) 321 84,66,11,
-Tek kişilik tadım,6500,11,
-Tek kişilik tadım,5900,11,
-Tek kişilik tadım,4500,11,
-Tek kişilik tadım,4000,11,
-Koç Cağ Kebap Çankaya İftar Menüsü,1250,11,
-Masabaşı Kebapçısı Balgat İftar Menüsü,1330,11,
-Beyoğlu Halim Bey Çukurambar Şubesi İftar Menüsü,1950,11,
-Beyoğlu Halim Bey İncek Şubesi İftar Menüsü,1575,11,
-Baklavacı Hacıbaba İftar Menüsü,2250,11,
-Sıralı Kebap İftar Menüsü,2800,11,
-Merkez Lokantası 1925 İftar Menüsü,2850,11,
-Meşhur Kanathane İftar Menüsü,750,11,
-Lagania Köftecisi İftar Menüsü,550,11,
-Kanatçı Turan İftar Menüsü,700,11,
-Mersinli Cigerci Apo İftar Menüsü,1100,11,
-Bizim Mahalle Restoran İftar Menüsü,815,11,
-Kanatçı Tarık İftar Menüsü,650,11,
-Erzurum Oltu Cağ Kebap Mamak İftar Menüsü,990,11,
-Ercağ Kebap İftar Menüsü,950,11,
-Tavacı Recep Usta Dikmen Vadisi İftar Menüsü,3450,11,
-Mirabelle Fırın Mutfak İftar Menüsü,750,11,
-Şen Kardeşler Lokantası İftar,750,11,
-Nova Düğün Salonu İftar Menüsü,550,11,
-Hamdi Restoran Eminönü İftar Menüsü,2200,11,
-Kaşıbeyaz Florya İftar Menüsü,2700,11,
-Develi Florya İftar Menüsü,2950,11,
-Kuzey Garden İftar Menüsü,700,11,
-Cezbet Kebap İftar Menüsü,1100,11,
-Şerbethane 2026 İftar Menüsü,1200,11,
-Dalyan Kasap & Kebap İftar Menüsü,700,11,
-Vitalen Cafe İftar Menüsü,899,11,
-La Terassa İzmir İftar Menüsü,1550,11,
-Ramazan Bingöl Et Lokantası Ümraniye İftar Menüsü,2550,11,
-Ramazan Bingöl Et Lokantası Esenler İftar Menüsü,2900,11,
-00 - 00:00 Perşembe 10:00 - 00:00 Cuma 10:00 - 00:00 Cumartesi 10:00 - 00:00 Pazar 10:00 - 00:00 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2950,11,
-Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2950,11,
-İftar Menüsü Kişi Başı Fix Menü,2950,11,
-Kişi Başı Fix Menü,2950,11,
-0 (544) 229,3247,11,
-110g Dana Frankfurter Sosis(1) + 1 adet Cheddar Peyniri + 100g ZMASH Sosis Ekmeği + Heidi ZMASH Sos,1438,11,
-G-TENDERS Panelenmiş ve Kızartılmış Tavuk Baby Filetolar (4-5 adet fileto ~= 300-320g (1)),1438,11,
-TRIPLE 3 adet 70g (1) (210g) Et + 3 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1488,11,
-CLASSICO 4 adet 70g (1) (280g) Et + 4 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1788,11,
-PENTAGON 5 adet 70g (1) (350g) Et + 5 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,2088,11,
-aş altı çocuklar için sipariş verilebilir) 1 adet 70g (1) (70g) Et + 1 adet Cheddar Peyniri + 70g Susamsız ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1338,11,
-SIMPLE 2 adet 70g (1) (140g) Et + 2 adet Cheddar Peyniri + 70g Susamsız ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1388,11,
-ZMASH FRIES 1 adet dip sos + 250g kızartılmış patates(1) (Toplamda grup başına maksimum 4 farklı dip sos seçilebilir),988,11,
-DİP SOS Dip sos tekrar dolum,388,11,
+0216 736 56,40,11,0
+enüsü Lavanda Bostanı’ndan Pancar & Keçi Peyniri Tart - Lüfer - Kuzu Kestanesi Çorbası - Agnolotti - Süt Oğlak - Artizan Peynirler - Soğuk Çikolata-Frambuaz,4950,11,0
+Manda Sütü Burrata Siyah trüf mantarı - erken hasat zeytinyağı - köy ekmeği kıtırı,2300,11,0
+Dana Carpaccio Siyah trüf mantarı - trüflü sos - ceviz - parmesan ve körpe roka,2300,11,0
+Piemonte Usulü Carne Cruda Siyah trüf mantarlı dana eti tartar,2300,11,0
+Ev Yapımı Tagliolini Siyah trüf mantarı - çiğ tereyağı sos,1800,11,0
+Trüf Kokulu Manda Kaymaklı Dondurma Siyah trüf mantarı - tuzlu karamel,1600,11,0
+Trüf lavesi Dilediğiniz herhangi bir tabağın üzerinde,1600,11,0
+Lavanda Bostanı’ndan Pancar & Keçi Peyniri Tart Yabani roka - fesleğen - kiraz domates,950,11,0
+Derisi Alevlenmiş Boğaz’dan Lüfer Lavanda Bostanı’ndan taze otlar - Bodrum mandalinası - tane hardal - çam fıstığı - safran aioli,1250,11,0
+skenderun’dan Kızıl Karides & Avokado Salatalığa sarılmış karides ve avokado - yeşil elma - lime - mayonez,1600,11,0
+Dana Carpaccio Trüflü sos - ceviz - parmesan - körpe roka,1500,11,0
+Manda Sütü Burrata Fırınlanmış armut - yabani roka - fesleğen - badem - incir sızması,1500,11,0
+Peynir Tabağı Tangala ve Miralem peynirleri - 18 aylık Grana Padano,1400,11,0
+*Şarküteri Tabağı Prosciutto Crudo di Parma - talyan salam - bresaola (Domuz ürünü içerir),1900,11,0
+Trüf Kokulu Zonguldak Kuzu Kestanesi Çorbası Kuzugöbeği mantarı,1150,11,0
+Lavanda Bostanı’ndan Roka - Kale & Fesleğen Çorbası Çam fıstığı gremolata - fırında kiraz domatesler,950,11,0
+Közde Kuşkonmaz Bottarga - greyfurt ve frenk soğanlı beurre blanc,1400,11,0
+Kuzey Ege’den Körpe Kalamar Fasülye kreması ve çıtırı - kiraz domates - fesleğen pesto,1350,11,0
+Babakale’den Sıcak Tütsülenmiş Ahtapot Nohut püresi - ekşili semizotu - çıtır nohut,1500,11,0
+Bıldırcın Cognac ile flambé - kuzugöbeği mantarı - mısır polentası,1450,11,0
+Bakır Tavada Yabani Porcini Mantarı (2 Kişilik) Ulupelit ve Şile Ormanlarından,2200,11,0
+Bakır Tavada Yabani Porcini Mantarı (Tagliatelle ile),2600,11,0
+Hindiba Salatası Rezene - turp - semizotu - greyfurt - tane hardal ve bal vinegret,760,11,0
+Semizotu Salatası Avokado - körpe marul - kereviz sapı - lime - rezene - kiraz domates,780,11,0
+Yabani Pirinç Salatası Körpe marul - roka - yeşil elma - rezene - ceviz - kavrulmuş susam vinegret,760,11,0
+Agnolotti Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük,1300,11,0
+Büyük,1700,11,0
+gnolotti Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük: - Büyük,1300,11,0
+Ravioli Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük,1300,11,0
+ioli Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük: - Büyük,1300,11,0
+Safranlı Trofie Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük,1200,11,0
+Büyük,1550,11,0
+afranlı Trofie Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük: - Büyük,1200,11,0
+Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük,1150,11,0
+Büyük,1500,11,0
+200 - Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük: - Büyük,1150,11,0
+Pappardelle Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük,1250,11,0
+Büyük,1600,11,0
+Pappardelle Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük: - Büyük,1250,11,0
+Buratta ve mascarpone dolgulu - fırında kiraz domates sosu. Küçük,1300,11,0
+Kuzu ragù dolgulu - kestane ve yanık tereyağı - parmesan köpüğü. Küçük,1300,11,0
+Körpe kabak - fesleğen - çam fıstığı - parmesan köpüğü. Küçük,1200,11,0
+Tagliatelle Fırınlanmış satır kıymasından ragù Bolognese. Küçük: - Büyük,1150,11,0
+Fırınlanmış satır kıymasından ragù Bolognese. Küçük,1150,11,0
+Yabani mantarlar - çam fıstığı - fesleğen ve krema sosu. Küçük,1250,11,0
+Safran ve Körpe Kalamar Risotto Küçük,1300,11,0
+Safran ve Körpe Kalamar Risotto Küçük: - Büyük,1300,11,0
+Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük,1200,11,0
+L 1.300 - Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük: - Büyük,1200,11,0
+Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük,1250,11,0
+00 - Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük: - Büyük,1250,11,0
+Küçük,1300,11,0
+Kuşkonmazlı Risotto Mascarpone - tütsülenmiş dana döş. Küçük: - Büyük,1200,11,0
+Mascarpone - tütsülenmiş dana döş. Küçük,1200,11,0
+Yabani Mantarlı Risotto Şile köylerinden yabani mantarlar. Küçük: - Büyük,1250,11,0
+Şile köylerinden yabani mantarlar. Küçük,1250,11,0
+Şile Köylerinden Süt Oğlak 160 gr,1900,11,0
+Özel Besi Köy Pilici 310 gr. Kök sebze püresi - kuruyemişli siyez bulguru - tatlı-ekşi karalahana,1450,11,0
+Bakır Tavada Deniz Mahsülleri (2 Kişilik) Yaz domatesleri sosu - ahtapot - karides - kalamar - kum midyesi - zeytin ve kapari,3500,11,0
+Bakır Tavada Deniz Mahsülleri (Taglioni ile),3800,11,0
+Kuzey Ege’den Lahoz Fileto 180 gr. Bisque sos - trüf kokulu nohut - kuzugöbeği mantarı - kuşkonmaz,2300,11,0
+Şile Kıyı’dan Olta Levrek 180 gr,2500,11,0
+Dana Bonfile 190 gr,1700,11,0
+Kuzu Pirzola 280 gr,1800,11,0
+Dana Antrikot 280 gr. Trüflü patates kreması - yabani porcini mantarı ve sote pazı,2000,11,0
+0531 835 34,88,11,0
+3) Tatlılar (1) İçecekler (3) İftar Menü Seçenekleri İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,0
+İftar Et Menü İftariye - Başlangıç - Çorba - Ana Yemek (Et) - Salata - Tatlı ve İçecek dahildir,1750,11,0
+İftar Menü Seçenekleri İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,0
+İftar Tavuk Menü İftariye - Başlangıç - Çorba - Ana Yemek (Tavuk) - Salata - Tatlı ve İçecek dahildir,1550,11,0
+Ankara ve İstanbul Ramazan Pide Fiyatları,2026,11,0
+250 gram ramazan pidesi,25,11,0
+Bazı fırınlarda 300 gram pide,30,11,0
+300 gram pide,30,11,0
+Özel üretim yapan işletmelerde 350 gram pide,35,11,0
+350 gram pide,35,11,0
+2026 Ramazan ayında Türkiye’nin hiçbir yerinde sade ramazan pidesinin kilogram fiyatı,100,11,0
+90 (533) 321 84,66,11,0
+Tek kişilik tadım,6500,11,0
+Tek kişilik tadım,5900,11,0
+Tek kişilik tadım,4500,11,0
+Tek kişilik tadım,4000,11,0
+Koç Cağ Kebap Çankaya İftar Menüsü,1250,11,0
+Masabaşı Kebapçısı Balgat İftar Menüsü,1330,11,0
+Beyoğlu Halim Bey Çukurambar Şubesi İftar Menüsü,1950,11,0
+Beyoğlu Halim Bey İncek Şubesi İftar Menüsü,1575,11,0
+Baklavacı Hacıbaba İftar Menüsü,2250,11,0
+Sıralı Kebap İftar Menüsü,2800,11,0
+Merkez Lokantası 1925 İftar Menüsü,2850,11,0
+Meşhur Kanathane İftar Menüsü,750,11,0
+Lagania Köftecisi İftar Menüsü,550,11,0
+Kanatçı Turan İftar Menüsü,700,11,0
+Mersinli Cigerci Apo İftar Menüsü,1100,11,0
+Bizim Mahalle Restoran İftar Menüsü,815,11,0
+Kanatçı Tarık İftar Menüsü,650,11,0
+Erzurum Oltu Cağ Kebap Mamak İftar Menüsü,990,11,0
+Ercağ Kebap İftar Menüsü,950,11,0
+Tavacı Recep Usta Dikmen Vadisi İftar Menüsü,3450,11,0
+Mirabelle Fırın Mutfak İftar Menüsü,750,11,0
+Şen Kardeşler Lokantası İftar,750,11,0
+Nova Düğün Salonu İftar Menüsü,550,11,0
+Hamdi Restoran Eminönü İftar Menüsü,2200,11,0
+Kaşıbeyaz Florya İftar Menüsü,2700,11,0
+Develi Florya İftar Menüsü,2950,11,0
+Kuzey Garden İftar Menüsü,700,11,0
+Cezbet Kebap İftar Menüsü,1100,11,0
+Şerbethane 2026 İftar Menüsü,1200,11,0
+Dalyan Kasap & Kebap İftar Menüsü,700,11,0
+Vitalen Cafe İftar Menüsü,899,11,0
+La Terassa İzmir İftar Menüsü,1550,11,0
+Ramazan Bingöl Et Lokantası Ümraniye İftar Menüsü,2550,11,0
+Ramazan Bingöl Et Lokantası Esenler İftar Menüsü,2900,11,0
+00 - 00:00 Perşembe 10:00 - 00:00 Cuma 10:00 - 00:00 Cumartesi 10:00 - 00:00 Pazar 10:00 - 00:00 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2950,11,0
+Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2950,11,0
+İftar Menüsü Kişi Başı Fix Menü,2950,11,0
+Kişi Başı Fix Menü,2950,11,0
+0 (544) 229,3247,11,0
+110g Dana Frankfurter Sosis(1) + 1 adet Cheddar Peyniri + 100g ZMASH Sosis Ekmeği + Heidi ZMASH Sos,1438,11,0
+G-TENDERS Panelenmiş ve Kızartılmış Tavuk Baby Filetolar (4-5 adet fileto ~= 300-320g (1)),1438,11,0
+TRIPLE 3 adet 70g (1) (210g) Et + 3 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1488,11,0
+CLASSICO 4 adet 70g (1) (280g) Et + 4 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1788,11,0
+PENTAGON 5 adet 70g (1) (350g) Et + 5 adet Cheddar Peyniri + 90g Susamlı ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,2088,11,0
+aş altı çocuklar için sipariş verilebilir) 1 adet 70g (1) (70g) Et + 1 adet Cheddar Peyniri + 70g Susamsız ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1338,11,0
+SIMPLE 2 adet 70g (1) (140g) Et + 2 adet Cheddar Peyniri + 70g Susamsız ZMASH Burger Ekmeği + Seçeceğiniz 1 Sos ile,1388,11,0
+ZMASH FRIES 1 adet dip sos + 250g kızartılmış patates(1) (Toplamda grup başına maksimum 4 farklı dip sos seçilebilir),988,11,0
+DİP SOS Dip sos tekrar dolum,388,11,0
 Coca-Cola / Soğuk Çay / Ayran / Soda / Su / Espresso,218,11,1111155
-ZMASH Dondurmalı Cola ZMASH Dondurması ile seçeceğiniz Coca-Cola,388,11,
-ZMASH Milkshake 500ml - Sade veya Çilekli,888,11,
-ZMASH Affogato ZMASH Dondurması ile Double Espresso,388,11,
-CHOCOLATE CHIP COOKIE 90g (1) - Parça Bitter Çikolatalı - Cevizli ve Fındıklı (paket alabilirsiniz),488,11,
-ZMASH DONDURMA 200g - Manda sütü - krema - şeker - salep ve vanilyalı kendi üretimimiz,488,11,
-ZMASH Affogato 2 içecek - ZMASH Milkshake 4 içecek sayılır,2333,11,
-Çankaya - Ankara 4.9 3 ürün Burger İftar Menüsü ₺₺ Mama's Burger İftar Menüsü,420,11,
-Çankaya - Ankara 4.6 3 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,
-Mama's Burger İftar Menüsü,420,11,
-0 312 391 67,46,11,
-Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,
-Menü 2 Adana Kebap - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,850,11,
-Menü 4 Kuzu Şiş - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,950,11,
-Ramazan İftar Menüleri Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,
-Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,
-İftar Menüsü (1) Menü Detayları (6) İftar Menüsü Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,
-İftar Menüsü Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,
-Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,
-Çoban Salata (2 Kişilik) Domates - Salatalık - Kırmızı soğan - Roka,100,11,
-Peynirli Çoban Salata (2 Kişilik) Beyaz peynir - Roka - Domates - Salatalık - Kırmızı Soğan,135,11,
-Coca Cola 330 ML,35,11,
-Fanta 330 Ml,35,11,
+ZMASH Dondurmalı Cola ZMASH Dondurması ile seçeceğiniz Coca-Cola,388,11,0
+ZMASH Milkshake 500ml - Sade veya Çilekli,888,11,0
+ZMASH Affogato ZMASH Dondurması ile Double Espresso,388,11,0
+CHOCOLATE CHIP COOKIE 90g (1) - Parça Bitter Çikolatalı - Cevizli ve Fındıklı (paket alabilirsiniz),488,11,0
+ZMASH DONDURMA 200g - Manda sütü - krema - şeker - salep ve vanilyalı kendi üretimimiz,488,11,0
+ZMASH Affogato 2 içecek - ZMASH Milkshake 4 içecek sayılır,2333,11,0
+Çankaya - Ankara 4.9 3 ürün Burger İftar Menüsü ₺₺ Mama's Burger İftar Menüsü,420,11,0
+Çankaya - Ankara 4.6 3 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,0
+Mama's Burger İftar Menüsü,420,11,0
+0 312 391 67,46,11,0
+Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,0
+Menü 2 Adana Kebap - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,850,11,0
+Menü 4 Kuzu Şiş - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,950,11,0
+Ramazan İftar Menüleri Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,0
+Menü 1 Yaprak Kanat veya Çıtır Kanat - Çorba - İftarlık - Tatlı - Mezeler ve İçecekler,700,11,0
+İftar Menüsü (1) Menü Detayları (6) İftar Menüsü Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,0
+İftar Menüsü Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,0
+Ramazan İftar Menüsü İftar tabağı - çorba - seçmeli ana yemek - salata - içecek ve tatlı dahil set menü,750,11,0
+Çoban Salata (2 Kişilik) Domates - Salatalık - Kırmızı soğan - Roka,100,11,0
+Peynirli Çoban Salata (2 Kişilik) Beyaz peynir - Roka - Domates - Salatalık - Kırmızı Soğan,135,11,0
+Coca Cola 330 ML,35,11,0
+Fanta 330 Ml,35,11,0
 Büyük Ayran,20,11,1111155
 Ayran,10,11,1111155
-Çıtır Kanat 5 Adet Panko’ya sarılmış tavuk kanat - Ranch sos ve Acı tatlı sos ile,120,11,
-Çıtır Bonfile 7 Adet Panko’ya sarılmış tavuk bonfile - Ranch sos ve Acı tatlı sos ile,110,11,
-Tekmil Fava 250 Gr Fava,75,11,
-Atomlu Patlıcan Ezme 250 Gr süzme Yoğurtla harmanlanmış köz patlıcan üstüne kavrulmuş atom biberi,80,11,
-Rus Salatası 250 GR,75,11,
-Antep Ezme 250 GR,75,11,
-Kuru Cacık 250 Gr,75,11,
-Tavuk Pirzola Izgara 2 Adet Kemikli Tavuk Pirzola - Bulgur Pilavı - Patates kızartması ve Lavaş ile,135,11,
-Tavuk İncik Izgara 2 Adet Tavuk Kemiksiz İncik - Bulgur pilavı - Patates kızartması ve Lavaş ile,140,11,
-Tavuk Kanat Şiş 6 Adet Tavuk Kanat - Bulgur Pilavı - Patates Kızartması ve Lavaş ile,135,11,
-Tavuk Şiş 250Gr Tavuk Bonfile Şiş - Bulgur Pilavı - Patates kızartması ve Lavaş ile,140,11,
-Kasap Köfte 5 Adet Kasap Köfte 150 Gr - Bulgur Pilavı - Patates Kızartması ve Lavaş ile,150,11,
-0 535 441 54,17,11,
-nü Menüler (2) Porsiyonlar (2) Yan Ürünler (2) İçecekler (3) Menüler Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,
-Menü 2: Kanat (Patates Kızartması) Kanat (Özel Sos ile) + Patates Kızartması + İçecek,480,11,
-Porsiyonlar Kanat Tek Porsiyon Özel soslu ızgara kanat,450,11,
-Kanat Bir Buçuk Porsiyon Özel soslu ızgara kanat (Daha fazla porsiyon),630,11,
-Yan Ürünler Patates Kızartması Çıtır çıtır dışı - yumuşacık içiyle mükemmel bir patates kızartması,250,11,
-Salata Taze mevsim sebzeleri ile,150,11,
+Çıtır Kanat 5 Adet Panko’ya sarılmış tavuk kanat - Ranch sos ve Acı tatlı sos ile,120,11,0
+Çıtır Bonfile 7 Adet Panko’ya sarılmış tavuk bonfile - Ranch sos ve Acı tatlı sos ile,110,11,0
+Tekmil Fava 250 Gr Fava,75,11,0
+Atomlu Patlıcan Ezme 250 Gr süzme Yoğurtla harmanlanmış köz patlıcan üstüne kavrulmuş atom biberi,80,11,0
+Rus Salatası 250 GR,75,11,0
+Antep Ezme 250 GR,75,11,0
+Kuru Cacık 250 Gr,75,11,0
+Tavuk Pirzola Izgara 2 Adet Kemikli Tavuk Pirzola - Bulgur Pilavı - Patates kızartması ve Lavaş ile,135,11,0
+Tavuk İncik Izgara 2 Adet Tavuk Kemiksiz İncik - Bulgur pilavı - Patates kızartması ve Lavaş ile,140,11,0
+Tavuk Kanat Şiş 6 Adet Tavuk Kanat - Bulgur Pilavı - Patates Kızartması ve Lavaş ile,135,11,0
+Tavuk Şiş 250Gr Tavuk Bonfile Şiş - Bulgur Pilavı - Patates kızartması ve Lavaş ile,140,11,0
+Kasap Köfte 5 Adet Kasap Köfte 150 Gr - Bulgur Pilavı - Patates Kızartması ve Lavaş ile,150,11,0
+0 535 441 54,17,11,0
+nü Menüler (2) Porsiyonlar (2) Yan Ürünler (2) İçecekler (3) Menüler Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,0
+Menü 2: Kanat (Patates Kızartması) Kanat (Özel Sos ile) + Patates Kızartması + İçecek,480,11,0
+Porsiyonlar Kanat Tek Porsiyon Özel soslu ızgara kanat,450,11,0
+Kanat Bir Buçuk Porsiyon Özel soslu ızgara kanat (Daha fazla porsiyon),630,11,0
+Yan Ürünler Patates Kızartması Çıtır çıtır dışı - yumuşacık içiyle mükemmel bir patates kızartması,250,11,0
+Salata Taze mevsim sebzeleri ile,150,11,0
 İçecekler Şalgam / Fuse Tea / Coca Cola / Fanta / Sprite / Ayran,80,11,1111155
-Soda,40,11,
-Su,30,11,
-Menüler Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,
-Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,
-Kanat Tek Porsiyon Özel soslu ızgara kanat,450,11,
-Patates Kızartması Çıtır çıtır dışı - yumuşacık içiyle mükemmel bir patates kızartması,250,11,
+Soda,40,11,0
+Su,30,11,0
+Menüler Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,0
+Menü 1: Kanat (Tablacı Salatası) Kanat (Özel Sos ile) + Tablacı Salatası + İçecek,450,11,0
+Kanat Tek Porsiyon Özel soslu ızgara kanat,450,11,0
+Patates Kızartması Çıtır çıtır dışı - yumuşacık içiyle mükemmel bir patates kızartması,250,11,0
 Şalgam / Fuse Tea / Coca Cola / Fanta / Sprite / Ayran,80,11,1111155
-444 10,34,11,
-endili Kuzu Kavurma Kuşbaşı kuzu eti - yeşil ve kırmızı biber,450,11,
-İç Pilavlı Kuzu Tandır Kuzu eti - domates - biber - patates ve mevsimlik garnitür,450,11,
-te Fesleğen Soslu Köfte Kiremitte hazırlanmış - baharatlar ile soslandırılmış fesleğen soslu köfte,400,11,
-mitte Barbekü Soslu Köfte Kiremitte hazırlanmış - baharatlar ile soslandırılmış barbekü soslu köfte,400,11,
-Florya Kebabı Patates cips yatağında kâğıt bonfile,650,11,
+444 10,34,11,0
+endili Kuzu Kavurma Kuşbaşı kuzu eti - yeşil ve kırmızı biber,450,11,0
+İç Pilavlı Kuzu Tandır Kuzu eti - domates - biber - patates ve mevsimlik garnitür,450,11,0
+te Fesleğen Soslu Köfte Kiremitte hazırlanmış - baharatlar ile soslandırılmış fesleğen soslu köfte,400,11,0
+mitte Barbekü Soslu Köfte Kiremitte hazırlanmış - baharatlar ile soslandırılmış barbekü soslu köfte,400,11,0
+Florya Kebabı Patates cips yatağında kâğıt bonfile,650,11,0
 nü İftar Menüsü (1) İftar Menüsü Çıtır Tavuk Menü Tüm Tavuk Çeşitleri - Hamburger - Dürüm Wrap - Soğan Halkası - Patates Kızartması - Sınırsız Sebil İçecek,385,11,1111237
 İftar Menüsü Çıtır Tavuk Menü Tüm Tavuk Çeşitleri - Hamburger - Dürüm Wrap - Soğan Halkası - Patates Kızartması - Sınırsız Sebil İçecek,385,11,1111237
 Çıtır Tavuk Menü Tüm Tavuk Çeşitleri - Hamburger - Dürüm Wrap - Soğan Halkası - Patates Kızartması - Sınırsız Sebil İçecek,385,11,1111237
-Çankaya - Ankara 4.9 3 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,
-Sincan - Ankara 4.9 1 ürün Köfte İftar Menüsü ₺₺₺ Köfteci Yusuf İftar Menüleri,400,11,
-Köfteci Yusuf İftar Menüleri,400,11,
-90 532 490 72,74,11,
-Kişi Başı Tadım Menüsü (12–14 aşama) KDV dahil - içecekler ve ulaşım hariç,7000,11,
-Tarladan Fermente Çilek - Izgara Sebzeler,600,11,
+Çankaya - Ankara 4.9 3 ürün Burger İftar Menüsü ₺₺ Il Pollo Del Capo Sincan İftar Menüsü,390,11,0
+Sincan - Ankara 4.9 1 ürün Köfte İftar Menüsü ₺₺₺ Köfteci Yusuf İftar Menüleri,400,11,0
+Köfteci Yusuf İftar Menüleri,400,11,0
+90 532 490 72,74,11,0
+Kişi Başı Tadım Menüsü (12–14 aşama) KDV dahil - içecekler ve ulaşım hariç,7000,11,0
+Tarladan Fermente Çilek - Izgara Sebzeler,600,11,0
 Çiğ Köfte Bela Sumak Ekşisi - Bodrum Mandalini,650,11,1111207
-Tütsülenmiş Günün Balığı Patlıcan - Nohut Ekmeği,675,11,
-Orman Mantarlı Mantı Tuzlu Yoğurt - Antep Salçası,700,11,
-Izgara İçli Köfte Karamelize Soğan - Turunç,700,11,
-Közde Patates Bolet Mantarı - Mısır Kreması,420,11,
-Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile +,600,11,
-arı - Mısır Kreması 420 - Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile + ),400,11,
-Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile + ),400,11,
-Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile +,600,11,
-Bafra Pidesi Dana Kıyma - Tonya Tereyağı,550,11,
-Tiftik Ekmek Tiftik Kaburga - Datça Domatesi,600,11,
-Su Böreği Urfa Sade Yağı - Van Otlu Peyniri,700,11,
-Ege Pidesi Bahçe Yeşillikleri - Ezine Peyniri,450,11,
-İskenderun Karides Fermente Domates - Bezelye,1300,11,
-Izgara Karnabahar Acıbadem - Pancar,900,11,
-Kuzu Sırt Haşhaş Sürtmesi - Karnabahar,1400,11,
-Köy Tavuğu Kuşkonmaz - Safran,1000,11,
-Tütsülenmiş Dana Kaburga Nar Çektirmesi - Kabak Çiçeği,1500,11,
-Bademli Kuzu Tandır Islama Nohut Ekmeği - Kıl Biber,1400,11,
-0850 441 20,40,11,
-50 441 20 40 Adres Şenlikköy Mh,2700,11,
-Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2700,11,
-İftar Menüsü Kişi Başı Fix Menü,2700,11,
-Kişi Başı Fix Menü,2700,11,
-0312 284 10,31,11,
-00 Cuma 11:00 - 22:00 Cumartesi 11:00 - 22:00 Pazar 11:00 - 22:00 Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,
-Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,
-2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,
-Kuru Fasulye-Pilav Set Menü,1950,11,
-Yarım Porsiyon Kanat Özel soslu közde kanat,200,11,
-1 Porsiyon Kanat Özel soslu közde kanat,400,11,
-1.5 Porsiyon Kanat Özel soslu közde kanat,600,11,
-1 Porsiyon Armut Özel teknikle pişirilmiş tavuk armut,400,11,
-1 Porsiyon Armut Üzeri Yarım Kanat Karışık porsiyon seçeneği,600,11,
+Tütsülenmiş Günün Balığı Patlıcan - Nohut Ekmeği,675,11,0
+Orman Mantarlı Mantı Tuzlu Yoğurt - Antep Salçası,700,11,0
+Izgara İçli Köfte Karamelize Soğan - Turunç,700,11,0
+Közde Patates Bolet Mantarı - Mısır Kreması,420,11,0
+Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile +,600,11,0
+arı - Mısır Kreması 420 - Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile + ),400,11,0
+Erişte Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile + ),400,11,0
+Çanakkale Domatesi - Hellim Peyniri (Deniz Mahsulleri ile +,600,11,0
+Bafra Pidesi Dana Kıyma - Tonya Tereyağı,550,11,0
+Tiftik Ekmek Tiftik Kaburga - Datça Domatesi,600,11,0
+Su Böreği Urfa Sade Yağı - Van Otlu Peyniri,700,11,0
+Ege Pidesi Bahçe Yeşillikleri - Ezine Peyniri,450,11,0
+İskenderun Karides Fermente Domates - Bezelye,1300,11,0
+Izgara Karnabahar Acıbadem - Pancar,900,11,0
+Kuzu Sırt Haşhaş Sürtmesi - Karnabahar,1400,11,0
+Köy Tavuğu Kuşkonmaz - Safran,1000,11,0
+Tütsülenmiş Dana Kaburga Nar Çektirmesi - Kabak Çiçeği,1500,11,0
+Bademli Kuzu Tandır Islama Nohut Ekmeği - Kıl Biber,1400,11,0
+0850 441 20,40,11,0
+50 441 20 40 Adres Şenlikköy Mh,2700,11,0
+Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,2700,11,0
+İftar Menüsü Kişi Başı Fix Menü,2700,11,0
+Kişi Başı Fix Menü,2700,11,0
+0312 284 10,31,11,0
+00 Cuma 11:00 - 22:00 Cumartesi 11:00 - 22:00 Pazar 11:00 - 22:00 Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,0
+Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,0
+2026 Kesin İftar Menüsü Kuru Fasulye-Pilav Set Menü,1950,11,0
+Kuru Fasulye-Pilav Set Menü,1950,11,0
+Yarım Porsiyon Kanat Özel soslu közde kanat,200,11,0
+1 Porsiyon Kanat Özel soslu közde kanat,400,11,0
+1.5 Porsiyon Kanat Özel soslu közde kanat,600,11,0
+1 Porsiyon Armut Özel teknikle pişirilmiş tavuk armut,400,11,0
+1 Porsiyon Armut Üzeri Yarım Kanat Karışık porsiyon seçeneği,600,11,0
 Küçük Silivri Arslan Karamaya Ayran Özel üretim yayık ayranı,50,11,1111155
-Ankara Gazozu Yerel lezzet,50,11,
-Fıstıklı Kesme Tatlı Özel fıstıklı porsiyon tatlı,40,11,
-1 KG Silivri Arslan Manda Sütlü Bakraç Yoğurt Doğal manda sütlü yoğurt,275,11,
-1 KG Silivri Arslan Tereyağı Tuzlu/Tuzsuz seçenekleriyle,650,11,
-0212 877 09,48,11,
-00 - 00:30 Perşembe 10:00 - 00:30 Cuma 10:00 - 00:30 Cumartesi 10:00 - 00:30 Pazar 10:00 - 00:30 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,3900,11,
-Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,3900,11,
-İftar Menüsü Kişi Başı Fix Menü,3900,11,
-Kişi Başı Fix Menü,3900,11,
-Şırdancı Mehmet İftar Menüsü,700,11,
-Sırff Et İftar Menüsü,1150,11,
-Chicken Workshop İftar Menüsü,385,11,
-Tarihi Urfa Han Kebap İftar Menüsü,299,11,
-Omsed Fırın İftar Menüsü,699,11,
-Ikea İftar Menüsü,395,11,
-Etçi Tarkan Kasap Steakhouse İftar Menüsü,750,11,
-Meşhur Özçelik Aspava İftar Menüsü,1150,11,
-Hüsrev Balgat İftar Menüsü,1950,11,
-Düveroğlu Anıttepe İftar Menüsü,2850,11,
-Liman Galataport İftar Menüsü,3900,11,
-Raffles İstanbul - Rocca Restaurant,6250,11,
-Four Seasons Hotel Bosphorus - AQUA Restaurant,5950,11,
-Pilav Konağı İftar Menüsü,500,11,
-İzmit Öğretmenevi 2026 İftar Menüsü,475,11,
+Ankara Gazozu Yerel lezzet,50,11,0
+Fıstıklı Kesme Tatlı Özel fıstıklı porsiyon tatlı,40,11,0
+1 KG Silivri Arslan Manda Sütlü Bakraç Yoğurt Doğal manda sütlü yoğurt,275,11,0
+1 KG Silivri Arslan Tereyağı Tuzlu/Tuzsuz seçenekleriyle,650,11,0
+0212 877 09,48,11,0
+00 - 00:30 Perşembe 10:00 - 00:30 Cuma 10:00 - 00:30 Cumartesi 10:00 - 00:30 Pazar 10:00 - 00:30 Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,3900,11,0
+Menü İftar Menüsü (1) İftar Menüsü Kişi Başı Fix Menü,3900,11,0
+İftar Menüsü Kişi Başı Fix Menü,3900,11,0
+Kişi Başı Fix Menü,3900,11,0
+Şırdancı Mehmet İftar Menüsü,700,11,0
+Sırff Et İftar Menüsü,1150,11,0
+Chicken Workshop İftar Menüsü,385,11,0
+Tarihi Urfa Han Kebap İftar Menüsü,299,11,0
+Omsed Fırın İftar Menüsü,699,11,0
+Ikea İftar Menüsü,395,11,0
+Etçi Tarkan Kasap Steakhouse İftar Menüsü,750,11,0
+Meşhur Özçelik Aspava İftar Menüsü,1150,11,0
+Hüsrev Balgat İftar Menüsü,1950,11,0
+Düveroğlu Anıttepe İftar Menüsü,2850,11,0
+Liman Galataport İftar Menüsü,3900,11,0
+Raffles İstanbul - Rocca Restaurant,6250,11,0
+Four Seasons Hotel Bosphorus - AQUA Restaurant,5950,11,0
+Pilav Konağı İftar Menüsü,500,11,0
+İzmit Öğretmenevi 2026 İftar Menüsü,475,11,0
 eynirli Su Böreği - Çiğ Köfte - Gavurdağı Salatası - Seçmeli Ana Yemek (Firik Yatağında Kuzu İncik veya Karışık Kebap) - Fıstıklı Baklava - Meşrubat ve Su,2250,11,1111153
 Menüleri (1) Ramazan İftar Menüleri Etliekmek Menü Seçmeli Ana Yemek (Etliekmek/Mevlana/Peynirli) + Çorba + Üçlü Set + Yeşillik + İçecek + Tatlı + Çay,550,11,1112120
 Ramazan İftar Menüleri Etliekmek Menü Seçmeli Ana Yemek (Etliekmek/Mevlana/Peynirli) + Çorba + Üçlü Set + Yeşillik + İçecek + Tatlı + Çay,550,11,1112120
 Etliekmek Menü Seçmeli Ana Yemek (Etliekmek/Mevlana/Peynirli) + Çorba + Üçlü Set + Yeşillik + İçecek + Tatlı + Çay,550,11,1112120
-Kebap & Izgara İftar Menüsü ₺₺ Yıldız Sofrası İftar Menüsü,550,11,
-Menü Ramazan İftar Menüleri (5) Ramazan İftar Menüleri Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,
-Menü 2 Çorba - Kavurma - Pilav - Tatlı - İçecek,800,11,
-Menü 3 Çorba - Tas Kebabı - Pilav - Tatlı - İçecek,800,11,
-Menü 4 Çorba - Pide - Tatlı - İçecek,800,11,
-Menü 5 Çorba - Tavuk Haşlama (Sote) - Pilav - Tatlı - İçecek,600,11,
-Ramazan İftar Menüleri Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,
-Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,
-444 85,63,11,
-Günün Çorbası,190,11,
-Urfa Kebap,630,11,
-Adana Kebap,630,11,
-Dalak Şiş,630,11,
-Yürek Şiş,630,11,
-Ciğer Şiş,630,11,
-Çöp Şiş,690,11,
-Haşhaş Kebap,720,11,
-Patlıcanlı Kebap,720,11,
-Domatesli Kebap,720,11,
-Yağlı Kara,950,11,
-Kuzu Pirzola,950,11,
-Anzelha Et Köfte,550,11,
-Boru Kebap Tek Kişilik,1000,11,
-Boru Kebap 2 Kişilik,1900,11,
-Anzelha Karışık 1 Kişilik,1350,11,
-Hindi Çöp Şiş,590,11,
-Döner Porsiyon,640,11,
-İskender,690,11,
-Ekmek Arası Döner,590,11,
-Beyti Dönerden,670,11,
-Urfa Usulü İncik,950,11,
-Urfa Usulü Güveç,850,11,
-Urfa Usulü Tepsi,720,11,
-Tepsi Kebabı,720,11,
-Halep Tepsi,750,11,
-Soğan Kebabı Tepsi,720,11,
-Pirzola Tepsi,1050,11,
-Bağdat Tava,690,11,
-Vejeteryan Tepsi,630,11,
-Alinazik (Kuşbaşı),725,11,
-Alinazik (Kıymadan),690,11,
-Alinazik (Dönerden),690,11,
-(Kaşarlı) Beyti,720,11,
-Beyti,670,11,
-Eko Döner,495,11,
-Eko Dürüm Adana Şiş,495,11,
-Eko Dürüm Çöp Şiş,495,11,
-Eko Dürüm Ciğer Şiş,495,11,
-Eko Dürüm Yürek Şiş,495,11,
-Eko Dürüm Soslu Döner,495,11,
-Eko İskender,545,11,
-Eko Beyti,545,11,
-Eko Beyti Dönerden,545,11,
-Eko Patlıcanlı Kebap,545,11,
-Eko Alinazik (Kuşbaşı),545,11,
-Eko Alinazik (Kıymadan),545,11,
-Eko Alinazik (Dönerden),545,11,
-Adana & Lahmacun Dürüm,690,11,
-Döner & Lahmacun Dürüm,690,11,
-Lahmacun,345,11,
-Özel Urfa Lahmacun Acılı,395,11,
-Kıymalı Pide,545,11,
-Kuşbaşılı Pide,595,11,
-Karışık Pide,650,11,
-Kaşarlı Pide,550,11,
-Kıymalı Kaşarlı Pide,575,11,
-Kuşbaşı Kaşarlı Pide,620,11,
-Adanalı Pide,645,11,
-Kapalı Döner Kaşarlı,650,11,
-Eko Lahmacun,495,11,
-Eko Lahmacun & Adana,545,11,
-İçli Köfte,90,11,
+Kebap & Izgara İftar Menüsü ₺₺ Yıldız Sofrası İftar Menüsü,550,11,0
+Menü Ramazan İftar Menüleri (5) Ramazan İftar Menüleri Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,0
+Menü 2 Çorba - Kavurma - Pilav - Tatlı - İçecek,800,11,0
+Menü 3 Çorba - Tas Kebabı - Pilav - Tatlı - İçecek,800,11,0
+Menü 4 Çorba - Pide - Tatlı - İçecek,800,11,0
+Menü 5 Çorba - Tavuk Haşlama (Sote) - Pilav - Tatlı - İçecek,600,11,0
+Ramazan İftar Menüleri Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,0
+Menü 1 Çorba - Kuru Fasulye - Pilav - Tatlı - İçecek,600,11,0
+444 85,63,11,0
+Günün Çorbası,190,11,0
+Urfa Kebap,630,11,0
+Adana Kebap,630,11,0
+Dalak Şiş,630,11,0
+Yürek Şiş,630,11,0
+Ciğer Şiş,630,11,0
+Çöp Şiş,690,11,0
+Haşhaş Kebap,720,11,0
+Patlıcanlı Kebap,720,11,0
+Domatesli Kebap,720,11,0
+Yağlı Kara,950,11,0
+Kuzu Pirzola,950,11,0
+Anzelha Et Köfte,550,11,0
+Boru Kebap Tek Kişilik,1000,11,0
+Boru Kebap 2 Kişilik,1900,11,0
+Anzelha Karışık 1 Kişilik,1350,11,0
+Hindi Çöp Şiş,590,11,0
+Döner Porsiyon,640,11,0
+İskender,690,11,0
+Ekmek Arası Döner,590,11,0
+Beyti Dönerden,670,11,0
+Urfa Usulü İncik,950,11,0
+Urfa Usulü Güveç,850,11,0
+Urfa Usulü Tepsi,720,11,0
+Tepsi Kebabı,720,11,0
+Halep Tepsi,750,11,0
+Soğan Kebabı Tepsi,720,11,0
+Pirzola Tepsi,1050,11,0
+Bağdat Tava,690,11,0
+Vejeteryan Tepsi,630,11,0
+Alinazik (Kuşbaşı),725,11,0
+Alinazik (Kıymadan),690,11,0
+Alinazik (Dönerden),690,11,0
+(Kaşarlı) Beyti,720,11,0
+Beyti,670,11,0
+Eko Döner,495,11,0
+Eko Dürüm Adana Şiş,495,11,0
+Eko Dürüm Çöp Şiş,495,11,0
+Eko Dürüm Ciğer Şiş,495,11,0
+Eko Dürüm Yürek Şiş,495,11,0
+Eko Dürüm Soslu Döner,495,11,0
+Eko İskender,545,11,0
+Eko Beyti,545,11,0
+Eko Beyti Dönerden,545,11,0
+Eko Patlıcanlı Kebap,545,11,0
+Eko Alinazik (Kuşbaşı),545,11,0
+Eko Alinazik (Kıymadan),545,11,0
+Eko Alinazik (Dönerden),545,11,0
+Adana & Lahmacun Dürüm,690,11,0
+Döner & Lahmacun Dürüm,690,11,0
+Lahmacun,345,11,0
+Özel Urfa Lahmacun Acılı,395,11,0
+Kıymalı Pide,545,11,0
+Kuşbaşılı Pide,595,11,0
+Karışık Pide,650,11,0
+Kaşarlı Pide,550,11,0
+Kıymalı Kaşarlı Pide,575,11,0
+Kuşbaşı Kaşarlı Pide,620,11,0
+Adanalı Pide,645,11,0
+Kapalı Döner Kaşarlı,650,11,0
+Eko Lahmacun,495,11,0
+Eko Lahmacun & Adana,545,11,0
+İçli Köfte,90,11,0
 Anzelha Hamburger,550,11,1111237
-Çocuk Menü Et Köfte,450,11,
-Katmer,225,11,
-Künefe,225,11,
-Sıra Gecesi (30 Ocak),1850,11,
-90 212 663 29,90,11,
-Günün Çorbası,280,11,
-Mevsim Salatası,400,11,
-Çoban Salatası Domates - salatalık - soğan - biber,400,11,
-Piyaz,450,11,
-Yoğurt,350,11,
-Beyaz Peynir (2 Parça),400,11,
-Peynir Tabağı,1750,11,
-Gavurdağ Salata,600,11,
-Patates Tava,400,11,
-Biber Soslu,150,11,
-Zeytinyağlı Tabağı,1500,11,
-Kereviz,450,11,
-Dolma Çeşitleri,450,11,
-İmam Bayıldı,450,11,
-Patlıcan Salatası,450,11,
-Çerkez Tavuğu,450,11,
-Zeytinyağlı Ispanak,450,11,
-Patlıcanlı Pilav,450,11,
-Humus,450,11,
-Muhammara,450,11,
-Su Böreği,300,11,
-Mantarlı Pilav,380,11,
-Patlıcan Beğendi,500,11,
-Izgara Sebze,500,11,
-Sucuk Izgara,300,11,
-Böbrek Izgara,1800,11,
-Izgara Köfte,1750,11,
-Döner Kebap,1900,11,
-Yoğurtlu Kebap (Az),2200,11,
-Yoğurtlu Kebap,2600,11,
-Piliç Izgara & Piliç Şiş,1600,11,
-Piliç Izgara & Piliç Şiş (Yarım),800,11,
-Dönerli Sandviç,1400,11,
-Köfteli Sandviç,1400,11,
-Kuzu Şiş Kebap,2000,11,
-Kuzu Çöp Şiş,2000,11,
-Kuzu Tandır,2000,11,
-Kuzu Pirzola (4 Adet),3000,11,
-Kuzu Pirzola (3 Adet),2250,11,
-Beyti Kebap (4 Adet) Beyti'ye özel spesiyal,3600,11,
-Beyti Kebap (3 Adet) Beyti'ye özel spesiyal,2700,11,
-Beyti Usulü Karışık Izgara,3000,11,
-Beyti Usulü Karışık Izgara (Küçük),2250,11,
-Dana Biftek (Tam),2100,11,
-Dana Biftek (Yarım),1050,11,
-Bonfile (2 Parça),3200,11,
-Bonfile (1 Parça),1600,11,
-Dana Pirzola,3500,11,
-Dana Antrikot,3500,11,
-T-Bone Steak,3800,11,
-Fırında Kuzu Kol (4 Kişilik),7500,11,
-Kabak Tatlısı,450,11,
-Kaymaklı Ayva Tatlısı,600,11,
-Kaymaklı İncir Tatlısı,550,11,
-Kaymaklı Ekmek Kadayıfı,450,11,
-Künefe,450,11,
-Künefe (Ufak),350,11,
-Baklava,480,11,
-Saray Sarması,480,11,
-Fıstıklı Dürüm,550,11,
-Şekerpare,400,11,
-Krem Karamel,400,11,
-Fırın Sütlaç,400,11,
-Şöbiyet,550,11,
-Havuç Dilimi,550,11,
-Parfe,500,11,
-Peşmelba,550,11,
-Cup Banana,550,11,
-Dondurma,500,11,
-Meyve Salatası,500,11,
-Kaymak,200,11,
-Karışık Türk Tatlıları (Kaymaklı),900,11,
+Çocuk Menü Et Köfte,450,11,0
+Katmer,225,11,0
+Künefe,225,11,0
+Sıra Gecesi (30 Ocak),1850,11,0
+90 212 663 29,90,11,0
+Günün Çorbası,280,11,0
+Mevsim Salatası,400,11,0
+Çoban Salatası Domates - salatalık - soğan - biber,400,11,0
+Piyaz,450,11,0
+Yoğurt,350,11,0
+Beyaz Peynir (2 Parça),400,11,0
+Peynir Tabağı,1750,11,0
+Gavurdağ Salata,600,11,0
+Patates Tava,400,11,0
+Biber Soslu,150,11,0
+Zeytinyağlı Tabağı,1500,11,0
+Kereviz,450,11,0
+Dolma Çeşitleri,450,11,0
+İmam Bayıldı,450,11,0
+Patlıcan Salatası,450,11,0
+Çerkez Tavuğu,450,11,0
+Zeytinyağlı Ispanak,450,11,0
+Patlıcanlı Pilav,450,11,0
+Humus,450,11,0
+Muhammara,450,11,0
+Su Böreği,300,11,0
+Mantarlı Pilav,380,11,0
+Patlıcan Beğendi,500,11,0
+Izgara Sebze,500,11,0
+Sucuk Izgara,300,11,0
+Böbrek Izgara,1800,11,0
+Izgara Köfte,1750,11,0
+Döner Kebap,1900,11,0
+Yoğurtlu Kebap (Az),2200,11,0
+Yoğurtlu Kebap,2600,11,0
+Piliç Izgara & Piliç Şiş,1600,11,0
+Piliç Izgara & Piliç Şiş (Yarım),800,11,0
+Dönerli Sandviç,1400,11,0
+Köfteli Sandviç,1400,11,0
+Kuzu Şiş Kebap,2000,11,0
+Kuzu Çöp Şiş,2000,11,0
+Kuzu Tandır,2000,11,0
+Kuzu Pirzola (4 Adet),3000,11,0
+Kuzu Pirzola (3 Adet),2250,11,0
+Beyti Kebap (4 Adet) Beyti'ye özel spesiyal,3600,11,0
+Beyti Kebap (3 Adet) Beyti'ye özel spesiyal,2700,11,0
+Beyti Usulü Karışık Izgara,3000,11,0
+Beyti Usulü Karışık Izgara (Küçük),2250,11,0
+Dana Biftek (Tam),2100,11,0
+Dana Biftek (Yarım),1050,11,0
+Bonfile (2 Parça),3200,11,0
+Bonfile (1 Parça),1600,11,0
+Dana Pirzola,3500,11,0
+Dana Antrikot,3500,11,0
+T-Bone Steak,3800,11,0
+Fırında Kuzu Kol (4 Kişilik),7500,11,0
+Kabak Tatlısı,450,11,0
+Kaymaklı Ayva Tatlısı,600,11,0
+Kaymaklı İncir Tatlısı,550,11,0
+Kaymaklı Ekmek Kadayıfı,450,11,0
+Künefe,450,11,0
+Künefe (Ufak),350,11,0
+Baklava,480,11,0
+Saray Sarması,480,11,0
+Fıstıklı Dürüm,550,11,0
+Şekerpare,400,11,0
+Krem Karamel,400,11,0
+Fırın Sütlaç,400,11,0
+Şöbiyet,550,11,0
+Havuç Dilimi,550,11,0
+Parfe,500,11,0
+Peşmelba,550,11,0
+Cup Banana,550,11,0
+Dondurma,500,11,0
+Meyve Salatası,500,11,0
+Kaymak,200,11,0
+Karışık Türk Tatlıları (Kaymaklı),900,11,0
 Çay,60,11,1112120
-Kahve,160,11,
-Nescafe,160,11,
-Espresso,170,11,
-Cappuccino,190,11,
-Filtre Kahve,160,11,
-Kavaklıdere Pendore Syrah (2021) 75cl,4200,11,
-Kavaklıdere Boğazkere (2019) 75cl,4000,11,
-Corvus Corpus (2018) 75cl,5200,11,
-Doluca Alçıtepe Cab.Sau. & Shiraz (2020) 75cl,5200,11,
-Doluca Signium (2020) 75cl,4600,11,
-Kayra Vintage Cabernet Sauvignon (2021) 75cl,4000,11,
-Urla Tempus (2022) 75cl,4800,11,
-(0262) 321 06,34,11,
-Beyaz Et Menü,475,11,
-Menü İftar Menüleri (2) İftar Menüleri Kırmızı Et Menü,575,11,
-İftar Menüleri Kırmızı Et Menü,575,11,
-Kırmızı Et Menü,575,11,
-Bakırköy - İstanbul 4.4 1 ürün Kokoreç İftar Menüsü ₺₺ Şırdancı Mehmet İftar Menüsü,700,11,
-Fatih - İstanbul 3.6 7 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,
-0501 017 17,60,11,
-Kızıl Sandviç Kuzu sarma - marul - patlıcan ezme - sumaklı mayonez,529,11,
-Tiftik Ekmek Tiftik et (120 gr.) - ızgara sebze - lahana turşusu - acılı mayonez,619,11,
-Trüflü Tavuk Ekmek Çıtır Tavuk But (180GR) - Trüflü Peynir Ezme - Asian Coleslaw - Trüf Mayo,449,11,
-Ekmek Arası Cheddarlı Tavuk Çıtır Tavuk But (180GR) - Karamelize Havuç - Cheddar Sos - Soğan Turşusu - Marul,449,11,
-Tatlı Acı BBQ Tavuk Ekmek Çıtır Tavuk But (180GR) - Sezar Soslu Marul BBQ Sos - Elmalı Mayo,449,11,
-Ekmek Arası Pestolu Tavuk Çıtır Tavuk But (180GR) - Mozzarella - Fesleğenli Kapya Ezme - Pesto Mayo,449,11,
-Ekmek Arası Cheddarlı Köfte 180 gr,689,11,
-KIZIL SANDVİÇ MENÜ Kuzu sarma - marul - patlıcan ezme - sumaklı mayonez,699,11,
-TİFTİK EKMEK MENÜ Tiftik et (120 gr.) - ızgara sebze - lahana turşusu - acılımayonez,789,11,
-Tam Ekmek Arası Ballı Hardallı Tavuk Menü Çıtır tavuk but (180 gr,619,11,
-Trüflü Tavuk Ekmek Menü Çıtır Tavuk But (180GR) - Trüflü Peynir Ezme - Asian Coleslaw - Trüf Mayo,619,11,
-Ekmek Arası Cheddarlı Tavuk Menü Çıtır Tavuk But (180GR) - Karamelize Havuç - Cheddar Sos - Soğan Turşusu - Marul,619,11,
-Tatlı Acı BBQ Tavuk Ekmek Menü Çıtır Tavuk But (180GR) - Sezar Soslu Marul BBQ Sos - Elmalı Mayo,619,11,
-Kızıl Döner MENÜ 100 gr. döner eti - biberli patlıcan ezme - isotlu mayonez - marul,759,11,
-Ekmek Arası Pestolu Tavuk Menü Çıtır Tavuk But (180GR) - Mozzarella - Fesleğenli Kapya Ezme - Pesto Mayo,619,11,
-İskender Ekmek MENÜ 100 gr. et döner - salça sos - yanık tereyağlı mayonez,759,11,
-Döner Ekmek Menü 100 gr. Döner - Söğüş Soğan - Patates - Domates,719,11,
-BABA DÖNER EKMEK MENÜ 160 GR Döner - Patates - Domates - Çubuk Turşu,969,11,
-Kızıl Köfte Ekmek MENÜ 180 gr. köfte - domates - mor soğan turşusu - marul,629,11,
-Soslu Köfte Ekmek MENÜ 180 gr. köfte - marul - şefin özel sosu,669,11,
-Kızıl Döner 100 gr. döner eti - biberli patlıcan ezme - isotlu mayonez - marul,589,11,
-DÖNER EKMEK 100 gr. Döner - Söğüş Soğan - Patates - Domates,549,11,
-BABA DÖNER EKMEK 160 GR Döner - Patates - Domates - Çubuk Turşu,799,11,
-Kızıl Köfte Ekmek 180 gr. köfte - domates - mor soğan turşusu - marul,459,11,
-Soslu Köfte Ekmek 180 gr. köfte - marul - şefin özel sosu,499,11,
-Ekmek Arası Cheddarlı Köfte 180 gr,519,11,
-Patates Kızartması Parmak dilim,80,11,
-Cheddar Soslu Patates Kızartması Parmak dilim,179,11,
-Trüflü Parmesan Patates Kızartması Parmak dilim,179,11,
-6'lı Mozzarella Çubukları 6 adet olarak servis edilir,169,11,
-10'lu Mozzarella Çubukları 10 adet olarak servis edilir,279,11,
-Pepsi (33 cl.) Kutu içecek,100,11,
-Pepsi Max (33 cl.) Kutu içecek,100,11,
-Yedigün (33 cl.) Kutu içecek,100,11,
-7UP (33 cl.) Kutu içecek,100,11,
+Kahve,160,11,0
+Nescafe,160,11,0
+Espresso,170,11,0
+Cappuccino,190,11,0
+Filtre Kahve,160,11,0
+Kavaklıdere Pendore Syrah (2021) 75cl,4200,11,0
+Kavaklıdere Boğazkere (2019) 75cl,4000,11,0
+Corvus Corpus (2018) 75cl,5200,11,0
+Doluca Alçıtepe Cab.Sau. & Shiraz (2020) 75cl,5200,11,0
+Doluca Signium (2020) 75cl,4600,11,0
+Kayra Vintage Cabernet Sauvignon (2021) 75cl,4000,11,0
+Urla Tempus (2022) 75cl,4800,11,0
+(0262) 321 06,34,11,0
+Beyaz Et Menü,475,11,0
+Menü İftar Menüleri (2) İftar Menüleri Kırmızı Et Menü,575,11,0
+İftar Menüleri Kırmızı Et Menü,575,11,0
+Kırmızı Et Menü,575,11,0
+Bakırköy - İstanbul 4.4 1 ürün Kokoreç İftar Menüsü ₺₺ Şırdancı Mehmet İftar Menüsü,700,11,0
+Fatih - İstanbul 3.6 7 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,0
+0501 017 17,60,11,0
+Kızıl Sandviç Kuzu sarma - marul - patlıcan ezme - sumaklı mayonez,529,11,0
+Tiftik Ekmek Tiftik et (120 gr.) - ızgara sebze - lahana turşusu - acılı mayonez,619,11,0
+Trüflü Tavuk Ekmek Çıtır Tavuk But (180GR) - Trüflü Peynir Ezme - Asian Coleslaw - Trüf Mayo,449,11,0
+Ekmek Arası Cheddarlı Tavuk Çıtır Tavuk But (180GR) - Karamelize Havuç - Cheddar Sos - Soğan Turşusu - Marul,449,11,0
+Tatlı Acı BBQ Tavuk Ekmek Çıtır Tavuk But (180GR) - Sezar Soslu Marul BBQ Sos - Elmalı Mayo,449,11,0
+Ekmek Arası Pestolu Tavuk Çıtır Tavuk But (180GR) - Mozzarella - Fesleğenli Kapya Ezme - Pesto Mayo,449,11,0
+Ekmek Arası Cheddarlı Köfte 180 gr,689,11,0
+KIZIL SANDVİÇ MENÜ Kuzu sarma - marul - patlıcan ezme - sumaklı mayonez,699,11,0
+TİFTİK EKMEK MENÜ Tiftik et (120 gr.) - ızgara sebze - lahana turşusu - acılımayonez,789,11,0
+Tam Ekmek Arası Ballı Hardallı Tavuk Menü Çıtır tavuk but (180 gr,619,11,0
+Trüflü Tavuk Ekmek Menü Çıtır Tavuk But (180GR) - Trüflü Peynir Ezme - Asian Coleslaw - Trüf Mayo,619,11,0
+Ekmek Arası Cheddarlı Tavuk Menü Çıtır Tavuk But (180GR) - Karamelize Havuç - Cheddar Sos - Soğan Turşusu - Marul,619,11,0
+Tatlı Acı BBQ Tavuk Ekmek Menü Çıtır Tavuk But (180GR) - Sezar Soslu Marul BBQ Sos - Elmalı Mayo,619,11,0
+Kızıl Döner MENÜ 100 gr. döner eti - biberli patlıcan ezme - isotlu mayonez - marul,759,11,0
+Ekmek Arası Pestolu Tavuk Menü Çıtır Tavuk But (180GR) - Mozzarella - Fesleğenli Kapya Ezme - Pesto Mayo,619,11,0
+İskender Ekmek MENÜ 100 gr. et döner - salça sos - yanık tereyağlı mayonez,759,11,0
+Döner Ekmek Menü 100 gr. Döner - Söğüş Soğan - Patates - Domates,719,11,0
+BABA DÖNER EKMEK MENÜ 160 GR Döner - Patates - Domates - Çubuk Turşu,969,11,0
+Kızıl Köfte Ekmek MENÜ 180 gr. köfte - domates - mor soğan turşusu - marul,629,11,0
+Soslu Köfte Ekmek MENÜ 180 gr. köfte - marul - şefin özel sosu,669,11,0
+Kızıl Döner 100 gr. döner eti - biberli patlıcan ezme - isotlu mayonez - marul,589,11,0
+DÖNER EKMEK 100 gr. Döner - Söğüş Soğan - Patates - Domates,549,11,0
+BABA DÖNER EKMEK 160 GR Döner - Patates - Domates - Çubuk Turşu,799,11,0
+Kızıl Köfte Ekmek 180 gr. köfte - domates - mor soğan turşusu - marul,459,11,0
+Soslu Köfte Ekmek 180 gr. köfte - marul - şefin özel sosu,499,11,0
+Ekmek Arası Cheddarlı Köfte 180 gr,519,11,0
+Patates Kızartması Parmak dilim,80,11,0
+Cheddar Soslu Patates Kızartması Parmak dilim,179,11,0
+Trüflü Parmesan Patates Kızartması Parmak dilim,179,11,0
+6'lı Mozzarella Çubukları 6 adet olarak servis edilir,169,11,0
+10'lu Mozzarella Çubukları 10 adet olarak servis edilir,279,11,0
+Pepsi (33 cl.) Kutu içecek,100,11,0
+Pepsi Max (33 cl.) Kutu içecek,100,11,0
+Yedigün (33 cl.) Kutu içecek,100,11,0
+7UP (33 cl.) Kutu içecek,100,11,0
 Silivri Arslan Ayran (24 - 5 cl.) Küçük boy,100,11,1111155
-Lipton Ice Tea Mango (33 cl.) Kutu içecek,100,11,
-Lipton Ice Tea Limon (33 cl.) Kutu içecek,100,11,
-Lipton Ice Tea Şeftali (33 cl.) Kutu içecek,100,11,
-Tropicana Karışık Karışık Meyve Suyu,100,11,
-Tropicana Vişne Vişneli Meyve Suyu,100,11,
-Tropicana Şeftali Şeftalili Meyve Suyu,100,11,
-Acı Mayonez (Sriracha Mayonez) Adet olarak servis edilmektedir,40,11,
-Sumaklı Mayonez Paket olarak servis edilmektedir,40,11,
-Kokteyl Sos Paket olarak servis edilmektedir,40,11,
-Cheddar Sos Adet olarak servis edilir,40,11,
-İsotlu Mayonez Adet olarak servis edilmektedir,40,11,
-Trüflü Mayonez Adet olarak servis edilmektedir,40,11,
-Sarımsaklı Mayonez Adet olarak servis edilmektedir,40,11,
-Elmalı Mayonez Adet olarak servis edilmektedir,40,11,
-Pestolu Mayonez Adet olarak servis edilmektedir,40,11,
-Burger İftar Menüsü ₺₺ Mama's Burger İftar Menüsü,420,11,
-Sincan - Ankara 4.9 1 ürün Döner & Pide İftar Menüsü ₺₺ Yaprak Dönercisi İftar Menüsü,290,11,
-Menü Ramazan Fix Menüler (2) Ramazan Fix Menüler Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,
-Menü 2 Köfte - Burdur Şiş - Adana seçenekli ana yemek ve tüm ikramlar,800,11,
-Ramazan Fix Menüler Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,
-Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,
-90 545 157 06,50,11,
-Hatay Döner,250,11,
-Tavuk Döner,190,11,
-Pilav Üstü Tavuk Döner,400,11,
-Et Döner,300,11,
-Pilav üstü Et Döner,470,11,
-Mercimek Çorbası Süzme mercimek çorbası,150,11,
+Lipton Ice Tea Mango (33 cl.) Kutu içecek,100,11,0
+Lipton Ice Tea Limon (33 cl.) Kutu içecek,100,11,0
+Lipton Ice Tea Şeftali (33 cl.) Kutu içecek,100,11,0
+Tropicana Karışık Karışık Meyve Suyu,100,11,0
+Tropicana Vişne Vişneli Meyve Suyu,100,11,0
+Tropicana Şeftali Şeftalili Meyve Suyu,100,11,0
+Acı Mayonez (Sriracha Mayonez) Adet olarak servis edilmektedir,40,11,0
+Sumaklı Mayonez Paket olarak servis edilmektedir,40,11,0
+Kokteyl Sos Paket olarak servis edilmektedir,40,11,0
+Cheddar Sos Adet olarak servis edilir,40,11,0
+İsotlu Mayonez Adet olarak servis edilmektedir,40,11,0
+Trüflü Mayonez Adet olarak servis edilmektedir,40,11,0
+Sarımsaklı Mayonez Adet olarak servis edilmektedir,40,11,0
+Elmalı Mayonez Adet olarak servis edilmektedir,40,11,0
+Pestolu Mayonez Adet olarak servis edilmektedir,40,11,0
+Burger İftar Menüsü ₺₺ Mama's Burger İftar Menüsü,420,11,0
+Sincan - Ankara 4.9 1 ürün Döner & Pide İftar Menüsü ₺₺ Yaprak Dönercisi İftar Menüsü,290,11,0
+Menü Ramazan Fix Menüler (2) Ramazan Fix Menüler Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,0
+Menü 2 Köfte - Burdur Şiş - Adana seçenekli ana yemek ve tüm ikramlar,800,11,0
+Ramazan Fix Menüler Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,0
+Menü 1 Kök Kanat - Kelebek - Armut Şiş - Yaprak Kanat seçenekli ana yemek ve tüm ikramlar,750,11,0
+90 545 157 06,50,11,0
+Hatay Döner,250,11,0
+Tavuk Döner,190,11,0
+Pilav Üstü Tavuk Döner,400,11,0
+Et Döner,300,11,0
+Pilav üstü Et Döner,470,11,0
+Mercimek Çorbası Süzme mercimek çorbası,150,11,0
 Karışık Pizza,580,11,1111231
 Tavuklu Pizza,550,11,1111231
 Vejeteryan Pizza,475,11,1111231
@@ -1277,405 +1277,405 @@ Peynirli Pizza,450,11,1111231
 Ton Balıklı Pizza,550,11,1111231
 Etli Pizza,600,11,1111231
 Tavuk Peperoni Pizza,550,11,1111231
-Karışık Sandviç,260,11,
-Tavuk Sandviç,230,11,
-Sosis Sandviç,260,11,
-Peynirli Sandviç,230,11,
-Kaşarlı Gözleme,230,11,
-Karışık Gözleme,250,11,
-Ispanaklı Gözleme,240,11,
-Kıymalı Gözleme,280,11,
-Patatesli Gözleme,230,11,
+Karışık Sandviç,260,11,0
+Tavuk Sandviç,230,11,0
+Sosis Sandviç,260,11,0
+Peynirli Sandviç,230,11,0
+Kaşarlı Gözleme,230,11,0
+Karışık Gözleme,250,11,0
+Ispanaklı Gözleme,240,11,0
+Kıymalı Gözleme,280,11,0
+Patatesli Gözleme,230,11,0
 Karışık Tost,240,11,1112108
 Kaşarlı Tost,200,11,1112108
 Hamburger Ev yapımı köfte ile,390,11,1111237
-Patates Kızartması,230,11,
-Tavuk Nugget Kızartma,300,11,
-Soğan Halkası,260,11,
-Karışık Kızartma Tabağı,330,11,
-Tavuklu Makarna,260,11,
-Etli Makarna,300,11,
-Peynirli Makarna,250,11,
-Ton Balıklı Makarna,280,11,
-Vejeteryan Makarna,260,11,
-Bolonez Soslu Makarna,300,11,
-Köfte Tabağı,500,11,
-Köfte Ekmek,250,11,
-Tavuk Sote,400,11,
-Köri Soslu Tavuk,450,11,
-Tavuk Şiş,500,11,
-Tavuk Sezar Salata,230,11,
-Mevsim Salata,220,11,
-Ton Balıklı Salata,240,11,
-Çoban Salata,210,11,
+Patates Kızartması,230,11,0
+Tavuk Nugget Kızartma,300,11,0
+Soğan Halkası,260,11,0
+Karışık Kızartma Tabağı,330,11,0
+Tavuklu Makarna,260,11,0
+Etli Makarna,300,11,0
+Peynirli Makarna,250,11,0
+Ton Balıklı Makarna,280,11,0
+Vejeteryan Makarna,260,11,0
+Bolonez Soslu Makarna,300,11,0
+Köfte Tabağı,500,11,0
+Köfte Ekmek,250,11,0
+Tavuk Sote,400,11,0
+Köri Soslu Tavuk,450,11,0
+Tavuk Şiş,500,11,0
+Tavuk Sezar Salata,230,11,0
+Mevsim Salata,220,11,0
+Ton Balıklı Salata,240,11,0
+Çoban Salata,210,11,0
 Büyük Ayran,50,11,1111155
-Coca Cola,95,11,
+Coca Cola,95,11,0
 Çay Taze demlenmiş,35,11,1112120
-Fanta,95,11,
+Fanta,95,11,0
 Küçük Ayran,40,11,1111155
-Meyve Suyu Çeşitleri,95,11,
-Nescafe,100,11,
-Türk Kahvesi Közde pişmiş,125,11,
-Soda,35,11,
-Sprite,95,11,
-Su,25,11,
-1 L Kola,150,11,
-2 - 5 L Kola,200,11,
-Beast Menü Patates Kızartması Ve İçecek Eşliğinde Beast Burger'iniz,696,11,
-İki Kişilik Menü 2 Patates Kızartması - 2 İçecek Eşliğinde 2 Beast Burger,1240,11,
-Beast Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar - turşu - soğan - mayonez - ketçap ve hardal,480,11,
-Bacon Crunch Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar - Bacon ve tırtıklı patates kızartması,544,11,
-Chandler Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar peyniriyle birlikte,424,11,
-Karl's Deluxe (1 x 70g) Ters çevrilmiş Brioche ekmeğinde dana köftesi - karamelize soğan ve cheddar,336,11,
-Karls Grilled Cheese Izgarada çıtırlaştırılmış 3 dilim Amerikan peyniri,232,11,
-Nashville Hot Chicken Tender Sandwich Acılı Nashville tavuk - mayonez - ketçap - marul ve turşu,424,11,
-Crispy Chicken Tender Sandwich Çıtır tavuk sandviç - mayonez - marul ve turşu,340,11,
-Crispy Chicken Tenders Tırtıklı patates üzerinde 2 adet tavuk parmak,328,11,
-Beast Style Kızartması Karamelize soğan - Cheddar - turşu ve özel soslarla tatlandırılmış,172,11,
-Signature Patates Kızartması Özel baharatlarla tatlandırılmış - hafif acılı,148,11,
-Tırtıklı Patates Kızartması Klasik tırtıklı patates kızartması,148,11,
-Çikolatalı Kurabiye Çeşitleri,148,11,
-Trüf Mayonez,20,11,
-Barbekü / Sarımsak Sos,16,11,
-Ketçap / Mayonez,12,11,
-Coca Cola Çeşitleri / Fanta / Sprite,72,11,
-Ice Tea Çeşitleri,72,11,
-Su (0 - 5 lt),40,11,
-90 539 510 99,35,11,
+Meyve Suyu Çeşitleri,95,11,0
+Nescafe,100,11,0
+Türk Kahvesi Közde pişmiş,125,11,0
+Soda,35,11,0
+Sprite,95,11,0
+Su,25,11,0
+1 L Kola,150,11,0
+2 - 5 L Kola,200,11,0
+Beast Menü Patates Kızartması Ve İçecek Eşliğinde Beast Burger'iniz,696,11,0
+İki Kişilik Menü 2 Patates Kızartması - 2 İçecek Eşliğinde 2 Beast Burger,1240,11,0
+Beast Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar - turşu - soğan - mayonez - ketçap ve hardal,480,11,0
+Bacon Crunch Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar - Bacon ve tırtıklı patates kızartması,544,11,0
+Chandler Style (2 x 70g) İki adet dana köftesi - Amerikan Cheddar peyniriyle birlikte,424,11,0
+Karl's Deluxe (1 x 70g) Ters çevrilmiş Brioche ekmeğinde dana köftesi - karamelize soğan ve cheddar,336,11,0
+Karls Grilled Cheese Izgarada çıtırlaştırılmış 3 dilim Amerikan peyniri,232,11,0
+Nashville Hot Chicken Tender Sandwich Acılı Nashville tavuk - mayonez - ketçap - marul ve turşu,424,11,0
+Crispy Chicken Tender Sandwich Çıtır tavuk sandviç - mayonez - marul ve turşu,340,11,0
+Crispy Chicken Tenders Tırtıklı patates üzerinde 2 adet tavuk parmak,328,11,0
+Beast Style Kızartması Karamelize soğan - Cheddar - turşu ve özel soslarla tatlandırılmış,172,11,0
+Signature Patates Kızartması Özel baharatlarla tatlandırılmış - hafif acılı,148,11,0
+Tırtıklı Patates Kızartması Klasik tırtıklı patates kızartması,148,11,0
+Çikolatalı Kurabiye Çeşitleri,148,11,0
+Trüf Mayonez,20,11,0
+Barbekü / Sarımsak Sos,16,11,0
+Ketçap / Mayonez,12,11,0
+Coca Cola Çeşitleri / Fanta / Sprite,72,11,0
+Ice Tea Çeşitleri,72,11,0
+Su (0 - 5 lt),40,11,0
+90 539 510 99,35,11,0
 ğı - Dana Kavurma (Pirinç pilavı - elma dilim patates - domates ve biber kızartması ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - İçecekler (Su - Çay),899,11,1112120
 ğı - Fırın Tavuk (Pirinç pilavı - elma dilim patates - fırınlanmış domates ve biber ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - İçecekler (Su - Çay),699,11,1112120
-Çocuk Menüsü Çocuk Menüsü (Izgara Köfte) Izgara Köfte (Pirinç pilavı ve elma dilim patates ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - Su,399,11,
-Çocuk Menüsü (Izgara Köfte) Izgara Köfte (Pirinç pilavı ve elma dilim patates ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - Su,399,11,
-sü (1) İftar Menüsü İftar Menüsü Çorba - Seçmeli a,395,11,
-İftar Menüsü İftar Menüsü Çorba - Seçmeli a,395,11,
-İftar Menüsü Çorba - Seçmeli,395,11,
-Fatih - İstanbul 4.1 1 ürün Kebap & Izgara İftar Menüsü ₺₺ Bizim Mahalle Restoran İftar Menüsü,815,11,
-Yenimahalle - Ankara 19 ürün Köfte İftar Menüsü ₺₺₺ Köfteci Yusuf İftar Menüleri,400,11,
-0312 316 46,48,11,
+Çocuk Menüsü Çocuk Menüsü (Izgara Köfte) Izgara Köfte (Pirinç pilavı ve elma dilim patates ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - Su,399,11,0
+Çocuk Menüsü (Izgara Köfte) Izgara Köfte (Pirinç pilavı ve elma dilim patates ile) - Mevsim Salatası - Tulumba Tatlısı (5 adet) - Su,399,11,0
+sü (1) İftar Menüsü İftar Menüsü Çorba - Seçmeli a,395,11,0
+İftar Menüsü İftar Menüsü Çorba - Seçmeli a,395,11,0
+İftar Menüsü Çorba - Seçmeli,395,11,0
+Fatih - İstanbul 4.1 1 ürün Kebap & Izgara İftar Menüsü ₺₺ Bizim Mahalle Restoran İftar Menüsü,815,11,0
+Yenimahalle - Ankara 19 ürün Köfte İftar Menüsü ₺₺₺ Köfteci Yusuf İftar Menüleri,400,11,0
+0312 316 46,48,11,0
 atay Usulü Humus - Akdeniz Salata - Patates Kızartması - Ezme - Çubuk Turşusu - İrmik Helvası ve Çay dahildir,1000,11,1112120
-Minik misafirler için (tek kişi) menü bedeli,1000,11,
-Menü Seçenekleri (3) İftar Menü Seçenekleri Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,
-Seçmeli Kırmızı Et Menü Kuzu Pirzola - Kuzu Karski - Kuzu Şiş - Dana Bonfile - Dana Antrikot veya Dana Spagetti (250gr) + Tüm İkramlar,2190,11,
-Sınırsız Kırmızı Et Menü Kuzu Pirzola - Kuzu Karski - Kuzu Şiş - Dana Bonfile - Dana Antrikot ve Dana Spagetti (Sınırsız Servis) + Tüm İkramlar,2950,11,
-İftar Menü Seçenekleri Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,
-Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,
-0533 707 95,20,11,
-Burger Fast Food Il Pollo Del Capo Sincan İftar Menüsü Sincan - Ankara 4,390,11,
-olup - kasa menüsü 2 kişiliktir (Toplam,780,11,
+Minik misafirler için (tek kişi) menü bedeli,1000,11,0
+Menü Seçenekleri (3) İftar Menü Seçenekleri Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,0
+Seçmeli Kırmızı Et Menü Kuzu Pirzola - Kuzu Karski - Kuzu Şiş - Dana Bonfile - Dana Antrikot veya Dana Spagetti (250gr) + Tüm İkramlar,2190,11,0
+Sınırsız Kırmızı Et Menü Kuzu Pirzola - Kuzu Karski - Kuzu Şiş - Dana Bonfile - Dana Antrikot ve Dana Spagetti (Sınırsız Servis) + Tüm İkramlar,2950,11,0
+İftar Menü Seçenekleri Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,0
+Seçmeli Menü Et Döner (150gr) veya Izgaralar (250gr: Köfte - Adana - Tavuk Şiş - Tavuk Kanat) + Tüm İkramlar,1500,11,0
+0533 707 95,20,11,0
+Burger Fast Food Il Pollo Del Capo Sincan İftar Menüsü Sincan - Ankara 4,390,11,0
+olup - kasa menüsü 2 kişiliktir (Toplam,780,11,0
 ar Menüleri 2 Kişilik İftar Burger Kasası 2 Adet Tavuk Burger - 4 Adet Kanat - 4 Adet Tenders - Patates Kızartması - 2 Adet İçecek - Çorbalar - Hurma ve Su,780,11,1111130
-Notlar Kişi başı fiyat,390,11,
-Kişi başı fiyat,390,11,
+Notlar Kişi başı fiyat,390,11,0
+Kişi başı fiyat,390,11,0
 2 Kişilik İftar Burger Kasası 2 Adet Tavuk Burger - 4 Adet Kanat - 4 Adet Tenders - Patates Kızartması - 2 Adet İçecek - Çorbalar - Hurma ve Su,780,11,1111130
-Çankaya - Ankara 4.6 3 ürün Fast Food İftar Menüsü ₺ Chicken Workshop İftar Menüsü,385,11,
-0312 222 1 222 - 0532 741 20,40,11,
-0312 213 40 90 - 0535 059 38,10,11,
+Çankaya - Ankara 4.6 3 ürün Fast Food İftar Menüsü ₺ Chicken Workshop İftar Menüsü,385,11,0
+0312 222 1 222 - 0532 741 20,40,11,0
+0312 213 40 90 - 0535 059 38,10,11,0
 n İftar Menüleri (2) Ramazan İftar Menüleri İftar Menü Seçmeli Et veya Tavuk Yemeği - Çorba - Pilav/Makarna - Salata - İftarlık - Tatlı - İçecek - Su ve Çay,570,11,1112120
 Kavurma Menü Özel Kavurma - Çorba - Pilav/Makarna - Salata - İftarlık - Tatlı - İçecek - Su ve Çay,650,11,1112120
 Ramazan İftar Menüleri İftar Menü Seçmeli Et veya Tavuk Yemeği - Çorba - Pilav/Makarna - Salata - İftarlık - Tatlı - İçecek - Su ve Çay,570,11,1112120
 İftar Menü Seçmeli Et veya Tavuk Yemeği - Çorba - Pilav/Makarna - Salata - İftarlık - Tatlı - İçecek - Su ve Çay,570,11,1112120
-0312 229 79,38,11,
-11:30 - 21:00 Cuma 11:30 - 21:00 Cumartesi 11:30 - 21:00 Pazar 11:30 - 21:00 Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,
-Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,
-2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,
-Fix İftar Menüsü,2850,11,
-0538 237 77,82,11,
-İçecekler (9) Kavurma Menüleri Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,
-Ekmek Arası Kavurma (150 g) Menü Tam ekmek arası kavurma (150 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,465,11,
-Arası Kavurma (1,465,11,
-Tatlılar İxir Uyutması,65,11,
+0312 229 79,38,11,0
+11:30 - 21:00 Cuma 11:30 - 21:00 Cumartesi 11:30 - 21:00 Pazar 11:30 - 21:00 Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,0
+Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,0
+2026 Kesin İftar Menüsü Fix İftar Menüsü,2850,11,0
+Fix İftar Menüsü,2850,11,0
+0538 237 77,82,11,0
+İçecekler (9) Kavurma Menüleri Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,0
+Ekmek Arası Kavurma (150 g) Menü Tam ekmek arası kavurma (150 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,465,11,0
+Arası Kavurma (1,465,11,0
+Tatlılar İxir Uyutması,65,11,0
 İçecekler Ayran (285 ml),45,11,1111155
-Pepsi (330 ml),45,11,
-Pepsi Max (330 ml),45,11,
-7up (330 ml),45,11,
-Yedigün (330 ml),45,11,
-Lipton Ice Tea Şeftali (330 ml),45,11,
-Lipton Ice Tea Limon (330 ml),45,11,
-Uludağ Soda (200 ml),45,11,
-Su (500 ml),30,11,
-Kavurma Menüleri Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,
-Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,
-İxir Uyutması,65,11,
+Pepsi (330 ml),45,11,0
+Pepsi Max (330 ml),45,11,0
+7up (330 ml),45,11,0
+Yedigün (330 ml),45,11,0
+Lipton Ice Tea Şeftali (330 ml),45,11,0
+Lipton Ice Tea Limon (330 ml),45,11,0
+Uludağ Soda (200 ml),45,11,0
+Su (500 ml),30,11,0
+Kavurma Menüleri Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,0
+Ekmek Arası Kavurma (100 g) Menü Tam ekmek arası kavurma (100 g) - özel sos - domates - pişmiş adana soğanı ve içecek ile,310,11,0
+İxir Uyutması,65,11,0
 Ayran (285 ml),45,11,1111155
-0(464) 533 00,53,11,
-Mercimek Çorbası,95,11,
-Ezogelin Çorbası,95,11,
-Karalahana Çorbası,95,11,
-Paça Çorbası,150,11,
-Meşhur Kurufasulye,270,11,
-Tavuk Pirzola (Kemiksiz),260,11,
-Dana Et Haşlama,260,11,
-Çoban Kavurma,400,11,
-Kuzu Tandır,500,11,
-Adana Kebap,340,11,
-Yoğurtlu Adana Kebap,375,11,
-Fırın Beyti Kebap,400,11,
-Tavuk Şiş,260,11,
-Dana Çöp Şiş,350,11,
-Karışık Kebap,450,11,
-Tavuk Dürüm,220,11,
-Çöp Şiş Dürüm,290,11,
-Adana Dürüm,280,11,
-Kıymalı Pide (Kapalı),260,11,
-Kaşar Peynirli Pide,260,11,
-Sucuklu Kaşarlı Pide,290,11,
-Kuşbaşılı Pide,300,11,
-Kavurmalı Pide,325,11,
-Karışık Pide,325,11,
-Special Pide,400,11,
-Lahmacun,90,11,
-Pirinç Pilavı,95,11,
-Bulgur Pilavı,95,11,
-Patates Kızartması,90,11,
-Kavurma - Kurufasulye,390,11,
-Kuru - Kavurma - Pilav,400,11,
-Sarma - Kavurma - Kuru,420,11,
-Special Karışık,450,11,
-Çoban Salata,80,11,
-Yeşil Salata,80,11,
-Karışık Turşu,80,11,
-Yoğurt/Cacık,100,11,
-Dana Köfte,280,11,
-Güveç,300,11,
-Etli Karalahana Sarması,260,11,
-Dana Kontrfile,350,11,
-Karışık Izgara,450,11,
-Köfteburger,250,11,
-Fırın Sütlaç,125,11,
-Laz Tatlısı (Laz Böreği),125,11,
-Tel Kadayıf,110,11,
-Turbo Sütlaç,180,11,
-Komposto,80,11,
+0(464) 533 00,53,11,0
+Mercimek Çorbası,95,11,0
+Ezogelin Çorbası,95,11,0
+Karalahana Çorbası,95,11,0
+Paça Çorbası,150,11,0
+Meşhur Kurufasulye,270,11,0
+Tavuk Pirzola (Kemiksiz),260,11,0
+Dana Et Haşlama,260,11,0
+Çoban Kavurma,400,11,0
+Kuzu Tandır,500,11,0
+Adana Kebap,340,11,0
+Yoğurtlu Adana Kebap,375,11,0
+Fırın Beyti Kebap,400,11,0
+Tavuk Şiş,260,11,0
+Dana Çöp Şiş,350,11,0
+Karışık Kebap,450,11,0
+Tavuk Dürüm,220,11,0
+Çöp Şiş Dürüm,290,11,0
+Adana Dürüm,280,11,0
+Kıymalı Pide (Kapalı),260,11,0
+Kaşar Peynirli Pide,260,11,0
+Sucuklu Kaşarlı Pide,290,11,0
+Kuşbaşılı Pide,300,11,0
+Kavurmalı Pide,325,11,0
+Karışık Pide,325,11,0
+Special Pide,400,11,0
+Lahmacun,90,11,0
+Pirinç Pilavı,95,11,0
+Bulgur Pilavı,95,11,0
+Patates Kızartması,90,11,0
+Kavurma - Kurufasulye,390,11,0
+Kuru - Kavurma - Pilav,400,11,0
+Sarma - Kavurma - Kuru,420,11,0
+Special Karışık,450,11,0
+Çoban Salata,80,11,0
+Yeşil Salata,80,11,0
+Karışık Turşu,80,11,0
+Yoğurt/Cacık,100,11,0
+Dana Köfte,280,11,0
+Güveç,300,11,0
+Etli Karalahana Sarması,260,11,0
+Dana Kontrfile,350,11,0
+Karışık Izgara,450,11,0
+Köfteburger,250,11,0
+Fırın Sütlaç,125,11,0
+Laz Tatlısı (Laz Böreği),125,11,0
+Tel Kadayıf,110,11,0
+Turbo Sütlaç,180,11,0
+Komposto,80,11,0
 Ayran (Duble),60,11,1111155
 Ayran (Kapalı),30,11,1111155
-Limonata,60,11,
-Cola,60,11,
-Fanta,60,11,
-Meyve Suyu,60,11,
-Su,10,11,
+Limonata,60,11,0
+Cola,60,11,0
+Fanta,60,11,0
+Meyve Suyu,60,11,0
+Su,10,11,0
 (Çiğ Köfte - Acılı Ezme - Atom vb,2650,11,1111207
-Bakırköy - İstanbul 4.4 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Oba Sultan Cafe Restoran İftar Menüsü,1750,11,
-Sarıyer - İstanbul 4.1 3 ürün Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,
-0216 517 10,10,11,
-22:00 Menü Ramazan İftar Menüsü (1) Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,
-Menü Ramazan İftar Menüsü (1) Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,
-Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,
-Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,
-(0212) 513 64,68,11,
+Bakırköy - İstanbul 4.4 1 ürün Türk Mutfağı İftar Menüsü ₺₺₺₺ Oba Sultan Cafe Restoran İftar Menüsü,1750,11,0
+Sarıyer - İstanbul 4.1 3 ürün Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,0
+0216 517 10,10,11,0
+22:00 Menü Ramazan İftar Menüsü (1) Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,0
+Menü Ramazan İftar Menüsü (1) Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,0
+Ramazan İftar Menüsü Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,0
+Balık Ekmek veya Balık Dürüm Menü Günün Çorbası + Günün Tatlısı + Turşu + İstediğin 1 İçecek,490,11,0
+(0212) 513 64,68,11,0
 30 - 22:30 Menü İftar Menüsü (1) İftar Menüsü İftar Menüsü Izgara Kötfe Porsiyon - Hurma - Mercimek Çorbası - Fasülye Piyazı - İrmik Helvası - Meşrubat - Su,1100,11,1111153
 Menü İftar Menüsü (1) İftar Menüsü İftar Menüsü Izgara Kötfe Porsiyon - Hurma - Mercimek Çorbası - Fasülye Piyazı - İrmik Helvası - Meşrubat - Su,1100,11,1111153
 İftar Menüsü İftar Menüsü Izgara Kötfe Porsiyon - Hurma - Mercimek Çorbası - Fasülye Piyazı - İrmik Helvası - Meşrubat - Su,1100,11,1111153
 İftar Menüsü Izgara Kötfe Porsiyon - Hurma - Mercimek Çorbası - Fasülye Piyazı - İrmik Helvası - Meşrubat - Su,1100,11,1111153
-Menü son güncelleme: 04 Mart,2026,11,
-04 Mart,2026,11,
-0542 248 62,13,11,
-00 - 20:00 Cumartesi 11:00 - 20:00 Pazar 11:00 - 20:00 Menü Geleneksel Düğün Pilavı İftar Menüsü (9) Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,
-Menü Geleneksel Düğün Pilavı İftar Menüsü (9) Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,
-Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,
-İftar Menüsü,500,11,
-0507 566 33,40,11,
-0 - 19:30 Çarşamba 12:00 - 19:30 Perşembe 12:00 - 20:30 Cuma 12:00 - 19:00 Cumartesi 13:00 - 19:30 Pazar 13:00 - 19:30 Menü Menü (6) Menü Cağ Şiş Adet,175,11,
-Gazlı İçecekler,60,11,
+Menü son güncelleme: 04 Mart,2026,11,0
+04 Mart,2026,11,0
+0542 248 62,13,11,0
+00 - 20:00 Cumartesi 11:00 - 20:00 Pazar 11:00 - 20:00 Menü Geleneksel Düğün Pilavı İftar Menüsü (9) Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,0
+Menü Geleneksel Düğün Pilavı İftar Menüsü (9) Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,0
+Geleneksel Düğün Pilavı İftar Menüsü İftar Menüsü,500,11,0
+İftar Menüsü,500,11,0
+0507 566 33,40,11,0
+0 - 19:30 Çarşamba 12:00 - 19:30 Perşembe 12:00 - 20:30 Cuma 12:00 - 19:00 Cumartesi 13:00 - 19:30 Pazar 13:00 - 19:30 Menü Menü (6) Menü Cağ Şiş Adet,175,11,0
+Gazlı İçecekler,60,11,0
 Ayran,50,11,1111155
-Tatlı,100,11,
-Tatlı Dondurmalı,120,11,
-Menü Menü (6) Menü Cağ Şiş Adet,175,11,
-Menü Cağ Şiş Adet,175,11,
-Cağ Şiş Adet,175,11,
-0312 502 90,91,11,
-Menü Kebap Menü (4) Pide Menü (3) Karışık Izgara Menü (2 Kişilik) (1) Kebap Menü Adana,600,11,
-Tavuk Şiş,600,11,
-Tavuk Kanat,600,11,
-Tavuk Külbastı,600,11,
-Pide Menü 2 Lahmacun,550,11,
-Kıymalı Pide,550,11,
-Karışık Izgara Menü (2 Kişilik) Karışık Izgara 2 kişilik porsiyon,1600,11,
-Kebap Menü Adana,600,11,
-Adana,600,11,
-2 Lahmacun,550,11,
-Karışık Izgara 2 kişilik porsiyon,1600,11,
-(0212) 295 18,22,11,
+Tatlı,100,11,0
+Tatlı Dondurmalı,120,11,0
+Menü Menü (6) Menü Cağ Şiş Adet,175,11,0
+Menü Cağ Şiş Adet,175,11,0
+Cağ Şiş Adet,175,11,0
+0312 502 90,91,11,0
+Menü Kebap Menü (4) Pide Menü (3) Karışık Izgara Menü (2 Kişilik) (1) Kebap Menü Adana,600,11,0
+Tavuk Şiş,600,11,0
+Tavuk Kanat,600,11,0
+Tavuk Külbastı,600,11,0
+Pide Menü 2 Lahmacun,550,11,0
+Kıymalı Pide,550,11,0
+Karışık Izgara Menü (2 Kişilik) Karışık Izgara 2 kişilik porsiyon,1600,11,0
+Kebap Menü Adana,600,11,0
+Adana,600,11,0
+2 Lahmacun,550,11,0
+Karışık Izgara 2 kişilik porsiyon,1600,11,0
+(0212) 295 18,22,11,0
 Menü İftar Menüleri (3) İftar Menüleri Tavuk Menü İftariyelik - Mercimek Çorbası - Pilav - Salata - Bursa Süt Helvası - Su - Meşrubat ve Sınırsız Çay,750,11,1111153
 Köfte Menü İftariyelik - Mercimek Çorbası - Pilav - Salata - Bursa Süt Helvası - Su - Meşrubat ve Sınırsız Çay,850,11,1111153
 Et Menü İftariyelik - Mercimek Çorbası - Pilav - Salata - Bursa Süt Helvası - Su - Meşrubat ve Sınırsız Çay,950,11,1111153
 İftar Menüleri Tavuk Menü İftariyelik - Mercimek Çorbası - Pilav - Salata - Bursa Süt Helvası - Su - Meşrubat ve Sınırsız Çay,750,11,1111153
 Tavuk Menü İftariyelik - Mercimek Çorbası - Pilav - Salata - Bursa Süt Helvası - Su - Meşrubat ve Sınırsız Çay,750,11,1111153
-0530 919 09,94,11,
-Carpaccio Zeytinyağı - Dijon Hardalı - Roket - Çıtır Parmesan - Yıllandırılmış Balzamik,1600,11,
-NUSR-ET Special Suşi,350,11,
-NUSR-ET Special Suşi,990,11,
-arası,350,11,
-Dana Füme Roket - Parmesan ve Sızma Zeytinyağı,1050,11,
-Dana Füme Roket - Parmesan ve Sızma Zeytinyağı,2500,11,
-arası,1050,11,
-Roket - Parmesan ve Sızma Zeytinyağı,1050,11,
-Roket - Parmesan ve Sızma Zeytinyağı,2500,11,
-Füme Rib Eye Füme Rib Eye Roka - Parmesan - Çeri Domates ve Sızma Zeytinyağı (150 gr),1950,11,
-Steak Tartar Dijon Hardal - Deniz Tuzu - Konyak - Kapari ve Sızma Zeytinyağı (150 gr),1750,11,
-Taco Burger Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,475,11,
-ger Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,1350,11,
-arası,475,11,
-Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,475,11,
-Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,1350,11,
-Nusr-Et Mangal Sucuk Nusr-Et Mangal Sucuk Çeri Domates - Yeşil Biber,900,11,
-BURRATA Domates - Roka ve Pesto Sos,1350,11,
-Dana Tataki Baharatlı sosu ile süslenmiş deniz yosunu ve avokado ve salatalık ile dana maki rulo,1250,11,
-Somon Suşi Kırmızı turp ve Ikura ile süslenmiş somon ve avokado maki rulo,1100,11,
-Çıtır Baharatlı Somon Philadelphia - avokado - salatalık ve baharatlı mayo ile pişmiş Somon maki rulo,1100,11,
-Vejetaryen Suşi Kavrulmuş havuçla süslenmiş havuç - kuşkonmaz - avokado ve salatalık ile vejetaryen maki rulo,690,11,
-Karides Tempura Avokado - salatalık - kırmızı biber ve baharatlı sos ile karides tempura maki rulo,1250,11,
-KEMİK İLİĞİ Fırınlanmış dana ilik - kıtır ekmek ve özel sosu ile birlikte,650,11,
-Mozeralla Sticks Kızartılmış çıtır mozeralla peyniri,390,11,
-Tulum Peyniri Salatası,600,11,
-Tulum Peyniri Salatası,825,11,
-eniz Yeşillikleri - Kuru Üzüm ve Yaban Mersini - Nar - Ceviz - Nar Şurubu - Soya Filizi - Kiraz Domates - Dilimlenmiş Elma - Sızma Zeytin ve Yağlı Limon Sosu,600,11,
-Nusr-Et'in Özel Salatası! Akdeniz Yeşillikleri - Kuru Üzüm ve Yaban Mersini - Nar - Ceviz - Na,600,11,
-Roka Salatası,570,11,
-Roka Salatası,780,11,
-Organik Domates - Rendelenmiş Parmesan - Soğan - Sızma Zeytinyağı ve Limon Sosu,570,11,
-Akdeniz Salatası,570,11,
-Akdeniz Salatası,780,11,
-ışık Yeşiller - Kırmızı Soğan - Salatalık Turşusu - Dolmalık Biber - Beyaz Peynir - Siyah ve Yeşil Zeytin - Kiraz Domates - Sızma Zeytin ve Yağlı Limon Sosu,570,11,
-Karışık Yeşiller - Kırmızı Soğan - Salatalık Turşusu - Dolmalık Biber - Beyaz Peynir - Siyah ve,570,11,
-Kaşık Salatası,570,11,
-Kaşık Salatası,780,11,
-Organik Domates - Salatalık - Kırmızı Soğan - Taze Nane - Maydanoz - Dolmalık Biber - Ceviz ve Nar Şurubu Sosu,570,11,
-Organik Domates - Salatalık - Kırmızı Soğan - Taze Nane - Maydanoz - Dolmalık Biber - Ceviz ve N,570,11,
-Domates Salatası,570,11,
-Domates Salatası,780,11,
-Organik Domates - Salatalık - Kırmızı Soğan - Taze Kekik - Sızma Zeytinyağı ve Limon Sosu,570,11,
-Avokado Salatası,635,11,
-Avokado Salatası,870,11,
-Akdeniz Yeşillikleri - Parmesan - Tatlı Mısır - Nar Çekirdeği - Kiraz Domates - Sızma Zeytinyağı ve Limon Sosu,635,11,
-Akdeniz Yeşillikleri - Parmesan - Tatlı Mısır - Nar Çekirdeği - Kiraz Domates - Sızma Zeytinyağ,635,11,
-Greek Salata Bir Ege Klasiği - iri kıyım bahçe domates - salatalık - biber - soğan - karpuz kapari - kalamata zeytin ve beyaz peynir,715,11,
-Bahçe Salatası,570,11,
-Bahçe Salatası,780,11,
-Karışık Akdeniz yeşillikleri - kuru üzüm - yaban mersini - nar taneleri - dilimlenmiş yeşil elma - ceviz - nar ekşi sos - soya filizi,570,11,
-Karışık Akdeniz yeşillikleri - kuru üzüm - yaban mersini - nar taneleri - dilimlenmiş yeşil el,570,11,
-Söğüş Domates - Salatalık - Soğan - Kırmızı Biber ve Yeşillik,550,11,
-Tomahawk,4700,11,
-Tomahawk,4750,11,
-Ünlü Nusr-et Tomahawk Steak - Sade veya Hardalla Marine Edilmiş - 600g,4700,11,
-Giant Tomahawk,6400,11,
-usr-et Tomahawk Steak - Sade veya Hardalla Marine Edilmiş - 600g. 4.700 - Giant Tomahawk,6900,11,
-1.1 kg gerçek et ziyafeti!,6400,11,
-Dallas Steak,3050,11,
-Giant Tomahawk - . 1.1 kg gerçek et ziyafeti! 6.400 - Dallas Steak,3100,11,
-Dallas Steak'ınızı nasıl tercih edersiniz? sade veya hardallı marine edilmiş?,3050,11,
-New York Steak Kalın Kesim Kontrafile - 300g,2750,11,
-NUSR-ET Kobe Özel Nusr-et Kobe 200 gr,3500,11,
-Jumbo New York Steak 400 gr Rib-Eye Steak,3400,11,
-Giant Tomahawk,6900,11,
-Dallas Steak,3100,11,
-Asado,4700,11,
-Asado,12000,11,
-8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga,4700,11,
-Dana Sırt,4450,11,
-8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt,11750,11,
-8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt,4450,11,
-NUSR-ET Özel,4800,11,
-ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt - . 4.450 - NUSR-ET Özel,12750,11,
-Dilimlenmiş Lokum Bonfile - Tereyağının Eşsiz Lezzeti ile Pişirilmiş,4800,11,
-Dana Bonfile,2200,11,
-imlenmiş Lokum Bonfile - Tereyağının Eşsiz Lezzeti ile Pişirilmiş. 4.800 - Dana Bonfile,2250,11,
-Bonfile'nizi nasıl tercih edersiniz? Sade mi yoksa hardallı mı marine edilmiş?,2200,11,
-Lokum Dilimlenmiş Dana Bonfile - 200g,2200,11,
-Dana Antrikot 200 gr,2250,11,
-Dana Şaşlık Kremalı Baharatlı Soğanlı Bonfile Parçaları 300 gr,2200,11,
-NUSR-ET Spagetti İncecik Kesilmiş ve Yumuşacık Kontrafile Parçaları - 200 gr,2150,11,
-Dana Sırt,11750,11,
-NUSR-ET Özel,12750,11,
-Dana Bonfile,2250,11,
-Kafes Unutulmaz bir gösteri!,5300,11,
-Kuzu New York 200 gr,1850,11,
-Kuzu Küşleme 200 gr,1850,11,
-Kuzu Pirzola 250 gr,2000,11,
-Lokum Burger Özel Dilimlenmiş Dana Bonfile Parçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması,1050,11,
-NUSR-ET Burger,925,11,
-arçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması. 1.050 - NUSR-ET Burger,1550,11,
-Dana Füme Eti - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması ile Cheeseburger,925,11,
-Parmak Cevabi - Bosnalı Köfte Parmak Cevabi Köfte Patates Kızartması 200 gr,900,11,
-Peynirli Boşnak Köftesi Boşnaklı - peynirli ve baharatlı köfte,925,11,
-Avokadoo Burger Eritilmiş çedar peyniri ve 100 gr köftesi ile eşşiz bir lezzet,875,11,
-BarbeQ Burger Dana Burger (200 gr,970,11,
-NUSR-ET Burger,1550,11,
-Patates Kroket Tane Karabiber ve Trüf Yağı ile Marine Edilmiş Patates Püresi 3 adet,390,11,
-Soğan Çiçeği Tartar sos ile servis edilir,425,11,
-Patates Püresi Süt ve Muskat Tuzu ile Marine Edilmiş Patates Püresi,350,11,
-Mantar Karabiber - Sarımsak - Kapya Biber ve Soğan ile Marine Edilmiş Kültür Mantarı,390,11,
-Ispanak Kremalı,375,11,
-Patates Tava,325,11,
-Fırında Patates Tereyağı ve frenk soğan ile,350,11,
-Patates Cipsi Baharatlı çıtır patates,350,11,
-PATATES SERPİN Baharatlı patates kızartması,485,11,
-Trüf Patates Trüf soslu patates kızartması,400,11,
-VEGAN TABAK Bebek Havuç - Bebek Mısır - Kuşkonmaz - Ceviz - Brokoli,800,11,
-Sweet Corn Parmesan Cheese,395,11,
-Grill Broccoli Olive oil - parmesan,485,11,
-Asparagus Olive oil - parmesan,850,11,
-Baby Potatoes,390,11,
-Barbekü Sos,45,11,
-Chili Sos,45,11,
-Ballı Hardal Sos,45,11,
-Ranch Sos,45,11,
-Sarımsaklı Mayonez Sos,45,11,
-Trüflü Mayonez Sos,60,11,
-Acılı Mayonez Sos,45,11,
-Tatlı Chili Sos,45,11,
-Havuç Dilimi,1100,11,
-Vanilyalı Dondurmalı İmza Baklavamız,550,11,
-Dondurma,150,11,
-Havuç Dilimi - . Vanilyalı Dondurmalı İmza Baklavamız. 550 - Dondurma,440,11,
-Kaymaklı Dondurma,150,11,
-Magnum Devils Çikolatayı sevenler için tatlı bir mucize,450,11,
-Dondurma,440,11,
-Somon Izgara 180 gr somon fileto kuşkonmaz - avokado sos ve havuç sos ile,1800,11,
-Sincan - Ankara 4.9 1 ürün Steakhouse İftar Menüsü ₺₺ Etçi Tarkan Kasap Steakhouse İftar Menüsü,750,11,
-Dana Füme,2500,11,
-Taco Burger,1350,11,
-0312 211 05 45,31,11,
-Menü Ramazan İftar Menüleri (5) Ramazan İftar Menüleri Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,
-Menü 2 İftarlık - Günün Çorbası - Lagania Köfte Izgara - İçecek - Tatlı,650,11,
-Menü 3 İftarlık - Günün Çorbası - Yaprak Et Döneri veya İskender - İçecek - Tatlı,750,11,
-Menü 4 İftarlık - Günün Çorbası - Kokoreç - İçecek - Tatlı,650,11,
-Menü 5 İftarlık - Günün Çorbası - Adana Kebap - İçecek - Tatlı,650,11,
-Ramazan İftar Menüleri Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,
-Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,
-0533 724 41,11,11,
+0530 919 09,94,11,0
+Carpaccio Zeytinyağı - Dijon Hardalı - Roket - Çıtır Parmesan - Yıllandırılmış Balzamik,1600,11,0
+NUSR-ET Special Suşi,350,11,0
+NUSR-ET Special Suşi,990,11,0
+arası,350,11,0
+Dana Füme Roket - Parmesan ve Sızma Zeytinyağı,1050,11,0
+Dana Füme Roket - Parmesan ve Sızma Zeytinyağı,2500,11,0
+arası,1050,11,0
+Roket - Parmesan ve Sızma Zeytinyağı,1050,11,0
+Roket - Parmesan ve Sızma Zeytinyağı,2500,11,0
+Füme Rib Eye Füme Rib Eye Roka - Parmesan - Çeri Domates ve Sızma Zeytinyağı (150 gr),1950,11,0
+Steak Tartar Dijon Hardal - Deniz Tuzu - Konyak - Kapari ve Sızma Zeytinyağı (150 gr),1750,11,0
+Taco Burger Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,475,11,0
+ger Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,1350,11,0
+arası,475,11,0
+Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,475,11,0
+Fırında lezzetli asado eti - guacamole sosu ve kremayı acı ile harmanlamanın eşsiz tadı,1350,11,0
+Nusr-Et Mangal Sucuk Nusr-Et Mangal Sucuk Çeri Domates - Yeşil Biber,900,11,0
+BURRATA Domates - Roka ve Pesto Sos,1350,11,0
+Dana Tataki Baharatlı sosu ile süslenmiş deniz yosunu ve avokado ve salatalık ile dana maki rulo,1250,11,0
+Somon Suşi Kırmızı turp ve Ikura ile süslenmiş somon ve avokado maki rulo,1100,11,0
+Çıtır Baharatlı Somon Philadelphia - avokado - salatalık ve baharatlı mayo ile pişmiş Somon maki rulo,1100,11,0
+Vejetaryen Suşi Kavrulmuş havuçla süslenmiş havuç - kuşkonmaz - avokado ve salatalık ile vejetaryen maki rulo,690,11,0
+Karides Tempura Avokado - salatalık - kırmızı biber ve baharatlı sos ile karides tempura maki rulo,1250,11,0
+KEMİK İLİĞİ Fırınlanmış dana ilik - kıtır ekmek ve özel sosu ile birlikte,650,11,0
+Mozeralla Sticks Kızartılmış çıtır mozeralla peyniri,390,11,0
+Tulum Peyniri Salatası,600,11,0
+Tulum Peyniri Salatası,825,11,0
+eniz Yeşillikleri - Kuru Üzüm ve Yaban Mersini - Nar - Ceviz - Nar Şurubu - Soya Filizi - Kiraz Domates - Dilimlenmiş Elma - Sızma Zeytin ve Yağlı Limon Sosu,600,11,0
+Nusr-Et'in Özel Salatası! Akdeniz Yeşillikleri - Kuru Üzüm ve Yaban Mersini - Nar - Ceviz - Na,600,11,0
+Roka Salatası,570,11,0
+Roka Salatası,780,11,0
+Organik Domates - Rendelenmiş Parmesan - Soğan - Sızma Zeytinyağı ve Limon Sosu,570,11,0
+Akdeniz Salatası,570,11,0
+Akdeniz Salatası,780,11,0
+ışık Yeşiller - Kırmızı Soğan - Salatalık Turşusu - Dolmalık Biber - Beyaz Peynir - Siyah ve Yeşil Zeytin - Kiraz Domates - Sızma Zeytin ve Yağlı Limon Sosu,570,11,0
+Karışık Yeşiller - Kırmızı Soğan - Salatalık Turşusu - Dolmalık Biber - Beyaz Peynir - Siyah ve,570,11,0
+Kaşık Salatası,570,11,0
+Kaşık Salatası,780,11,0
+Organik Domates - Salatalık - Kırmızı Soğan - Taze Nane - Maydanoz - Dolmalık Biber - Ceviz ve Nar Şurubu Sosu,570,11,0
+Organik Domates - Salatalık - Kırmızı Soğan - Taze Nane - Maydanoz - Dolmalık Biber - Ceviz ve N,570,11,0
+Domates Salatası,570,11,0
+Domates Salatası,780,11,0
+Organik Domates - Salatalık - Kırmızı Soğan - Taze Kekik - Sızma Zeytinyağı ve Limon Sosu,570,11,0
+Avokado Salatası,635,11,0
+Avokado Salatası,870,11,0
+Akdeniz Yeşillikleri - Parmesan - Tatlı Mısır - Nar Çekirdeği - Kiraz Domates - Sızma Zeytinyağı ve Limon Sosu,635,11,0
+Akdeniz Yeşillikleri - Parmesan - Tatlı Mısır - Nar Çekirdeği - Kiraz Domates - Sızma Zeytinyağ,635,11,0
+Greek Salata Bir Ege Klasiği - iri kıyım bahçe domates - salatalık - biber - soğan - karpuz kapari - kalamata zeytin ve beyaz peynir,715,11,0
+Bahçe Salatası,570,11,0
+Bahçe Salatası,780,11,0
+Karışık Akdeniz yeşillikleri - kuru üzüm - yaban mersini - nar taneleri - dilimlenmiş yeşil elma - ceviz - nar ekşi sos - soya filizi,570,11,0
+Karışık Akdeniz yeşillikleri - kuru üzüm - yaban mersini - nar taneleri - dilimlenmiş yeşil el,570,11,0
+Söğüş Domates - Salatalık - Soğan - Kırmızı Biber ve Yeşillik,550,11,0
+Tomahawk,4700,11,0
+Tomahawk,4750,11,0
+Ünlü Nusr-et Tomahawk Steak - Sade veya Hardalla Marine Edilmiş - 600g,4700,11,0
+Giant Tomahawk,6400,11,0
+usr-et Tomahawk Steak - Sade veya Hardalla Marine Edilmiş - 600g. 4.700 - Giant Tomahawk,6900,11,0
+1.1 kg gerçek et ziyafeti!,6400,11,0
+Dallas Steak,3050,11,0
+Giant Tomahawk - . 1.1 kg gerçek et ziyafeti! 6.400 - Dallas Steak,3100,11,0
+Dallas Steak'ınızı nasıl tercih edersiniz? sade veya hardallı marine edilmiş?,3050,11,0
+New York Steak Kalın Kesim Kontrafile - 300g,2750,11,0
+NUSR-ET Kobe Özel Nusr-et Kobe 200 gr,3500,11,0
+Jumbo New York Steak 400 gr Rib-Eye Steak,3400,11,0
+Giant Tomahawk,6900,11,0
+Dallas Steak,3100,11,0
+Asado,4700,11,0
+Asado,12000,11,0
+8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga,4700,11,0
+Dana Sırt,4450,11,0
+8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt,11750,11,0
+8 saat fırınlanmış - Sulu ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt,4450,11,0
+NUSR-ET Özel,4800,11,0
+ve Yumuşak Kısa Kaburga. 4.700 - Dana Sırt - . 4.450 - NUSR-ET Özel,12750,11,0
+Dilimlenmiş Lokum Bonfile - Tereyağının Eşsiz Lezzeti ile Pişirilmiş,4800,11,0
+Dana Bonfile,2200,11,0
+imlenmiş Lokum Bonfile - Tereyağının Eşsiz Lezzeti ile Pişirilmiş. 4.800 - Dana Bonfile,2250,11,0
+Bonfile'nizi nasıl tercih edersiniz? Sade mi yoksa hardallı mı marine edilmiş?,2200,11,0
+Lokum Dilimlenmiş Dana Bonfile - 200g,2200,11,0
+Dana Antrikot 200 gr,2250,11,0
+Dana Şaşlık Kremalı Baharatlı Soğanlı Bonfile Parçaları 300 gr,2200,11,0
+NUSR-ET Spagetti İncecik Kesilmiş ve Yumuşacık Kontrafile Parçaları - 200 gr,2150,11,0
+Dana Sırt,11750,11,0
+NUSR-ET Özel,12750,11,0
+Dana Bonfile,2250,11,0
+Kafes Unutulmaz bir gösteri!,5300,11,0
+Kuzu New York 200 gr,1850,11,0
+Kuzu Küşleme 200 gr,1850,11,0
+Kuzu Pirzola 250 gr,2000,11,0
+Lokum Burger Özel Dilimlenmiş Dana Bonfile Parçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması,1050,11,0
+NUSR-ET Burger,925,11,0
+arçaları - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması. 1.050 - NUSR-ET Burger,1550,11,0
+Dana Füme Eti - Karamelize Soğan - Çedar Peyniri ve Patates Kızartması ile Cheeseburger,925,11,0
+Parmak Cevabi - Bosnalı Köfte Parmak Cevabi Köfte Patates Kızartması 200 gr,900,11,0
+Peynirli Boşnak Köftesi Boşnaklı - peynirli ve baharatlı köfte,925,11,0
+Avokadoo Burger Eritilmiş çedar peyniri ve 100 gr köftesi ile eşşiz bir lezzet,875,11,0
+BarbeQ Burger Dana Burger (200 gr,970,11,0
+NUSR-ET Burger,1550,11,0
+Patates Kroket Tane Karabiber ve Trüf Yağı ile Marine Edilmiş Patates Püresi 3 adet,390,11,0
+Soğan Çiçeği Tartar sos ile servis edilir,425,11,0
+Patates Püresi Süt ve Muskat Tuzu ile Marine Edilmiş Patates Püresi,350,11,0
+Mantar Karabiber - Sarımsak - Kapya Biber ve Soğan ile Marine Edilmiş Kültür Mantarı,390,11,0
+Ispanak Kremalı,375,11,0
+Patates Tava,325,11,0
+Fırında Patates Tereyağı ve frenk soğan ile,350,11,0
+Patates Cipsi Baharatlı çıtır patates,350,11,0
+PATATES SERPİN Baharatlı patates kızartması,485,11,0
+Trüf Patates Trüf soslu patates kızartması,400,11,0
+VEGAN TABAK Bebek Havuç - Bebek Mısır - Kuşkonmaz - Ceviz - Brokoli,800,11,0
+Sweet Corn Parmesan Cheese,395,11,0
+Grill Broccoli Olive oil - parmesan,485,11,0
+Asparagus Olive oil - parmesan,850,11,0
+Baby Potatoes,390,11,0
+Barbekü Sos,45,11,0
+Chili Sos,45,11,0
+Ballı Hardal Sos,45,11,0
+Ranch Sos,45,11,0
+Sarımsaklı Mayonez Sos,45,11,0
+Trüflü Mayonez Sos,60,11,0
+Acılı Mayonez Sos,45,11,0
+Tatlı Chili Sos,45,11,0
+Havuç Dilimi,1100,11,0
+Vanilyalı Dondurmalı İmza Baklavamız,550,11,0
+Dondurma,150,11,0
+Havuç Dilimi - . Vanilyalı Dondurmalı İmza Baklavamız. 550 - Dondurma,440,11,0
+Kaymaklı Dondurma,150,11,0
+Magnum Devils Çikolatayı sevenler için tatlı bir mucize,450,11,0
+Dondurma,440,11,0
+Somon Izgara 180 gr somon fileto kuşkonmaz - avokado sos ve havuç sos ile,1800,11,0
+Sincan - Ankara 4.9 1 ürün Steakhouse İftar Menüsü ₺₺ Etçi Tarkan Kasap Steakhouse İftar Menüsü,750,11,0
+Dana Füme,2500,11,0
+Taco Burger,1350,11,0
+0312 211 05 45,31,11,0
+Menü Ramazan İftar Menüleri (5) Ramazan İftar Menüleri Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,0
+Menü 2 İftarlık - Günün Çorbası - Lagania Köfte Izgara - İçecek - Tatlı,650,11,0
+Menü 3 İftarlık - Günün Çorbası - Yaprak Et Döneri veya İskender - İçecek - Tatlı,750,11,0
+Menü 4 İftarlık - Günün Çorbası - Kokoreç - İçecek - Tatlı,650,11,0
+Menü 5 İftarlık - Günün Çorbası - Adana Kebap - İçecek - Tatlı,650,11,0
+Ramazan İftar Menüleri Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,0
+Menü 1 İftarlık - Günün Çorbası - Tavuk Şiş - İçecek - Tatlı,550,11,0
+0533 724 41,11,11,0
 Menü İftar Menüleri (4) İftar Menüleri Adana Kebap Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,899,11,1111153
 Kavurma Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,949,11,1111153
 Kıymalı Pide Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,699,11,1111153
 Tavuk Şiş Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,699,11,1111153
 İftar Menüleri Adana Kebap Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,899,11,1111153
 Adana Kebap Menüsü Günün Çorbası - Salata - 8 Çeşit Meze - Güllaç - Meşrubat,899,11,1111153
-Türk Mutfağı İftar Menüsü ₺₺ Mirabelle Fırın Mutfak İftar Menüsü,750,11,
+Türk Mutfağı İftar Menüsü ₺₺ Mirabelle Fırın Mutfak İftar Menüsü,750,11,0
 Çankaya - Ankara 4.2 7 ürün Kahvaltı İftar Menüsü ₺₺₺ Kuzey Garden İftar Menüsü,700,11,1111148
-22:00 Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,
-Menü 2 1 - 5 Porsiyon Kanat - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,850,11,
-Menü 3 Duble Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,1050,11,
-Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,
-Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,
-Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,
-0312 436 91,39,11,
-Saat Açık Cuma 24 Saat Açık Cumartesi 24 Saat Açık Pazar 24 Saat Açık Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,
-Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,
-2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,
-SSK Dürüm İftar Menüsü,1150,11,
-(0312) 285 66 00-0549 795 59,36,11,
-Menü Ramazan İftar Menüleri (8) Ramazan İftar Menüleri Menü 1 A,2300,11,
-Menü 2,2000,11,
-Menü 3,1750,11,
-Menü 4,2350,11,
-Menü 5,2100,11,
-Menü 6,2000,11,
-Menü 7,1950,11,
-Menü 8,1950,11,
-Ramazan İftar Menüleri Menü 1,2300,11,
-Menü 1,2300,11,
-0212 381 40,59,11,
-kadayıfı - fıstıklı baklava ve mevsim meyveleri,5950,11,
+22:00 Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,0
+Menü 2 1 - 5 Porsiyon Kanat - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,850,11,0
+Menü 3 Duble Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,1050,11,0
+Menü Ramazan İftar Menüleri (3) Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,0
+Ramazan İftar Menüleri Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,0
+Menü 1 1 Porsiyon Kanat veya Armut - İftariyelik - İçecek - Salata - Lavaş - Çorba - Tatlı - Su,650,11,0
+0312 436 91,39,11,0
+Saat Açık Cuma 24 Saat Açık Cumartesi 24 Saat Açık Pazar 24 Saat Açık Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,0
+Menü 2026 Kesin İftar Menüsü (1) 2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,0
+2026 Kesin İftar Menüsü SSK Dürüm İftar Menüsü,1150,11,0
+SSK Dürüm İftar Menüsü,1150,11,0
+(0312) 285 66 00-0549 795 59,36,11,0
+Menü Ramazan İftar Menüleri (8) Ramazan İftar Menüleri Menü 1 A,2300,11,0
+Menü 2,2000,11,0
+Menü 3,1750,11,0
+Menü 4,2350,11,0
+Menü 5,2100,11,0
+Menü 6,2000,11,0
+Menü 7,1950,11,0
+Menü 8,1950,11,0
+Ramazan İftar Menüleri Menü 1,2300,11,0
+Menü 1,2300,11,0
+0212 381 40,59,11,0
+kadayıfı - fıstıklı baklava ve mevsim meyveleri,5950,11,0
 Kişi Başı İftar Menüsü KDV dahildir. Limitsiz çay - kahve ve Osmanlı şerbetleri dahildir,5950,11,1112120
-0536 562 22,55,11,
+0536 562 22,55,11,0
 Humus - Kaşık Salata - Çiğ Köfte (Ortaya) - İftar Tabağı (Ortaya) - Günün Tatlısı (Kişi Başı) - Meşrubat (1 adet - Kişi Başı) Su (Sınırsız) Çay (Sınırsız),1150,11,1111153
 Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Günün tatlısı (Kişi Başı) - Meşrubat 1 adet (Kişi Başı) - Su (Sınırsız) - Çay (Sınırsız),1250,11,1111153
 Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Günün tatlısı (Kişi Başı) - Meşrubat 1 adet (Kişi Başı) - Su (Sınırsız) - Çay (Sınırsız,1250,11,1111153
@@ -1683,244 +1683,244 @@ Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Gü
 Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Günün tatlısı (Kişi Başı) - Meşrubat 1 adet (Kişi Başı) - Su (Sınırsız) - Çay (Sınırsız),1750,11,1111153
 Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Günün tatlısı (Kişi Başı) - Meşrubat 1 adet (Kişi Başı) - Su (Sınırsız) - Çay (Sınırsız),3700,11,1111153
 Humus - Kaşık Salata) - Çiğ köfte (Ortaya) - İftar tabağı (Ortaya) - Günün tatlısı (Kişi Başı) - Meşrubat 1 adet (Kişi Başı) - Su (Sınırsız) - Çay (Sınırsız),750,11,1111153
-ARIM PORSİYON EKMEK ARASI LEZZET (TEK KÖFTE BURGER - KÖFTE VEYA SUCUK) PATATES 1 SU (0 - 5 ml) 1 İÇECEK 1 TATLI (Yarım Kaymaklı Ekmek Kadayıfı - Trileçe),400,11,
-TAM PORSİYON EKMEK ARASI LEZZET (ÇİFT KÖFTE BURGER - KÖFTE VEYA SUCUK) PATATES 1 SU (0 - 5 ml) 1 İÇECEK 1 TATLI (Yarım Kaymaklı Ekmek Kadayıfı - Trileçe),460,11,
-R PİLİÇ KANAT / İNCİK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),570,11,
-200 GR KÖFTE (6 ADET) SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),610,11,
-İMEK) 130 GR ET DÖNER SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),610,11,
-300 GR KÖFTE (9 ADET) SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,
-İMEK) 200 GR ET DÖNER SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,
-00 KIRMIZI ET KARIŞIK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,
-00 KIRMIZI ET KARIŞIK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),910,11,
-(15 ADET) SALATA ve EZME (İKRAM) 2 İÇLİ KÖFTE PORSİYON PATATES PORSİYON YOĞURT 2 İÇECEK 2 SU (0 - 5 ml) 2 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),1280,11,
-T KARIŞIK SALATA ve EZME (İKRAM) 2 İÇLİ KÖFTE PORSİYON PATATES PORSİYON YOĞURT 2 İÇECEK 2 SU (0 - 5 ml) 2 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),1580,11,
-(0312) 557 07,47,11,
-) (3) Karışık Izgara (2 Kişilik) (1) İçecek ve Tatlı (3) Başlangıç ve Ara Sıcak Başlangıç Mercimek Çorbası Ara Sıcak İçli Köfte Kebap Menü Adana Kebap,990,11,
-Tavuk Kanat,950,11,
-Tavuk Şiş,950,11,
-Izgara Köfte,900,11,
-Pide ( Seçmeli ) Kaşarlı,700,11,
-Kıymalı,790,11,
-Lahmacun 2 Adet,750,11,
-Karışık Izgara (2 Kişilik) 2 Adet Kuzu Pirzola - Adana - Patlıcan Kebap - Tavuk Şiş - 4 Adet Köfte 2 Kişilk,1990,11,
-Başlangıç ve Ara Sıcak Başlangıç Mercimek Çorbası Ara Sıcak İçli Köfte Kebap Menü Adana Kebap,990,11,
-Adana Kebap,990,11,
-Kaşarlı,700,11,
-2 Adet Kuzu Pirzola - Adana - Patlıcan Kebap - Tavuk Şiş - 4 Adet Köfte 2 Kişilk,1990,11,
-(0312) 498 23,83,11,
+ARIM PORSİYON EKMEK ARASI LEZZET (TEK KÖFTE BURGER - KÖFTE VEYA SUCUK) PATATES 1 SU (0 - 5 ml) 1 İÇECEK 1 TATLI (Yarım Kaymaklı Ekmek Kadayıfı - Trileçe),400,11,0
+TAM PORSİYON EKMEK ARASI LEZZET (ÇİFT KÖFTE BURGER - KÖFTE VEYA SUCUK) PATATES 1 SU (0 - 5 ml) 1 İÇECEK 1 TATLI (Yarım Kaymaklı Ekmek Kadayıfı - Trileçe),460,11,0
+R PİLİÇ KANAT / İNCİK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),570,11,0
+200 GR KÖFTE (6 ADET) SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),610,11,0
+İMEK) 130 GR ET DÖNER SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),610,11,0
+300 GR KÖFTE (9 ADET) SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,0
+İMEK) 200 GR ET DÖNER SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,0
+00 KIRMIZI ET KARIŞIK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),730,11,0
+00 KIRMIZI ET KARIŞIK SALATA ve EZME (İKRAM) 1 İÇLİ KÖFTE AZ PATATES AZ YOĞURT 1 İÇECEK 1 SU (0 - 5 ml) 1 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),910,11,0
+(15 ADET) SALATA ve EZME (İKRAM) 2 İÇLİ KÖFTE PORSİYON PATATES PORSİYON YOĞURT 2 İÇECEK 2 SU (0 - 5 ml) 2 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),1280,11,0
+T KARIŞIK SALATA ve EZME (İKRAM) 2 İÇLİ KÖFTE PORSİYON PATATES PORSİYON YOĞURT 2 İÇECEK 2 SU (0 - 5 ml) 2 TATLI (EKMEK KADAYIFI YARIM KAYMAKLI - TRİLEÇE),1580,11,0
+(0312) 557 07,47,11,0
+) (3) Karışık Izgara (2 Kişilik) (1) İçecek ve Tatlı (3) Başlangıç ve Ara Sıcak Başlangıç Mercimek Çorbası Ara Sıcak İçli Köfte Kebap Menü Adana Kebap,990,11,0
+Tavuk Kanat,950,11,0
+Tavuk Şiş,950,11,0
+Izgara Köfte,900,11,0
+Pide ( Seçmeli ) Kaşarlı,700,11,0
+Kıymalı,790,11,0
+Lahmacun 2 Adet,750,11,0
+Karışık Izgara (2 Kişilik) 2 Adet Kuzu Pirzola - Adana - Patlıcan Kebap - Tavuk Şiş - 4 Adet Köfte 2 Kişilk,1990,11,0
+Başlangıç ve Ara Sıcak Başlangıç Mercimek Çorbası Ara Sıcak İçli Köfte Kebap Menü Adana Kebap,990,11,0
+Adana Kebap,990,11,0
+Kaşarlı,700,11,0
+2 Adet Kuzu Pirzola - Adana - Patlıcan Kebap - Tavuk Şiş - 4 Adet Köfte 2 Kişilk,1990,11,0
+(0312) 498 23,83,11,0
 ar Menüleri Kuzu Fırın Menü İftar Tabağı - Günün Çorbası - Kuzu Fırın - Su Böreği - Pilav & Garnitür - Çoban Salata - Fıstıklı Baklava - Su - Meşrubat - Çay,945,11,1111153
 a Çoban Kavurma Menü İftar Tabağı - Günün Çorbası - Dana Çoban Kavurma - Su Böreği - Pilav & Garnitür - Çoban Salata - Fıstıklı Baklava - Su - Meşrubat - Çay,810,11,1111153
 Çocuk Menü Günün Çorbası - Hamburger - Patates Kızartması - Fıstıklı Baklava - Su - Meşrubat - Çay,540,11,1111237
 Kuzu Fırın Menü İftar Tabağı - Günün Çorbası - Kuzu Fırın - Su Böreği - Pilav & Garnitür - Çoban Salata - Fıstıklı Baklava - Su - Meşrubat - Çay,945,11,1111153
-0533 350 07,58,11,
+0533 350 07,58,11,0
 r (Seçmeli) (3) İftariyelikler (5) Soğuklar (3) Ara Sıcak & Çorba (2) Tatlı (Seçmeli) (2) İçecekler (3) Ana Yemekler (Seçmeli) Köfte/Sucuk Izgara Menü,700,11,1111152
-Tavuk Karışık Izgara Menü (Tavuk Şiş - Pirzola - Kanat - Fileto),850,11,
-Et Karışık Izgara Menü (Kuzu Şiş - Dana Şiş - Antrikot - 2 Köfte - Sucuk),980,11,
-Ana Yemekler (Seçmeli) Köfte/Sucuk Izgara Menü,700,11,
-Köfte/Sucuk Izgara Menü,700,11,
-0533 625 91,91,11,
-Menü Ramazan İftar Menüleri (6) Ramazan İftar Menüleri Menü 1 A,1950,11,
-Menü 2,2150,11,
-Menü 4,1575,11,
-Menü 5,1950,11,
-Menü 6,1750,11,
-Ramazan İftar Menüleri Menü 1,1950,11,
-Menü 1,1950,11,
-90 212 438 30,83,11,
-Çankaya - Ankara 4.9 3 ürün Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,
-Tuzla - İstanbul 4 10 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,
-Keçiören - Ankara 4.4 3 ürün Kebap & Izgara İftar Menüsü ₺₺ Lagania Köftecisi İftar Menüsü,550,11,
-Ankara 4 5 ürün Döner ₺₺ Sivas Has Döner (Forium AVM) Merkez - Sivas 4,790,11,
-1. Tarihi Kalkanoğlu Pilavcısı – İstanbul,1856,11,
-2. Kebapçı İskender – Bursa,1867,11,
-3. Hacı Abdullah – İstanbul,1888,11,
-4. Meşhur Filibe Köftecisi – İstanbul,1893,11,
-5. Konyalı – İstanbul,1897,11,
-6. Azaklar Odun Köfte – İstanbul,1911,11,
-8. Develi Kebap – Gaziantep,1912,11,
-9. Meşhur Köfteci Mustafa – İstanbul,1912,11,
-10. Yanyalı Fehmi Lokantası – İstanbul,1919,11,
-11. Tarihi Sultanahmet Köftecisi – İstanbul,1920,11,
-12. Tarihi Ali Baba Balık Lokantası – İstanbul,1920,11,
-13. Tarihi Karaköy Balıkçısı – İstanbul,1923,11,
-15. Kanaat Lokantası – İstanbul,1933,11,
-16. Hünkar Lokantası – İstanbul,1950,11,
-17. Beyti – İstanbul,1945,11,
-18. Tarihi Ömür Lokantası – İstanbul,1924,11,
-19. Uşak İlyas Usta Lokantası – Uşak,1923,11,
-20. Topçu Kebap – Antalya,1885,11,
-9 Mart,2026,11,
-0543 948 14,28,11,
-Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü ( Kişi Başı),850,11,
-İftar Menüsü İftar Menüsü ( Kişi Başı),850,11,
-İftar Menüsü ( Kişi Başı),850,11,
-0547 312 06,19,11,
-lbastı,550,11,
-avurma,650,11,
-0212 349 88,88,11,
-Kişi Başı Set Menü Fiyatlara %10 servis ücreti eklenecektir,5800,11,
-Geleneksel Türk Mutfağı İftar Menüsü ₺₺₺₺ Ziya Şark Sofrası Florya İftar Menüsü,2650,11,
-Bakırköy - İstanbul 4 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,
-İçli Köfte (Haşlanmış),190,11,
-Sıcak Pastırmalı Humus,400,11,
-Kaşarlı Mantar,400,11,
-Kaşarlı Söğürme,400,11,
-Güveçte Soğan Sarımsak,350,11,
-Mercimek Çorba,170,11,
-Pembe Sultan,300,11,
-Tulum Peyniri,300,11,
-Tahin Tarator,300,11,
-Yoğurtlu Semizotu,300,11,
-Kaya Koruğu,300,11,
-Haydari,300,11,
-Girit Ezme,300,11,
-Şakşuka,300,11,
-Patlıcan Söğürme,380,11,
-Havuç Tarator,300,11,
-Atom,300,11,
-Babagannuş,300,11,
-Bombay Pilaki,300,11,
-Kuru Cacık,300,11,
-Ezme,300,11,
-Fava,300,11,
-Köpoğlu,300,11,
-Albiber,300,11,
-Kuru Börülce,300,11,
-Muammara,300,11,
-Turşu,300,11,
-Mevsim Salata,350,11,
-Peynirli Roka Salata,350,11,
-Kaşık Salata,350,11,
-Çoban Salata,400,11,
-Gavurdağı Salata,400,11,
-Bedri Usta Salata,350,11,
-Ali Nazik (Şişten),900,11,
-Ali Nazik (Kıymadan),860,11,
-Yoğurtlu Kebap,880,11,
-Kuzu Lokum (Yağlı Kara),980,11,
-Karışık Kebap,1300,11,
-Karışık Kebap (Tavuksuz),1400,11,
-Bedri Usta Şiş,1250,11,
-Tavuk Kanat,720,11,
-Patlıcan Kebabı,950,11,
-Çıtır Kanat (Özel Soslu),720,11,
-Adana Kebap,720,11,
-Urfa Kebap,720,11,
-Kuzu Şiş,900,11,
-Küsleme,980,11,
-Kaburga,950,11,
-Beyti Sarma,850,11,
-Pirzola,1100,11,
-Tavuk Izgara,720,11,
-Tavuk Şiş,720,11,
-Ciğer Şiş,900,11,
-Çöp Şiş,900,11,
-Piliç Kavurma,860,11,
-Et Kavurma,1000,11,
-Et Tava,1000,11,
-Piliç Tava,850,11,
-Pirzola Tava,1200,11,
-Kanat Tava,860,11,
-Adana Usulü Lahmacun (5 Adet),700,11,
-Antep Lahmacun,220,11,
-Başpınar Lahmacun,280,11,
-Kavurmalı Kaşarlı Pide,700,11,
-Sucuklu Kaşarlı Pide,700,11,
-Kuşbaşılı Pide,700,11,
-Kıymalı Pide,670,11,
-Kaşarlı Pide,670,11,
-Fındık Lahmacun,150,11,
-Adana Usulü Kaşarlı Pide (5 Adet),700,11,
-Tel Kadayıf,400,11,
-Katmer,450,11,
-Künefe,400,11,
-Havuç Dilimi,400,11,
-Ayva Tatlısı,400,11,
-Kabak Tatlısı,400,11,
-Zero Cola,150,11,
-Fanta,150,11,
-Ice Tea,150,11,
-Sprite,150,11,
-Meyve Suyu,150,11,
-Soda,70,11,
-Su,100,11,
-Light Cola,150,11,
-Cola,150,11,
+Tavuk Karışık Izgara Menü (Tavuk Şiş - Pirzola - Kanat - Fileto),850,11,0
+Et Karışık Izgara Menü (Kuzu Şiş - Dana Şiş - Antrikot - 2 Köfte - Sucuk),980,11,0
+Ana Yemekler (Seçmeli) Köfte/Sucuk Izgara Menü,700,11,0
+Köfte/Sucuk Izgara Menü,700,11,0
+0533 625 91,91,11,0
+Menü Ramazan İftar Menüleri (6) Ramazan İftar Menüleri Menü 1 A,1950,11,0
+Menü 2,2150,11,0
+Menü 4,1575,11,0
+Menü 5,1950,11,0
+Menü 6,1750,11,0
+Ramazan İftar Menüleri Menü 1,1950,11,0
+Menü 1,1950,11,0
+90 212 438 30,83,11,0
+Çankaya - Ankara 4.9 3 ürün Döner İftar Menüsü ₺₺ Uzun Yayla Döner İftar Menüsü,1100,11,0
+Tuzla - İstanbul 4 10 ürün Et Restoranı İftar Menüsü ₺₺₺₺ EtYe Kassap İftar Menüsü,1500,11,0
+Keçiören - Ankara 4.4 3 ürün Kebap & Izgara İftar Menüsü ₺₺ Lagania Köftecisi İftar Menüsü,550,11,0
+Ankara 4 5 ürün Döner ₺₺ Sivas Has Döner (Forium AVM) Merkez - Sivas 4,790,11,0
+1. Tarihi Kalkanoğlu Pilavcısı – İstanbul,1856,11,0
+2. Kebapçı İskender – Bursa,1867,11,0
+3. Hacı Abdullah – İstanbul,1888,11,0
+4. Meşhur Filibe Köftecisi – İstanbul,1893,11,0
+5. Konyalı – İstanbul,1897,11,0
+6. Azaklar Odun Köfte – İstanbul,1911,11,0
+8. Develi Kebap – Gaziantep,1912,11,0
+9. Meşhur Köfteci Mustafa – İstanbul,1912,11,0
+10. Yanyalı Fehmi Lokantası – İstanbul,1919,11,0
+11. Tarihi Sultanahmet Köftecisi – İstanbul,1920,11,0
+12. Tarihi Ali Baba Balık Lokantası – İstanbul,1920,11,0
+13. Tarihi Karaköy Balıkçısı – İstanbul,1923,11,0
+15. Kanaat Lokantası – İstanbul,1933,11,0
+16. Hünkar Lokantası – İstanbul,1950,11,0
+17. Beyti – İstanbul,1945,11,0
+18. Tarihi Ömür Lokantası – İstanbul,1924,11,0
+19. Uşak İlyas Usta Lokantası – Uşak,1923,11,0
+20. Topçu Kebap – Antalya,1885,11,0
+9 Mart,2026,11,0
+0543 948 14,28,11,0
+Menü İftar Menüsü (7) İftar Menüsü İftar Menüsü ( Kişi Başı),850,11,0
+İftar Menüsü İftar Menüsü ( Kişi Başı),850,11,0
+İftar Menüsü ( Kişi Başı),850,11,0
+0547 312 06,19,11,0
+lbastı,550,11,0
+avurma,650,11,0
+0212 349 88,88,11,0
+Kişi Başı Set Menü Fiyatlara %10 servis ücreti eklenecektir,5800,11,0
+Geleneksel Türk Mutfağı İftar Menüsü ₺₺₺₺ Ziya Şark Sofrası Florya İftar Menüsü,2650,11,0
+Bakırköy - İstanbul 4 1 ürün Et Restoranı İftar Menüsü ₺₺₺₺ Ankara Konağı İftar Menüsü,1250,11,0
+İçli Köfte (Haşlanmış),190,11,0
+Sıcak Pastırmalı Humus,400,11,0
+Kaşarlı Mantar,400,11,0
+Kaşarlı Söğürme,400,11,0
+Güveçte Soğan Sarımsak,350,11,0
+Mercimek Çorba,170,11,0
+Pembe Sultan,300,11,0
+Tulum Peyniri,300,11,0
+Tahin Tarator,300,11,0
+Yoğurtlu Semizotu,300,11,0
+Kaya Koruğu,300,11,0
+Haydari,300,11,0
+Girit Ezme,300,11,0
+Şakşuka,300,11,0
+Patlıcan Söğürme,380,11,0
+Havuç Tarator,300,11,0
+Atom,300,11,0
+Babagannuş,300,11,0
+Bombay Pilaki,300,11,0
+Kuru Cacık,300,11,0
+Ezme,300,11,0
+Fava,300,11,0
+Köpoğlu,300,11,0
+Albiber,300,11,0
+Kuru Börülce,300,11,0
+Muammara,300,11,0
+Turşu,300,11,0
+Mevsim Salata,350,11,0
+Peynirli Roka Salata,350,11,0
+Kaşık Salata,350,11,0
+Çoban Salata,400,11,0
+Gavurdağı Salata,400,11,0
+Bedri Usta Salata,350,11,0
+Ali Nazik (Şişten),900,11,0
+Ali Nazik (Kıymadan),860,11,0
+Yoğurtlu Kebap,880,11,0
+Kuzu Lokum (Yağlı Kara),980,11,0
+Karışık Kebap,1300,11,0
+Karışık Kebap (Tavuksuz),1400,11,0
+Bedri Usta Şiş,1250,11,0
+Tavuk Kanat,720,11,0
+Patlıcan Kebabı,950,11,0
+Çıtır Kanat (Özel Soslu),720,11,0
+Adana Kebap,720,11,0
+Urfa Kebap,720,11,0
+Kuzu Şiş,900,11,0
+Küsleme,980,11,0
+Kaburga,950,11,0
+Beyti Sarma,850,11,0
+Pirzola,1100,11,0
+Tavuk Izgara,720,11,0
+Tavuk Şiş,720,11,0
+Ciğer Şiş,900,11,0
+Çöp Şiş,900,11,0
+Piliç Kavurma,860,11,0
+Et Kavurma,1000,11,0
+Et Tava,1000,11,0
+Piliç Tava,850,11,0
+Pirzola Tava,1200,11,0
+Kanat Tava,860,11,0
+Adana Usulü Lahmacun (5 Adet),700,11,0
+Antep Lahmacun,220,11,0
+Başpınar Lahmacun,280,11,0
+Kavurmalı Kaşarlı Pide,700,11,0
+Sucuklu Kaşarlı Pide,700,11,0
+Kuşbaşılı Pide,700,11,0
+Kıymalı Pide,670,11,0
+Kaşarlı Pide,670,11,0
+Fındık Lahmacun,150,11,0
+Adana Usulü Kaşarlı Pide (5 Adet),700,11,0
+Tel Kadayıf,400,11,0
+Katmer,450,11,0
+Künefe,400,11,0
+Havuç Dilimi,400,11,0
+Ayva Tatlısı,400,11,0
+Kabak Tatlısı,400,11,0
+Zero Cola,150,11,0
+Fanta,150,11,0
+Ice Tea,150,11,0
+Sprite,150,11,0
+Meyve Suyu,150,11,0
+Soda,70,11,0
+Su,100,11,0
+Light Cola,150,11,0
+Cola,150,11,0
 Ayran,150,11,1111155
-Şalgam,150,11,
-Türk Kahvesi,100,11,
+Şalgam,150,11,0
+Türk Kahvesi,100,11,0
 Çay,75,11,1112120
-Son güncelleme: 05 Mart,2026,11,
-(0376) 212 55,77,11,
+Son güncelleme: 05 Mart,2026,11,0
+(0376) 212 55,77,11,0
 Çorbalar Mercimek Çorbası,150,11,1111130
-Yaren Çorbası,150,11,
-İşkembe Çorbası,250,11,
-Kelle Paça,250,11,
-Sulu Yemekler Sarımsaklı Et,400,11,
-Tas Kebabı,400,11,
-Çankırı Yaren Güveci,400,11,
-Kuzu İncik (400 Gr.),600,11,
-Kuzu Kapama (400 Gr.),600,11,
-Kuzu Tandır (400 Gr.),600,11,
-Şef Tabağı,600,11,
-Fix Menü Sarımsaklı Fix,500,11,
-Güveç Fix,500,11,
-Çoban Kavurma Fix,500,11,
-Tas Kebabı Fix,500,11,
-Kuzu İncik Fix,700,11,
-Kuzu Kapama Fix,700,11,
-Kuzu Tandır Fix,700,11,
-Sebze Yemekleri Kuru Fasulye,250,11,
-Bamya,350,11,
-Yan Ürünler Pilav,100,11,
-Cacık,100,11,
-Yoğurt,100,11,
-Salatalar,100,11,
-İçecekler Cola,50,11,
-Fanta,50,11,
+Yaren Çorbası,150,11,0
+İşkembe Çorbası,250,11,0
+Kelle Paça,250,11,0
+Sulu Yemekler Sarımsaklı Et,400,11,0
+Tas Kebabı,400,11,0
+Çankırı Yaren Güveci,400,11,0
+Kuzu İncik (400 Gr.),600,11,0
+Kuzu Kapama (400 Gr.),600,11,0
+Kuzu Tandır (400 Gr.),600,11,0
+Şef Tabağı,600,11,0
+Fix Menü Sarımsaklı Fix,500,11,0
+Güveç Fix,500,11,0
+Çoban Kavurma Fix,500,11,0
+Tas Kebabı Fix,500,11,0
+Kuzu İncik Fix,700,11,0
+Kuzu Kapama Fix,700,11,0
+Kuzu Tandır Fix,700,11,0
+Sebze Yemekleri Kuru Fasulye,250,11,0
+Bamya,350,11,0
+Yan Ürünler Pilav,100,11,0
+Cacık,100,11,0
+Yoğurt,100,11,0
+Salatalar,100,11,0
+İçecekler Cola,50,11,0
+Fanta,50,11,0
 Açık Ayran,30,11,1111155
-Tatlılar Çankırı Yumurta Tatlısı,150,11,
-Sarımsaklı Et,400,11,
-Sarımsaklı Fix,500,11,
-Kuru Fasulye,250,11,
-Pilav,100,11,
-Cola,50,11,
-Çankırı Yumurta Tatlısı,150,11,
-a olanlar için hazırlanan bu sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,699,11,
-Pastane İftar Menüsü ₺₺ Omsed Fırın İftar Menüsü,699,11,
-Fatih - İstanbul Restoranları Fatih bölgesindeki en popüler mekanlar,1100,11,
-Fatih - İstanbul 4.1 1 ürün Kokoreç İftar Menüsü ₺₺ Şırdancı Mehmet İftar Menüsü,700,11,
-Fatih - İstanbul 3.6 7 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Hamdi Restoran Eminönü İftar Menüsü,2200,11,
-Fatih - İstanbul 4.4 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Şerbethane 2026 İftar Menüsü,1200,11,
-Kartal - İstanbul Restoranları Kartal bölgesindeki en popüler mekanlar,490,11,
-ğıthane - İstanbul Restoranları Kağıthane bölgesindeki en popüler mekanlar,750,11,
-Kebap & Izgara İftar Menüsü ₺₺ Şen Kardeşler Lokantası İftar,750,11,
-Restoranları Esenler bölgesindeki en popüler mekanlar,2900,11,
-Kebap & Izgara İftar Menüsü ₺₺₺ Ramazan Bingöl Et Lokantası Esenler İftar Menüsü,2900,11,
-nan bu sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,600,11,
-Ev Yemekleri İftar Menüsü ₺ Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,
-Yenimahalle - Ankara 3.8 4 ürün Türk Mutfağı İftar Menüsü ₺₺ Mirabelle Fırın Mutfak İftar Menüsü,750,11,
-İftar Menüleri,2026,11,
-Bakırköy - İstanbul Restoranları Bakırköy bölgesindeki en popüler mekanlar,3200,11,
-Bakırköy - İstanbul 4 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Kaşıbeyaz Florya İftar Menüsü,2700,11,
-Bakırköy - İstanbul 4.3 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Develi Florya İftar Menüsü,2950,11,
-fa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,5950,11,
-Lüks Gastronomi İftar Menüsü ₺₺₺₺ Four Seasons Hotel Bosphorus - AQUA Restaurant,5950,11,
-Son güncelleme: 21 Ocak,2026,11,
-Her Şey Dahil Deneyim,7800,11,
-/ Kişi Başı,7800,11,
-büfesi - Four Seasons’ın imza detayları arasında,5950,11,
-Set Menü,5850,11,
-Açık Büfe,5950,11,
-çkisi mevcuttur,5950,11,
-Modern Anadolu Menüsü,5950,11,
-inimalist ve şık,6380,11,
-Seçkin Tadım Menüsü,6380,11,
-Personelin yıllara dayanan profesyonelliği - iftar vaktinin yoğunluğunu misafirlere hissettirmeden kusursuz bir akış sağlıyor,5500,11,
-Gastronomi Mirası Menü,5500,11,
-Baklava & Şerbetli Tatlılar İftar Menüsü ₺₺₺₺ Baklavacı Hacıbaba İftar Menüsü,2250,11,
-Çankaya - Ankara 4.5 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Şerbethane 2026 İftar Menüsü,1200,11,
-sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,2250,11,
-4 Mart,2026,11,
-Fine Dining ₺₺₺₺ Vino Locale Urla Urla - İzmir 4,1550,11,
-5 Mart,2026,11,
+Tatlılar Çankırı Yumurta Tatlısı,150,11,0
+Sarımsaklı Et,400,11,0
+Sarımsaklı Fix,500,11,0
+Kuru Fasulye,250,11,0
+Pilav,100,11,0
+Cola,50,11,0
+Çankırı Yumurta Tatlısı,150,11,0
+a olanlar için hazırlanan bu sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,699,11,0
+Pastane İftar Menüsü ₺₺ Omsed Fırın İftar Menüsü,699,11,0
+Fatih - İstanbul Restoranları Fatih bölgesindeki en popüler mekanlar,1100,11,0
+Fatih - İstanbul 4.1 1 ürün Kokoreç İftar Menüsü ₺₺ Şırdancı Mehmet İftar Menüsü,700,11,0
+Fatih - İstanbul 3.6 7 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Hamdi Restoran Eminönü İftar Menüsü,2200,11,0
+Fatih - İstanbul 4.4 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Şerbethane 2026 İftar Menüsü,1200,11,0
+Kartal - İstanbul Restoranları Kartal bölgesindeki en popüler mekanlar,490,11,0
+ğıthane - İstanbul Restoranları Kağıthane bölgesindeki en popüler mekanlar,750,11,0
+Kebap & Izgara İftar Menüsü ₺₺ Şen Kardeşler Lokantası İftar,750,11,0
+Restoranları Esenler bölgesindeki en popüler mekanlar,2900,11,0
+Kebap & Izgara İftar Menüsü ₺₺₺ Ramazan Bingöl Et Lokantası Esenler İftar Menüsü,2900,11,0
+nan bu sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,600,11,0
+Ev Yemekleri İftar Menüsü ₺ Meşhur Çorbacı Arap Bol Kepçe İftar Menüsü,600,11,0
+Yenimahalle - Ankara 3.8 4 ürün Türk Mutfağı İftar Menüsü ₺₺ Mirabelle Fırın Mutfak İftar Menüsü,750,11,0
+İftar Menüleri,2026,11,0
+Bakırköy - İstanbul Restoranları Bakırköy bölgesindeki en popüler mekanlar,3200,11,0
+Bakırköy - İstanbul 4 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Kaşıbeyaz Florya İftar Menüsü,2700,11,0
+Bakırköy - İstanbul 4.3 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Develi Florya İftar Menüsü,2950,11,0
+fa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,5950,11,0
+Lüks Gastronomi İftar Menüsü ₺₺₺₺ Four Seasons Hotel Bosphorus - AQUA Restaurant,5950,11,0
+Son güncelleme: 21 Ocak,2026,11,0
+Her Şey Dahil Deneyim,7800,11,0
+/ Kişi Başı,7800,11,0
+büfesi - Four Seasons’ın imza detayları arasında,5950,11,0
+Set Menü,5850,11,0
+Açık Büfe,5950,11,0
+çkisi mevcuttur,5950,11,0
+Modern Anadolu Menüsü,5950,11,0
+inimalist ve şık,6380,11,0
+Seçkin Tadım Menüsü,6380,11,0
+Personelin yıllara dayanan profesyonelliği - iftar vaktinin yoğunluğunu misafirlere hissettirmeden kusursuz bir akış sağlıyor,5500,11,0
+Gastronomi Mirası Menü,5500,11,0
+Baklava & Şerbetli Tatlılar İftar Menüsü ₺₺₺₺ Baklavacı Hacıbaba İftar Menüsü,2250,11,0
+Çankaya - Ankara 4.5 1 ürün Kebap & Izgara İftar Menüsü ₺₺₺ Şerbethane 2026 İftar Menüsü,1200,11,0
+sayfa - doğru tercihi yapmanızı kolaylaştırmayı amaçlıyor,2250,11,0
+4 Mart,2026,11,0
+Fine Dining ₺₺₺₺ Vino Locale Urla Urla - İzmir 4,1550,11,0
+5 Mart,2026,11,0

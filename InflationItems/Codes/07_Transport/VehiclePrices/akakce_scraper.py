@@ -6,9 +6,15 @@ import time
 import os
 import re
 import json
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import tempfile
+from urllib.parse import urljoin
+from akakce_output import publish
 
 class AkakceScraper:
     def __init__(self):
+        self.day = datetime.now(ZoneInfo('Europe/Istanbul')).date().isoformat()
         self.categories = {
             "Motosiklet": "https://www.akakce.com/motosiklet.html",
             "Bisiklet": "https://www.akakce.com/bisiklet.html"
@@ -18,8 +24,7 @@ class AkakceScraper:
         
     def fetch_page(self, url):
         try:
-            # Impersonate Chrome to bypass Cloudflare
-            response = requests.get(url, impersonate="chrome110")
+            response = requests.get(url, impersonate="chrome110", timeout=45)
             if response.status_code == 200:
                 return response.text
             else:
@@ -54,7 +59,7 @@ class AkakceScraper:
                     if not a_tag or not a_tag.has_attr("href"):
                         continue
                     
-                    product_url = "https://www.akakce.com" + a_tag['href']
+                    product_url = urljoin("https://www.akakce.com", a_tag['href'])
                     
                     # title
                     title_tag = product.find("h3")
@@ -68,7 +73,7 @@ class AkakceScraper:
                     
                     # Append current price
                     self.data_current.append({
-                        "Date_Scraped": datetime.now().strftime("%Y-%m-%d"),
+                        "Date_Scraped": self.day,
                         "Source": "akakce.com",
                         "Category": category_name,
                         "Title": title,
@@ -76,9 +81,7 @@ class AkakceScraper:
                         "URL": product_url
                     })
                     
-                    # Optional: Scrape product page for 1-month price history
-                    self.scrape_product_history(product_url, title, category_name)
-                    time.sleep(1) # Be polite
+                    # Daily prices need no visit to the unimplemented history endpoint.
                     
                 except Exception as e:
                     print(f"Error parsing product item: {e}")
@@ -118,18 +121,25 @@ class AkakceScraper:
         for category, url in self.categories.items():
             self.scrape_category(category, url, max_pages=max_pages)
             
-    def export_csv(self):
+    def export_raw_csv(self, filename=None):
         if self.data_current:
-            today = datetime.now().strftime("%Y-%m-%d")
-            filename = f"akakce_guncel_{today}.csv"
+            filename = Path(filename) if filename else Path(tempfile.gettempdir()) / 'inflation-akakce' / self.day / 'akakce_raw.csv'
+            filename.parent.mkdir(parents=True, exist_ok=True)
             df = pd.DataFrame(self.data_current)
             df.to_csv(filename, index=False, encoding='utf-8-sig')
-            print(f"Data successfully exported to {filename} ({len(self.data_current)} records)")
+            return filename
         else:
-            print("No current data to export for Akakce.")
+            raise ValueError('No current data to export for Akakce')
+
+    def export_csv(self, filename=None):
+        target = Path(filename) if filename else Path(__file__).resolve().parents[3] / 'Datas/07_Transport/VehiclePrices/Akakce' / f'akakce_guncel_{self.day}.csv'
+        target, rows = publish(self.data_current, self.day, target)
+        print(f'Akakce: {len(rows)} rows in canonical four-column CSV -> {target}')
+        return target
 
 if __name__ == "__main__":
     print("Starting Akakce.com Scraper...")
     scraper = AkakceScraper()
     scraper.run(max_pages=1) # Limit to 1 page for quick test
+    scraper.export_raw_csv()
     scraper.export_csv()

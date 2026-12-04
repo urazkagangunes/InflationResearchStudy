@@ -47,6 +47,8 @@ PACK_RE = re.compile(r"\b(\d+)\s*(?:['’]\s*l[ıiuü]|adet(?:li)?|l[ıiuü])\b"
 MONTHS = dict(zip("ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık".split(), range(1, 13)))
 DATE_RE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(20\d{2})\b")
 EXCLUDED_RE = re.compile(r"arşiv|avrupa|kıbrıs|free\s*shop|duty\s*free|litre\s*fiyat|rusya|metro", re.I)
+# Known tables without prices; any other header without a price or volume column still stops the run.
+INFO_HEADERS = {("içecek türü", "örnek markalar")}
 WINE_KINDS = (
     r"Cabernet Sauvignon|Cabernet Franc|Sauvignon Blanc|Chardonnay|Öküzgözü|"
     r"Boğazkere|Narince|Emir|Syrah|Merlot|Malbec|Kırmızı|Beyaz|Roze|Blush"
@@ -192,7 +194,8 @@ def classify(name, headings):
 def complete_name(name, heading):
     """Yalniz acikca tek markaya ait basliktan eksik marka adini tamamla."""
     for prefix in ("Johnnie Walker", "Tanqueray", "Don Julio", "Casamigos"):
-        if key(prefix) in key(heading) and not key(name).startswith(key(prefix)):
+        # Headings such as "Johnnie Walker, J&B ve Diğer" list several brands; a branded name keeps its own.
+        if key(prefix) in key(heading) and not any(re.match(rf"{re.escape(b)}(?!\w)", key(name)) for b, _ in BRANDS):
             name = f"{prefix} {name}"
     name = re.sub(r"\s+[–—]\s+", " ", name)
     name = re.sub(r"\s+fiyat[ıi]$", "", name, flags=re.I)
@@ -317,6 +320,10 @@ def parse_page(html, collected_at):
         if excluded:
             exclusions.append({"table_number": table_count, "section": section,
                                "reason": excluded[0], "rows": len(trs) - 1})
+            continue
+        if tuple(key(h) for h in header) in INFO_HEADERS:
+            exclusions.append({"table_number": table_count, "section": section,
+                               "reason": "bilgi tablosu", "rows": len(trs) - 1})
             continue
         price_cols = [i for i, h in enumerate(header) if "fiyat" in key(h)]
         volume_cols = [i for i, h in enumerate(header) if VOLUME_RE.fullmatch(h)]

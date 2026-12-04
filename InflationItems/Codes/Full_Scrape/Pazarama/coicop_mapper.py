@@ -148,12 +148,14 @@ class CoicopMapper:
         if best_item is not None and best_score >= 3.5:
             return best_item.division, best_item.code
 
-        # Cross-division fallback only when the COICOP item name appears in the category slug.
+        # Cross-division fallback only when the COICOP item name appears as a whole phrase
+        # in the category slug (skipping Division 2 since Pazarama does not sell alcohol/tobacco).
         for item in self.items:
-            if item.division == prefix_div:
+            if item.division in (prefix_div, 2):
                 continue
-            if item.norm_name and len(item.norm_name) >= 4 and item.norm_name in slug_norm:
-                return item.division, item.code
+            if item.norm_name and len(item.norm_name) >= 4:
+                if re.search(rf"\b{re.escape(item.norm_name)}\b", slug_norm):
+                    return item.division, item.code
 
         return prefix_div, "0"
 

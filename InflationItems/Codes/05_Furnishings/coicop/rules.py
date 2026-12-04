@@ -62,6 +62,16 @@ RULES = [
     ("0974004", r"cadence|ponart|\brich\b|varak|yaldiz|stencil|chalk|akrilik|keten yagi|\d+ ?cc\b|\bfirca\b", r"dekorasyon ve ev",
                 r"bardak|kupa|saklama|tabak|\d+ ?(l|lt|litre)\b", "Bauhaus", "Bauhaus hobby and art supplies"),
     ("0974005", r"canvas pad|painting blok|drawing|resim (blok|defter)|eskiz", "", r"zimpara", "", "drawing pads"),
+    # Ahead of the tool rules and tool categories: stores list self-drilling screws on drill-bit pages,
+    # "otomat" and "kesici" read as tools, and the paints rule skips anything called "dekoratif".
+    (FITTINGS, r"matkap uclu vida|\bviko\b|karell|dugme anahtar|mekanizma .*\b(anahtar|priz|data|telefon)\b|\botomat\b|notr kesici", "",
+               r"pens|ampermetre|test|olcer|olcum|kalem", "", "screws and switch gear named like tools"),
+    (FITTINGS, r"^(?=.*\bayna)(?=.*\b(kol|kolu|kilit|kilidi|silindirli|barelli|tirnagi|cam tutucu)\b)", "", "", "",
+               "door handles, locks and mirror clips named with ayna"),
+    ("0431101", r"politex|ahsap koruyucu|dekoratif kaplama|wood oil|ahsap icin dogal yag|renk tupu|antipas|leke ortucu|\bastar\b"
+                r"|kestirme firca|firca kestirme|kalorifer firca|robot firca", "",
+                r"hobi|resim|tablo|kanvas|kumas|kece|tampon|pimli|sacakli|\btel\b|\bart\b|multi ?surface|\boto\b|arac|akulu|sistemi|macun|tabanca|karistirici|mikser|panel",
+                "", "wood stains, decorative coatings, tints, paint brushes"),
     (TOOLS, r"matkap|vidalama|tornavida|\bpense\b|pensesi|pensi\b|kargaburun|yan keski|\bkeski\b|cekic|testere|taslama|zimpara|iskarpela|su terazisi|serit metre"
             r"|lazer (metre|olcer|terazi|cizgi|hizalama|uzaklik)|\bkumpas|mengene|isken[cs]e|kiskac|havya|lehim|freze|planya|dekupaj|\bkirici\b|perforator|kompresor"
             r"|kaynak (makine|maske|elektrot|teli|pense)|elektrot|takim (cantasi|arabasi)|alet (cantasi|seti|takimi)|lokma|\bbits\b"
@@ -80,7 +90,7 @@ RULES = [
     (TOOLS, "", r"anahtarlar|tornavida|matkap|uclari|\bucu\b|pense|keski|zimpara|testere|egeler|torpu|iskarpela|isken|cekic|kargaburun|yankeski|takim canta|terazi"
                 r"|metreler|kumpas|lokma|panclar|freze|havsa|kesme siyirma|cektirme|segman|balta|taslama|vidalama|kirici|delici|kaynak makine|olcu|olcum",
      r"priz|elektrik|aydinlatma|vida (ve|civata)|civata", "", "tool categories"),
-    (FITTINGS, r"raf (pimi|konsol|konsolu|destegi|tasiyici|alti konsol|braketi)|kapi (rozeti|kolu|kilidi|hidroligi|yayi|stoperi|tamponu|mentesesi)|\bmentese|mentesesi"
+    (FITTINGS, r"raf (pimi|konsol|konsolu|destegi|tasiyici|alti konsol|braketi|kolu)|kapi (rozeti|kolu|kilidi|hidroligi|yayi|stoperi|tamponu|mentesesi)|\bmentese|mentesesi"
                r"|cekmece rayi|teleskopik ray|ray makarasi|\bdubel\b|dubeli\b|\bvida\b|vidasi\b|vidalar\b|civata|\bsomun\b|percin|kelepce|kosebent|mobilya (kulpu|ayagi|tekerlegi)"
                r"|\bkulp\b|kulpu\b|kulbu\b|baza pabuc|kapi rozet|aski borusu|askidubel|dubel|cekmece (bordur|rayi|sistem|mekanizma)|bordur|minifix|\btij\b"
                r"|klima kanali|kanal tapa|menfez|agraf|carpma|mavzer|\bsurgu (sac|kilit)|baglanti (sac|lama)|lama baglanti|sac gonye|kangal boru|koruge|spiral boru"
@@ -461,16 +471,16 @@ RULES = [
     ("0454101", r"mangal komuru|\bkomur\b|komuru\b|briket komur", "", r"komur (kovasi|masasi|kuregi)|kalem", "", "coal and charcoal"),
     ("0454201", r"\bodun\b|\bpelet\b|tutusturma odunu|\bcira\b", "", r"odun sobasi|pelet soba|kanca|kancasi|kazan|kirici|balta", "", "firewood"),
     ("0431101", r"(boya|yagli boya|robot|kestirme|yassi|radyator|badana|vernik|duvar|tavan) fircasi|firca no|boya (firca|rulo|tekne|kab|bandi)"
-                r"|\brulo\b|rulosu|maskeleme bandi|\bsirik\b|raspa|raspasi|ispatula|(duvar|boya|macun) spatula", "", r"rulo (havlu|kagit|poset)", "", "painting tools"),
+                r"|\brulo\b|rulosu|maskeleme (bandi|bant)|kagit bant(?! seti)|\bsirik\b|raspa|raspasi|ispatula|(duvar|boya|macun) spatula", "", r"rulo (havlu|kagit|poset)", "", "painting tools"),
     ("0431101", r"\bboya\b|boyasi|boyalar|astar|verni[kg]|\bcila\b|cilasi|\blake\b|emaye|epoksi|ahsap koruyucu|emprenye|selulozik|tiner|sprey boya|antipas|pas (sokucu|onleyici)"
                 r"|ic cephe|dis cephe|\bdyo\b|polisan|marshall|filli boya|jotun|permolit|metalik (gumus|altin|bakir)", "",
                 r"ayakkabi|\bsac\b|hobi|resim|kumas|\bcam boya|seramik boya|kalem|\boto\b|arac|rotus|boyama|tablo|kanvas|macun|akulu|sistemi"
                 r"|tepsi|tabak|kase|tencere|dekoratif|polisaj|sungeri|motor", "", "paints and coatings"),
     ("0431102", r"seramik\b|seramig|fayans|\bkaro\b|\bparke\b|laminat|vinil (parke|zemin|kaplama)|\bspc\b|\blvt\b|duvar kagidi|duvar paneli|duvar kaplama|lambiri|supurgelik"
-                r"|mozaik|mermer (karo|plaka)|traverten|tas kaplama|zemin kaplama|pvc kaplama|esik profili|doseme|tezgah arkalik|kartonpiyer|asma tavan", "",
+                r"|mozaik|mermer (karo|plaka)|traverten|tas kaplama|zemin kaplama|pvc kaplama|esik profili|\besik\b|doseme|tezgah arkalik|kartonpiyer|asma tavan", "",
                 r"seramik (kesici|kesme|matkap|uc|delici|yapistirici|derz|tava|tencere|kase|tabak|kupa|fincan|vazo|saksi|isitici|bicak|barbeku|demlik)"
                 r"|fayans (kesici|kesme|matkap|uc|yapistirici|derz)|duvar kagidi (sokucu|tutkali|yapistiricisi)|doseme (cakma|teli|zimba)|bust|tablo|cerceve|biblo|obje|vazo|tepsi|sehpa|masa|aksesuar"
-                r"|yapistiricisi|kadehi|yumurta", "", "floor and wall coverings"),
+                r"|yapistiricisi|kadehi|yumurta|led profil", "", "floor and wall coverings"),
     ("0431106", r"pvc (kapi|pencere|dograma)|ic kapi|celik kapi|amerikan kapi|\bkapi\b|\bpencere\b|sineklik|panjur|kepenk|cam balkon", "",
                 r"kapi (kolu|kilidi|zili|stoperi|tamponu|mentes|aski|arkasi|kancasi|durbunu|gozu|zinciri|yayi|fitili|kulpu|kapatici|sensor|numara)|kapak|rozet|hidrolik|makara|fitil|aparat|\bray\b|\byay\b"
                 r"|pencere (sensor|alarm|kilidi|kolu|temizleme|robotu|fitili|filmi)|dolap kapi"
@@ -478,16 +488,17 @@ RULES = [
     ("0431108", r"batarya|musluk|(banyo|lavabo|evye|eviye|dus|mutfak|ankastre) armatur|\bvana\b|vanasi|\bvalf\b|valfi|rakor|nipel|\bdirsek\b|manson|pprc|\bppr\b|\bboru\b|borusu|fitting|sifon|\bgider\b"
                 r"|dus (seti|basligi|takimi|sistemi|teknesi|kabin|hortumu|spirali)|dusakabin|\bkabin\b|spiral takimi|klozet|rezervuar|lavabo|evye|eviye|kuvet|pisuvar"
                 r"|taharet|\bbide\b|flex hortum|spiral hortum|su (filtresi|aritma|sayaci)|hidrofor|teflon bant|sizdirmazlik bandi|\bconta\b|kollektor"
-                r"|radyator (vanasi|tapasi)", "",
+                r"|radyator (vanasi|tapasi)|(giris|tahliye) hortumu|el dusu|dus (sistem|yonlendirici)|perlator|samandira", "",
                 r"klozet (fircasi|takimi|paspasi|kapak ortusu|blok|temizle|jel)|aydinlatma|led armatur|etanj|floresan armatur|solenoid|kabin boy|kilit|kilidi"
-                r"|krose|kelepce|klips|hortum (baglanti|adaptor|konnektor|tabancasi)|bahce", "", "plumbing and sanitary"),
-    ("0431109", r"yangin (tupu|sondurucu|battaniyesi)|sondurucu|duman dedektor|gaz dedektor|guvenlik kamera|alarm (seti|sistemi|paneli)|kapi telefonu|diafon|interkom"
+                r"|krose|kelepce|klips|hortum (baglanti|adaptor|konnektor|tabancasi)|bahce|olta|balik", "", "plumbing and sanitary"),
+    ("0431109", r"yangin (tupu|sondurucu|sondurme|battaniyesi)|sondurucu|duman dedektor|gaz dedektor|guvenlik kamera|alarm (seti|sistemi|paneli)|kapi telefonu|diafon|interkom"
                 r"|goruntulu (diafon|kapi)", "", "", "", "home security equipment"),
     ("0431109", r"cimento|\balci\b|alcipan|\bsiva\b|\bharc\b|harci\b|\bbeton\b|tugla|briket|gazbeton|ytong|\bkum\b|cakil|kirec|derz|yapistirici|silikon|mastik"
                 r"|poliuretan|pu kopuk|montaj kopugu|izolasyon|yalitim|membran|bitum|mantolama|tasyunu|camyunu|\bxps\b|\beps\b|strafor|kontrplak|\bosb\b|\bmdf\b"
                 r"|\bsunta\b|kereste|\bcita\b|kalas|macun|kiremit|onduline|trapez|mahya|\boluk\b|cati (kaplama|membran)|pencere cami|cam levha|temperli cam"
                 r"|sac levha|demir (profil|lama|kosebent)|insaat demiri|celik hasir|\bprofil\b|tutkal|polikarbon|akustik|mudahale kapag|\bkopuk\b|kopugu"
-                r"|cift tarafli bant|izole bant|tamir bandi|yapiskanli bant|aluminyum bant|montaj bandi", "",
+                r"|cift tarafli bant|izole bant|tamir bandi|yapiskanli bant|aluminyum bant|montaj bandi"
+                r"|kopuklu bant|montaj kop|nem bariyer|cephe panel|\bfuga\b|yap flex|\bbims\b", "",
                 r"silikon (kalip|spatula|kase|kapak|mat|ped|firca|kulp|baharat|eldiven|tava|tencere|kek|muffin|saklama)|dis macunu|beton (matkap|ucu|delici|civi|vidasi|dubel|kesme)"
                 r"|tabanca|testere|bica[kg]|matkap|\buc\b|ucu\b|kesici|disk|zimpara|kesme|delici|freze|tiras|dus kopugu|siva (alti|ustu)|\bspot\b|\bled\b|armatur|saksi",
                 "", "other maintenance materials"),

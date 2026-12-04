@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -71,7 +72,10 @@ def validate_csv(path, day, allowed_codes):
                 errors.append(f'row {number}: empty or duplicate product name')
             names.add(name)
             try:
-                price = Decimal(row.get('price') or '')
+                raw_price = row.get('price') or ''
+                if not re.fullmatch(r'\d+(?:\.\d+)?', raw_price):
+                    raise InvalidOperation
+                price = Decimal(raw_price)
                 if not price.is_finite() or price <= 0:
                     raise InvalidOperation
             except InvalidOperation:
@@ -81,6 +85,8 @@ def validate_csv(path, day, allowed_codes):
             if group != expected_group:
                 errors.append(f'row {number}: incorrect category')
             code = (row.get('sub_category_number') or '').strip()
+            if not re.fullmatch(r'\d+', code):
+                errors.append(f'row {number}: subcategory must be an integer code or 0')
             canonical = code.zfill(7)
             if canonical not in allowed_codes or not canonical.startswith(expected_group.zfill(2)):
                 warnings.append(f'row {number}: unknown subcategory {code!r}')

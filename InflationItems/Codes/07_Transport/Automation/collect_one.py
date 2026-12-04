@@ -26,9 +26,8 @@ TARIFF_GROUPS = dict(PetrolOfisi='FuelAndTariffs', Opet='FuelAndTariffs',
 
 def marketplace_price(value):
     """Remove Akakce's offer-count label without treating it as part of the price."""
-    from transport_common import parse_price
-    value = re.sub(r'\s*(?:\+\s*\d+|TEK)\s*F[İI]YAT\s*$', '', str(value), flags=re.IGNORECASE)
-    return parse_price(value.replace('TL', '').strip())
+    from akakce_output import akakce_price
+    return akakce_price(value)
 
 
 def load_file(path, name):
@@ -133,22 +132,16 @@ def main():
     module = load_file(path, f'{args.source.lower()}_source')
     instance = module.ArabamScraper() if args.source == 'Arabam' else module.AkakceScraper()
     instance.run(max_pages=2 if args.source == 'Arabam' else 1)
-    instance.export_csv()
-    records = instance.data if args.source == 'Arabam' else instance.data_current
+    if args.source == 'Arabam':
+        instance.export_csv()
+        instance.export_prices(data / '07_Transport/VehiclePrices/Arabam')
+        return 0
+    instance.export_raw_csv(raw_dir / f'akakce_raw_{day}.csv')
+    from akakce_output import canonical_rows
+    records = instance.data_current
     if not records:
         raise ValueError('Collector returned no prices; no daily CSV created')
-    rows = []
-    for record in records:
-        name_parts = [args.source] + [str(record.get(key, '')).strip() for key in ('Model', 'Title', 'Year', 'KM', 'URL')]
-        name = str(record.get('Title', '')).strip() if args.source == 'Akakce' else ' | '.join(value for value in name_parts if value)
-        price = marketplace_price(record.get('Price', ''))
-        if not price or not record.get('Title'):
-            raise ValueError('Source record has no valid product title or price; inspect raw CSV')
-        # A used car's fuel cannot be inferred reliably from its advert title.
-        code = {'Motosiklet': '0712001', 'Bisiklet': '0713001'}.get(record.get('Category'), '0') if args.source == 'Akakce' else '0'
-        if args.source == 'Akakce' and is_unresolved_atv(name):
-            code = '0'
-        rows.append(dict(zip(FIELDS, [name, price, '7', code])))
+    rows = canonical_rows(records, day)
     filename = f'akakce_guncel_{day}.csv' if args.source == 'Akakce' else f'arabam_{day}.csv'
     target = data / '07_Transport/VehiclePrices' / args.source / filename
     target.parent.mkdir(parents=True, exist_ok=True)
