@@ -112,7 +112,7 @@ Gedik Tavuk But Pirzola 1000 gr,149.45,01,0112246
 Gedik Bütün Göğüs 1200 gr,244.20,01,
 Gedik Tavuk Bonfile 1000 gr,344.95,01,0112246
 Gedik Kanat Izgara 900 gr,251.46,01,0112246
-Beypiliç But Pirzola 1000 gr,252.95,01,
+Beypiliç But Pirzola 1000 gr,252.95,01,0112246
 Beypiliç Tabaklı Fileto 1000 gr,347.25,01,
 Şenpiliç Baget 1000 gr,160.95,01,0111311
 Şenpiliç Kemiksiz Derisiz But İncik 1000 gr,353.00,01,0112246
@@ -244,7 +244,7 @@ Pınar Kido Muzlu Süt 180 ml 1 Adet,17.95,01,0114703
 Sütaş Süt Laktozsuz 1 L 1 Adet,72.40,01,0114111
 Sütaş Süt %2.5 Yağlı 1 L 1 Adet,74.70,01,0114111
 Teksüt Süt %3 Yağlı 1 L 1 Adet,80.45,01,0114111
-İçim Süt Çocuk Devam 1 L 1 Adet,97.70,01,
+İçim Süt Çocuk Devam 1 L 1 Adet,97.70,01,0119212
 Pınar Süt  Protein Çilekli 500 ml 1 Adet,103.45,01,0114111
 Pınar Protein Süt Yer Fıstıklı 500 ml 1 Adet,103.45,01,0114111
 Torku Süt Yarım Yağlı 1 L 1 Adet,54.95,01,0114201
@@ -350,7 +350,7 @@ Tahsildaroğlu Klasik Beyaz Peynir 500 gr 1 Adet,390.95,01,0114501
 Ünal Klasik Peynir 750 gr,560.59,01,0114501
 Seçkin Peynir Klasik 500 gr 1 Adet,344.95,01,0114501
 Teksüt Süzme Peynir 400 gr 1 Adet,149.45,01,0114501
-Tahsildaroğlu Ezine Keçi Peyniri 350 gr 1 Adet,413.95,01,
+Tahsildaroğlu Ezine Keçi Peyniri 350 gr 1 Adet,413.95,01,0114505
 Akpınar Otlu Peynir 350 gr 1 Adet,199.95,01,0114505
 Sütaş Krem Peynir 300 gr 1 Adet,132.20,01,0114504
 Sütaş Krem Peynir 150 gr 1 Adet,68.95,01,0114504
@@ -371,7 +371,7 @@ Pınar Labne Peynir Avantaj Paket 3X180 gr 1 Adet,219.95,01,0114504
 Pınar Peynir Beyaz 180 gr 1 Adet,126.45,01,0114501
 Kiri Peynir Labne 3x150 gr 1 Adet,229.95,01,0114504
 Pınar Organik Labne Peynir 180 gr 1 Adet,126.45,01,0114504
-Torku Labne 180 gr 1 Adet,80.45,01,
+Torku Labne 180 gr 1 Adet,80.45,01,0114504
 Sütaş Üçgen Peynir 100 gr 1 Adet,39.95,01,0114504
 Karper Üçgen Biberli Peynir 108 gr 1 Adet,80.45,01,0114504
 Sütaş Labne 3x180 gr 1 Adet,252.95,01,0114504
@@ -523,7 +523,7 @@ Danone Activia Probiyotik Shot Ahududu-Hibiskus 80 ml 1 Adet,51.70,01,0123021
 Eker Yoğurt Probiyotik Hurma&Chia 125 gr 1 Adet,42.50,01,0114601
 Eker Yoğurt Probiyotik Çilekli 400 gr 1 Adet,109.20,01,0114601
 Danone Activia Bowl Ananas 150gr 1 Adet,68.95,01,0116121
-Danone Activia Shot Ahududu Hibiskus 4x80 ml 1 Adet,119.95,01,
+Danone Activia Shot Ahududu Hibiskus 4x80 ml 1 Adet,119.95,01,0123021
 Danone Activia Shot Sade 4x80 ml 1 Adet,119.95,01,
 Danone Yoğurt Mix Çikolata Topçuklu 2X90 gr 1 Adet,80.45,01,0118512
 Danone Activia Shot Çilek Muz 80 ml 1 Adet,51.70,01,0116451
@@ -652,7 +652,7 @@ Kinder Pingui T1 1 Adet,31.00,01,0118512
 Eker Supangle 150 gr 1 Adet,63.20,01,0114701
 Kinder Süt Dilimi T1 1 Adet,21.80,01,0118512
 Eti Süt Burger Muzlu Sütlü 35 gr 1 Adet,17.50,01,0114703
-Eker Profiterol 100 gr 1 Adet,63.20,01,
+Eker Profiterol 100 gr 1 Adet,63.20,01,0114701
 Eti Süt Burger Kakaolu 35 gr 1 Adet,17.50,01,0114111
 Ferrero Kinder  Delice T1 1 Adet,27.50,01,0118512
 Şölen Ozmo Cool Çilek 30 gr 1 Adet,25.30,01,0116451
@@ -2238,7 +2238,7 @@ Uno Tost Ekmek 470 gr 1 Adet,87.95,01,0111311
 Seçkin Kanepe 200 gr 1 Adet,52.85,01,
 Uno Sandviç Tam Buğdaylı 280 gr 1 Adet,104.60,01,0119195
 Uno Süper Sandviç 400 gr 1 Adet,87.95,01,0119195
-Ülker Susamlı Çubuk 45 gr 1 Adet,13.75,01,
+Ülker Susamlı Çubuk 45 gr 1 Adet,13.75,01,0111394
 Eti Balık Kraker 85 gr 1 Adet,28.70,01,0111394
 Ülker Çubuk Kraker 80 gr 1 Adet,13.95,01,0111394
 Eti Crax Baharatlı Çubuk 80 gr 1 Adet,23.55,01,0111394
@@ -2263,7 +2263,7 @@ Eti Crax Thins Ekşi Krema Tatlı Biber 110 gr 1 Adet,46.00,01,0111394
 Ülker Çizi Çıtır Çıtır Tulum Peynirli Köz Biberli 160 gr 1 Adet,73.00,01,0111393
 Eti Crax Thins Ekşi Krem Tatlı Biber 70 gr 1 Adet,34.45,01,0111394
 Eti Crax Thins Maxican Chili Biberli 70 gr 1 Adet,34.45,01,0111394
-Mc Vities Crack Crisp Sour Cre Chive 110 gr 1 Adet,63.25,01,
+Mc Vities Crack Crisp Sour Cre Chive 110 gr 1 Adet,63.25,01,0111393
 Şölen Greta Kuru Üzümlü 150gr 1 Adet,80.45,01,0116711
 Şölen Greta Kuru Üzüm - Portakal 150gr 1 Adet,80.45,01,0116711
 Ülker Çizi Bigbang Krem Peynir Köz Biber 70 gr 1 Adet,31.05,01,0111393
@@ -2315,7 +2315,7 @@ Eti Nero 300 gr 1 Adet,69.95,01,
 Eti Kremalı Bisküvi Sade 61 gr 1 Adet,17.20,01,0111393
 Ülker Saklıköy Sütlü Kremalı 300 gr 1 Adet,114.95,01,0111393
 Torku Karamelce Xl 176 gr 1 Adet,57.45,01,
-Torku Premio XL 176 gr 1 Adet,57.45,01,
+Torku Premio XL 176 gr 1 Adet,57.45,01,0111393
 Ülker Petibör Çokokrem 229gr 1 Adet,39.95,01,0111393
 Ülkr Probis Şeker İlavesiz 101 gr 1 Adet,40.25,01,0111393
 Oreo Bisküvi Çilek 95 gr 1 Adet,91.95,01,0111393
@@ -2368,11 +2368,11 @@ Eti Form Kepekli Limon Lifli 50 gr 1 Adet,24.15,01,0116221
 Ülker Altınbaşak Grissini Kepekli 125 gr 1 Adet,74.70,01,0111394
 Ülker Altınbaşak Grissini 125 gr 1 Adet,74.70,01,0111394
 Ülker Haylayf 64 gr 1 Adet,14.35,01,0111392
-Ülker Pötibör Çifte Kavrulmuş 450 gr 1 Adet,80.45,01,
+Ülker Pötibör Çifte Kavrulmuş 450 gr 1 Adet,80.45,01,0111393
 Eti Kakaolu Bisküvi 125 gr 1 Adet,34.45,01,0111393
 Ülker Hanımeller Damla Çikolatalı Kurabiye 82 gr 1 Adet,23.00,01,0111393
 Eti Burçak Sütlü Çikolatalı 114 gr 1 Adet,45.95,01,0111393
-Ülker Pötibör 450 gr 1 Adet,80.45,01,
+Ülker Pötibör 450 gr 1 Adet,80.45,01,0111393
 Torku Tam Ruşeymli Çikolatalı Orman Meyveli 1 Adet,93.50,01,0118512
 Torku Ruşeymli Çikolata Kaplı Bisküvi 84 gr 1 Adet,32.95,01,0111393
 Torku Çikolata Kaplı Ruşeymli Bisküvi 252 gr 1 Adet,93.50,01,0111393
@@ -2399,7 +2399,7 @@ Mcvities Digestive Zero Sugar Original 133 gr 1 Adet,57.45,01,
 Eti Benimo Kombo Cookie 84 Gr 1 Adet,40.20,01,0111393
 Eti Benimo Kombo Kremalı 84 Gr 1 Adet,40.20,01,0114331
 Eti Sultani Üzümlü Kepekli Bisküvi 123 gr 1 Adet,28.75,01,0111393
-Ülker Pötibör Çifte Kavrulmuş 175 gr 1 Adet,34.50,01,
+Ülker Pötibör Çifte Kavrulmuş 175 gr 1 Adet,34.50,01,0111393
 Eti Yulaflı 125 gr 1 Adet,28.75,01,
 Ülker Pötübör Kakaolu Bisküvi 175 gr 1 Adet,34.50,01,0111393
 Ülker Hanımeller Tuzlu Kurabiye 150 gr 1 Adet,46.00,01,0111393
@@ -2415,10 +2415,10 @@ Torku Tam Buğdaylı Bisküvi 131 gr 1 Adet,24.95,01,0111393
 Eti Burçak Kurabi Kakaolu 198 gr 1 Adet,86.20,01,0111393
 Torku Tam Çikolatam Bisküvi 83 gr 1 Adet,29.25,01,0111393
 Eti Burçak Sütlü Kremalı 100 gr 1 Adet,28.75,01,0111393
-Ülker Pötibör 175 gr 1 Adet,34.50,01,
+Ülker Pötibör 175 gr 1 Adet,34.50,01,0111393
 Eti Burçak 131 gr 1 Adet,28.75,01,0111393
 Ülker Pötibör Bisküvi 800 gr 1 Adet,126.50,01,0111393
-Torku Pötibör 700 gr 1 Adet,98.95,01,
+Torku Pötibör 700 gr 1 Adet,98.95,01,0111393
 Mcvities Digestive Karamelli Bisküvi 120 gr 1 Adet,63.20,01,0111393
 Mcvities Digestive Sütlü Çikolata Kaplamalı Bisküvi 150 gr 1 Adet,103.45,01,0111393
 Ülker Hanımeller Sütlü Çikolatalı Kurabiye 89 gr 1 Adet,40.25,01,0111393
@@ -2655,8 +2655,8 @@ Tadım Kabak Çekirdeği 180 gr 1 Adet,126.50,01,0116891
 Master Nut Kabak Çekirdeği 120 gr 1 Adet,82.80,01,0116891
 Emsal Kuruyemiş Kabak Çekirdeği Tuzlu 200 gr 1 Adet,114.95,01,0116886
 Tadım Ayçekirdeği Siyah Tuzlu 180 gr 1 Adet,51.75,01,0116898
-Peyman Çitliyo Kara Şimşek 180 gr 1 Adet,64.35,01,
-Peyman Çitliyo Kara Şimşek Tuzlu 180 gr 1 Adet,64.35,01,
+Peyman Çitliyo Kara Şimşek 180 gr 1 Adet,64.35,01,0116898
+Peyman Çitliyo Kara Şimşek Tuzlu 180 gr 1 Adet,64.35,01,0116898
 Emsal Siyah Çekirdek Tuzsuz 400 gr 1 Adet,80.45,01,0116898
 Tadım Siyah Ayçekirdeği 180 gr 1 Adet,51.75,01,0116898
 Emsal Siyah Çekirdek Tuzlu 250 gr 1 Adet,57.45,01,0116898
@@ -2803,8 +2803,8 @@ Eti Bol Antepfıstıklı Çikolata 30 gr 1 Adet,63.25,01,0118512
 Ülker Baton Antep Fıstıklı Çikolata 30 gr 1 Adet,60.35,01,0118512
 Nestle Nesquik Stick 13.5 gr 1 Adet,22.95,01,
 Nestle Damak Baton 30 gr 1 Adet,64.95,01,0118512
-Nestle Classic Sütlü Baton 30 gr 1 Adet,46.00,01,
-Eti Petito Ayıcık 18 gr 1 Adet,19.55,01,
+Nestle Classic Sütlü Baton 30 gr 1 Adet,46.00,01,0118512
+Eti Petito Ayıcık 18 gr 1 Adet,19.55,01,0118512
 Ferrero Raffaello 15'li 150 gr 1 Adet,198.35,01,0118512
 Ülker Çikolata Bitter Kare 60 gr 1 Adet,39.95,01,0118512
 Ülker Çikolata %60 Bitter Kare 60 gr 1 Adet,39.95,01,0118512
@@ -2896,9 +2896,9 @@ Rafello T4 40 gr 1 Adet,57.45,01,
 Ülker Fındıklı Gofret 220 gr 1 Adet,63.20,01,0111396
 Eti Hoşbeş Fındıklı Gofret 142 gr 1 Adet,49.95,01,0111396
 Ülker 9 Kat Tat Muzlu 1 Adet,15.50,01,
-Ülker 9 Kat Tat Fındıklı 1 Adet,15.50,01,
+Ülker 9 Kat Tat Fındıklı 1 Adet,15.50,01,0111396
 Hanuta Gofret 2'li 44 gr 1 Adet,68.95,01,0111396
-Ülker Kat Kat Tat Fındıklı 25 gr 1 Adet,11.50,01,
+Ülker Kat Kat Tat Fındıklı 25 gr 1 Adet,11.50,01,0111396
 Ülker Kat Tat Rulokat Fındıklı 42 gr 1 Adet,22.95,01,
 Şölen Ozmo Cornet 25 gr 1 Adet,20.65,01,
 Ülker 9 Kat Kat İnce Fındıklı 114 gr 1 Adet,45.95,01,
@@ -3027,7 +3027,7 @@ Falım Ciklet Karpuz 5X5'li 35 gr 1 Adet,59.95,01,0118994
 Falım Ciklet Çilek Aromalı 5'li 7 gr 1 Adet,19.50,01,0118994
 Vivident Extra Nane 23 gr 1 Adet,24.50,01,0118994
 Falım Ciklet Orman Meyveli 5x5'li 35 gr 1 Adet,59.95,01,0118994
-Tipitip Kırmızı Meyve Mentol 27 gr 1 Adet,68.95,01,
+Tipitip Kırmızı Meyve Mentol 27 gr 1 Adet,68.95,01,0118994
 Vivident Storming Ahududu 33 gr 1 Adet,36.95,01,0118994
 Mentos Pure Fresh Small Bottle Sakız Çilek 30 gr 1 Adet,63.20,01,0118994
 Mentos Pure Fresh Small Bottle Sakız Karpuz 60 gr 1 Adet,114.95,01,0118994
@@ -3051,7 +3051,7 @@ Mentos Pure Ekşi Yeşil Elma 30 gr 1 Adet,63.20,01,0118995
 Ülker Oneo Slims 60 dk Meyveli 27 gr 1 Adet,57.45,01,
 Ülker Oneo Slims 60 dk Nane 27 gr 1 Adet,57.45,01,
 First Sensations Redbeerry 14'lü 27 Gr 1 Adet,59.95,01,0118994
-Ülker Oneo Slims 60 dk Yeşil Nane 27 gr 1 Adet,57.45,01,
+Ülker Oneo Slims 60 dk Yeşil Nane 27 gr 1 Adet,57.45,01,0118994
 First 60dk Keskin Nane 27 gr 1 Adet,59.95,01,0118994
 First 60dk Yeşil Nane 27 gr 1 Adet,59.95,01,0118994
 Vivident Insta White 63 gr 1 Adet,112.10,01,0118994
@@ -3434,7 +3434,7 @@ Dardanel Ton Light Poşet 80 gr 1 Adet,183.95,01,0113315
 Dardanel Ton Füme 140 grX2 1 Adet,459.95,01,0113315
 Dardanel Ton Ekonomik 140 grX2 1 Adet,344.95,01,0113315
 Fide Ton Balığı Zeytinyağlı 4x80 g 1 Adet,367.95,01,0119195
-Superfresh Ayçiçek Ton 2x140 gr 1 Adet,471.45,01,
+Superfresh Ayçiçek Ton 2x140 gr 1 Adet,471.45,01,0115112
 Süper Ton 2X135 gr 1 Adet,333.45,01,
 Dardanel Ton Ekonomik 140GRx3 1 Adet,344.95,01,0113315
 Tat Bamya Sultani 800 gr 1 Adet,195.45,01,0116711
@@ -3693,7 +3693,7 @@ Doğuş Gurme Çay 500 gr 1 Adet,298.95,01,0123021
 Lipton Extra Yoğun Early Grey 100 gr 1 Adet,149.45,01,0123021
 Doğuş  Çay Siyah 500 gr 1 Adet,247.20,01,0123021
 Lipton Yellow Label 500 gr 1 Adet,344.95,01,0123021
-Doğuş Kırmızı Dem 1000 gr 1 Adet,390.95,01,
+Doğuş Kırmızı Dem 1000 gr 1 Adet,390.95,01,0123021
 Çaykur Filiz 1000 gr 1 Adet,574.95,01,0123021
 Çaykur Rize Turist 200 gr 1 Adet,114.95,01,0123021
 Ofçay Tiryakisine 1000 gr 1 Adet,344.95,01,0123021
@@ -3823,7 +3823,7 @@ Jacobs 3in1 Gold Yoğun 10'lu 1 Adet,149.45,01,0122012
 Kahve Dünyası 3'ü 1 Arada Klasik 8'li 1 Adet,91.95,01,0122012
 Tchibo Cafissimo Espresso Caramel 75 gr 1 Adet,327.70,01,0122011
 Tchibo Türk Kahvesi 100 gr 1 Adet,103.45,01,0122011
-Tchibo Gold Eko 150 gr 1 Adet,344.95,01,
+Tchibo Gold Eko 150 gr 1 Adet,344.95,01,0122012
 Nescafe 2si1 Sütlü Köpüklü 10'lu 1 Adet,126.45,01,0122012
 Nescafe 2 si 1 Arada Sütlü Köpüklü 10 gr 1 Adet,17.25,01,0122012
 Jacobs Gold Velvet Foam Kavanoz 100 gr 1 Adet,316.20,01,0122012
@@ -3858,7 +3858,7 @@ Jacobs Monarch Gold Eko 200 gr 1 Adet,494.45,01,0122012
 Jacobs Monarch Gold Eko 100 gr 1 Adet,287.45,01,0122012
 Jacobs 3in1 Gold Yumuşak 10'lu 1 Adet,149.45,01,0122012
 Nescafe Gold Ekonomik %20 Bedava 180 gr 1 Adet,459.95,01,0122012
-Tchibo Cafissimo Espres Brasil Rich Aroma 76 gr 1 Adet,310.45,01,
+Tchibo Cafissimo Espres Brasil Rich Aroma 76 gr 1 Adet,310.45,01,0122011
 Nescafe 3'ü 1 Arada Ice Choco 10.6 gr 1 Adet,17.25,01,0122012
 Sütaş Latte 1 L 1 Adet,143.70,01,0114703
 Jacobs Espresso Çekirdek Kahve 500 gr 1 Adet,804.95,01,0122011
@@ -3893,8 +3893,8 @@ Mehmet Efendi Brazilian Filtre Kahve 250 gr 1 Adet,249.95,01,0122011
 Tchibo Cafissimo Espresso Brasil Kapsül 80 gr 1 Adet,327.70,01,0122011
 Tchibo Davidoff Espresso Crema Kapsül 55 gr 1 Adet,344.95,01,0122011
 Tchibo Davidoff Espresso Rich Kapsul 55 gr 1 Adet,344.95,01,0122011
-Tchibo Cafissimo Coffe Crena Fine Aroma 70 gr 1 Adet,310.45,01,
-Tchibo Cafissimo Coffe Fine Aroma 65 gr 1 Adet,310.45,01,
+Tchibo Cafissimo Coffe Crena Fine Aroma 70 gr 1 Adet,310.45,01,0122011
+Tchibo Cafissimo Coffe Fine Aroma 65 gr 1 Adet,310.45,01,0122011
 Jacobs Filtre Kahve Monarch 2x250 gr 1 Adet,689.95,01,0122011
 Jacobs Origins Filtre Brazil Colomb 200 gr 1 Adet,402.45,01,
 Jacobs Origins Filtre Uganda Kenya 200 gr 1 Adet,402.45,01,
@@ -4116,11 +4116,11 @@ Fuse Tea Soğuk Çay Şeftali Aromalı İçecek Kutu 330 ml 1 Adet,71.90,01,0123
 "Fuse Tea Soğuk Çay Mango Ananas Aromalı İçecek Pet 1,5 L 1 Adet",64.95,01,0123034
 Didi Şeftali 500 ml 1 Adet,43.65,01,0116351
 Didi Şeftali 1.5 L 1 Adet,61.50,01,0116351
-Didi Bergamot 500 ml 1 Adet,43.65,01,
+Didi Bergamot 500 ml 1 Adet,43.65,01,0123034
 Didi Limon 500 ml 1 Adet,43.65,01,0116221
 Didi Limon 1.5 L 1 Adet,61.50,01,0116221
-Didi Bergamot 1.5 L 1 Adet,61.50,01,
-Didi Bergamot 2.5 L 1 Adet,86.20,01,
+Didi Bergamot 1.5 L 1 Adet,61.50,01,0123034
+Didi Bergamot 2.5 L 1 Adet,86.20,01,0123034
 Fuse Tea Ice Tea Kavun Çilek 1 L 1 Adet,74.70,01,0123034
 Fuse Tea Ice Tea Kavun Çilek 1.5 L 1 Adet,64.95,01,0123034
 Fuse Tea Ice Tea Kavun Çilek 6X330 ml 1 Adet,249.95,01,0123034
@@ -5572,8 +5572,8 @@ Eti Cicibebe 172 gr 1 Adet,59.75,01,
 Hipp Organik Meyve Barı Yulaf Elma Muz 23 gr 1 Adet,64.95,01,0119212
 Aptamil 1 + Yaş 4  1200 gr 1 Adet,1897.45,01,0119212
 Aptamil 2 Devam Sütü 1200 gr 1 Adet,1897.45,01,0119212
-Sma2 Probiyotik Altı Ay ve Üzeri 800 gr 1 Adet,1747.95,01,
-Sma1 Probiyotik Doğumdan İtibaren 800 gr 1 Adet,1747.95,01,
+Sma2 Probiyotik Altı Ay ve Üzeri 800 gr 1 Adet,1747.95,01,0119212
+Sma1 Probiyotik Doğumdan İtibaren 800 gr 1 Adet,1747.95,01,0119212
 Sma Optipro Probiyotik-1  400 gr 1 Adet,965.95,01,0119212
 Sma Optipro Probiyotik-3 400 gr 1 Adet,965.95,01,0119212
 Sma Optipro Probiyotik-2 400 gr 1 Adet,965.95,01,0119212

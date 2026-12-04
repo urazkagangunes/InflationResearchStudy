@@ -170,9 +170,9 @@ Uludağ Efsane 1lt Sade Gazoz,59.90,01,0126002
 Uludağ Efsane Gazoz 250ml Şekersiz Cam,38.90,01,0126002
 Uludağ Efsane Gazoz 6x250ml Şekersiz Cam,233.90,01,0126002
 Uludağ Efsane Gazoz 250 Ml Cam,38.90,01,0126002
-Çamlıca 330ml Portakal,45.00,0,0
-"Çamlıca 2,5 Lt Portakal",79.75,0,0
-"Çamlıca 1,5 Lt Portakal",59.90,0,0
+Çamlıca 330ml Portakal,45.00,0,0116231
+"Çamlıca 2,5 Lt Portakal",79.75,0,0116231
+"Çamlıca 1,5 Lt Portakal",59.90,0,0116231
 Coca Cola Şişe 250ml Şekersiz,62.90,01,0126003
 "Coca Cola 1,5lt Şekersiz Pet",89.90,01,0126003
 "Coca Cola 1,5 Lt Lıght Pet",89.90,01,0126003
@@ -377,7 +377,7 @@ Bahçıvan Dilim 225gr Kaşar Peynir,189.90,01,0114502
 Kaanlar Trakya Naturel Klasik Beyaz Peynir,399.90,01,0114501
 Sütaş Kaşar Peyniri Kg,699.90,01,0114502
 Kaanlar Kaşar Peyniri,575.00,01,0114502
-Sütaş Büyümix 6x40gr Çilekli,49.50,0,0
+Sütaş Büyümix 6x40gr Çilekli,49.50,0,0116451
 Sütaş Süzme Peynir 500gr,149.50,01,0114501
 Sütaş Beyaz Peynir 500gr Tam Yağlı,189.90,01,0114501
 Kaanlar 500gr Trakya Ty.beyaz Peynir,189.90,01,0114501
@@ -437,7 +437,7 @@ Maydonoz Demet,19.90,01,0119401
 Lahana Kırmızı,39.90,01,0117123
 Lahana Beyaz,24.90,01,0117123
 Kereviz,99.90,01,0117410
-Karnıbahar Kg,59.90,0,0
+Karnıbahar Kg,59.90,0,0117131
 Karalahana Demet,59.90,0,0
 Kabak,59.90,01,0117253
 Ispanak Kg,79.90,01,0117151
@@ -614,7 +614,7 @@ Vernel Max 1440ml Taze Lale,179.90,05,0561101
 "Ariel Matik 1,5kg Dağ Esintisi Beyazlar Için",184.90,05,0561101
 Jacobs Monarch 2gr Stik,11.90,0,0
 "Ülker Cafecrown 17,5 Gr 3ü1a Sade",14.90,0,0
-Mehmet Efendi 250gr Filtre Expresso,349.90,0,0
+Mehmet Efendi 250gr Filtre Expresso,349.90,0,0122011
 Mehmet Efendi 250gr Filtre Kahve Brazılıan,299.90,01,0122011
 Mehmet Efendi 250gr Filtre Kahve Colombian,349.90,01,0122011
 Nescafe Mp 10lu 3ü1a Extra 17gr,129.90,01,0122012
@@ -671,7 +671,7 @@ Beta Champıon 48li Demlik Poşet,279.90,01,0123021
 Beta Taç Yaprak 48li Demlik Poşet,185.00,01,0123021
 Doğuş Demlik 48li Gurme Poşet Çay,172.90,01,0123021
 Doğuş Bardak 25li Gurme Poşet Çay,104.90,01,0123021
-Doğuş Pşt.20li Form Kayısılı,59.90,0,0
+Doğuş Pşt.20li Form Kayısılı,59.90,0,0123021
 Doğuş Pşt.20li Zencefil Limon,59.90,01,0119402
 Doğuş Pşt.20li Ballı Zencefil Ihlamur,59.90,01,0123021
 "Fuse Tea 1,5lt Şeftali",84.90,01,0123034
@@ -764,7 +764,7 @@ Doğuş 500gr Siyah Çay,249.90,01,0123021
 Doğuş 1kg Siyah Çay,299.90,01,0123021
 Doğuş 500gr Rize Sarı Çay,229.90,01,0123021
 Doğuş Bardak 25li Black Label Poşet Çay,94.90,01,0123021
-Çaykur Tomurcuk 125gr Kokulu Çay Tnk,155.00,0,0
+Çaykur Tomurcuk 125gr Kokulu Çay Tnk,155.00,0,0123021
 Çaykur Kamelya 1 Kg,439.95,01,0123021
 Çaykur Kamelya 500 Gr,221.95,01,0123021
 Çaykur Rize Turist 500 Gr,234.95,01,0123021
@@ -843,7 +843,7 @@ Teno Peçete 100lü,24.90,05,0561903
 Porçöz Bulaşık Makina Temizleyici 250ml,144.90,05,0561102
 Teno Tuvalet Kağıdı 16lı,144.90,13,1312026
 Pril Makine Temizleyici 250ml,165.90,05,0561102
-Mr.muscle Sprey 750ml Mutfak Limon,189.90,0,0
+Mr.muscle Sprey 750ml Mutfak Limon,189.90,0,0116221
 Glade Loopie Aerosol Okyanus 300 Ml,259.90,0,0
 Glade Loopie Aerosol Çiçek 300 Ml,259.90,0,0
 Cif Krem 675ml Ultra Hijyen,129.90,05,0561103
@@ -935,7 +935,7 @@ Dixi Yüzey Temizleyici 900ml Yaban Gülü,94.90,05,0561103
 "Dixi Yüzey Temizleyici 2,5lt Çam",199.90,05,0561103
 Kosla Vanish Halı 800ml Makine,279.90,05,0561101
 Kosla Vanish Halı 800ml Elde,279.90,05,0561101
-Clin Sprey 500ml Limon,139.90,0,0
+Clin Sprey 500ml Limon,139.90,0,0116221
 Camsil Matik 500ml+litrelik,159.90,05,0561101
 Camsil Litrelik 1lt Yedek Kare,92.90,0,0
 Pril Tuz 2000gr,92.90,05,0561102
@@ -1076,9 +1076,9 @@ Nestle Çik.kare 60gr Beyaz Çikolatalı,79.90,01,0118512
 Tadım Kaju Işlenmiş 140gr,140.00,01,0116811
 Ülker Saklıköy Tahıllı Çik.sütlü Kremalı 100gr,39.90,01,0111393
 Tadım Tadımca 30gr Sportif,26.00,0,0
-Tadım Karışık Festival 180gr,229.90,0,0
-Tadım Karışık Naturel 75gr,79.90,0,0
-Tadım Karışık Festival 75gr,89.90,0,0
+Tadım Karışık Festival 180gr,229.90,0,0116886
+Tadım Karışık Naturel 75gr,79.90,0,0116886
+Tadım Karışık Festival 75gr,89.90,0,0116886
 Tadım Badem Içi Çiğ 90gr,142.00,01,0116811
 Ülker Dankek 160gr Lokmalık H.cevizli 804-03,49.90,01,0111392
 Ülker 9kat Tat 114gr Ince Ince Fındıklı Gofret,39.90,01,0111396
@@ -1122,13 +1122,13 @@ Eti Gong 68gr Ballı Hardallı,35.50,01,0111393
 Şölen Boombastic Marshmallow Çik.kek 40gr,30.90,01,0118995
 Tadelle Şekersiz 20gr Fındık Dol.sütlü Çik.,39.90,01,0111396
 Ülker Olala Sufle Kek 70gr Frambuaz,42.90,01,0111392
-Eti Çik.içi Bol 30gr %27 Fındıklı,41.00,0,0
+Eti Çik.içi Bol 30gr %27 Fındıklı,41.00,0,0116843
 Ülker As Kraker 76gr,18.90,01,0111394
 Cipso Süper Boy Ketçap 104gr,70.00,01,0117998
 Cipso Süper Boy Orjinal 104gr,70.00,01,0117998
 Tadım Kabuklu Fıstık 250gr Ithal,106.90,01,0116886
 Koska Krokan 30gr Fındık,69.90,01,0116843
-Ülker Piko 18gr Portakallı 39806,10.75,0,0
+Ülker Piko 18gr Portakallı 39806,10.75,0,0116231
 Ülker Kremini Candymini Ekşi Tro.mey.183807,26.00,01,0118995
 Ülker Ikram 3x84gr Fındıklı Kr.bisküvi,70.50,01,0111393
 Ülker Dankek Rulo Pasta 235gr Muzlu,76.00,01,0111392
@@ -1158,7 +1158,7 @@ Pakmaya Kakao 2x50gr,139.90,01,0118512
 Şölen Biscolata Veni 110gr Fındıklı X24,55.90,01,0111392
 Şölen Biscolata Veni 110gr Çikolata X24,55.90,01,0111392
 Eti Petito Çıtır Toplu 16gr,18.80,0,0
-Eti Maximus Yer Fıstıklı 36gr,18.80,0,0
+Eti Maximus Yer Fıstıklı 36gr,18.80,0,0116886
 Eti Çik.içi Bol 28gr Bitter %27 Antep Fıstıklı,60.30,01,0118512
 Eti Cin Lokmalık 3lü Paket 342gr,82.30,01,0111393
 Koska Lokum 500gr Sade,214.90,01,0118991
@@ -1195,7 +1195,7 @@ Vivident Bottle Extra 12lı 66gr,99.90,01,0118994
 Ülker Olala Sufle Kek 70gr,42.90,01,0111392
 M&ms Chocolate Draje 45gr,72.00,01,0118995
 Eti Petito Çubuk Çikolata 15gr. X144,18.80,01,0118512
-Eti Petito Ayıcık 32gr 9808 X16,46.50,0,0
+Eti Petito Ayıcık 32gr 9808 X16,46.50,0,0118512
 Eti Petito Pati 18gr,18.80,0,0
 Eti Lifalif 350gr Yulaf Ezmesi Meyveli,148.00,01,0111401
 Tadelle Kingsize 52gr Bar Çikolata,64.90,01,0111396
@@ -1227,7 +1227,7 @@ Sarelle Gofret 33gr Duo,28.90,01,0111396
 Ruffles Parti Boy Ketçaplı 160gr,90.00,01,0119396
 Doritos Parti Boy Nacho Peynirli 185gr,90.00,01,0117998
 Milka Bonibon Silindir 24gr,69.90,01,0118512
-Ülker Katkat Çilekli 28gr 695-08,10.75,0,0
+Ülker Katkat Çilekli 28gr 695-08,10.75,0,0116451
 Şölen Luppo Cakewich 184gr Kakaolu,89.90,0,0
 Kellogs Special-k 400gr Çikolatalı,244.90,01,0111401
 Kellogs Special-k 400gr Kırmızı Meyveli,244.90,01,0111401
@@ -1241,10 +1241,10 @@ Eti Hoşbeş 70gr Fındıklı,36.95,01,0111392
 Eti Canga 45gr Bar Sütlü,24.90,01,0118512
 Eti Hoşbeş 142gr Kakaolu 9520,54.90,01,0111392
 Vivident Storming Karpuz 18lı 33gr,59.90,01,0118994
-Vivident Storming Damla Sakızlı 18lı 33gr,59.90,0,0
+Vivident Storming Damla Sakızlı 18lı 33gr,59.90,0,0118994
 Ülker Çiziviç 3x82gr Peynirli Sandviç,69.90,01,0111393
 Ülker Oneo Slims 14gr Nane,17.90,0,0
-Ülker Oneo Slims 14gr Yeşil Nane,17.90,0,0
+Ülker Oneo Slims 14gr Yeşil Nane,17.90,0,0118994
 Ülker Dankek Pöti 35gr H.cevizli 817-02,11.90,01,0111392
 Ülker Biskrem 3x100gr Rulo,79.90,01,0111393
 Ülker Dankek 200gr Çaysaati Kakaolu,63.90,01,0111392
@@ -1317,8 +1317,8 @@ Patos Süper Rolls Acı 135gr,70.00,01,0117998
 First Sensations 14 Lü Keskin Nane,49.90,01,0118994
 Tadım Sultaniye Kuru Üzüm 140gr,53.00,01,0116711
 Tadım Beyaz Leblebi 90gr,44.90,01,0116897
-Tadım Karışık Klasik 180gr,145.00,0,0
-Tadım Karışık Klasik 75gr,57.90,0,0
+Tadım Karışık Klasik 180gr,145.00,0,0116886
+Tadım Karışık Klasik 75gr,57.90,0,0116886
 Tadım Badem Içi 90gr,145.00,01,0116811
 Tadım Sarı Leblebi 90grçifte Kavrulmuş,43.90,01,0116897
 Tadım Fındık Içi 90gr,125.00,01,0116843
@@ -1360,17 +1360,17 @@ Kent Jelibon 80gr Çilek,59.90,01,0118995
 Kent Olips 28 Gr Limon C Vit.st.,29.90,01,0118995
 Kent Missbon 43gr Çilek Elma,28.75,01,0116311
 Kent Missbon 43 Gr Tereyağlı,34.90,01,0115211
-Kent Tofita 47 Gr Portakallı,34.90,0,0
-Kent Missbon 43 Gr Kahveli Stick,34.90,0,0
+Kent Tofita 47 Gr Portakallı,34.90,0,0116231
+Kent Missbon 43 Gr Kahveli Stick,34.90,0,0122011
 Kent Tofita 47 Gr Böğürtlenli,34.90,0,0
-Kent Tofita 47 Gr Çilekli,34.90,0,0
+Kent Tofita 47 Gr Çilekli,34.90,0,0116451
 Nestle Kakao 100gr Poşet,148.00,01,0118512
 Dr.oetker Kakao 25 Gr,41.00,01,0118512
 Dr.oetker Kakao 100 Gr,151.00,01,0118512
 Ülker Toz Kakao 50gr Poşet 6520-5,65.00,01,0118512
 Ülker Toz Kakao 25gr Poşet 606-00,32.50,01,0118512
 Ülker 9kat Tat 39gr Muzlu 861-02,14.50,0,0
-Ülker 9kat Tat 39gr Fındıklı 861-03,14.50,0,0
+Ülker 9kat Tat 39gr Fındıklı 861-03,14.50,0,0111396
 Ülker Rulokat 170gr Fındıklı Tnk.kutu,69.90,05,0540301
 Ülker Gofret 220gr Fındıklı,49.90,01,0111396
 Milka Çikolata Tablet 100gr Çikolata Rüyası,99.90,01,0118512
@@ -1379,7 +1379,7 @@ Mars 51gr Bar Karamel,55.00,01,0118512
 Nestle Çik.baton 30gr Beyaz,45.00,0,0
 Eti Çik.karam 60gr %54 Bit.antep Fıstık,109.90,01,0116854
 Eti Çik.içi Bol 30gr Bol Antep Fıstık 9772,60.30,01,0116854
-Eti Çik.kare Karam 60gr %45 Kakaolu,69.95,0,0
+Eti Çik.kare Karam 60gr %45 Kakaolu,69.95,0,0118512
 Eti Çik.kare Keyfi 60gr Antep Fıstıklı,109.90,01,0116854
 Milka Çik.tablet 100gr Çilek Yoğurt,99.90,01,0118512
 Milka Çik.tablet 100gr.happy Cows,99.90,01,0118512
@@ -1418,7 +1418,7 @@ Nestle Çik.tablet 65gr Sütlü Dikd.,96.00,0,0
 Ülker Çikolatalı Gofret 36gr,19.90,01,0111396
 Eti Çik.kare 65gr Sütlü,80.00,0,0
 Tadım Tadımca 30gr Antep Fıstıklı,84.90,01,0116854
-Tadım Tadımca 30gr Yer Fıstıklı,21.00,0,0
+Tadım Tadımca 30gr Yer Fıstıklı,21.00,0,0116886
 Tadım Tadımca 30gr Fındıklı,37.90,0,0
 Ülker Napoliten 33gr Sütlü Çik.,39.90,01,0118512
 Ülker Halley 30gr Süper Çik.pasta 395-00,13.90,01,0111393
@@ -1481,7 +1481,7 @@ Eti Burçak Yulaflı 3x125gr 25122,79.90,01,0111393
 Ülker Pötibör Bisküvi 450gr Çifte Kavrulmuş,75.90,01,0111393
 Ülker Bebe Bisküvi 400gr Poşet 145-00,94.90,01,0111393
 Ülker Pötibör Bisküvi 175gr 111-01,32.50,01,0111393
-Ülker Kremalı Bisk.4x61gr Sade,59.90,0,0
+Ülker Kremalı Bisk.4x61gr Sade,59.90,0,0114331
 Ülker Pötibör Bisküvi 450gr Kakaolu,75.90,01,0111393
 Ülker Pötibör Bisküvi 175gr Kakaolu 112,32.50,01,0111393
 Ülker Finger Bisk.5x150gr,130.25,0,0
@@ -1499,11 +1499,11 @@ Bizim Köy Gezen 10 Lu Yumurta 63-72gr,99.90,01,0114811
 "Binboğa 1,5kg Çiçek Bal",865.00,01,0118313
 Binboğa 32gr Kavanoz Bal,43.90,01,0118313
 Balparmak Tüp 40gr Yayla Çiçek Balı,74.90,01,0118313
-Balparmak 650gr Çiçek,599.90,0,0
+Balparmak 650gr Çiçek,599.90,0,0118313
 Binboğa Tüp Bal 40gr Çiçek Rafadan Tayfa,44.90,01,0118313
 Balparmak Yayla Ova 350gr Çıt Çiçek Balı,389.90,01,0118313
-Balparmak Propolis-8 Apitera 7x7gr,179.90,0,0
-Binboğa Çıt Kapak 325gr Çiçek Galaktik Tayfa,215.00,0,0
+Balparmak Propolis-8 Apitera 7x7gr,179.90,0,0118313
+Binboğa Çıt Kapak 325gr Çiçek Galaktik Tayfa,215.00,0,0118313
 Binboğa 240gr Çiçek Balı,159.90,01,0118313
 Binboğa 460gr Çiçek Balı,279.90,01,0118313
 Binboğa 850gr Çiçek Balı,499.90,01,0118313
@@ -1520,7 +1520,7 @@ Balparmak 225gr Çiçek Balı,299.90,01,0118313
 Balparmak 850gr Çiçek Balı,799.90,01,0118313
 Anavarza 850gr Çiçek Balı,495.00,01,0118313
 Anavarza 220gr Çiçek Balı,220.00,01,0118313
-Anavarza 325gr Çıt Kapak Çiçek,365.00,0,0
+Anavarza 325gr Çıt Kapak Çiçek,365.00,0,0118313
 Happy Life Organik Yumurta 10lu 50-60gr,129.90,01,0114811
 Happy Life 15li Organik Yumurta,179.90,01,0114811
 Keskinoğlu Yumurta 10lu Free Range Kahve,124.90,01,0122011
@@ -1545,7 +1545,7 @@ Giresun Tarım 300gr %100 Şekersiz Fıstık Ezmesi,149.90,01,0118401
 Sütaş Süzme Yoğurt 375gr,77.50,01,0114601
 Kebir Gurme Tereyağı 750gr Tuzlu,699.90,01,0115211
 Eker Yoğurt Probiyotik 125gr Hurma&chia,37.90,01,0114601
-Pınar Proteinli Süt 500ml Kahveli,99.90,0,0
+Pınar Proteinli Süt 500ml Kahveli,99.90,0,0122011
 Sütaş Yoğurt Kova 3000gr Yarım Yağlı,199.50,05,0540301
 "Sütaş Süt 200ml Uht %3,5 Tam Yağlı",21.90,01,0114111
 Kebir Yoğurt 1000gr Köy Tipi,99.90,01,0114601
@@ -1608,7 +1608,7 @@ Kebir Gurme Tereyağı 250gr Tuzsuz,249.90,01,0115211
 Sütaş Kaymak 180gr,150.00,01,0114331
 Sütaş Mey.yoğurt 4x115gr Orman,89.50,01,0114601
 Sütaş Mey.yoğurt 500gr Çilekli,79.50,01,0114601
-Sütaş Hüptrik 5x35gr Çilekli,28.50,0,0
+Sütaş Hüptrik 5x35gr Çilekli,28.50,0,0116451
 Meze Köpoğlu Kg,695.00,01,0119195
 Meze Pembe Sultan Kg,695.00,01,0119195
 Meze Humus Kg,695.00,01,0119195
@@ -1727,7 +1727,7 @@ Sütaş Tatlım 4x65gr Çikolatalı,45.00,01,0118512
 Sütaş Tatlım 4x65gr Muzlu,45.00,0,0
 Sütaş Tatlım 4x65gr Çikolata Sütlü,45.00,01,0118512
 Danone Activia Yoğ.4x100gr Çilek,124.90,01,0116451
-Sütaş Hüptrik 3x40gr Çilekli Kremalı,18.50,0,0
+Sütaş Hüptrik 3x40gr Çilekli Kremalı,18.50,0,0114331
 Danone Activia Yoğ.4x100gr Orman Meyv.,124.90,0,0
 Danone Activia Yoğ.4x100gr Ananas,124.90,01,0116121
 Danone Disney 2x90gr Çilekli Yoğurt,62.90,01,0114601
@@ -1794,7 +1794,7 @@ Vi-vet Ağda Bezi 10mt,72.90,13,1312022
 Morfose 400ml Saç Spreyi Turuncu,239.90,13,1312025
 Ivrindi Deo Bayan 150ml.,139.90,13,1312020
 Eyüp Sabri Diş Macunu Zencefil Özlü 90ml,214.90,13,1312016
-Agiss Love Colors Yoğun Saç Açıçı,124.90,0,0
+Agiss Love Colors Yoğun Saç Açıçı,124.90,0,0114601
 Selin Kolonya Pet 400ml 2010,129.90,13,1312021
 Dalan Dolive El Kremi 300ml Zeytin Yağlı,105.00,13,1312023
 Taft Sprey 250ml Ultimate,279.90,0,0
@@ -1966,7 +1966,7 @@ Eker Kefir 200ml Ananaslı,44.90,01,0114605
 Redbull Enerji Içeceği 250ml Şeftali Lezzeti,70.00,01,0126002
 Dimes Moments Sıkma 700ml Karışık Cam,214.90,01,0121001
 Eker Ayran 293ml Şişe,32.90,01,0114605
-Ancora Üzüm Şırası 1lt,104.50,0,0
+Ancora Üzüm Şırası 1lt,104.50,0,0116511
 Ancora Demirhindi Şerbeti 1lt,104.50,0,0
 Eker Ayran 200ml Mavi Bardak,19.90,01,0114605
 Içim Kefir 1000ml Rahat Laktozsuz,119.90,01,0114605
@@ -1974,7 +1974,7 @@ Redbull Enerji Içeceği 250ml Hindistan Cevizi Açai Lezzeti,70.00,01,0126002
 Altınkılıç 1000ml Kefir Sade,129.90,01,0114605
 Pınar Kefir 200ml Çilek,57.90,01,0114605
 Dimes Go 250ml Şeftali Teneke,39.90,01,0121001
-Uludağ Meyvelim 1lt Portakal,87.90,0,0
+Uludağ Meyvelim 1lt Portakal,87.90,0,0116231
 Içim M.nektar 1 Lt Kayısı,69.90,01,0121001
 Dimes Nektar 1lt Ananas Active,79.90,01,0121001
 Uludağ Limonata 2lt Şekersiz,129.90,01,0126002
@@ -2010,8 +2010,8 @@ Tamek Nektar 1lt Kayısı,84.90,01,0121001
 Dimes Nektar 1lt K.kırmızı Meyveler,79.90,01,0121001
 "Içim Ayran 1,5 Lt",89.90,01,0114605
 Pfanner 2lt Portakal Meyve Suyu,315.00,01,0121001
-Maltana 250 Ml Armut Cam,45.00,0,0
-Maltana 250 Ml Şeftali Cam,45.00,0,0
+Maltana 250 Ml Armut Cam,45.00,0,0116321
+Maltana 250 Ml Şeftali Cam,45.00,0,0116351
 Redbull Enerji Içeceği 250ml,70.00,01,0126002
 Dimes 1lt %100 Elma Suyu,109.90,01,0121001
 Uludağ Limonata 250 Ml Cam,54.90,01,0126002
@@ -2019,7 +2019,7 @@ Cappy 1lt %100 Elmalı-karışık,139.90,01,0121001
 Cappy 1lt %100 Elma Şeftali,139.90,01,0121001
 Pfanner 2lt C+d+a Karışık Meyve Suyu X6,299.90,01,0121001
 Uludağ Meyvelim 1lt Mandalina,67.90,05,0561915
-Uludağ Meyvelim 1lt Nar,67.90,0,0
+Uludağ Meyvelim 1lt Nar,67.90,0,0116591
 Uludağ Limonata 1lt,67.90,01,0126002
 Uludağ Limonata 1lt Şekersiz,67.90,01,0126002
 "Nestle Tekli Sıcak Çikolata 18,5gr",14.90,01,0118512
@@ -2029,7 +2029,7 @@ Nesquik Plus 180gr Eko Kakao Toz Içecek,139.90,01,0126002
 Nesquik Plus 375gr Eko Kakao Toz Içecek,265.00,01,0126002
 Burn 250ml Red Enerji Içeceği Kutu,69.90,01,0126002
 Cappy M.nektar 1 Lt Elma,139.90,01,0121001
-Link 200 Ml Çilek,15.90,0,0
+Link 200 Ml Çilek,15.90,0,0116451
 Dimes Nektar 1lt Karışık Meyve,79.90,01,0121001
 Dimes Nektar 1lt Kayısı,79.90,01,0121001
 Dimes Nektar 1lt Şeftali,79.90,01,0121001
@@ -2108,7 +2108,7 @@ Ihe.org.tam Buğday Ekmeği 500gr,70.00,01,0111311
 Kristal Sızma 2lt Naturel Pet Anadolu Mirası,799.90,01,0115131
 Torku Şeker Toz 3kg,188.90,01,0118121
 Mutlu Makarna 500gr Boncuk,28.90,01,0111501
-Mutlu Mak.500gr Ince Uzun,28.90,0,0
+Mutlu Mak.500gr Ince Uzun,28.90,0,0111501
 Tariş Sızma 2lt Güney Ege Zeytinyağı,899.90,01,0115131
 Dr.oetker Profiterol 305gr,139.00,01,0114701
 Poaça Çeşit,35.00,0,0
@@ -2127,7 +2127,7 @@ Hasata 1kg Derinkuyu Kuru Fasulye,164.90,01,0117611
 Hasata 1kg Kırşehir Koçbaşı Nohut,167.90,01,0117632
 Hasata 1kg Nohut Beyaz,199.90,01,0117632
 Hasata 1kg Mardin Kırmızı Mercimek,159.90,01,0117643
-Hasata 1kg Köftelik Antep Bulguru,74.90,0,0
+Hasata 1kg Köftelik Antep Bulguru,74.90,0,0111192
 Hasata 2kg Osmancık Pirinç,249.90,01,0111121
 Hasata 1kg Osmancık Pirinç,149.90,01,0111121
 Hasata 2kg Gönen Baldo Pirinç,329.90,01,0111121
@@ -2367,7 +2367,7 @@ Kühne Turşu 350gr Kornişon Alman Tipi Cam,199.90,01,0117992
 Tat Haşlanmış Nohut 800gr,104.90,01,0117923
 Kühne Sirke 500ml Elma Pet,136.90,01,0119393
 Öncü 1650gr Acı Biber Salça,329.90,01,0117995
-Filiz 350gr Yumurtalı Bukle,54.90,0,0
+Filiz 350gr Yumurtalı Bukle,54.90,0,0114811
 Filiz 350gr Yumurtalı Uzun Erişte Makarna,54.90,01,0111501
 Tat Köy Ant.acı Dom.biber Salça 550gr,199.90,01,0117995
 Billur Tuz 3kg Salamura,104.90,01,0119311
@@ -2495,7 +2495,7 @@ Dr.oetker Sütlaç 141gr,47.00,01,0119904
 Dr.oetker Krem Şanti 72gr Sade,50.00,01,0119904
 Dr.oetker Krem Şanti Eko 288gr Sade,170.00,01,0119904
 Dr.oetker Krem Şanti 144gr Sade,95.00,01,0119904
-Dr.oetker Jel 100gr Çilek Aromalı,47.90,0,0
+Dr.oetker Jel 100gr Çilek Aromalı,47.90,0,0116451
 Dr.oetker Pasta Kreması 149gr Kakaolu,84.00,01,0119904
 Ülker Toz Krem Şanti 150gr Sade,73.25,01,0119904
 Dr.oetker Pasta Krem 130gr Vanilyalı,84.00,01,0111392
@@ -2575,7 +2575,7 @@ Reis 1kg Bulgur Esmer Çiğ Köftelik Special,93.90,01,0119195
 "Reis 2,5kg Osmancık Pirinç",439.90,01,0111121
 Reis 1kg Aşurelik Buğday,93.90,01,0114701
 Reis 1kg Bulgur Çiğ Köftelik X20,93.90,01,0119195
-Reis 1kg Bulgur Ince Köftelik X20,93.90,0,0
+Reis 1kg Bulgur Ince Köftelik X20,93.90,0,0111192
 Reis 1kg Bulgur Pilavlık X20,93.90,01,0111192
 Reis 1kg Kırmızı Mercimek Futboltane X20,214.90,01,0117643
 Reis 1kg Yeşil Mercimek Sultani,185.00,01,0117643
@@ -2619,7 +2619,7 @@ Beypazarı 200ml Maden Suyu,14.95,01,0125002
 Uludağ Frutti Extra 250ml Armutlu,46.90,01,0126002
 Uludağ Frutti Extra 250ml Mandalina,46.90,01,0126002
 Uludağ Frutti 200ml Nar,24.90,01,0126002
-Damla Minera 200ml Limonlu,19.90,0,0
+Damla Minera 200ml Limonlu,19.90,0,0116221
 Uludağ Frutti 6x200ml Elma,134.90,01,0126002
 Uludağ Frutti 6x200ml Limon,134.90,01,0126002
 Uludağ Maden Suyu 200 Ml,17.90,01,0125002
