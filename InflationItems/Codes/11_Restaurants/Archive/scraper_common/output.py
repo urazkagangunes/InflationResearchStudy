@@ -57,7 +57,7 @@ def capture_run_date(now: datetime | None = None) -> date:
 
 
 def result_path(category: Category, data_root: Path, run_date: date) -> Path:
-    return category.folder(data_root) / f"{safe_name(category.short_name)}-{run_date:%y-%m-%d}.csv"
+    return category.folder(data_root) / f"{safe_name(category.short_name)}-{run_date:%Y-%m-%d}.csv"
 
 
 def format_price(price: Decimal) -> str:

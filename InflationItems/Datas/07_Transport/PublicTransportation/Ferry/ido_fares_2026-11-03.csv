@@ -2,7 +2,7 @@
 Yolcu (Tam),110.0,07,0734001
 Yolcu (Öğrenci),110.0,07,0734001
 "Yolcu (Sosyal, İndirimli 2)",110.0,07,0734001
-Motosiklet,100.0,07,0734001
+Motosiklet | eski tarife satırı 1,100.0,07,0734001
 "Otomobil, Minivan",260.0,07,0734001
 "Arazi Aracı (SUV, Off Road, Jip Vb)",260.0,07,0734001
 Panelvan,350.0,07,0
@@ -16,4 +16,4 @@ Kredi Kartı Temassız Geçiş,120.0,07,0734001
 "Kamyonet (Aks aralığı 3,21 m - 7,20 m)",1460.0,07,0
 "Kamyon, Otobüs (2,3,4 Aks)",1610.0,07,0
 Dorseli Çekiciler 4-5 Aks TIR,2250.0,07,0
-Motosiklet,450.0,07,0734001
+Motosiklet | eski tarife satırı 2,450.0,07,0734001

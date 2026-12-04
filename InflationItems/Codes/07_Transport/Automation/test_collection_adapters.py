@@ -35,7 +35,7 @@ class AdapterTests(unittest.TestCase):
             ]
             def run(self, max_pages):
                 assert max_pages == 1
-            def export_csv(self):
+            def export_raw_csv(self, filename):
                 pass
         argv=['collect_one.py','--kind','marketplace','--source','Akakce','--run-dir',str(self.run)]
         with patch.object(sys,'argv',argv), patch.object(collect_one,'load_file',return_value=SimpleNamespace(AkakceScraper=FakeAkakce)):
