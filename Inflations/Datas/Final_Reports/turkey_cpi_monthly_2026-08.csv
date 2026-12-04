@@ -1,325 +1,325 @@
-code,level,name_en,name_tr,weight,mom_pct,mom_products_pct
-01,2,Food and non-alcoholic beverages,Gıda ve alkolsüz içecekler,24.4444,3.2713211713093866,3.2713211713093866
-011,3,Food,Gıda,22.104,2.4998528123177053,2.4998528123177053
-0111,4,Cereals and cereal products,Tahıllar ve tahıl ürünleri,4.4505,1.5144352626040045,1.5144352626040045
-01111,5,Cereals,Tahıllar,0.4673,,
-01112,5,Flour of cereals,Tahıl unları,0.3604,,
-01113,5,Bread and bakery products,Ekmek ve unlu mamuller,3.3873,1.89454077781068,1.89454077781068
-01114,5,Breakfast cereals,Kahvaltılık tahıl ürünleri,0.0284,,
-01115,5,"Macaroni, noodles, couscous and similar pasta products","Makarna, erişte, kuskus ve benzeri makarna ürünleri",0.207,-4.705523247828711,-4.705523247828711
-0112,4,"Live animals, and meat and other parts of slaughtered land animals","Canlı hayvanlar, kesilen kara hayvanlarının etleri ve diğer kısımları",4.6082,4.304466597236938,4.304466597236938
-01122,5,"Meat, fresh, chilled or frozen","Et, taze, soğutulmuş veya dondurulmuş",3.6716,5.301928752847679,5.301928752847679
-01123,5,"Meat, dried, salted, in brine or smoked","Et, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş",0.6113,-1.6865068209544563,-1.6865068209544563
-01124,5,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked","Kesilmiş hayvanların sakatat ve diğer parçaları (taze, soğutulmuş veya dondurulmuş, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş)",0.0832,,
-01125,5,"Preparations of meat, offal, blood and other parts of slaughtered animals","Kesilmiş hayvanların et, sakatat ve diğer parçalarından yemeye hazır hale getirilmiş ürünler",0.2422,,
-0113,4,Fish and other seafood,Balıklar ve diğer su ürünleri,0.3777,7.567567567567557,7.567567567567557
-01131,5,"Fish, live, fresh, chilled or frozen","Balıklar, canlı, taze, soğutulmuş veya dondurulmuş",0.3408,7.567567567567557,7.567567567567557
-01133,5,Fish preparations,Konserve edilmiş veya işlenmiş balık ürünleri,0.0369,,
-0114,4,"Milk, other dairy products and eggs","Süt, diğer süt ürünleri ve yumurtalar",3.2758,4.079909798713577,4.079909798713577
-01141,5,Raw and whole milk,Çiğ ve tam yağlı süt,0.5202,,
-01142,5,Skimmed milk,Yağı alınmış süt,0.0557,,
-01143,5,Other milk and cream,Diğer sütler ve krema,0.0531,1.5813714443851046,1.5813714443851046
-01145,5,Cheese,Peynir,1.4972,,
-01146,5,Yoghurt and similar products,Yoğurt ve benzeri ürünler,0.4911,4.3500633043434735,4.3500633043434735
-01147,5,Milk-based dessert and beverages,Süt bazlı tatlı ve içecekler,0.0579,,
-01148,5,Eggs,Yumurtalar,0.6006,,
-0115,4,Oils and fats,Sıvı ve katı yağlar,1.402,0.0,0.0
-01151,5,Vegetable oils,Bitkisel sıvı yağlar,0.9962,0.0,0.0
-01152,5,Butter and other oils and fats derived from milk,Tereyağı ve sütten elde edilen diğer yağlar,0.3332,,
-01153,5,Margarine and similar preparations,Margarin,0.0726,,
-0116,4,Fruits and nuts,Meyveler ve sert kabuklu meyveler,2.2924,0.5470938653384038,0.5470938653384038
-01161,5,"Dates, figs and tropical fruits, fresh","Hurma, incir ve tropikal meyveler, taze",0.2413,9.660406483149009,9.660406483149009
-01162,5,"Citrus fruits, fresh","Turunçgiller, taze",0.2696,15.559442849766564,15.559442849766564
-01163,5,"Stone fruits and pome fruits, fresh","Sert çekirdekli ve yumuşak çekirdekli meyveler, taze",0.5059,-5.551115123125783e-15,-5.551115123125783e-15
-01164,5,"Berries, fresh","Üzümsü meyveler, taze",0.0561,0.0,0.0
-01165,5,"Other fruits, fresh","Diğer meyveler, taze",0.3618,-15.867789685129658,-15.867789685129658
-01167,5,"Fruits, dried and dehydrated",Kurutulmuş ve dehidre meyveler,0.1112,,
-01168,5,"Nuts, in shell or shelled","Sert kabuklu meyveler, kabuklu veya kabuksuz",0.7465,,
-0117,4,"Vegetables, tubers, plantains, cooking bananas and pulses","Sebzeler, yumrulu sebzeler, plantainler, yemeklik muzlar ve bakliyat",3.4432,0.8377243986471508,0.8377243986471508
-01171,5,"Leafy or stem vegetables, fresh or chilled","Yeşil yapraklı veya saplı sebzeler, taze veya soğutulmuş",0.2157,,
-01172,5,"Fruit-bearing vegetables, fresh or chilled","Meyvesi yenen sebzeler, taze veya soğutulmuş (domates, biber, salatalık, kabak vb.)",1.3306,1.0271223389948778,1.0271223389948778
-01173,5,"Green leguminous vegetables, fresh or chilled","Yeşil baklagil sebzeleri, taze veya soğutulmuş",0.1487,,
-01174,5,"Other vegetables, fresh or chilled","Diğer sebzeler, taze veya soğutulmuş (soğan, sarımsak, havuç, mantar, zeytin vb.)",0.7404,0.9938299722555777,0.9938299722555777
-01175,5,"Tubers, plantains and cooking bananas, fresh or chilled",Yumrulu sebzeler,0.3519,,
-01176,5,Pulses,Kuru baklagiller,0.2172,,
-01179,5,"Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations","Konserve edilmiş veya işlenmiş sebze içerikli ürünler (salça, turşu, zeytin vb.)",0.4388,1.1102230246251564e-14,1.1102230246251564e-14
-0118,4,"Sugar, confectionery and desserts","Şeker, şekerlemeler ve tatlılar",1.5254,3.5677786234621442,3.5677786234621442
-01181,5,Cane sugar and beet sugar,Şeker,0.3545,,
-01183,5,"Jams, marmalades, fruit jellies, purées and pastes, and honey","Reçel, meyve jöleleri, marmelat, meyve püreleri ve ezmeleri, bal",0.2877,,
-01184,5,"Nut purées, nut butters and nut pastes","Sert kabuklu meyve püresi, meyve ezmesi ve macunu",0.0642,,
-01185,5,"Chocolate, cocoa and cocoa-based food products","Çikolata, kakao, kakao bazlı gıda ürünleri",0.3508,5.7371263440564295,5.7371263440564295
-01186,5,"Ice, ice cream and sorbets","Buz, dondurma ve buzlu şerbet (sorbe)",0.2133,0.0,0.0
-01189,5,Other sugar confectionery and desserts n.e.c.,Başka yerde sınıflandırılmamış tatlılar ve diğer şekerlemeler,0.2549,,
-0119,4,Ready-made food and other food products,Yemeye hazır gıdalar ve başka yerde sınıflandırılmamış diğer gıda ürünleri,0.7287,3.9474688364676442,3.9474688364676442
-01191,5,Ready-made food,"Yemeye hazır gıdalar (hazır pizza, börek, çorba vb.)",0.2643,,
-01192,5,Baby food,Bebek mamaları,0.0877,3.9474688364676442,3.9474688364676442
-01193,5,"Salt, condiments and sauces","Tuz, çeşniler ve soslar",0.1317,,
-01194,5,"Spices, culinary herbs and seeds","Baharatlar, yemeklerde kullanılan otlar ve tohumlar",0.1755,,
-01199,5,Other food products n.e.c.,Başka yerde sınıflandırılmamış diğer gıda ürünleri,0.0694,,
-012,3,Non-alcoholic beverages,Alkolsüz içecekler,2.3404,10.557484479783207,10.557484479783207
-0121,4,Fruit and vegetable juices,Meyve ve sebze suları,0.1832,,
-01210,5,Fruit and vegetable juices,Meyve ve sebze suları,0.1832,,
-0122,4,Coffee and coffee substitutes,Kahve ve kahve ikameleri,0.3373,32.62397294182638,32.62397294182638
-01220,5,Coffee and coffee substitutes,Kahve,0.3373,32.62397294182638,32.62397294182638
-0123,4,"Tea, maté and other plant-derived products for infusion","Çay, mate çayı ve demlenerek hazırlanan diğer bitkisel ürünler",0.705,0.0,0.0
-01230,5,"Tea, maté and other plant-derived products for infusion",Çay ve demlenerek hazırlanan diğer bitkisel ürünler,0.705,0.0,0.0
-0125,4,Water,Maden suları ve kaynak suları,0.5954,,
-01250,5,Water,Maden suları ve kaynak suları,0.5954,,
-0126,4,Soft drinks,Meşrubatlar,0.5195,,
-01260,5,Soft drinks,Meşrubatlar,0.5195,,
-02,2,"Alcoholic beverages, tobacco","Alkollü içecekler, tütün ve tütün ürünleri",2.7549,,
-021,3,Alcoholic beverages,Alkollü içecekler,0.5977,,
-0211,4,Spirits and liquors,İçkiler ve likörler,0.2781,,
-02110,5,Spirits and liquors,İçkiler ve likörler,0.2781,,
-0212,4,Wine,Şaraplar,0.0478,,
-02121,5,Wine from grapes,"Şarap, üzümden",0.0478,,
-0213,4,Beer,Biralar,0.2718,,
-02130,5,Beer,Biralar,0.2718,,
-023,3,Tobacco,Tütün ve tütün ürünleri,2.1572,,
-0230,4,Tobacco,Tütün ve tütün ürünleri,2.1572,,
-02301,5,Cigarettes,Sigaralar,2.1572,,
-03,2,Clothing and footwear,Giyim ve ayakkabı,7.9038,-2.747494765503599,-2.747494765503599
-031,3,Clothing,Giyim,6.7958,-2.8833350599945984,-2.8833350599945984
-0312,4,Garments,Giysiler,6.5103,-3.099416184171509,-3.099416184171509
-03121,5,Garments for men or boys,Erkek ve erkek çocuk giysileri,3.0621,-1.5481891127639302,-1.5481891127639302
-03122,5,Garments for women or girls,Kadın ve kız çocuk giysileri,3.1893,-4.4603927648175015,-4.4603927648175015
-03123,5,Garments for infants (under 2 years of age),Bebek giysileri (0-2 yaş),0.1409,-6.005376487243776,-6.005376487243776
-03124,5,School uniforms,Okul üniformaları,0.1181,,
-0313,4,Other articles of clothing and clothing accessories,Diğer giyim eşyaları ve giyim aksesuarları,0.1945,4.349327884627197,4.349327884627197
-03131,5,Other articles of clothing,Diğer giyim eşyaları,0.1945,4.349327884627197,4.349327884627197
-0314,4,"Cleaning, repair, tailoring and hire of clothing","Giyim eşyalarının temizlenmesi, onarımı, tadilatı, dikimi ve kiralanması",0.0909,,
-03141,5,Cleaning of clothing,Giyim eşyalarının temizlenmesi,0.0154,,
-03142,5,"Repair, tailoring and hire of clothing","Giyim eşyalarının onarımı, tadilatı, dikimi ve kiralanması",0.0755,,
-032,3,Footwear,Ayakkabılar,1.108,-1.9143327859892172,-1.9143327859892172
-0321,4,Shoes and other footwear,Ayakkabılar,1.108,-1.9143327859892172,-1.9143327859892172
-03211,5,Footwear for men,Erkek ayakkabıları,0.5265,-1.7969301578155614,-1.7969301578155614
-03212,5,Footwear for women,Kadın ayakkabıları,0.4054,-2.0668056121693605,-2.0668056121693605
-03213,5,Footwear for infants and children,Bebek ve çocuk ayakkabıları,0.1761,,
-04,2,"Housing, water, electricity, gas and other fuels","Konut, su, elektrik, gaz ve diğer yakıtlar",11.402,0.7270069502561584,0.7270069502561584
-041,3,Actual rental payments made for housing,Konut için yapılan gerçek kira ödemeleri,6.7638,,
-0411,4,Actual rental payments made by tenants for main residence,Ana ikametgah için kiracılar tarafından ödenen gerçek kiralar,6.7638,,
-04110,5,Actual rental payments made by tenants for main residence,Kiracılar tarafından ödenen gerçek kira,6.7638,,
-043,3,"Maintenance, repair and security of the dwelling","Konutun bakımı, onarımı ve güvenliği",0.798,2.2141304142805023,2.2141304142805023
-0431,4,Security equipment and materials for dwelling maintenance and repair,Konutun bakım ve onarımı için malzemeler ve güvenlik ekipmanları,0.3482,6.458998506185354,6.458998506185354
-04311,5,Materials for the maintenance and repair of the dwelling,Konutun bakım ve onarımı için malzemeler,0.3482,6.458998506185354,6.458998506185354
-0432,4,"Services for the maintenance, repair and security of the dwelling","Konutun bakım, onarım ve güvenlik hizmetleri",0.4497,-1.0726453686887423,-1.0726453686887423
-04320,5,"Services for the maintenance, repair and security of the dwelling","Konutun bakım, onarım ve güvenlik hizmetleri",0.4497,-1.0726453686887423,-1.0726453686887423
-044,3,Water supply and miscellaneous services relating to the dwelling,Konutla ilgili su temini ve çeşitli hizmetler,0.6621,0.34823549412625776,0.34823549412625776
-0441,4,Water supply,Su temini,0.6621,0.34823549412625776,0.34823549412625776
-04411,5,Water supply delivered through network systems,Su (şebeke suyu),0.6621,0.34823549412625776,0.34823549412625776
-045,3,"Electricity, gas and other fuels","Elektrik, gaz ve diğer yakıtlar",3.1781,0.4325102562604317,0.4325102562604317
-0451,4,Electricity,Elektrik,1.2737,0.0,0.0
-04510,5,Electricity,Elektrik,1.2737,0.0,0.0
-0452,4,Gas,Gaz,1.4045,0.9786834072063213,0.9786834072063213
-04521,5,Natural gas through networks,Doğalgaz ve ilgili abonelik ücretleri,1.0818,0.10509901087720555,0.10509901087720555
-04522,5,Liquefied hydrocarbons,Tüpgaz (ev tüpü),0.3227,3.90723500295729,3.90723500295729
-0454,4,Solid fuels,Katı yakıtlar,0.4999,0.0,0.0
-04541,5,"Coal, coal briquettes, peat and peat briquettes","Kömür, kömür briketi ve turba",0.3455,0.0,0.0
-04542,5,"Wood fuel, including pellets and briquettes","Yakacak odun, peletler ve briketler dahil",0.1545,0.0,0.0
-05,2,"Furnishings, household equipment and routine household maintenance","Mobilya, mefruşat ve evde kullanılan ekipmanlar ile rutin ev bakım ve onarımı",7.9201,0.6557963346813529,0.6557963346813529
-051,3,"Furniture, furnishings, and loose carpets","Mobilya, mefruşat ve halılar",2.9962,0.3369779242537304,0.3369779242537304
-0511,4,"Furniture, furnishings and loose carpets","Mobilya, mefruşat ve halılar",2.9962,0.3369779242537304,0.3369779242537304
-05111,5,Household furniture,Ev mobilyaları,2.6236,-0.014503809512060917,-0.014503809512060917
-05114,5,"Furnishings, loose carpets and rugs","Mefruşat, halılar ve kilimler",0.3726,2.8118772176190827,2.8118772176190827
-052,3,Household textiles,Ev tekstilleri,0.685,4.986883324322168,4.986883324322168
-0521,4,Household textiles,Ev tekstilleri,0.685,4.986883324322168,4.986883324322168
-05211,5,Furnishing fabrics and curtains,Döşemelik kumaşlar ve perdeler,0.231,-0.008824544463031783,-0.008824544463031783
-05212,5,Bed linen and bedding,Yatak takımları ve yatak olarak kullanılan eşyalar,0.2841,9.927700134068962,9.927700134068962
-05213,5,Table linen and bathroom linen,Masa ve banyo tekstili,0.0539,0.0,0.0
-05219,5,Other household textiles,Diğer ev tekstilleri,0.116,5.151671886574592,5.151671886574592
-053,3,Household appliances,Ev aletleri,1.9417,0.015370053106165467,0.015370053106165467
-0531,4,Major electric and other household appliances,Elektrikli veya elektriksiz büyük ev aletleri,1.5981,0.01867469627447687,0.01867469627447687
-05311,5,Major kitchen appliances,Elektrikli büyük mutfak eşyaları,0.6798,0.0,0.0
-05312,5,Major laundry appliances,Çamaşır makineleri ve kurutma makineleri,0.3793,0.0,0.0
-05313,5,Heaters and air conditioners,"Isıtıcılar, klimalar",0.3188,0.09361365155659188,0.09361365155659188
-05314,5,Cleaning equipment,Temizlik ekipmanları (elektrik süpürgesi vb.),0.2202,0.0,0.0
-0532,4,Small household appliances,Küçük ev aletleri,0.1911,0.0,0.0
-05321,5,Small appliances for the cooking and processing of food,Yiyecek pişirme ve işlemede kullanılan küçük aletler,0.0875,0.0,0.0
-05322,5,Small appliances for the preparation of beverages,İçecek hazırlamada kullanılan küçük aletler,0.0502,,
-05329,5,Other small household appliances,Diğer küçük ev aletleri,0.0534,0.0,0.0
-0533,4,"Repair, installation and hire of household appliances","Ev aletlerinin onarımı, kurulumu ve kiralanması",0.1525,0.0,0.0
-05330,5,"Repair, installation and hire of household appliances","Ev aletlerinin onarımı, kurulumu ve kiralanması",0.1525,0.0,0.0
-054,3,"Glassware, tableware and household utensils","Züccaciye, yemek takımı ve ev gereçleri",0.7805,0.8483598934310657,0.8483598934310657
-0540,4,"Glassware, tableware and household utensils","Züccaciye, yemek takımı ve ev gereçleri",0.7805,0.8483598934310657,0.8483598934310657
-05401,5,"Glassware, crystal ware, ceramic ware and china ware","Cam, kristal, seramik, porselen ve çin porseleni eşyalar",0.3239,1.811198400020306,1.811198400020306
-05402,5,"Cutlery, flatware and silverware",Çatal bıçak takımları ve gümüş çatal bıçak takımları,0.0586,-2.921639538487254e-16,-2.921639538487254e-16
-05403,5,Kitchen utensils and articles,Mutfak gereçleri ve eşyaları,0.398,0.18969280164916985,0.18969280164916985
-055,3,Tools and equipment for house and garden,Ev ve bahçe alet ve ekipmanları,0.177,-0.48993787594101557,-0.48993787594101557
-0552,4,Non-motorized tools and miscellaneous accessories,Motorlu olmayan ev ve bahçe aletleri ve çeşitli aksesuarlar,0.177,-0.48993787594101557,-0.48993787594101557
-05522,5,Miscellaneous accessories,"Çeşitli hırdavat malzemeleri ve aksesuarlar (pil, ampul vb.)",0.177,-0.48993787594101557,-0.48993787594101557
-056,3,Goods and services for routine household maintenance,Rutin ev bakımı için mal ve hizmetler,1.3397,0.12169462685858136,0.12169462685858136
-0561,4,Non-durable household goods,Dayanıklı olmayan ev eşyaları,1.0389,0.12169462685858136,0.12169462685858136
-05611,5,Household cleaning and maintenance products,Ev temizlik ve bakım ürünleri,0.8402,0.08148560172229331,0.08148560172229331
-05619,5,Other non-durable household goods,Diğer dayanıklı olmayan ev eşyaları,0.1986,0.2918035035932703,0.2918035035932703
-0562,4,Domestic services and household services,Ev içi hizmetler ve hanehalkı hizmetleri,0.3008,,
-05629,5,Other household services,Diğer hanehalkı hizmetleri,0.3008,,
-06,2,Health,Sağlık,2.7923,,
-061,3,Medicines and health products,İlaçlar ve sağlık ürünleri,1.0036,,
-0611,4,Medicines,İlaçlar,0.6872,,
-06111,5,"Medicines, vaccines and other pharmaceutical preparations","İlaçlar, aşılar ve diğer eczacılık ürünleri",0.6872,,
-0613,4,Assistive products,Yardımcı ürünler,0.3165,,
-06131,5,Assistive products for vision,Görmeye yardımcı ürünler,0.2232,,
-06133,5,Assistive products for mobility and daily living,Hareket ve günlük yaşam için yardımcı ürünler,0.0932,,
-062,3,Outpatient care services,Ayaktan tedavi hizmetleri,0.9965,,
-0622,4,Outpatient dental services,Ayaktan ağız ve diş tedavi hizmetleri,0.5978,,
-06229,5,Other outpatient dental services,Diğer ayaktan ağız ve diş tedavi hizmetleri,0.5978,,
-0623,4,Other outpatient care services,Diğer ayaktan tedavi hizmetleri,0.3988,,
-06231,5,Outpatient curative and rehabilitative services,Ayaktan tedavi edici ve rehabilite edici hizmetler,0.3988,,
-063,3,Inpatient care services,Yatarak tedavi hizmetleri,0.7222,,
-0631,4,Inpatient curative and rehabilitative services,Yatarak tedavi edici ve rehabilite edici hizmetler,0.7222,,
-06310,5,Inpatient curative and rehabilitative services,Yatarak tedavi edici ve rehabilite edici hizmetler,0.7222,,
-064,3,Other health services,Diğer sağlık hizmetleri,0.0699,,
-0641,4,Diagnostic imaging services and medical laboratory services,Tanısal görüntüleme hizmetleri ve medikal (tıbbi) laboratuvar hizmetleri,0.0699,,
-06410,5,Diagnostic imaging services and medical laboratory services,Tanısal görüntüleme hizmetleri ve medikal (tıbbi) laboratuvar hizmetleri,0.0699,,
-07,2,Transport,Ulaştırma,16.6169,,
-071,3,Purchase of vehicles,Araç satın alımı,5.1178,,
-0711,4,Motor cars,Motorlu taşıtlar,4.5857,,
-07111,5,New motor cars,Birinci el motorlu taşıtlar,4.5857,,
-0712,4,Motorcycles,Motosikletler,0.4769,,
-07120,5,Motorcycles,Motosikletler,0.4769,,
-0713,4,Bicycles,Bisikletler,0.0553,,
-07130,5,Bicycles,Bisikletler,0.0553,,
-072,3,Operation of personal transport equipment,Kişisel ulaşım araçlarının kullanımı,4.8757,,
-0721,4,Parts and accessories for personal transport equipment,Kişisel ulaşım araçlarının parça ve aksesuarları,0.3585,,
-07211,5,Tyres,Lastikler,0.1836,,
-07212,5,Parts for personal transport equipment,Kişisel ulaşım araçlarının parçaları,0.1124,,
-07213,5,Accessories for personal transport equipment,Kişisel ulaşım araçlarının aksesuarları,0.0624,,
-0722,4,Fuels and lubricants for personal transport equipment,Kişisel ulaşım araçları için yakıtlar ve yağlar,3.229,,
-07221,5,Diesel,Motorin (Mazot),1.3919,,
-07222,5,Petrol,Benzin,1.2364,,
-07223,5,Other fuels for personal transport equipment,Kişisel ulaşım araçları için diğer yakıtlar,0.5801,,
-07224,5,Lubricants,Yağlar,0.0207,,
-0723,4,Maintenance and repair of personal transport equipment,Kişisel ulaşım araçlarının bakım ve onarımı,0.9917,,
-07230,5,Maintenance and repair of personal transport equipment,Kişisel ulaşım araçlarının bakım ve onarımı,0.9917,,
-0724,4,Other services related to personal transport equipment,Kişisel ulaşım araçları ile ilgili diğer hizmetler,0.2965,,
-07242,5,Toll facilities,Geçiş ücretleri,0.0343,,
-07243,5,"Driving lessons, tests, licences and roadworthiness tests","Sürücü kursları, araç muayene, emisyon ölçüm ücreti vb. hizmetler",0.19,,
-07244,5,Hire of personal transport equipment without driver,Kişisel ulaşım araçlarının sürücüsüz olarak kiralanması,0.0723,,
-073,3,Passenger transport services,Yolcu taşıma hizmetleri,6.142,,
-0731,4,Passenger transport by railway,Demir yolu ile yolcu taşımacılığı,0.1151,,
-07311,5,Passenger transport by train,Tren ile yolcu taşımacılığı,0.0984,,
-07312,5,Passenger transport by rapid transit and tram,Metro ve tramvay ile yolcu taşımacılığı,0.0167,,
-0732,4,Passenger transport by road,Kara yolu ile yolcu taşımacılığı,5.1049,,
-07321,5,Passenger transport by bus and coach,Otobüs ile yolcu taşımacılığı,3.6534,,
-07322,5,Passenger transport by taxi and hired vehicle with driver,Taksi ve sürücüsü ile birlikte kiralanmış taşıtlarla yolcu taşımacılığı,0.6625,,
-07323,5,Passenger transport for students to and from school,Okul servisleri,0.789,,
-0733,4,Passenger transport by air,Hava yolu ile yolcu taşımacılığı,0.8737,,
-07331,5,"Passenger transport by air, domestic",Hava yolu ile yurt içi yolcu taşımacılığı,0.5863,,
-07332,5,"Passenger transport by air, international",Hava yolu ile yurt dışı yolcu taşımacılığı,0.2874,,
-0734,4,Passenger transport by sea and inland waterway,Deniz ve iç sularda yolcu taşımacılığı,0.0483,,
-07340,5,Passenger transport by sea and inland waterway,Deniz ve iç sularda yolcu taşımacılığı,0.0483,,
-074,3,Transport services for goods,Posta ve mal taşımacılığı hizmetleri,0.4814,,
-0741,4,Postal and courier services,Posta ve kurye hizmetleri,0.0412,,
-07412,5,Courier and parcel delivery services,Kurye ve paket/koli dağıtım hizmetleri,0.0412,,
-0749,4,Other transport of goods,Diğer mal taşımacılığı,0.4402,,
-07491,5,Removal and storage services,Nakliye ve depolama hizmetleri,0.4338,,
-07492,5,Delivery of goods,"Malların dağıtım ücretleri (kurye, paket servis vb.)",0.0064,,
-08,2,Information and communication,Bilgi ve iletişim,3.1035,0.776513937596607,0.776513937596607
-081,3,Information and communication equipment,Bilgi ve iletişim ekipmanları,1.4766,1.6320675913118445,1.6320675913118445
-0812,4,Mobile telephone equipment,Mobil telefon ekipmanları,0.8738,2.3841833726979287,2.3841833726979287
-08120,5,Mobile telephone equipment,Mobil telefon ve ekipmanları,0.8738,2.3841833726979287,2.3841833726979287
-0813,4,Information processing equipment,Bilgi işleme ekipmanları,0.1984,2.289156081189991,2.289156081189991
-08131,5,"Computers, laptops and tablets","Bilgisayarlar, diz üstü bilsayarlar ve tablet bilgisayarlar",0.1808,2.4613214877296623,2.4613214877296623
-08132,5,Peripheral equipment and its consumable components,Bilgisayar çevre birimleri ve sarf malzemeleri,0.0176,0.520547814009728,0.520547814009728
-0814,4,"Equipment for the reception, recording and reproduction of sound and vision","Ses ve görüntü alma, kaydetme ve çoğaltma ekipmanları",0.2583,-0.5932275263600575,-0.5932275263600575
-08140,5,"Equipment for the reception, recording and reproduction of sound and vision","Ses ve görüntü alma, kaydetme ve çoğaltma ekipmanları",0.2583,-0.5932275263600575,-0.5932275263600575
-0819,4,Other information and communication equipment and accessories,Diğer bilgi ve iletişim ekipmanları ve aksesuarları,0.1461,0.17572674755871232,0.17572674755871232
-08191,5,Other information and communication equipment,Diğer bilgi ve iletişim ekipmanları,0.0372,-0.018912217686656387,-0.018912217686656387
-08192,5,Other information and communication accessories,Diğer bilgi ve iletişim aksesuarları,0.1089,0.24221498913013303,0.24221498913013303
-083,3,Information and communication services,Bilgi ve iletişim hizmetleri,1.6269,0.0,0.0
-0832,4,Mobile communication services,Mobil iletişim hizmetleri,1.1465,,
-08320,5,Mobile communication services,Mobil iletişim hizmetleri,1.1465,,
-0833,4,Internet access provision services and online storage services,İnternet erişimi sağlama hizmetleri ve ağ depolama hizmetleri,0.3395,,
-08330,5,Internet access provision services and online storage services,İnternet erişim hizmetleri,0.3395,,
-0835,4,Repair and rental of information and communication equipment,Bilgi ve iletişim ekipmanlarının onarımı ve kiralanması,0.0479,0.0,0.0
-08350,5,Repair and rental of information and communication equipment,Bilgi ve iletişim ekipmanlarının onarımı ve kiralanması,0.0479,0.0,0.0
-0839,4,Other information and communication services,Diğer bilgi ve iletişim hizmetleri,0.093,,
-08392,5,Subscriptions to audiovisual streaming services and rental of audiovisual content,"Görsel-işitsel içeriklerin aboneliği, kiralanması ve çevrim içi yayın hizmetleri",0.093,,
-09,2,"Recreation, sport and culture","Eğlence, dinlence, spor ve kültür",4.3382,-0.28944463464008724,-0.28944463464008724
-092,3,Other recreational goods,Diğer eğlence malları,0.3944,-18.90787411795802,-18.90787411795802
-0921,4,"Games, toys and hobby-related articles","Oyunlar, oyuncaklar ve hobiler",0.2347,-18.90787411795802,-18.90787411795802
-09211,5,"Video game computers, consoles, game applications and software","Video oyunu bilgisayarları, oyun konsolları, oyun uygulamaları ve yazılımları",0.0385,,
-09212,5,"Other games, toys and hobby-related articles","Diğer oyunlar, oyuncaklar ve hobiler",0.1962,-18.90787411795802,-18.90787411795802
-0922,4,"Sporting, camping and open-air recreation equipment","Spor, kamp ve açık hava eğlence ekipmanları",0.1598,,
-09221,5,Sporting equipment,Spor ekipmanları,0.1598,,
-093,3,Garden products and pets,Bahçe ürünleri ve ev hayvanları,0.4846,11.7231805552777,11.7231805552777
-0932,4,Pets and pet products,Ev hayvanları ve ev hayvanları için ürünler,0.4846,11.7231805552777,11.7231805552777
-09322,5,Products for pets and other household animals,Ev hayvanları ve diğer evcil hayvanlar için ürünler,0.4846,11.7231805552777,11.7231805552777
-094,3,Recreational services,Eğlence ve dinlence hizmetleri,1.9297,,
-0945,4,Veterinary and other services for pets,Veterinerlik ve ev hayvanları için diğer hizmetler,0.2784,,
-09450,5,Veterinary and other services for pets,Veterinerlik ve ev hayvanları için diğer hizmetler,0.2784,,
-0946,4,Recreational and sporting services,"Eğlence, dinlence ve spor hizmetleri",1.5798,,
-09461,5,Recreational and leisure services,Eğlence ve dinlence hizmetleri,0.3765,,
-09462,5,Services associated with the practice of sports,Spor faaliyetlerine katılım,1.2034,,
-0947,4,Games of chance,Şans oyunları,0.0715,,
-09470,5,Games of chance,Şans oyunları,0.0715,,
-096,3,Cultural services,Kültürel hizmetler,0.4268,,
-0961,4,"Services provided by cinemas, theatres and concert venues","Sinema, tiyatro ve konser salonlarında verilen hizmetler",0.1849,,
-09610,5,"Services provided by cinemas, theatres and concert venues","Sinema, tiyatro ve konser salonlarında verilen hizmetler",0.1849,,
-0969,4,Other cultural services,Diğer kültürel hizmetler,0.2419,,
-09690,5,Other cultural services,Diğer kültürel hizmetler,0.2419,,
-097,3,"Newspapers, books and stationery","Gazete, kitap ve kırtasiye malzemeleri",0.5114,2.686289470143708,2.686289470143708
-0971,4,Books,Kitaplar,0.34,,
-09711,5,Educational books and textbooks,Eğitsel kitaplar ve ders kitapları,0.2436,,
-09719,5,Other books,Diğer kitaplar,0.0965,,
-0974,4,Stationery and drawing materials,Kırtasiye ve çizim malzemeleri,0.1713,2.686289470143708,2.686289470143708
-09740,5,Stationery and drawing materials,Kırtasiye ve çizim malzemeleri,0.1713,2.686289470143708,2.686289470143708
-098,3,Package holidays,Paket turlar ve tatiller,0.5912,,
-0980,4,Package holidays,Paket turlar ve tatiller,0.5912,,
-09800,5,Package holidays,Paket turlar ve tatiller,0.5912,,
-10,2,Education services,Eğitim hizmetleri,2.0215,,
-101,3,Early childhood and primary education,Okul öncesi ve temel eğitim (ilkokul),0.6984,,
-1010,4,Early childhood and primary education,Okul öncesi ve temel eğitim (ilkokul),0.6984,,
-10101,5,Early childhood education,Okul öncesi eğitim,0.2398,,
-10102,5,Primary education,İlkokul eğitimi (temel eğitim),0.4586,,
-102,3,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,
-1020,4,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,
-10200,5,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,
-104,3,Tertiary education,Yükseköğretim eğitimi,0.7752,,
-1040,4,Tertiary education,Yükseköğretim eğitimi,0.7752,,
-10400,5,Tertiary education,Yükseköğretim eğitimi,0.7752,,
-11,2,Restaurants and accommodation services,Lokantalar ve konaklama hizmetleri,11.1349,,
-111,3,Food and beverage serving services,Yiyecek ve içecek sunum hizmetleri,8.4375,,
-1111,4,"Restaurants, cafés and the like","Lokantalar, kafeler ve benzerleri",7.9106,,
-11111,5,"Restaurants, cafés and the like – with full service","Lokantalar, kafeler ve benzerleri, tam sunum hizmeti verenler",7.5339,,
-11112,5,"Restaurants, cafés and the like – with limited service","Lokantalar, kafeler ve benzerleri, sınırlı sunum hizmeti verenler",0.3766,,
-1112,4,"Canteens, cafeterias and refectories","Kantinler, kafeteryalar ve yemekhaneler",0.527,,
-11121,5,"Canteens and cafeterias of universities, schools and kindergartens","Üniversitelerin, okulların ve kreşlerin kafeteryaları ve kantinleri",0.527,,
-112,3,Accommodation services,Konaklama hizmetleri,2.6974,,
-1120,4,Accommodation services,Konaklama hizmetleri,2.6974,,
-11201,5,"Hotels, motels, inns and similar accommodation services","Otel, motel, pansiyon ve benzeri yerlerdeki konaklama hizmetleri",2.5896,,
-11203,5,"Accommodation services of boarding schools, universities and other educational establishments","Yatılı okullar, üniversiteler ve diğer eğitim kurumlarındaki konaklama hizmetleri",0.1078,,
-12,2,Insurance and financial services,Sigorta ve finansal hizmetler,1.074,,
-121,3,Insurance,Sigorta,0.4282,,
-1212,4,Insurance connected with health,Sağlık sigortası,0.0282,,
-12120,5,Insurance connected with health,Sağlık sigortası,0.0282,,
-1213,4,Insurance connected with dwellings,Konut sigortası,0.0458,,
-12130,5,Insurance connected with dwellings,Konut sigortası,0.0458,,
-1214,4,Insurance connected with transport,Taşımacılık sigortası,0.3542,,
-12141,5,Personal transport insurance,Özel taşımacılık sigortası,0.3542,,
-122,3,Financial services,Finansal hizmetler,0.6458,,
-1222,4,Explicit charges by deposit-taking corporations,Mevduat kabul eden kuruluşlara yapılan doğrudan ödemeler,0.4834,,
-12220,5,Explicit charges by deposit-taking corporations,Mevduat kabul eden kuruluşlara yapılan doğrudan ödemeler,0.4834,,
-1229,4,Other financial services,Diğer finansal hizmetler,0.1624,,
-12291,5,Remittances fees,Havale ücretleri,0.1624,,
-13,2,"Personal care, social protection and miscellaneous goods and services","Kişisel bakım, sosyal koruma ve çeşitli mal ve hizmetler",4.4935,-16.19039903806269,-16.19039903806269
-131,3,Personal care,Kişisel bakım,1.872,-24.500840018265592,-24.500840018265592
-1311,4,Electric appliances for personal care,Kişisel bakıma yönelik elektrikli aletler,0.064,-35.66778617943829,-35.66778617943829
-13111,5,Purchase of electric appliances for personal care,Kişisel bakıma yönelik elektrikli aletler,0.064,-35.66778617943829,-35.66778617943829
-1312,4,"Other appliances, articles and products for personal care","Kişisel bakıma yönelik diğer aletler, malzemeler ve ürünler",1.2227,-23.916326601797895,-23.916326601797895
-13120,5,"Other appliances, articles and products for personal care","Kişisel bakıma yönelik diğer aletler, malzemeler ve ürünler",1.2227,-23.916326601797895,-23.916326601797895
-1313,4,Hairdressing salons and personal grooming establishments,Kuaför salonları ve kişisel bakım merkezleri,0.5853,,
-13131,5,Hairdressing,Kuaförlük hizmetleri,0.3928,,
-13132,5,Personal grooming treatments,Kişisel bakım hizmetleri,0.1925,,
-132,3,Other personal effects,Diğer kişisel eşyalar,1.094,-1.9699735216643057,-1.9699735216643057
-1321,4,Jewellery and watches,Mücevherat ve kol saatleri,0.4489,10.859728506787336,10.859728506787336
-13211,5,Purchase of jewellery and watches,Mücevherat ve kol saatleri,0.4489,10.859728506787336,10.859728506787336
-1329,4,Other personal effects n.e.c.,Başka yerde sınıflandırılmamış diğer kişisel eşyalar,0.6451,-10.8976641751629,-10.8976641751629
-13291,5,"Travel goods, baby articles and other personal effects n.e.c.","Başka yerde sınıflandırılmamış seyahat eşyaları, bebekler için malzemeler ve diğer kişisel eşyalar",0.6451,-10.8976641751629,-10.8976641751629
-133,3,Social protection,Sosyal koruma,0.3517,,
-1330,4,Social protection,Sosyal koruma,0.3517,,
-13301,5,Childcare services,Çocuk bakım hizmetleri,0.3517,,
-139,3,Other services,Diğer hizmetler,1.1758,,
-1390,4,Other services,Diğer hizmetler,1.1758,,
-13902,5,Religious services,Dini hizmetler,0.4022,,
-13909,5,Other services n.e.c.,Başka yerde sınıflandırılmamış diğer hizmetler,0.7737,,
+code,level,name_en,name_tr,weight,mom_pct,chained_mom_pct,mom_products_pct,chained_mom_products_pct
+01,2,Food and non-alcoholic beverages,Gıda ve alkolsüz içecekler,24.4444,2.7242966619178928,5.070687578637201,2.7242966619178928,5.070687578637201
+011,3,Food,Gıda,22.104,2.7965581487842552,4.294824205934278,2.7965581487842552,4.294824205934278
+0111,4,Cereals and cereal products,Tahıllar ve tahıl ürünleri,4.4505,0.8668320609099752,-1.107552584600624,0.8668320609099752,-1.107552584600624
+01111,5,Cereals,Tahıllar,0.4673,,0.7961097229900904,,0.7961097229900904
+01112,5,Flour of cereals,Tahıl unları,0.3604,,0.8382158834490783,,0.8382158834490783
+01113,5,Bread and bakery products,Ekmek ve unlu mamuller,3.3873,1.2073621435447899,0.44055156741169554,1.2073621435447899,0.44055156741169554
+01114,5,Breakfast cereals,Kahvaltılık tahıl ürünleri,0.0284,,0.4343643541479203,,0.4343643541479203
+01115,5,"Macaroni, noodles, couscous and similar pasta products","Makarna, erişte, kuskus ve benzeri makarna ürünleri",0.207,-4.705523247828711,-27.71062883449884,-4.705523247828711,-27.71062883449884
+0112,4,"Live animals, and meat and other parts of slaughtered land animals","Canlı hayvanlar, kesilen kara hayvanlarının etleri ve diğer kısımları",4.6082,4.304466597236938,5.036955765046636,4.304466597236938,5.036955765046636
+01122,5,"Meat, fresh, chilled or frozen","Et, taze, soğutulmuş veya dondurulmuş",3.6716,5.301928752847679,3.9415370599102495,5.301928752847679,3.9415370599102495
+01123,5,"Meat, dried, salted, in brine or smoked","Et, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş",0.6113,-1.6865068209544563,10.295826289559606,-1.6865068209544563,10.295826289559606
+01124,5,"Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked","Kesilmiş hayvanların sakatat ve diğer parçaları (taze, soğutulmuş veya dondurulmuş, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş)",0.0832,,2.675608576855981,,2.675608576855981
+01125,5,"Preparations of meat, offal, blood and other parts of slaughtered animals","Kesilmiş hayvanların et, sakatat ve diğer parçalarından yemeye hazır hale getirilmiş ürünler",0.2422,,2.238138146371993,,2.238138146371993
+0113,4,Fish and other seafood,Balıklar ve diğer su ürünleri,0.3777,7.567567567567557,8.71299157451968,7.567567567567557,8.71299157451968
+01131,5,"Fish, live, fresh, chilled or frozen","Balıklar, canlı, taze, soğutulmuş veya dondurulmuş",0.3408,7.567567567567557,9.705188476015692,7.567567567567557,9.705188476015692
+01133,5,Fish preparations,Konserve edilmiş veya işlenmiş balık ürünleri,0.0369,,-0.5397307861913947,,-0.5397307861913947
+0114,4,"Milk, other dairy products and eggs","Süt, diğer süt ürünleri ve yumurtalar",3.2758,7.462144206903145,16.308143586013845,7.462144206903145,16.308143586013845
+01141,5,Raw and whole milk,Çiğ ve tam yağlı süt,0.5202,,0.7961285446722588,,0.7961285446722588
+01142,5,Skimmed milk,Yağı alınmış süt,0.0557,22.276688453159043,67.48734253375007,22.276688453159043,67.48734253375007
+01143,5,Other milk and cream,Diğer sütler ve krema,0.0531,1.5813714443851041,0.44888615300950896,1.5813714443851041,0.44888615300950896
+01145,5,Cheese,Peynir,1.4972,,-0.06703593381955919,,-0.06703593381955919
+01146,5,Yoghurt and similar products,Yoğurt ve benzeri ürünler,0.4911,4.3500633043434735,8.373814088873832,4.3500633043434735,8.373814088873832
+01147,5,Milk-based dessert and beverages,Süt bazlı tatlı ve içecekler,0.0579,25.0,0.10181130315265463,25.0,0.10181130315265463
+01148,5,Eggs,Yumurtalar,0.6006,,2.396144974680192,,2.396144974680192
+0115,4,Oils and fats,Sıvı ve katı yağlar,1.402,0.0,0.1708086282543375,0.0,0.1708086282543375
+01151,5,Vegetable oils,Bitkisel sıvı yağlar,0.9962,0.0,-0.13577570862098876,0.0,-0.13577570862098876
+01152,5,Butter and other oils and fats derived from milk,Tereyağı ve sütten elde edilen diğer yağlar,0.3332,,0.6165056161613114,,0.6165056161613114
+01153,5,Margarine and similar preparations,Margarin,0.0726,,2.175649507231814,,2.175649507231814
+0116,4,Fruits and nuts,Meyveler ve sert kabuklu meyveler,2.2924,0.5470938653384038,13.87403919426422,0.5470938653384038,13.87403919426422
+01161,5,"Dates, figs and tropical fruits, fresh","Hurma, incir ve tropikal meyveler, taze",0.2413,9.660406483149009,42.66434449022603,9.660406483149009,42.66434449022603
+01162,5,"Citrus fruits, fresh","Turunçgiller, taze",0.2696,15.559442849766564,17.344911712810674,15.559442849766564,17.344911712810674
+01163,5,"Stone fruits and pome fruits, fresh","Sert çekirdekli ve yumuşak çekirdekli meyveler, taze",0.5059,-5.551115123125782e-15,-0.7599518684618056,-5.551115123125782e-15,-0.7599518684618056
+01164,5,"Berries, fresh","Üzümsü meyveler, taze",0.0561,0.0,0.3076610870462293,0.0,0.3076610870462293
+01165,5,"Other fruits, fresh","Diğer meyveler, taze",0.3618,-15.867789685129658,1.1410643795543463,-15.867789685129658,1.1410643795543463
+01167,5,"Fruits, dried and dehydrated",Kurutulmuş ve dehidre meyveler,0.1112,,0.7090996557265195,,0.7090996557265195
+01168,5,"Nuts, in shell or shelled","Sert kabuklu meyveler, kabuklu veya kabuksuz",0.7465,,1.2096763846384695,,1.2096763846384695
+0117,4,"Vegetables, tubers, plantains, cooking bananas and pulses","Sebzeler, yumrulu sebzeler, plantainler, yemeklik muzlar ve bakliyat",3.4432,0.8377243986471515,-6.03712431696295,0.8377243986471515,-6.03712431696295
+01171,5,"Leafy or stem vegetables, fresh or chilled","Yeşil yapraklı veya saplı sebzeler, taze veya soğutulmuş",0.2157,,-0.26547963828416066,,-0.26547963828416066
+01172,5,"Fruit-bearing vegetables, fresh or chilled","Meyvesi yenen sebzeler, taze veya soğutulmuş (domates, biber, salatalık, kabak vb.)",1.3306,1.0271223389948791,-12.432195795959755,1.0271223389948791,-12.432195795959755
+01173,5,"Green leguminous vegetables, fresh or chilled","Yeşil baklagil sebzeleri, taze veya soğutulmuş",0.1487,,2.462519682959985,,2.462519682959985
+01174,5,"Other vegetables, fresh or chilled","Diğer sebzeler, taze veya soğutulmuş (soğan, sarımsak, havuç, mantar, zeytin vb.)",0.7404,0.9938299722555777,-0.5385649890960464,0.9938299722555777,-0.5385649890960464
+01175,5,"Tubers, plantains and cooking bananas, fresh or chilled",Yumrulu sebzeler,0.3519,,1.927130428946633,,1.927130428946633
+01176,5,Pulses,Kuru baklagiller,0.2172,,-0.9402165185130484,,-0.9402165185130484
+01179,5,"Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations","Konserve edilmiş veya işlenmiş sebze içerikli ürünler (salça, turşu, zeytin vb.)",0.4388,1.1102230246251564e-14,0.6738706046260701,1.1102230246251564e-14,0.6738706046260701
+0118,4,"Sugar, confectionery and desserts","Şeker, şekerlemeler ve tatlılar",1.5254,2.1965964047061375,1.7119431734166524,2.1965964047061375,1.7119431734166524
+01181,5,Cane sugar and beet sugar,Şeker,0.3545,,1.6393660874538973,,1.6393660874538973
+01183,5,"Jams, marmalades, fruit jellies, purées and pastes, and honey","Reçel, meyve jöleleri, marmelat, meyve püreleri ve ezmeleri, bal",0.2877,-0.6859217603606512,3.6003401588829087,-0.6859217603606512,3.6003401588829087
+01184,5,"Nut purées, nut butters and nut pastes","Sert kabuklu meyve püresi, meyve ezmesi ve macunu",0.0642,,0.7981248091210258,,0.7981248091210258
+01185,5,"Chocolate, cocoa and cocoa-based food products","Çikolata, kakao, kakao bazlı gıda ürünleri",0.3508,5.7371263440564295,0.3949844621248033,5.7371263440564295,0.3949844621248033
+01186,5,"Ice, ice cream and sorbets","Buz, dondurma ve buzlu şerbet (sorbe)",0.2133,0.2616811368469384,-0.10126868986475301,0.2616811368469384,-0.10126868986475301
+01189,5,Other sugar confectionery and desserts n.e.c.,Başka yerde sınıflandırılmamış tatlılar ve diğer şekerlemeler,0.2549,,0.9660114050292101,,0.9660114050292101
+0119,4,Ready-made food and other food products,Yemeye hazır gıdalar ve başka yerde sınıflandırılmamış diğer gıda ürünleri,0.7287,4.568548866665624,6.703514436292934,4.568548866665624,6.703514436292934
+01191,5,Ready-made food,"Yemeye hazır gıdalar (hazır pizza, börek, çorba vb.)",0.2643,,1.1600289651827245,,1.1600289651827245
+01192,5,Baby food,Bebek mamaları,0.0877,4.568548866665624,5.8153641278977375,4.568548866665624,5.8153641278977375
+01193,5,"Salt, condiments and sauces","Tuz, çeşniler ve soslar",0.1317,,0.3233894914983937,,0.3233894914983937
+01194,5,"Spices, culinary herbs and seeds","Baharatlar, yemeklerde kullanılan otlar ve tohumlar",0.1755,,1.2247345869120574,,1.2247345869120574
+01199,5,Other food products n.e.c.,Başka yerde sınıflandırılmamış diğer gıda ürünleri,0.0694,,0.6101125497349535,,0.6101125497349535
+012,3,Non-alcoholic beverages,Alkolsüz içecekler,2.3404,2.041820202469051,12.395213689668893,2.041820202469051,12.395213689668893
+0121,4,Fruit and vegetable juices,Meyve ve sebze suları,0.1832,2.220446049250313e-14,1.0576452303238781,2.220446049250313e-14,1.0576452303238781
+01210,5,Fruit and vegetable juices,Meyve ve sebze suları,0.1832,2.220446049250313e-14,1.0576452303238781,2.220446049250313e-14,1.0576452303238781
+0122,4,Coffee and coffee substitutes,Kahve ve kahve ikameleri,0.3373,25.007638644826237,17.166288848309087,25.007638644826237,17.166288848309087
+01220,5,Coffee and coffee substitutes,Kahve,0.3373,25.007638644826237,17.166288848309087,25.007638644826237,17.166288848309087
+0123,4,"Tea, maté and other plant-derived products for infusion","Çay, mate çayı ve demlenerek hazırlanan diğer bitkisel ürünler",0.705,-7.269359312226056,1.0135800857455468,-7.269359312226056,1.0135800857455468
+01230,5,"Tea, maté and other plant-derived products for infusion",Çay ve demlenerek hazırlanan diğer bitkisel ürünler,0.705,-7.269359312226056,1.0135800857455468,-7.269359312226056,1.0135800857455468
+0125,4,Water,Maden suları ve kaynak suları,0.5954,,1.4911152854855336,,1.4911152854855336
+01250,5,Water,Maden suları ve kaynak suları,0.5954,,1.4911152854855336,,1.4911152854855336
+0126,4,Soft drinks,Meşrubatlar,0.5195,0.48661800486615725,26.32619907949154,0.48661800486615725,26.32619907949154
+01260,5,Soft drinks,Meşrubatlar,0.5195,0.48661800486615725,26.32619907949154,0.48661800486615725,26.32619907949154
+02,2,"Alcoholic beverages, tobacco","Alkollü içecekler, tütün ve tütün ürünleri",2.7549,,,,
+021,3,Alcoholic beverages,Alkollü içecekler,0.5977,,,,
+0211,4,Spirits and liquors,İçkiler ve likörler,0.2781,,,,
+02110,5,Spirits and liquors,İçkiler ve likörler,0.2781,,,,
+0212,4,Wine,Şaraplar,0.0478,,,,
+02121,5,Wine from grapes,"Şarap, üzümden",0.0478,,,,
+0213,4,Beer,Biralar,0.2718,,,,
+02130,5,Beer,Biralar,0.2718,,,,
+023,3,Tobacco,Tütün ve tütün ürünleri,2.1572,,,,
+0230,4,Tobacco,Tütün ve tütün ürünleri,2.1572,,,,
+02301,5,Cigarettes,Sigaralar,2.1572,,,,
+03,2,Clothing and footwear,Giyim ve ayakkabı,7.9038,-2.747494765503599,-1.961355246278662,-2.747494765503599,-1.961355246278662
+031,3,Clothing,Giyim,6.7958,-2.8833350599945984,-1.6428791517461905,-2.8833350599945984,-1.6428791517461905
+0312,4,Garments,Giysiler,6.5103,-3.099416184171509,-1.6598111144978778,-3.099416184171509,-1.6598111144978778
+03121,5,Garments for men or boys,Erkek ve erkek çocuk giysileri,3.0621,-1.5481891127639302,2.398676041611658,-1.5481891127639302,2.398676041611658
+03122,5,Garments for women or girls,Kadın ve kız çocuk giysileri,3.1893,-4.460392764817502,-5.0682428428417525,-4.460392764817502,-5.0682428428417525
+03123,5,Garments for infants (under 2 years of age),Bebek giysileri (0-2 yaş),0.1409,-6.005376487243776,-10.649799015018612,-6.005376487243776,-10.649799015018612
+03124,5,School uniforms,Okul üniformaları,0.1181,,,,
+0313,4,Other articles of clothing and clothing accessories,Diğer giyim eşyaları ve giyim aksesuarları,0.1945,4.349327884627198,-1.1460390281200716,4.349327884627198,-1.1460390281200716
+03131,5,Other articles of clothing,Diğer giyim eşyaları,0.1945,4.349327884627197,-1.1460390281200716,4.349327884627197,-1.1460390281200716
+0314,4,"Cleaning, repair, tailoring and hire of clothing","Giyim eşyalarının temizlenmesi, onarımı, tadilatı, dikimi ve kiralanması",0.0909,,,,
+03141,5,Cleaning of clothing,Giyim eşyalarının temizlenmesi,0.0154,,,,
+03142,5,"Repair, tailoring and hire of clothing","Giyim eşyalarının onarımı, tadilatı, dikimi ve kiralanması",0.0755,,,,
+032,3,Footwear,Ayakkabılar,1.108,-1.914332785989218,-3.9833173494511875,-1.914332785989218,-3.9833173494511875
+0321,4,Shoes and other footwear,Ayakkabılar,1.108,-1.914332785989218,-3.9833173494511875,-1.914332785989218,-3.9833173494511875
+03211,5,Footwear for men,Erkek ayakkabıları,0.5265,-1.7969301578155614,-2.8580255411764677,-1.7969301578155614,-2.8580255411764677
+03212,5,Footwear for women,Kadın ayakkabıları,0.4054,-2.0668056121693605,-5.4723226076384694,-2.0668056121693605,-5.4723226076384694
+03213,5,Footwear for infants and children,Bebek ve çocuk ayakkabıları,0.1761,,,,
+04,2,"Housing, water, electricity, gas and other fuels","Konut, su, elektrik, gaz ve diğer yakıtlar",11.402,0.7270069502561584,0.19072381425075946,0.7270069502561584,0.19072381425075946
+041,3,Actual rental payments made for housing,Konut için yapılan gerçek kira ödemeleri,6.7638,,,,
+0411,4,Actual rental payments made by tenants for main residence,Ana ikametgah için kiracılar tarafından ödenen gerçek kiralar,6.7638,,,,
+04110,5,Actual rental payments made by tenants for main residence,Kiracılar tarafından ödenen gerçek kira,6.7638,,,,
+043,3,"Maintenance, repair and security of the dwelling","Konutun bakımı, onarımı ve güvenliği",0.798,2.2141304142805023,-1.0726453686887405,2.2141304142805023,-1.0726453686887405
+0431,4,Security equipment and materials for dwelling maintenance and repair,Konutun bakım ve onarımı için malzemeler ve güvenlik ekipmanları,0.3482,6.458998506185354,,6.458998506185354,
+04311,5,Materials for the maintenance and repair of the dwelling,Konutun bakım ve onarımı için malzemeler,0.3482,6.458998506185354,,6.458998506185354,
+0432,4,"Services for the maintenance, repair and security of the dwelling","Konutun bakım, onarım ve güvenlik hizmetleri",0.4497,-1.0726453686887423,-1.0726453686887405,-1.0726453686887423,-1.0726453686887405
+04320,5,"Services for the maintenance, repair and security of the dwelling","Konutun bakım, onarım ve güvenlik hizmetleri",0.4497,-1.0726453686887423,-1.0726453686887405,-1.0726453686887423,-1.0726453686887405
+044,3,Water supply and miscellaneous services relating to the dwelling,Konutla ilgili su temini ve çeşitli hizmetler,0.6621,0.34823549412625776,0.35166867096541043,0.34823549412625776,0.35166867096541043
+0441,4,Water supply,Su temini,0.6621,0.34823549412625776,0.35166867096541043,0.34823549412625776,0.35166867096541043
+04411,5,Water supply delivered through network systems,Su (şebeke suyu),0.6621,0.34823549412625776,0.35166867096541043,0.34823549412625776,0.35166867096541043
+045,3,"Electricity, gas and other fuels","Elektrik, gaz ve diğer yakıtlar",3.1781,0.4325102562604317,0.47517471634950237,0.4325102562604317,0.47517471634950237
+0451,4,Electricity,Elektrik,1.2737,0.0,0.0,0.0,0.0
+04510,5,Electricity,Elektrik,1.2737,0.0,0.0,0.0,0.0
+0452,4,Gas,Gaz,1.4045,0.9786834072063213,1.0756734850779326,0.9786834072063213,1.0756734850779326
+04521,5,Natural gas through networks,Doğalgaz ve ilgili abonelik ücretleri,1.0818,0.10509901087720555,0.10509901087720763,0.10509901087720555,0.10509901087720763
+04522,5,Liquefied hydrocarbons,Tüpgaz (ev tüpü),0.3227,3.90723500295729,4.325866917228649,3.90723500295729,4.325866917228649
+0454,4,Solid fuels,Katı yakıtlar,0.4999,0.0,0.0,0.0,0.0
+04541,5,"Coal, coal briquettes, peat and peat briquettes","Kömür, kömür briketi ve turba",0.3455,0.0,0.0,0.0,0.0
+04542,5,"Wood fuel, including pellets and briquettes","Yakacak odun, peletler ve briketler dahil",0.1545,0.0,0.0,0.0,0.0
+05,2,"Furnishings, household equipment and routine household maintenance","Mobilya, mefruşat ve evde kullanılan ekipmanlar ile rutin ev bakım ve onarımı",7.9201,1.1502783938297272,2.984047497471587,1.1502783938297272,2.984047497471587
+051,3,"Furniture, furnishings, and loose carpets","Mobilya, mefruşat ve halılar",2.9962,0.3369779242537304,1.0429902225599141,0.3369779242537304,1.0429902225599141
+0511,4,"Furniture, furnishings and loose carpets","Mobilya, mefruşat ve halılar",2.9962,0.3369779242537304,1.0429902225599141,0.3369779242537304,1.0429902225599141
+05111,5,Household furniture,Ev mobilyaları,2.6236,-0.014503809512060921,-0.3132035034399183,-0.014503809512060921,-0.3132035034399183
+05114,5,"Furnishings, loose carpets and rugs","Mefruşat, halılar ve kilimler",0.3726,2.8118772176190827,10.273314440803837,2.8118772176190827,10.273314440803837
+052,3,Household textiles,Ev tekstilleri,0.685,5.3360711520674755,25.901738494201474,5.3360711520674755,25.901738494201474
+0521,4,Household textiles,Ev tekstilleri,0.685,5.3360711520674755,25.901738494201474,5.3360711520674755,25.901738494201474
+05211,5,Furnishing fabrics and curtains,Döşemelik kumaşlar ve perdeler,0.231,-0.008824544463031783,1.3696631240943002,-0.008824544463031783,1.3696631240943002
+05212,5,Bed linen and bedding,Yatak takımları ve yatak olarak kullanılan eşyalar,0.2841,10.7696348824165,44.83001976557608,10.7696348824165,44.83001976557608
+05213,5,Table linen and bathroom linen,Masa ve banyo tekstili,0.0539,0.0,1.0304920929788741,0.0,1.0304920929788741
+05219,5,Other household textiles,Diğer ev tekstilleri,0.116,5.151671886574592,23.346373561943157,5.151671886574592,23.346373561943157
+053,3,Household appliances,Ev aletleri,1.9417,1.7474258409891683,0.349685644714115,1.7474258409891683,0.349685644714115
+0531,4,Major electric and other household appliances,Elektrikli veya elektriksiz büyük ev aletleri,1.5981,1.9297764140146063,-0.042477671349527846,1.9297764140146063,-0.042477671349527846
+05311,5,Major kitchen appliances,Elektrikli büyük mutfak eşyaları,0.6798,3.167749979321863,-0.2442379902673486,3.167749979321863,-0.2442379902673486
+05312,5,Major laundry appliances,Çamaşır makineleri ve kurutma makineleri,0.3793,2.3250735030482512,0.0,2.3250735030482512,0.0
+05313,5,Heaters and air conditioners,"Isıtıcılar, klimalar",0.3188,0.42227383857243295,-0.06961838180888913,0.42227383857243295,-0.06961838180888913
+05314,5,Cleaning equipment,Temizlik ekipmanları (elektrik süpürgesi vb.),0.2202,-0.3904724257463836,0.2929173946255359,-0.3904724257463836,0.2929173946255359
+0532,4,Small household appliances,Küçük ev aletleri,0.1911,1.616960063903329,3.9005997387641544,1.616960063903329,3.9005997387641544
+05321,5,Small appliances for the cooking and processing of food,Yiyecek pişirme ve işlemede kullanılan küçük aletler,0.0875,1.47051084192837,3.1125568959342376,1.47051084192837,3.1125568959342376
+05322,5,Small appliances for the preparation of beverages,İçecek hazırlamada kullanılan küçük aletler,0.0502,1.2862582425114852,4.157640670596963,1.2862582425114852,4.157640670596963
+05329,5,Other small household appliances,Diğer küçük ev aletleri,0.0534,2.1678128421183005,4.90509282781697,2.1678128421183005,4.90509282781697
+0533,4,"Repair, installation and hire of household appliances","Ev aletlerinin onarımı, kurulumu ve kiralanması",0.1525,0.0,0.0,0.0,0.0
+05330,5,"Repair, installation and hire of household appliances","Ev aletlerinin onarımı, kurulumu ve kiralanması",0.1525,0.0,0.0,0.0,0.0
+054,3,"Glassware, tableware and household utensils","Züccaciye, yemek takımı ve ev gereçleri",0.7805,0.8828193821899996,10.846814163321717,0.8828193821899996,10.846814163321717
+0540,4,"Glassware, tableware and household utensils","Züccaciye, yemek takımı ve ev gereçleri",0.7805,0.8828193821899996,10.846814163321717,0.8828193821899996,10.846814163321717
+05401,5,"Glassware, crystal ware, ceramic ware and china ware","Cam, kristal, seramik, porselen ve çin porseleni eşyalar",0.3239,1.811198400020306,20.392651695455744,1.811198400020306,20.392651695455744
+05402,5,"Cutlery, flatware and silverware",Çatal bıçak takımları ve gümüş çatal bıçak takımları,0.0586,-2.921639538487254e-16,4.321462475304738,-2.921639538487254e-16,4.321462475304738
+05403,5,Kitchen utensils and articles,Mutfak gereçleri ve eşyaları,0.398,0.2572697639013001,3.3688463987679107,0.2572697639013001,3.3688463987679107
+055,3,Tools and equipment for house and garden,Ev ve bahçe alet ve ekipmanları,0.177,0.9089640005144605,-1.0201742102694644,0.9089640005144605,-1.0201742102694644
+0552,4,Non-motorized tools and miscellaneous accessories,Motorlu olmayan ev ve bahçe aletleri ve çeşitli aksesuarlar,0.177,0.9089640005144605,-1.0201742102694644,0.9089640005144605,-1.0201742102694644
+05522,5,Miscellaneous accessories,"Çeşitli hırdavat malzemeleri ve aksesuarlar (pil, ampul vb.)",0.177,0.9089640005144605,-1.0201742102694644,0.9089640005144605,-1.0201742102694644
+056,3,Goods and services for routine household maintenance,Rutin ev bakımı için mal ve hizmetler,1.3397,0.15119355065802018,-5.381626846903509,0.15119355065802018,-5.381626846903509
+0561,4,Non-durable household goods,Dayanıklı olmayan ev eşyaları,1.0389,0.15119355065802018,-5.381626846903509,0.15119355065802018,-5.381626846903509
+05611,5,Household cleaning and maintenance products,Ev temizlik ve bakım ürünleri,0.8402,0.07404843404146706,-7.5168739409267165,0.07404843404146706,-7.5168739409267165
+05619,5,Other non-durable household goods,Diğer dayanıklı olmayan ev eşyaları,0.1986,0.4775647841989463,3.779652779730558,0.4775647841989463,3.779652779730558
+0562,4,Domestic services and household services,Ev içi hizmetler ve hanehalkı hizmetleri,0.3008,,,,
+05629,5,Other household services,Diğer hanehalkı hizmetleri,0.3008,,,,
+06,2,Health,Sağlık,2.7923,-11.457714528729115,,-11.457714528729115,
+061,3,Medicines and health products,İlaçlar ve sağlık ürünleri,1.0036,-11.457714528729115,,-11.457714528729115,
+0611,4,Medicines,İlaçlar,0.6872,,,,
+06111,5,"Medicines, vaccines and other pharmaceutical preparations","İlaçlar, aşılar ve diğer eczacılık ürünleri",0.6872,,,,
+0613,4,Assistive products,Yardımcı ürünler,0.3165,-11.457714528729115,,-11.457714528729115,
+06131,5,Assistive products for vision,Görmeye yardımcı ürünler,0.2232,,,,
+06133,5,Assistive products for mobility and daily living,Hareket ve günlük yaşam için yardımcı ürünler,0.0932,-11.457714528729115,,-11.457714528729115,
+062,3,Outpatient care services,Ayaktan tedavi hizmetleri,0.9965,,,,
+0622,4,Outpatient dental services,Ayaktan ağız ve diş tedavi hizmetleri,0.5978,,,,
+06229,5,Other outpatient dental services,Diğer ayaktan ağız ve diş tedavi hizmetleri,0.5978,,,,
+0623,4,Other outpatient care services,Diğer ayaktan tedavi hizmetleri,0.3988,,,,
+06231,5,Outpatient curative and rehabilitative services,Ayaktan tedavi edici ve rehabilite edici hizmetler,0.3988,,,,
+063,3,Inpatient care services,Yatarak tedavi hizmetleri,0.7222,,,,
+0631,4,Inpatient curative and rehabilitative services,Yatarak tedavi edici ve rehabilite edici hizmetler,0.7222,,,,
+06310,5,Inpatient curative and rehabilitative services,Yatarak tedavi edici ve rehabilite edici hizmetler,0.7222,,,,
+064,3,Other health services,Diğer sağlık hizmetleri,0.0699,,,,
+0641,4,Diagnostic imaging services and medical laboratory services,Tanısal görüntüleme hizmetleri ve medikal (tıbbi) laboratuvar hizmetleri,0.0699,,,,
+06410,5,Diagnostic imaging services and medical laboratory services,Tanısal görüntüleme hizmetleri ve medikal (tıbbi) laboratuvar hizmetleri,0.0699,,,,
+07,2,Transport,Ulaştırma,16.6169,0.0,3.378508580931694,0.0,3.378508580931694
+071,3,Purchase of vehicles,Araç satın alımı,5.1178,,7.003662730853555,,7.003662730853555
+0711,4,Motor cars,Motorlu taşıtlar,4.5857,,,,
+07111,5,New motor cars,Birinci el motorlu taşıtlar,4.5857,,,,
+0712,4,Motorcycles,Motosikletler,0.4769,,7.299246917439395,,7.299246917439395
+07120,5,Motorcycles,Motosikletler,0.4769,,7.299246917439395,,7.299246917439395
+0713,4,Bicycles,Bisikletler,0.0553,,4.35632887486157,,4.35632887486157
+07130,5,Bicycles,Bisikletler,0.0553,,4.35632887486157,,4.35632887486157
+072,3,Operation of personal transport equipment,Kişisel ulaşım araçlarının kullanımı,4.8757,0.0,,0.0,
+0721,4,Parts and accessories for personal transport equipment,Kişisel ulaşım araçlarının parça ve aksesuarları,0.3585,0.0,,0.0,
+07211,5,Tyres,Lastikler,0.1836,,,,
+07212,5,Parts for personal transport equipment,Kişisel ulaşım araçlarının parçaları,0.1124,,,,
+07213,5,Accessories for personal transport equipment,Kişisel ulaşım araçlarının aksesuarları,0.0624,0.0,,0.0,
+0722,4,Fuels and lubricants for personal transport equipment,Kişisel ulaşım araçları için yakıtlar ve yağlar,3.229,,,,
+07221,5,Diesel,Motorin (Mazot),1.3919,,,,
+07222,5,Petrol,Benzin,1.2364,,,,
+07223,5,Other fuels for personal transport equipment,Kişisel ulaşım araçları için diğer yakıtlar,0.5801,,,,
+07224,5,Lubricants,Yağlar,0.0207,,,,
+0723,4,Maintenance and repair of personal transport equipment,Kişisel ulaşım araçlarının bakım ve onarımı,0.9917,,,,
+07230,5,Maintenance and repair of personal transport equipment,Kişisel ulaşım araçlarının bakım ve onarımı,0.9917,,,,
+0724,4,Other services related to personal transport equipment,Kişisel ulaşım araçları ile ilgili diğer hizmetler,0.2965,,,,
+07242,5,Toll facilities,Geçiş ücretleri,0.0343,,,,
+07243,5,"Driving lessons, tests, licences and roadworthiness tests","Sürücü kursları, araç muayene, emisyon ölçüm ücreti vb. hizmetler",0.19,,,,
+07244,5,Hire of personal transport equipment without driver,Kişisel ulaşım araçlarının sürücüsüz olarak kiralanması,0.0723,,,,
+073,3,Passenger transport services,Yolcu taşıma hizmetleri,6.142,,0.0,,0.0
+0731,4,Passenger transport by railway,Demir yolu ile yolcu taşımacılığı,0.1151,,,,
+07311,5,Passenger transport by train,Tren ile yolcu taşımacılığı,0.0984,,,,
+07312,5,Passenger transport by rapid transit and tram,Metro ve tramvay ile yolcu taşımacılığı,0.0167,,,,
+0732,4,Passenger transport by road,Kara yolu ile yolcu taşımacılığı,5.1049,,0.0,,0.0
+07321,5,Passenger transport by bus and coach,Otobüs ile yolcu taşımacılığı,3.6534,,0.0,,0.0
+07322,5,Passenger transport by taxi and hired vehicle with driver,Taksi ve sürücüsü ile birlikte kiralanmış taşıtlarla yolcu taşımacılığı,0.6625,,,,
+07323,5,Passenger transport for students to and from school,Okul servisleri,0.789,,,,
+0733,4,Passenger transport by air,Hava yolu ile yolcu taşımacılığı,0.8737,,,,
+07331,5,"Passenger transport by air, domestic",Hava yolu ile yurt içi yolcu taşımacılığı,0.5863,,,,
+07332,5,"Passenger transport by air, international",Hava yolu ile yurt dışı yolcu taşımacılığı,0.2874,,,,
+0734,4,Passenger transport by sea and inland waterway,Deniz ve iç sularda yolcu taşımacılığı,0.0483,,0.0,,0.0
+07340,5,Passenger transport by sea and inland waterway,Deniz ve iç sularda yolcu taşımacılığı,0.0483,,0.0,,0.0
+074,3,Transport services for goods,Posta ve mal taşımacılığı hizmetleri,0.4814,,,,
+0741,4,Postal and courier services,Posta ve kurye hizmetleri,0.0412,,,,
+07412,5,Courier and parcel delivery services,Kurye ve paket/koli dağıtım hizmetleri,0.0412,,,,
+0749,4,Other transport of goods,Diğer mal taşımacılığı,0.4402,,,,
+07491,5,Removal and storage services,Nakliye ve depolama hizmetleri,0.4338,,,,
+07492,5,Delivery of goods,"Malların dağıtım ücretleri (kurye, paket servis vb.)",0.0064,,,,
+08,2,Information and communication,Bilgi ve iletişim,3.1035,0.7908648022707785,-0.6929533140393351,0.7908648022707785,-0.6929533140393351
+081,3,Information and communication equipment,Bilgi ve iletişim ekipmanları,1.4766,1.66223006491085,-0.6240796770219714,1.66223006491085,-0.6240796770219714
+0812,4,Mobile telephone equipment,Mobil telefon ekipmanları,0.8738,2.3841833726979287,-1.0242770036822502,2.3841833726979287,-1.0242770036822502
+08120,5,Mobile telephone equipment,Mobil telefon ve ekipmanları,0.8738,2.3841833726979287,-1.0242770036822502,2.3841833726979287,-1.0242770036822502
+0813,4,Information processing equipment,Bilgi işleme ekipmanları,0.1984,2.290659010473295,0.7596695872782666,2.290659010473295,0.7596695872782666
+08131,5,"Computers, laptops and tablets","Bilgisayarlar, diz üstü bilsayarlar ve tablet bilgisayarlar",0.1808,2.4613214877296623,0.9754415819249518,2.4613214877296623,0.9754415819249518
+08132,5,Peripheral equipment and its consumable components,Bilgisayar çevre birimleri ve sarf malzemeleri,0.0176,0.5374899259306132,-1.4372003680338752,0.5374899259306132,-1.4372003680338752
+0814,4,"Equipment for the reception, recording and reproduction of sound and vision","Ses ve görüntü alma, kaydetme ve çoğaltma ekipmanları",0.2583,-0.4538830340216654,-0.40327381255194084,-0.4538830340216654,-0.40327381255194084
+08140,5,"Equipment for the reception, recording and reproduction of sound and vision","Ses ve görüntü alma, kaydetme ve çoğaltma ekipmanları",0.2583,-0.4538830340216654,-0.40327381255194084,-0.4538830340216654,-0.40327381255194084
+0819,4,Other information and communication equipment and accessories,Diğer bilgi ve iletişim ekipmanları ve aksesuarları,0.1461,0.23217469400276994,-0.5766431936875538,0.23217469400276994,-0.5766431936875538
+08191,5,Other information and communication equipment,Diğer bilgi ve iletişim ekipmanları,0.0372,0.26762037419887763,-1.4917842152446292,0.26762037419887763,-1.4917842152446292
+08192,5,Other information and communication accessories,Diğer bilgi ve iletişim aksesuarları,0.1089,0.2200665277649811,-0.26437730934172343,0.2200665277649811,-0.26437730934172343
+083,3,Information and communication services,Bilgi ve iletişim hizmetleri,1.6269,0.0,-0.0022830394289519162,0.0,-0.0022830394289519162
+0832,4,Mobile communication services,Mobil iletişim hizmetleri,1.1465,,,,
+08320,5,Mobile communication services,Mobil iletişim hizmetleri,1.1465,,,,
+0833,4,Internet access provision services and online storage services,İnternet erişimi sağlama hizmetleri ve ağ depolama hizmetleri,0.3395,,,,
+08330,5,Internet access provision services and online storage services,İnternet erişim hizmetleri,0.3395,,,,
+0835,4,Repair and rental of information and communication equipment,Bilgi ve iletişim ekipmanlarının onarımı ve kiralanması,0.0479,0.0,-0.0022830394289519162,0.0,-0.0022830394289519162
+08350,5,Repair and rental of information and communication equipment,Bilgi ve iletişim ekipmanlarının onarımı ve kiralanması,0.0479,0.0,-0.0022830394289519162,0.0,-0.0022830394289519162
+0839,4,Other information and communication services,Diğer bilgi ve iletişim hizmetleri,0.093,,,,
+08392,5,Subscriptions to audiovisual streaming services and rental of audiovisual content,"Görsel-işitsel içeriklerin aboneliği, kiralanması ve çevrim içi yayın hizmetleri",0.093,,,,
+09,2,"Recreation, sport and culture","Eğlence, dinlence, spor ve kültür",4.3382,1.5794818573841969,0.09919236192714731,1.5794818573841969,0.09919236192714731
+092,3,Other recreational goods,Diğer eğlence malları,0.3944,-12.319244821531639,0.34641894130131856,-12.319244821531639,0.34641894130131856
+0921,4,"Games, toys and hobby-related articles","Oyunlar, oyuncaklar ve hobiler",0.2347,-12.319244821531639,0.34641894130131856,-12.319244821531639,0.34641894130131856
+09211,5,"Video game computers, consoles, game applications and software","Video oyunu bilgisayarları, oyun konsolları, oyun uygulamaları ve yazılımları",0.0385,0.7143806602160686,,0.7143806602160686,
+09212,5,"Other games, toys and hobby-related articles","Diğer oyunlar, oyuncaklar ve hobiler",0.1962,-14.876811493536158,0.34641894130131856,-14.876811493536158,0.34641894130131856
+0922,4,"Sporting, camping and open-air recreation equipment","Spor, kamp ve açık hava eğlence ekipmanları",0.1598,,,,
+09221,5,Sporting equipment,Spor ekipmanları,0.1598,,,,
+093,3,Garden products and pets,Bahçe ürünleri ve ev hayvanları,0.4846,11.7231805552777,,11.7231805552777,
+0932,4,Pets and pet products,Ev hayvanları ve ev hayvanları için ürünler,0.4846,11.7231805552777,,11.7231805552777,
+09322,5,Products for pets and other household animals,Ev hayvanları ve diğer evcil hayvanlar için ürünler,0.4846,11.7231805552777,,11.7231805552777,
+094,3,Recreational services,Eğlence ve dinlence hizmetleri,1.9297,,,,
+0945,4,Veterinary and other services for pets,Veterinerlik ve ev hayvanları için diğer hizmetler,0.2784,,,,
+09450,5,Veterinary and other services for pets,Veterinerlik ve ev hayvanları için diğer hizmetler,0.2784,,,,
+0946,4,Recreational and sporting services,"Eğlence, dinlence ve spor hizmetleri",1.5798,,,,
+09461,5,Recreational and leisure services,Eğlence ve dinlence hizmetleri,0.3765,,,,
+09462,5,Services associated with the practice of sports,Spor faaliyetlerine katılım,1.2034,,,,
+0947,4,Games of chance,Şans oyunları,0.0715,,,,
+09470,5,Games of chance,Şans oyunları,0.0715,,,,
+096,3,Cultural services,Kültürel hizmetler,0.4268,,,,
+0961,4,"Services provided by cinemas, theatres and concert venues","Sinema, tiyatro ve konser salonlarında verilen hizmetler",0.1849,,,,
+09610,5,"Services provided by cinemas, theatres and concert venues","Sinema, tiyatro ve konser salonlarında verilen hizmetler",0.1849,,,,
+0969,4,Other cultural services,Diğer kültürel hizmetler,0.2419,,,,
+09690,5,Other cultural services,Diğer kültürel hizmetler,0.2419,,,,
+097,3,"Newspapers, books and stationery","Gazete, kitap ve kırtasiye malzemeleri",0.5114,2.686289470143708,-0.09160268469050603,2.686289470143708,-0.09160268469050603
+0971,4,Books,Kitaplar,0.34,,0.28951524955149743,,0.28951524955149743
+09711,5,Educational books and textbooks,Eğitsel kitaplar ve ders kitapları,0.2436,,0.0,,0.0
+09719,5,Other books,Diğer kitaplar,0.0965,,1.023539898735648,,1.023539898735648
+0974,4,Stationery and drawing materials,Kırtasiye ve çizim malzemeleri,0.1713,2.686289470143708,-0.8484425329440937,2.686289470143708,-0.8484425329440937
+09740,5,Stationery and drawing materials,Kırtasiye ve çizim malzemeleri,0.1713,2.686289470143708,-0.8484425329440937,2.686289470143708,-0.8484425329440937
+098,3,Package holidays,Paket turlar ve tatiller,0.5912,,,,
+0980,4,Package holidays,Paket turlar ve tatiller,0.5912,,,,
+09800,5,Package holidays,Paket turlar ve tatiller,0.5912,,,,
+10,2,Education services,Eğitim hizmetleri,2.0215,,,,
+101,3,Early childhood and primary education,Okul öncesi ve temel eğitim (ilkokul),0.6984,,,,
+1010,4,Early childhood and primary education,Okul öncesi ve temel eğitim (ilkokul),0.6984,,,,
+10101,5,Early childhood education,Okul öncesi eğitim,0.2398,,,,
+10102,5,Primary education,İlkokul eğitimi (temel eğitim),0.4586,,,,
+102,3,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,,,
+1020,4,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,,,
+10200,5,Secondary education,Ortaöğretim eğitimi (ortaokul ve lise),0.5479,,,,
+104,3,Tertiary education,Yükseköğretim eğitimi,0.7752,,,,
+1040,4,Tertiary education,Yükseköğretim eğitimi,0.7752,,,,
+10400,5,Tertiary education,Yükseköğretim eğitimi,0.7752,,,,
+11,2,Restaurants and accommodation services,Lokantalar ve konaklama hizmetleri,11.1349,,,,
+111,3,Food and beverage serving services,Yiyecek ve içecek sunum hizmetleri,8.4375,,,,
+1111,4,"Restaurants, cafés and the like","Lokantalar, kafeler ve benzerleri",7.9106,,,,
+11111,5,"Restaurants, cafés and the like – with full service","Lokantalar, kafeler ve benzerleri, tam sunum hizmeti verenler",7.5339,,,,
+11112,5,"Restaurants, cafés and the like – with limited service","Lokantalar, kafeler ve benzerleri, sınırlı sunum hizmeti verenler",0.3766,,,,
+1112,4,"Canteens, cafeterias and refectories","Kantinler, kafeteryalar ve yemekhaneler",0.527,,,,
+11121,5,"Canteens and cafeterias of universities, schools and kindergartens","Üniversitelerin, okulların ve kreşlerin kafeteryaları ve kantinleri",0.527,,,,
+112,3,Accommodation services,Konaklama hizmetleri,2.6974,,,,
+1120,4,Accommodation services,Konaklama hizmetleri,2.6974,,,,
+11201,5,"Hotels, motels, inns and similar accommodation services","Otel, motel, pansiyon ve benzeri yerlerdeki konaklama hizmetleri",2.5896,,,,
+11203,5,"Accommodation services of boarding schools, universities and other educational establishments","Yatılı okullar, üniversiteler ve diğer eğitim kurumlarındaki konaklama hizmetleri",0.1078,,,,
+12,2,Insurance and financial services,Sigorta ve finansal hizmetler,1.074,,,,
+121,3,Insurance,Sigorta,0.4282,,,,
+1212,4,Insurance connected with health,Sağlık sigortası,0.0282,,,,
+12120,5,Insurance connected with health,Sağlık sigortası,0.0282,,,,
+1213,4,Insurance connected with dwellings,Konut sigortası,0.0458,,,,
+12130,5,Insurance connected with dwellings,Konut sigortası,0.0458,,,,
+1214,4,Insurance connected with transport,Taşımacılık sigortası,0.3542,,,,
+12141,5,Personal transport insurance,Özel taşımacılık sigortası,0.3542,,,,
+122,3,Financial services,Finansal hizmetler,0.6458,,,,
+1222,4,Explicit charges by deposit-taking corporations,Mevduat kabul eden kuruluşlara yapılan doğrudan ödemeler,0.4834,,,,
+12220,5,Explicit charges by deposit-taking corporations,Mevduat kabul eden kuruluşlara yapılan doğrudan ödemeler,0.4834,,,,
+1229,4,Other financial services,Diğer finansal hizmetler,0.1624,,,,
+12291,5,Remittances fees,Havale ücretleri,0.1624,,,,
+13,2,"Personal care, social protection and miscellaneous goods and services","Kişisel bakım, sosyal koruma ve çeşitli mal ve hizmetler",4.4935,-15.171679294692836,-2.4103151326913874,-15.171679294692836,-2.4103151326913874
+131,3,Personal care,Kişisel bakım,1.872,-22.719306720076045,-1.8972777738615942,-22.719306720076045,-1.8972777738615942
+1311,4,Electric appliances for personal care,Kişisel bakıma yönelik elektrikli aletler,0.064,0.14938405150680273,-6.07511883173909,0.14938405150680273,-6.07511883173909
+13111,5,Purchase of electric appliances for personal care,Kişisel bakıma yönelik elektrikli aletler,0.064,0.14938405150680273,-6.07511883173909,0.14938405150680273,-6.07511883173909
+1312,4,"Other appliances, articles and products for personal care","Kişisel bakıma yönelik diğer aletler, malzemeler ve ürünler",1.2227,-23.916326601797895,-1.6828995407205172,-23.916326601797895,-1.6828995407205172
+13120,5,"Other appliances, articles and products for personal care","Kişisel bakıma yönelik diğer aletler, malzemeler ve ürünler",1.2227,-23.916326601797895,-1.6828995407205172,-23.916326601797895,-1.6828995407205172
+1313,4,Hairdressing salons and personal grooming establishments,Kuaför salonları ve kişisel bakım merkezleri,0.5853,,,,
+13131,5,Hairdressing,Kuaförlük hizmetleri,0.3928,,,,
+13132,5,Personal grooming treatments,Kişisel bakım hizmetleri,0.1925,,,,
+132,3,Other personal effects,Diğer kişisel eşyalar,1.094,-2.2565435174374677,-3.325397308185052,-2.2565435174374677,-3.325397308185052
+1321,4,Jewellery and watches,Mücevherat ve kol saatleri,0.4489,10.859728506787336,,10.859728506787336,
+13211,5,Purchase of jewellery and watches,Mücevherat ve kol saatleri,0.4489,10.859728506787336,,10.859728506787336,
+1329,4,Other personal effects n.e.c.,Başka yerde sınıflandırılmamış diğer kişisel eşyalar,0.6451,-11.38364708537192,-3.325397308185052,-11.38364708537192,-3.325397308185052
+13291,5,"Travel goods, baby articles and other personal effects n.e.c.","Başka yerde sınıflandırılmamış seyahat eşyaları, bebekler için malzemeler ve diğer kişisel eşyalar",0.6451,-11.383647085371921,-3.325397308185052,-11.383647085371921,-3.325397308185052
+133,3,Social protection,Sosyal koruma,0.3517,,,,
+1330,4,Social protection,Sosyal koruma,0.3517,,,,
+13301,5,Childcare services,Çocuk bakım hizmetleri,0.3517,,,,
+139,3,Other services,Diğer hizmetler,1.1758,,,,
+1390,4,Other services,Diğer hizmetler,1.1758,,,,
+13902,5,Religious services,Dini hizmetler,0.4022,,,,
+13909,5,Other services n.e.c.,Başka yerde sınıflandırılmamış diğer hizmetler,0.7737,,,,

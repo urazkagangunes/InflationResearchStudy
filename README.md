@@ -10,23 +10,45 @@ The research project started in February 2026 and is ongoing, with prices collec
 - 💹 **Live Daily Inflation & Audit Dashboard:** [**View Daily (1d), Weekly (7d) & Monthly (30d) Inflation + Scraping Audit →**](InflationItems/Logs/Audit/README.md) ([`daily_inflation_summary.csv`](InflationItems/Logs/Audit/daily_inflation_summary.csv))
 
 <!-- MONTHLY_INFLATION_START -->
-## Monthly Inflation (TÜİK-Weighted CPI)
+## Monthly Inflation (TÜİK-Weighted CPI — Normal vs. Chained)
 
-> Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml) | CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv)
+> Updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml) | CSV: [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv) | Methodology: [Normal vs. Chained Monthly Inflation](#normal-monthly-average-vs-chained-monthly-inflation)
 
-| Month | Status | MoM % | YoY % | YTD % | Index (`2026-02=100`) | Coverage % | Matched Products | Days |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `2026-12` | provisional | **+0.03%** | – | – | 108.45 | 86.6% | 465,186 | 2 |
-| `2026-11` | provisional | **+0.66%** | – | – | 108.41 | 92.0% | 673,546 | 30 |
-| `2026-10` | final | **+0.79%** | – | – | 107.71 | 56.3% | 233,774 | 31 |
-| `2026-09` | final | **+1.24%** | – | – | 106.86 | 55.3% | 186,222 | 30 |
-| `2026-08` | final | **+0.00%** | – | – | 105.55 | 39.9% | 40,363 | 31 |
-| `2026-07` | final | **-0.74%** | – | – | 105.55 | 39.5% | 43,455 | 31 |
-| `2026-06` | final | **+2.03%** | – | – | 106.34 | 55.4% | 96,823 | 30 |
-| `2026-05` | final | **+0.80%** | – | – | 104.22 | 55.2% | 296,956 | 31 |
-| `2026-04` | final | **+1.95%** | – | – | 103.40 | 54.9% | 188,246 | 30 |
-| `2026-03` | final | **+1.42%** | – | – | 101.42 | 35.5% | 65,792 | 31 |
-| `2026-02` | final | **–** | – | – | 100.00 | –% | – | 28 |
+| Month | Status | Normal MoM % | Chained MoM % | Normal Ex-Rent % | Chained Ex-Rent % | Normal Index (`2026-02=100`) | Chained Index (`2026-02=100`) | Coverage % | Matched Products | Days |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2026-12` | provisional | **+0.67%** | **+0.82%** | +0.61% | +0.77% | 107.93 | 143.77 | 99.3% | 689,784 | 4 |
+| `2026-11` | final | **+0.96%** | **+3.14%** | +0.50% | +0.31% | 107.21 | 142.61 | 94.6% | 678,820 | 30 |
+| `2026-10` | final | **+1.22%** | **+15.93%** | +1.33% | +1.43% | 106.19 | 138.27 | 60.2% | 239,475 | 31 |
+| `2026-09` | final | **+0.25%** | **+4.05%** | +0.19% | +4.49% | 104.91 | 119.26 | 59.2% | 191,923 | 30 |
+| `2026-08` | final | **-0.34%** | **+2.85%** | -0.34% | +2.85% | 104.65 | 114.62 | 41.2% | 40,363 | 31 |
+| `2026-07` | final | **-0.66%** | **-2.88%** | -0.66% | -2.88% | 105.01 | 111.44 | 41.6% | 43,455 | 31 |
+| `2026-06` | final | **+1.42%** | **+0.49%** | +1.58% | +0.69% | 105.71 | 114.75 | 59.1% | 102,506 | 30 |
+| `2026-05` | final | **+0.80%** | **+4.17%** | +0.93% | +0.82% | 104.23 | 114.18 | 55.2% | 296,956 | 31 |
+| `2026-04` | final | **+1.97%** | **+4.80%** | +2.33% | +2.60% | 103.40 | 109.61 | 54.9% | 188,246 | 30 |
+| `2026-03` | final | **+1.41%** | **+4.59%** | +1.41% | +1.95% | 101.41 | 104.59 | 35.5% | 65,792 | 31 |
+| `2026-02` | final | **–** | **–** | – | – | 100.00 | 100.00 | –% | – | 28 |
+
+### Category Breakdown (`2026-11`) — Normal vs. Chained Inflation
+
+> Full COICOP subclass breakdown CSV: [`turkey_cpi_monthly_2026-11.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly_2026-11.csv)
+
+| Code | Category | Weight | Normal MoM % | Chained MoM % |
+| :---: | :--- | :---: | :---: | :---: |
+| `01` | Food and non-alcoholic beverages | `24.44%` | **+1.13%** | **+1.36%** |
+| `02` | Alcoholic beverages, tobacco | `2.75%` | **+0.11%** | **+0.52%** |
+| `03` | Clothing and footwear | `7.90%` | **-2.47%** | **-3.95%** |
+| `04` | Housing, water, electricity, gas and other fuels | `11.40%` | **+5.91%** | **+28.86%** |
+| `05` | Furnishings, household equipment and routine household maintenance | `7.92%` | **-1.34%** | **-2.89%** |
+| `06` | Health | `2.79%` | **+0.14%** | **+0.34%** |
+| `07` | Transport | `16.62%` | **+2.00%** | **+1.36%** |
+| `08` | Information and communication | `3.10%` | **-0.46%** | **-1.03%** |
+| `09` | Recreation, sport and culture | `4.34%` | **+0.35%** | **-0.03%** |
+| `10` | Education services | `2.02%` | **+0.00%** | **+0.00%** |
+| `11` | Restaurants and accommodation services | `11.13%` | **-0.12%** | **+0.30%** |
+| `12` | Insurance and financial services | `1.07%` | **+0.00%** | **+0.92%** |
+| `13` | Personal care, social protection and miscellaneous goods and services | `4.49%` | **-0.42%** | **-0.66%** |
+| **Total** | **Monthly Headline Inflation (Full CPI, incl. Rent)** | **`100.00%`** | **+0.96%** | **+3.14%** |
+| **Ex-Rent** | **Monthly Inflation (Products Only, excl. Rent)** | — | **+0.50%** | **+0.31%** |
 <!-- MONTHLY_INFLATION_END -->
 
 ## What is collected
@@ -36,17 +58,17 @@ Scrapers cover about 110 retailers and service providers in 13 categories, plus 
 | Category folder | What it covers | COICOP group | In the index |
 |---|---|---|---|
 | `01_Food` | Supermarkets (food and groceries) | 01 Food and non-alcoholic beverages | Yes |
-| `02_Alcohol_Tobacco` | Alcohol and tobacco products | 02 Alcoholic beverages and tobacco | Planned |
+| `02_Alcohol_Tobacco` | Alcohol and tobacco products | 02 Alcoholic beverages and tobacco | Yes |
 | `03_Clothing` | Clothing and footwear chains | 03 Clothing and footwear | Yes |
-| `04_Housing` | Rental listings by city | 04 Housing (rent only) | Yes, handled separately |
+| `04_Housing` | Rental listings by city & household utilities/fuels | 04 Housing, water, electricity, gas and other fuels | Yes |
 | `05_Furnishings` | Furniture, home textiles, hardware and appliances | 05 Furnishings and household equipment | Yes |
 | `06_Health` | Doctor, dentist, diagnostics, physical therapy, medicine and glasses | 06 Health | Yes, monthly |
-| `07_Transport` | Taxi, minibus, train, ferry, boat fares & vehicle prices | 07 Transport | Yes |
-| `08_Communication` | Electronics and technology retailers | 08 Information and communication | Yes |
-| `09_Recreation` | Books, stationery, recreation | 09 Recreation, sport and culture | Yes |
-| `10_Education` | Educational services | 10 Education services | Planned |
-| `11_Restaurants` | Hotels, holiday packages, Hajj/Umrah, restaurant dining | 11 Restaurants and accommodation | Yes |
-| `12_Insurance` | Insurance and financial services | 12 Insurance and financial services | Planned |
+| `07_Transport` | Taxi, minibus, train, ferry, boat fares, fuel & vehicle prices | 07 Transport | Yes |
+| `08_Communication` | Electronics, telecom tariffs and technology retailers | 08 Information and communication | Yes |
+| `09_Recreation` | Books, stationery, sports, events and recreation | 09 Recreation, sport and culture | Yes |
+| `10_Education` | Private schools and educational services | 10 Education services | Yes |
+| `11_Restaurants` | Hotels, dormitories, canteens and restaurant dining | 11 Restaurants and accommodation | Yes |
+| `12_Insurance` | Insurance and financial services | 12 Insurance and financial services | Yes |
 | `13_Personal_Care` | Cosmetics, salons, jewelry, watches, daycare, legal, notary, inspection | 13 Personal care, social protection, misc | Yes |
 
 Groups are structured according to the official TÜİK COICOP-13 standard. Weighted figures are re-normalised over the groups present on each run.
@@ -88,7 +110,21 @@ Some categories also keep a daily server script at the repository root, for exam
 | TÜİK weighted (full) | The same with rent (group 04) added from the housing data |
 | TÜİK CPI (`tuik_cpi*`) | TÜİK's own method on the full 2026 weight tree: Jevons per 7-digit item, then the 174 subclass weights up to the headline |
 
-**Monthly CPI.** `python turkey_inflation.py --monthly` computes TÜİK-style monthly figures. It takes monthly average prices, computes month-over-month changes, chains them into an index (Feb 2026 = 100), and derives year-over-year and year-to-date changes from that index. The workflow `.github/workflows/monthly_inflation.yml` runs it after each nightly audit and writes `Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv`. The weights come from TÜİK's *CPI methodological notes*, Appendix 1.
+### Normal (Monthly-Average) vs. Chained Monthly Inflation
+
+`python turkey_inflation.py --monthly` computes and publishes two complementary TÜİK-weighted monthly CPI series side by side in [`turkey_cpi_monthly.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly.csv) and in the tables above (updated automatically on the 1st of every month via [`.github/workflows/monthly_inflation.yml`](.github/workflows/monthly_inflation.yml), using weights from TÜİK's *CPI methodological notes*, Appendix 1):
+
+1. **Normal Monthly CPI (`Normal MoM %` — TÜİK Monthly-Average Method):**
+   For every `(store, product)` pair (and city-level rental series), daily prices are first averaged across all scraped days of month $M$ and month $M-1$. Matched products between the two monthly averages are aggregated with `_tuik_cpi` (Jevons geometric mean within 7-digit COICOP items, then Laspeyres-weighted across the 174 published 5-digit subclasses up to the 13 main divisions and headline). Monthly percentage changes are linked into **`Normal Index`** (`2026-02 = 100`), from which YoY and YTD rates are derived. Averaging across every day of the month smooths out single-day scraping noise, weekend discounts, and temporary listing spikes, matching official statistical agency practice (TÜİK and Eurostat HICP).
+
+2. **Chained Monthly CPI (`Chained MoM %` — Daily-Chained Method):**
+   Instead of averaging prices across the month first, products are matched between consecutive scraped days $(t-1, t)$. Starting from the last available day of month $M-1$ as base ($100.0$), each day's TÜİK-weighted CPI percentage change $r_t$ is compounded multiplicatively day by day through the end of month $M$:
+   $$\text{Chained MoM \%} = \left[\prod_{t=1}^{D} \left(1 + \frac{r_t}{100}\right) - 1\right] \times 100$$
+   Monthly chained changes are likewise linked across months into **`Chained Index`** (`2026-02 = 100`). Daily and rolling (`1d`, `7d`, `30d`, and month-to-date) chained series are also tracked live in [`InflationItems/Logs/Audit/README.md`](InflationItems/Logs/Audit/README.md).
+
+3. **Why Both Are Reported Side by Side:**
+   - **Assortment turnover:** Chained inflation only requires an item to appear on two consecutive days rather than across two separate calendar months, immediately capturing newly introduced products, seasonal clothing/produce, and fast-moving online catalogues.
+   - **End-of-month vs. monthly-average timing:** `Normal MoM %` compares the *average price level* of month $M$ against month $M-1$, whereas `Chained MoM %` measures cumulative day-to-day movement from the *final day* of month $M-1$ to the *final day* of month $M$. As a result, chained inflation reacts immediately to late-month price adjustments, but is more sensitive to single-day end-of-month outliers, listing composition shifts (e.g., daily rental listings in group `04`), and promotional bounce effects (*chain drift*). Comparing `Ex-Rent` alongside `Full CPI` isolates product-level dynamics from housing listing volatility.
 
 Price changes larger than 80% within one interval are treated as scraping errors and left out. The same product seen in several stores or categories is averaged so it counts once. Results go to `Inflations/Datas/Final_Reports/`. The full method, with the deduplication steps and known limitations, is in `Inflations/Codes/turkey_inflation_methodology.md`.
 
