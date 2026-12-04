@@ -569,8 +569,73 @@ def compute_daily_inflation(target_date: str, compare_date: str | None = None) -
         ti.logger.setLevel(prev_level)
 
 
+_CHAIN_COLS = [
+    "chained_index_full", "chained_index_products",
+    "chained_cum_full", "chained_cum_products",
+    "chained_mtd_full", "chained_7d_full", "chained_30d_full",
+]
+
+
+def _parse_float(val) -> float | None:
+    if val is None or str(val).strip() == "":
+        return None
+    try:
+        return float(val)
+    except Exception:
+        return None
+
+
+def _rebuild_daily_chain(rows: list[dict]) -> list[dict]:
+    """Chains daily 1d TÜİK-weighted CPI links into cumulative, MTD, 7d, and 30d chained series."""
+    rows = sorted(rows, key=lambda r: r.get("date", ""))
+    if not rows:
+        return rows
+
+    idx_full = 100.0
+    idx_prod = 100.0
+    # Seed the day before the first row as base = 100.0
+    first_dt = datetime.strptime(rows[0]["date"], "%Y-%m-%d")
+    base_date_str = (first_dt - timedelta(days=1)).strftime("%Y-%m-%d")
+    idx_full_by_date: dict[str, float] = {base_date_str: 100.0}
+    idx_prod_by_date: dict[str, float] = {base_date_str: 100.0}
+    mtd_factor: dict[str, float] = {}
+
+    for r in rows:
+        d = r.get("date", "")
+        r1d_full = _parse_float(r.get("tuik_cpi_full_1d"))
+        r1d_prod = _parse_float(r.get("tuik_cpi_1d"))
+
+        if r1d_full is not None:
+            idx_full = idx_full * (1.0 + r1d_full / 100.0)
+            ym = d[:7]
+            mtd_factor[ym] = mtd_factor.get(ym, 1.0) * (1.0 + r1d_full / 100.0)
+        if r1d_prod is not None:
+            idx_prod = idx_prod * (1.0 + r1d_prod / 100.0)
+
+        idx_full_by_date[d] = idx_full
+        idx_prod_by_date[d] = idx_prod
+
+        dt = datetime.strptime(d, "%Y-%m-%d")
+        d7 = (dt - timedelta(days=7)).strftime("%Y-%m-%d")
+        d30 = (dt - timedelta(days=30)).strftime("%Y-%m-%d")
+
+        c7 = ((idx_full / idx_full_by_date[d7] - 1.0) * 100.0) if d7 in idx_full_by_date else None
+        c30 = ((idx_full / idx_full_by_date[d30] - 1.0) * 100.0) if d30 in idx_full_by_date else None
+        cmtd = ((mtd_factor[d[:7]] - 1.0) * 100.0) if d[:7] in mtd_factor else None
+
+        r["chained_index_full"] = round(idx_full, 4)
+        r["chained_index_products"] = round(idx_prod, 4)
+        r["chained_cum_full"] = round(idx_full - 100.0, 4)
+        r["chained_cum_products"] = round(idx_prod - 100.0, 4)
+        r["chained_mtd_full"] = "" if cmtd is None else round(cmtd, 4)
+        r["chained_7d_full"] = "" if c7 is None else round(c7, 4)
+        r["chained_30d_full"] = "" if c30 is None else round(c30, 4)
+
+    return rows
+
+
 def save_daily_inflation_summary(inflation_data: dict) -> None:
-    """Upserts a row (1d, 7d, 30d metrics) into InflationItems/Logs/Audit/daily_inflation_summary.csv."""
+    """Upserts a row (1d, 7d, 30d metrics + chained index) into InflationItems/Logs/Audit/daily_inflation_summary.csv."""
     if not inflation_data or not inflation_data.get("intervals"):
         return
 
@@ -585,7 +650,7 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
         "avg_inflation", "basic_index", "median_inflation", "median_inflation_nonzero",
         "pct_increased", "pct_decreased", "pct_unchanged", "rent_inflation_04",
     ]
-    fieldnames = ["date", "n_stores"]
+    fieldnames = ["date", "n_stores"] + _CHAIN_COLS
     for lbl in interval_labels:
         fieldnames.extend(f"{m}_{lbl}" for m in interval_metrics)
     for lbl in interval_labels:
@@ -627,10 +692,27 @@ def save_daily_inflation_summary(inflation_data: dict) -> None:
             existing = []
 
     existing.append(row)
-    existing.sort(key=lambda r: r.get("date", ""))
+    existing = _rebuild_daily_chain(existing)
+
+    # Attach chained metrics for target_date back onto inflation_data for report rendering
+    first_dt = datetime.strptime(existing[0]["date"], "%Y-%m-%d")
+    base_date_str = (first_dt - timedelta(days=1)).strftime("%Y-%m-%d")
+    for r in existing:
+        if r.get("date") == row["date"]:
+            inflation_data["chain"] = {
+                "base_date": base_date_str,
+                "index_full": _parse_float(r.get("chained_index_full")),
+                "index_products": _parse_float(r.get("chained_index_products")),
+                "cum_full": _parse_float(r.get("chained_cum_full")),
+                "cum_products": _parse_float(r.get("chained_cum_products")),
+                "mtd_full": _parse_float(r.get("chained_mtd_full")),
+                "7d_full": _parse_float(r.get("chained_7d_full")),
+                "30d_full": _parse_float(r.get("chained_30d_full")),
+            }
+            break
 
     with open(DAILY_INFLATION_CSV, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(existing)
 
@@ -660,46 +742,64 @@ def load_cached_daily_inflation(target_date: str) -> dict | None:
 
     try:
         with open(DAILY_INFLATION_CSV, "r", encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                if r.get("date") != target_date:
+            all_rows = list(csv.DictReader(f))
+        first_base_date = ""
+        if all_rows and all_rows[0].get("date"):
+            fdt = datetime.strptime(all_rows[0]["date"], "%Y-%m-%d")
+            first_base_date = (fdt - timedelta(days=1)).strftime("%Y-%m-%d")
+        for r in all_rows:
+            if r.get("date") != target_date:
+                continue
+            intervals = {}
+            for lbl in ["1d", "7d", "30d"]:
+                cmp_d = (r.get(f"compare_date_{lbl}") or "").strip()
+                if not cmp_d:
                     continue
-                intervals = {}
-                for lbl in ["1d", "7d", "30d"]:
-                    cmp_d = (r.get(f"compare_date_{lbl}") or "").strip()
-                    if not cmp_d:
-                        continue
-                    cats = {}
-                    for code in sorted(TUIK_WEIGHTS.keys()):
-                        cats[code] = {
-                            "name": TUIK_WEIGHTS[code].get("name", code),
-                            "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
-                            "cpi": _fval(r.get(f"cpi_{code}_{lbl}")),
-                            "subcat_cov_pct": _fval(r.get(f"cov_{code}_{lbl}")),
-                        }
-                    intervals[lbl] = {
-                        "compare_date": cmp_d,
-                        "n_products_matched": int(float(r.get(f"n_products_matched_{lbl}") or 0)),
-                        "coverage_pct": float(r.get(f"coverage_pct_{lbl}") or 0.0),
-                        "tuik_cpi_full": _fval(r.get(f"tuik_cpi_full_{lbl}")),
-                        "tuik_cpi": _fval(r.get(f"tuik_cpi_{lbl}")),
-                        "tuik_weighted_full": _fval(r.get(f"tuik_weighted_full_{lbl}")),
-                        "tuik_weighted_products": _fval(r.get(f"tuik_weighted_products_{lbl}")),
-                        "avg_inflation": _fval(r.get(f"avg_inflation_{lbl}")),
-                        "basic_index": _fval(r.get(f"basic_index_{lbl}")),
-                        "median_inflation": _fval(r.get(f"median_inflation_{lbl}")),
-                        "median_inflation_nonzero": _fval(r.get(f"median_inflation_nonzero_{lbl}")),
-                        "pct_increased": _fval(r.get(f"pct_increased_{lbl}")),
-                        "pct_decreased": _fval(r.get(f"pct_decreased_{lbl}")),
-                        "pct_unchanged": _fval(r.get(f"pct_unchanged_{lbl}")),
-                        "rent_inflation_04": _fval(r.get(f"rent_inflation_04_{lbl}")),
-                        "categories": cats,
+                cats = {}
+                for code in sorted(TUIK_WEIGHTS.keys()):
+                    cats[code] = {
+                        "name": TUIK_WEIGHTS[code].get("name", code),
+                        "weight": TUIK_WEIGHTS[code].get("weight", 0.0),
+                        "cpi": _fval(r.get(f"cpi_{code}_{lbl}")),
+                        "subcat_cov_pct": _fval(r.get(f"cov_{code}_{lbl}")),
                     }
-                if intervals:
-                    return {
-                        "date": target_date,
-                        "n_stores": int(float(r.get("n_stores") or 0)),
-                        "intervals": intervals,
+                intervals[lbl] = {
+                    "compare_date": cmp_d,
+                    "n_products_matched": int(float(r.get(f"n_products_matched_{lbl}") or 0)),
+                    "coverage_pct": float(r.get(f"coverage_pct_{lbl}") or 0.0),
+                    "tuik_cpi_full": _fval(r.get(f"tuik_cpi_full_{lbl}")),
+                    "tuik_cpi": _fval(r.get(f"tuik_cpi_{lbl}")),
+                    "tuik_weighted_full": _fval(r.get(f"tuik_weighted_full_{lbl}")),
+                    "tuik_weighted_products": _fval(r.get(f"tuik_weighted_products_{lbl}")),
+                    "avg_inflation": _fval(r.get(f"avg_inflation_{lbl}")),
+                    "basic_index": _fval(r.get(f"basic_index_{lbl}")),
+                    "median_inflation": _fval(r.get(f"median_inflation_{lbl}")),
+                    "median_inflation_nonzero": _fval(r.get(f"median_inflation_nonzero_{lbl}")),
+                    "pct_increased": _fval(r.get(f"pct_increased_{lbl}")),
+                    "pct_decreased": _fval(r.get(f"pct_decreased_{lbl}")),
+                    "pct_unchanged": _fval(r.get(f"pct_unchanged_{lbl}")),
+                    "rent_inflation_04": _fval(r.get(f"rent_inflation_04_{lbl}")),
+                    "categories": cats,
+                }
+            if intervals:
+                chain = None
+                if r.get("chained_index_full"):
+                    chain = {
+                        "base_date": first_base_date,
+                        "index_full": _fval(r.get("chained_index_full")),
+                        "index_products": _fval(r.get("chained_index_products")),
+                        "cum_full": _fval(r.get("chained_cum_full")),
+                        "cum_products": _fval(r.get("chained_cum_products")),
+                        "mtd_full": _fval(r.get("chained_mtd_full")),
+                        "7d_full": _fval(r.get("chained_7d_full")),
+                        "30d_full": _fval(r.get("chained_30d_full")),
                     }
+                return {
+                    "date": target_date,
+                    "n_stores": int(float(r.get("n_stores") or 0)),
+                    "intervals": intervals,
+                    "chain": chain,
+                }
     except Exception:
         return None
     return None
@@ -932,7 +1032,16 @@ def generate_report_markdown(
                 glance_parts.append(f"**{v:+.2f}%** {lbl_short}")
         if glance_parts:
             md.append(f"> **At a Glance:** TÜİK-weighted headline inflation is {', '.join(glance_parts)}.\n")
-        md.append(f"> 📈 **Accumulated History CSV (Daily / Weekly / Monthly):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
+        chain = (inflation_data or {}).get("chain") or {}
+        if chain.get("index_full") is not None:
+            base_lbl = f"base `{chain['base_date']}=100`" if chain.get("base_date") else "base `100`"
+            c_parts = [f"**Index:** `{chain['index_full']:.2f}` ({base_lbl})"]
+            if chain.get("cum_full") is not None:
+                c_parts.append(f"**Cumulative:** `{chain['cum_full']:+.2f}%`")
+            if chain.get("mtd_full") is not None:
+                c_parts.append(f"**Month-to-Date (`{target_date[:7]}`):** `{chain['mtd_full']:+.2f}%`")
+            md.append(f"> 🔗 **Chained Daily CPI:** {' | '.join(c_parts)}\n")
+        md.append(f"> 📈 **Accumulated History CSV (Daily / Weekly / Monthly + Chained):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)\n")
 
         header_cols = " | ".join(
             f"{lbl_titles[l]}<br>`vs {intervals[l]['compare_date']}`" for l in avail
@@ -954,6 +1063,21 @@ def generate_report_markdown(
                 s = _fpct(intervals[l].get(key))
                 vals.append(f"**{s}**" if bold and s != "N/A" else s)
             md.append(f"| {label_md} | " + " | ".join(vals) + " |")
+
+        if chain.get("index_full") is not None:
+            chain_row = []
+            for l in avail:
+                if l == "1d":
+                    cv = intervals[l].get("tuik_cpi_full")
+                elif l == "7d":
+                    cv = chain.get("7d_full")
+                elif l == "30d":
+                    cv = chain.get("30d_full")
+                else:
+                    cv = None
+                cs = _fpct(cv)
+                chain_row.append(f"**{cs}**" if cs != "N/A" else "N/A")
+            md.append("| **Chained CPI** *(compounded daily `1d` links)* | " + " | ".join(chain_row) + " |")
 
         md.append("| **Matched Products** *(same item on both dates)* | " + " | ".join(f"{intervals[l]['n_products_matched']:,}" for l in avail) + " |")
         md.append("| **TÜİK Basket Coverage** *(share of CPI weight)* | " + " | ".join(f"{intervals[l]['coverage_pct']:.1f}%" for l in avail) + " |")
