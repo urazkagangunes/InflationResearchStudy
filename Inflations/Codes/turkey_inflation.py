@@ -314,7 +314,7 @@ def _load_store_csv(fpath: Path, store: str, sector: str, tuik_code: str) -> pd.
 
 
 # Stores permanently excluded from inflation calculation (volatile/unreliable pricing)
-_SKIP_STORES: set[str] = {"EnglishHome"}
+_SKIP_STORES: set[str] = {"EnglishHome", "Diagnostic&Surgical Services"}
 
 # ── Sector-based auto-discovery registry ─────────────────────────────────────
 

@@ -96,6 +96,7 @@ EXCLUDED_STORES = {
     "05_Furnishings": {"nalburdayim", "nalburdayım"},
     "06_Health": {
         "dentist",
+        "diagnostic&surgical services",
         "physical_therapy",
         "medicine&glasses&lenses",
         "medicine_glasses_lenses",

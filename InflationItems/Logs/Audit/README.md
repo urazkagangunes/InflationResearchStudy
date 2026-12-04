@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-12-04` | **Updated At:** `2026-12-04 13:06:45` | **Overall Success:** `177/328` (**54.0%**) | **Total Items Collected:** `632,177`
+> **Audit Date:** `2026-12-04` | **Updated At:** `2026-12-04 13:16:31` | **Overall Success:** `177/327` (**54.1%**) | **Total Items Collected:** `632,177`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-12-04) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -18,12 +18,11 @@
 | :--- | :---: | :---: | :---: |
 | **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **+0.01%** | **+0.75%** | **+2.42%** |
 | **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -0.03% | +0.97% | +0.67% |
-| **Simple Average** *(Carli — equal product weight)* | +0.10% | +1.98% | +1.56% |
+| **Simple Average** *(Carli — equal product weight)* | +0.10% | +1.99% | +1.56% |
 | **Basket Total Change** *(Dutot — sum of prices)* | +0.05% | +0.35% | -0.28% |
 | **Rent Only** *(Housing `0411`)* | +0.06% | -0.25% | +10.64% |
 | **Matched Products** *(same item on both dates)* | 467,088 | 339,584 | 355,799 |
 | **TÜİK Basket Coverage** *(share of CPI weight)* | 65.8% | 59.1% | 59.5% |
-| **Subcategory Coverage** *(COICOP subcategories)* | 341/428 (79.7%) | 313/428 (73.1%) | 317/428 (74.1%) |
 | **Price Changes** *(Up / Down / Same)* | 🔺 1.8% Up · 🔻 2.0% Down · ➖ 96.2% Same | 🔺 13.9% Up · 🔻 5.7% Down · ➖ 80.4% Same | 🔺 17.0% Up · 🔻 9.5% Down · ➖ 73.5% Same |
 
 <details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
@@ -34,19 +33,19 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 
 | Code | Category | Weight | Scrapers | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | 22/24 | **-0.09%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+0.69%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+1.71%**<br><sub>100.0% wt · 130/130 subcats</sub> |
-| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | 16/16 | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.50%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.58%**<br><sub>100.0% wt · 6/6 subcats</sub> |
-| `03` | Giyim ve ayakkabı | 7.90% | 24/24 | **-0.05%**<br><sub>100.0% wt · 62/62 subcats</sub> | **+0.31%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-3.10%**<br><sub>100.0% wt · 62/62 subcats</sub> |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | 0/20 | **-0.05%**<br><sub>83.0% wt · 4/14 subcats</sub> | **-0.25%**<br><sub>59.3% wt · 1/14 subcats</sub> | **+10.64%**<br><sub>59.3% wt · 1/14 subcats</sub> |
-| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | 30/32 | **+0.42%**<br><sub>100.0% wt · 54/54 subcats</sub> | **+3.05%**<br><sub>100.0% wt · 54/54 subcats</sub> | **+0.68%**<br><sub>100.0% wt · 54/54 subcats</sub> |
-| `06` | Sağlık | 2.79% | 20/21 | **+0.00%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.11%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.45%**<br><sub>100.0% wt · 19/19 subcats</sub> |
-| `07` | Ulaştırma | 16.62% | 1/36 | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> |
-| `08` | Bilgi ve iletişim | 3.10% | 1/30 | **+0.03%**<br><sub>42.9% wt · 5/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> |
-| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | 2/31 | **-0.04%**<br><sub>52.9% wt · 16/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> |
-| `10` | Eğitim hizmetleri | 2.02% | 12/12 | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> |
-| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | 0/33 | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | 9/9 | **+0.07%**<br><sub>39.9% wt · 4/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | **+1.73%**<br><sub>39.9% wt · 4/7 subcats</sub> |
-| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | 40/40 | **+0.10%**<br><sub>100.0% wt · 35/35 subcats</sub> | **+1.28%**<br><sub>100.0% wt · 35/35 subcats</sub> | **+1.82%**<br><sub>100.0% wt · 35/35 subcats</sub> |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | 22/24 | **-0.09%**<br><sub>100.0% wt</sub> | **+0.69%**<br><sub>100.0% wt</sub> | **+1.71%**<br><sub>100.0% wt</sub> |
+| `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | 16/16 | **+0.00%**<br><sub>100.0% wt</sub> | **+0.50%**<br><sub>100.0% wt</sub> | **+0.58%**<br><sub>100.0% wt</sub> |
+| `03` | Giyim ve ayakkabı | 7.90% | 24/24 | **-0.05%**<br><sub>100.0% wt</sub> | **+0.31%**<br><sub>100.0% wt</sub> | **-3.10%**<br><sub>100.0% wt</sub> |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | 0/20 | **-0.05%**<br><sub>83.0% wt</sub> | **-0.25%**<br><sub>59.3% wt</sub> | **+10.64%**<br><sub>59.3% wt</sub> |
+| `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | 30/32 | **+0.42%**<br><sub>100.0% wt</sub> | **+3.05%**<br><sub>100.0% wt</sub> | **+0.68%**<br><sub>100.0% wt</sub> |
+| `06` | Sağlık | 2.79% | 20/20 | **+0.00%**<br><sub>100.0% wt</sub> | **+0.11%**<br><sub>100.0% wt</sub> | **+0.45%**<br><sub>100.0% wt</sub> |
+| `07` | Ulaştırma | 16.62% | 1/36 | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> |
+| `08` | Bilgi ve iletişim | 3.10% | 1/30 | **+0.03%**<br><sub>42.9% wt</sub> | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> |
+| `09` | Eğlence, dinlence, spor ve kültür | 4.34% | 2/31 | **-0.04%**<br><sub>52.9% wt</sub> | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> |
+| `10` | Eğitim hizmetleri | 2.02% | 12/12 | **+0.00%**<br><sub>100.0% wt</sub> | **+0.00%**<br><sub>100.0% wt</sub> | **+0.00%**<br><sub>100.0% wt</sub> |
+| `11` | Lokantalar ve konaklama hizmetleri | 11.13% | 0/33 | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> | N/A<br><sub>0.0% wt</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | 9/9 | **+0.07%**<br><sub>39.9% wt</sub> | N/A<br><sub>0.0% wt</sub> | **+1.73%**<br><sub>39.9% wt</sub> |
+| `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | 40/40 | **+0.10%**<br><sub>100.0% wt</sub> | **+1.28%**<br><sub>100.0% wt</sub> | **+1.82%**<br><sub>100.0% wt</sub> |
 
 </details>
 
@@ -61,7 +60,7 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 | **`03_Clothing`** | 24 / 24 | 100.0% | 140,570 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 20 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
 | **`05_Furnishings`** | 30 / 32 | 93.8% | 180,199 rows | 🟡 **Partial Success** | [📄 `05_Furnishings_daily_status.csv`](./categories/05_Furnishings_daily_status.csv) |
-| **`06_Health`** | 20 / 21 | 95.2% | 23,907 rows | 🟡 **Partial Success** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
+| **`06_Health`** | 20 / 20 | 100.0% | 23,907 rows | 🟢 **Complete (100%)** | [📄 `06_Health_daily_status.csv`](./categories/06_Health_daily_status.csv) |
 | **`07_Transport`** | 1 / 36 | 2.8% | 22,697 rows | 🔴 **Critical Missing** | [📄 `07_Transport_daily_status.csv`](./categories/07_Transport_daily_status.csv) |
 | **`08_Communication`** | 1 / 30 | 3.3% | 8,007 rows | 🔴 **Critical Missing** | [📄 `08_Communication_daily_status.csv`](./categories/08_Communication_daily_status.csv) |
 | **`09_Recreation`** | 2 / 31 | 6.5% | 27,915 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
@@ -238,7 +237,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details open><summary><b>📂 06_Health — 7-Day CSV Matrix (20/21 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 06_Health — 7-Day CSV Matrix (20/20 Active)</b> — <a href='./categories/06_Health_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-11-28` | `2026-11-29` | `2026-11-30` | `2026-12-01` | `2026-12-02` | `2026-12-03` | `2026-12-04` |
@@ -247,7 +246,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `AntalyaDisKlinik` | ✅ (27) | ✅ (27) | ✅ (27) | ❌ MISSING | ✅ (27) | ❌ MISSING | ✅ (27) |
 | `Armut` | ✅ (16) | ✅ (16) | ✅ (16) | ❌ MISSING | ✅ (16) | ❌ MISSING | ✅ (16) |
 | `Baymedikal` | ✅ (564) | ✅ (565) | ✅ (565) | ❌ MISSING | ✅ (566) | ❌ MISSING | ✅ (568) |
-| `Diagnostic&Surgical Services` | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 | `Fizyoterapistimiz` | ✅ (11) | ✅ (11) | ✅ (11) | ❌ MISSING | ✅ (11) | ❌ MISSING | ✅ (11) |
 | `Getir` | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) | ✅ (48) |
 | `GozumOptik` | ✅ (31) | ✅ (31) | ✅ (32) | ❌ MISSING | ✅ (31) | ❌ MISSING | ✅ (30) |
@@ -554,7 +552,6 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `04_Housing` | `Yakgelsin` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Bauhaus` | ❌ MISSING |
 | `05_Furnishings` | `ConstructionSuppliesMarkets/Koctas` | ❌ MISSING |
-| `06_Health` | `Diagnostic&Surgical Services` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EGO` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/EPDKLPG` | ❌ MISSING |
 | `07_Transport` | `FuelAndTariffs/ESHOT` | ❌ MISSING |
