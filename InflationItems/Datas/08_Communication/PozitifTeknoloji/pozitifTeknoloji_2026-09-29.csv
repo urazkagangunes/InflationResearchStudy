@@ -1,13 +1,13 @@
 ﻿product_name,price,category_number,sub_category_number,category,regular_price,sku,product_id,in_stock,is_outlet,categories,url
-JamfSchool for iOS &#8211; tvOS &#8211; macOS 3 Yıllık Yeni Lisans,703.48,8,0,,703.48,_Z536,642918,True,False,,https://www.pt.com.tr/jamfschool-for-ios-tvos-macos-3-yillik-yeni-lisans
-Kargo Bedeli,199.0,8,0,,199.0,Kargo-Bedeli-2,547504,True,False,,https://www.pt.com.tr/kargo-bedeli-2
-Kargo Bedeli,99.0,8,0,,99.0,000013,547500,True,False,,https://www.pt.com.tr/kargo-bedeli
+JamfSchool for iOS &#8211; tvOS &#8211; macOS 3 Yıllık Yeni Lisans,703.48,8,0819103,,703.48,_Z536,642918,True,False,,https://www.pt.com.tr/jamfschool-for-ios-tvos-macos-3-yillik-yeni-lisans
+Kargo Bedeli,199.0,7,0749201,,199.0,Kargo-Bedeli-2,547504,True,False,,https://www.pt.com.tr/kargo-bedeli-2
+Kargo Bedeli,99.0,7,0749201,,99.0,000013,547500,True,False,,https://www.pt.com.tr/kargo-bedeli
 MacBook Air 13 inc M4 10CPU 8GPU 16GB 256GB Gümüş MW0W3TU/A-A,53999.0,8,0813101,,69999.0,MW0W3TU/A-A,616641,False,False,,https://www.pt.com.tr/macbook-air-13-inc-m4-10cpu-8gpu-16gb-256gb-gumus-mw0w3tu-a-a
 MacBook Pro 14 inc M5 10CPU 10GPU 16GB 512GB Uzay Siyahı MDE04TU/A-A,87999.0,8,0813101,,114999.0,MDE04TU/A-A,616647,False,False,,https://www.pt.com.tr/macbook-pro-14-inc-m5-10cpu-10gpu-16gb-512gb-uzay-siyahi-mde04tu-a-a
-Macbook Air &#8211; PT Genişletilmiş Garanti Paketi,3000.0,8,0,,4500.0,PTGenişletilmişGarantiPaketi,520538,True,False,,https://www.pt.com.tr/pt-genisletilmis-garanti-paketi
-Parçalı Ödeme Jetonu,1.0,8,0,,1.0,PT-Jeton,16988,True,False,,https://www.pt.com.tr/parcali-odeme-jetonu
-Teknokask Hizmet Paketi 1 Yıl,4499.0,8,0,,4499.0,120-1,447205,True,False,,https://www.pt.com.tr/teknokask-hizmet-paketi-1-yil
-Teknokask Hizmet Paketi 2 Yıl,3849.0,8,0,,3849.0,120-2,447468,True,False,,https://www.pt.com.tr/teknokask-hizmet-paketi-2-yil
+Macbook Air &#8211; PT Genişletilmiş Garanti Paketi,3000.0,8,0819103,,4500.0,PTGenişletilmişGarantiPaketi,520538,True,False,,https://www.pt.com.tr/pt-genisletilmis-garanti-paketi
+Parçalı Ödeme Jetonu,1.0,8,0819103,,1.0,PT-Jeton,16988,True,False,,https://www.pt.com.tr/parcali-odeme-jetonu
+Teknokask Hizmet Paketi 1 Yıl,4499.0,8,0819103,,4499.0,120-1,447205,True,False,,https://www.pt.com.tr/teknokask-hizmet-paketi-1-yil
+Teknokask Hizmet Paketi 2 Yıl,3849.0,8,0819103,,3849.0,120-2,447468,True,False,,https://www.pt.com.tr/teknokask-hizmet-paketi-2-yil
 Apple Pencil 2.Nesil MU8F2TU/A-Teşhir,3999.0,8,0819201,Aksesuar Outlet,7199.0,MU8F2TU/A-Teşhir,17865,True,True,iPad Aksesuarları Outlet > Outlet > Aksesuar Outlet,https://www.pt.com.tr/apple-pencil-2nesil-mu8f2tua-teshir
 AirTag (2. nesil) 4’lü Paket MFEA4ZF/A,4999.0,8,0819103,Aksesuarlar,5499.0,MFEA4ZF/A,551339,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/airtag-2-nesil-4lu-paket-mfea4zf-a
 AirTag (2. nesil) Tekli Paket MFE94ZF/A,1499.0,8,0819103,Aksesuarlar,1599.0,MFE94ZF/A,551263,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/airtag-2-nesil-tekli-paket-mfe94zf-a
@@ -17,9 +17,9 @@ Satechi FindAll Wallet Kart Siyah ST-LFAWCK,1799.0,8,0819201,Aksesuarlar,2850.0,
 Satechi ReadMate LED Desktop Büyüteç Siyah ST-LEDM5XK,1499.0,8,0819201,Aksesuarlar,2590.0,ST-LEDM5XK,543056,True,False,Mac Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-readmate-led-desktop-buyutec-siyah-st-ledm5xk
 Satechi Suya Dayanıklı 13 / 14 inç Uyumlu Laptop Çantası ST-LTB13,2499.0,8,0819201,Aksesuarlar,2999.0,ST-LTB13,605152,True,False,Çantalar > Aksesuarlar,https://www.pt.com.tr/satechi-suya-dayanikli-13-14-inc-uyumlu-laptop-cantasi-st-ltb13
 Satechi Suya Dayanıklı 15 / 16 inç Uyumlu Laptop Çantası ST-LTB15,2499.0,8,0819201,Aksesuarlar,2999.0,ST-LTB15,605153,True,False,Çantalar > Aksesuarlar,https://www.pt.com.tr/satechi-suya-dayanikli-15-16-inc-uyumlu-laptop-cantasi-st-ltb15
-Satechi Vegan Deri FindAll Bavul Tag Kum ST-LFALTW,2599.0,8,0,Aksesuarlar,3650.0,ST-LFALTW,543060,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-kum-st-lfaltw
-Satechi Vegan Deri FindAll Bavul Tag Rose ST-LFALTR,2599.0,8,0,Aksesuarlar,3650.0,ST-LFALTR,543059,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-rose-st-lfaltr
-Satechi Vegan Deri FindAll Bavul Tag Siyah ST-LFALTK,2599.0,8,0,Aksesuarlar,3650.0,ST-LFALTK,543057,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-siyah-st-lfaltk
+Satechi Vegan Deri FindAll Bavul Tag Kum ST-LFALTW,2599.0,13,1329101,Aksesuarlar,3650.0,ST-LFALTW,543060,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-kum-st-lfaltw
+Satechi Vegan Deri FindAll Bavul Tag Rose ST-LFALTR,2599.0,13,1329101,Aksesuarlar,3650.0,ST-LFALTR,543059,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-rose-st-lfaltr
+Satechi Vegan Deri FindAll Bavul Tag Siyah ST-LFALTK,2599.0,13,1329101,Aksesuarlar,3650.0,ST-LFALTK,543057,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-bavul-tag-siyah-st-lfaltk
 Satechi Vegan Deri Findall Anahtarlık Kum ST-LKCFW,1799.0,8,0819201,Aksesuarlar,2850.0,ST-LKCFW,543065,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-anahtarlik-kum-st-lkcfw
 Satechi Vegan Deri Findall Anahtarlık Rose ST-LKCFR,1799.0,8,0819201,Aksesuarlar,2850.0,ST-LKCFR,543064,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-anahtarlik-rose-st-lkcfr
 Satechi Vegan Deri Findall Anahtarlık Siyah ST-LKCFK,1799.0,8,0819201,Aksesuarlar,2850.0,ST-LKCFK,543063,True,False,AirTag ve Aksesuarları > Aksesuarlar,https://www.pt.com.tr/satechi-vegan-deri-findall-anahtarlik-siyah-st-lkcfk
@@ -906,13 +906,13 @@ HomePod mini Turuncu MJ2D3TU/A,7499.0,8,0814001,TV ve Ev,7999.0,MJ2D3TU/A,20793,
 "Epson EcoTank L5590 Fotokopi, Tarayıcı, Wi-Fi Mürekkep Tanklı Yazıcı C11CK57404",15599.0,8,0813209,Yazıcı ve Projeksiyon,17299.0,C11CK57404,442221,False,False,Epson Yazıcı > Aksesuarlar > Yazıcı ve Projeksiyon,https://www.pt.com.tr/epson-ecotank-l5590-fotokopi-tarayici-wi-fi-murekkep-tankli-yazici
 "Epson EcoTank L6490 Fotokopi, Tarayıcı, Faks, Wi-Fi Mürekkep Tanklı Yazıcı (C11CJ88404)",24999.0,8,0813209,Yazıcı ve Projeksiyon,28999.0,C11CJ88404,428810,True,False,Epson Yazıcı > Aksesuarlar > CFeed > Yazıcı ve Projeksiyon,https://www.pt.com.tr/epson-ecotank-l6490-fotokopi-tarayici-faks-wi-fi-murekkep-tankli-yazici-c11cj88404
 "Epson EcoTank M3170 Fotokopi, Tarayıcı, Faks, Wi-Fi Mono Mürekkep Tanklı Yazıcı (C11CG92404)",17999.0,8,0813209,Yazıcı ve Projeksiyon,19999.0,C11CG92404,428981,True,False,Epson Yazıcı > Aksesuarlar > CFeed > Yazıcı ve Projeksiyon,https://www.pt.com.tr/epson-ecotank-m3170-fotokopi-tarayici-faks-wi-fi-mono-murekkep-tankli-yazici-c11cg92404
-Microsoft 365 Aile &#8211; Elektronik Lisans EP2-32296,4599.0,8,0,Yazılım Lisans,5299.0,EP2-32296,382604,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-aile-elektronik-lisans-ep2-32296
-Microsoft 365 Aile Türkçe &#8211; Kutu Lisansı EP2-36884,4790.0,8,0,Yazılım Lisans,4790.0,EP2-36884,602357,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-aile-turkce-kutu-lisansi-ep2-36884
-Microsoft 365 Bireysel &#8211; Elektronik Lisans EP2-32317,3899.0,8,0,Yazılım Lisans,4399.0,EP2-32317,382601,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-bireysel-elektronik-lisans-ep2-32317
-Microsoft 365 Bireysel Türkçe &#8211; Kutu Lisansı EP2-32471,2790.0,8,0,Yazılım Lisans,2790.0,EP2-32471,602336,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-bireysel-turkce-kutu-lisansi-ep2-32471
-Microsoft 365 İş Standart &#8211; Elektronik Lisans KLQ-00212,7540.0,8,0,Yazılım Lisans,11000.0,KLQ-00212,382611,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-is-standart-elektronik-lisans-klq-00212
-Microsoft Office Ev 2024 &#8211; Elektronik Lisans EP2-06804,6790.0,8,0,Yazılım Lisans,7990.0,EP2-06804,382610,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-office-ev-2024-elektronik-lisans-ep2-06804
-Microsoft Office Ev ve İş 2024 &#8211; Elektronik Lisans EP2-06609,13650.0,8,0,Yazılım Lisans,14950.0,EP2-06609,382606,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-office-ev-ve-is-2024-elektronik-lisans-ep2-06609
+Microsoft 365 Aile &#8211; Elektronik Lisans EP2-32296,4599.0,8,0819103,Yazılım Lisans,5299.0,EP2-32296,382604,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-aile-elektronik-lisans-ep2-32296
+Microsoft 365 Aile Türkçe &#8211; Kutu Lisansı EP2-36884,4790.0,8,0819103,Yazılım Lisans,4790.0,EP2-36884,602357,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-aile-turkce-kutu-lisansi-ep2-36884
+Microsoft 365 Bireysel &#8211; Elektronik Lisans EP2-32317,3899.0,8,0819103,Yazılım Lisans,4399.0,EP2-32317,382601,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-bireysel-elektronik-lisans-ep2-32317
+Microsoft 365 Bireysel Türkçe &#8211; Kutu Lisansı EP2-32471,2790.0,8,0819103,Yazılım Lisans,2790.0,EP2-32471,602336,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-bireysel-turkce-kutu-lisansi-ep2-32471
+Microsoft 365 İş Standart &#8211; Elektronik Lisans KLQ-00212,7540.0,8,0819103,Yazılım Lisans,11000.0,KLQ-00212,382611,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-365-is-standart-elektronik-lisans-klq-00212
+Microsoft Office Ev 2024 &#8211; Elektronik Lisans EP2-06804,6790.0,8,0819103,Yazılım Lisans,7990.0,EP2-06804,382610,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-office-ev-2024-elektronik-lisans-ep2-06804
+Microsoft Office Ev ve İş 2024 &#8211; Elektronik Lisans EP2-06609,13650.0,8,0819103,Yazılım Lisans,14950.0,EP2-06609,382606,True,False,Microsoft Lisans > Yazılım Lisans,https://www.pt.com.tr/microsoft-office-ev-ve-is-2024-elektronik-lisans-ep2-06609
 iPad 11 inç Wi-Fi + Cellular 128GB Gümüş MD7F4TU/A,33199.0,8,0813101,iPad,38999.0,MD7F4TU/A,418307,True,False,iPad 11 (A16) > iPad,https://www.pt.com.tr/ipad-11-inc-wi-fi-cellular-128gb-gumus-md7f4tu-a
 iPad 11 inç Wi-Fi + Cellular 128GB Mavi MD7G4TU/A,33199.0,8,0813101,iPad,38999.0,MD7G4TU/A,418322,True,False,iPad 11 (A16) > iPad,https://www.pt.com.tr/ipad-11-inc-wi-fi-cellular-128gb-mavi-md7g4tu-a
 iPad 11 inç Wi-Fi + Cellular 128GB Pembe MD7J4TU/A,33199.0,8,0813101,iPad,38999.0,MD7J4TU/A,418331,True,False,iPad 11 (A16) > iPad,https://www.pt.com.tr/ipad-11-inc-wi-fi-cellular-128gb-pembe-md7j4tu-a

@@ -2,14 +2,14 @@ product_name,price,category_number,sub_category_number
 Meysu Anadolu Şerbeti 1 Lt,69.95,01,
 Sugar House Ecomix Bulaşık Süngeri 5'li,99.95,01,
 Ülker Çikolata İstanbul Fındıklı & Çıtır Kadayıflı 35 Gr,45.00,01,0118
-Nestle Kitkat Chunky Hazelnut 38 G,32.00,01,
-Nestle Kitkat Chunky Bitter 38 G,32.00,01,
+Nestle Kitkat Chunky Hazelnut 38 G,32.00,01,0111396
+Nestle Kitkat Chunky Bitter 38 G,32.00,01,0111396
 Cedid Hurma Yumuşak 500 Gr,99.95,01,0116
 Ülker Pötibör Çokokrem Kremalı Sandviç 229 G,60.00,01,0118
 "Fanta Mandalina 2,5 L",89.95,01,0122
 Sofia Pamuk Katkılı Kağıt Havlu 8'li,129.95,01,
 Rebbi İran Hurma 300 Gr,39.95,01,0116
-Nestle Nesquik Kakaolu Buğday ve Mısır Gevreği 450 G,149.95,01,
+Nestle Nesquik Kakaolu Buğday ve Mısır Gevreği 450 G,149.95,01,0111401
 Knorr Hazır Çorba Tarhana Çorbası 74 G,39.95,01,0119
 Yufka Günlük 5'li,74.95,01,
 Leva Çok Amaçlı Saklama Seti 6+1,99.95,01,
@@ -49,7 +49,7 @@ Eti Limonlu Popkek 180 Gr,54.50,01,0116221
 Ülker Halley Muzlu Pasta Tadında Sandviç Bisküvi 210 Gr,94.95,01,0111393
 Ülker Halley Karadutlu Sandviç Bisküvi 236 G,94.95,01,0111
 Ülker Halley Çikolata Kaplamalı Sandviç Bisküvi 8'li 240 G,94.95,01,0118
-Ülker Çokoprens 10 Lu 300 Gr,62.95,01,
+Ülker Çokoprens 10 Lu 300 Gr,62.95,01,0111393
 Tahsildaroğlu Lüx Klasik Beyaz Peynir Kg,499.95,01,0114
 Semiz Otu Demet,69.95,01,0117
 Elma Fuji Kg,169.90,01,0116311
@@ -294,14 +294,14 @@ Dreamies Somonlu Kedi Ödül Maması 60 Gr,64.95,01,
 Dreamies Tavuklu Kedi Ödül Maması 60 Gr,64.95,01,0112246
 Pedigree Biscrock Multi Mix Ödül Maması 200 Gr,89.95,01,
 Pedigree Dentastix Medium Ödül Maması 180 Gr,144.95,01,
-Nestle Kitkat Chunky Hazelnut 38 G,32.00,01,
-Nestle Kitkat Chunky Bitter 38 G,32.00,01,
+Nestle Kitkat Chunky Hazelnut 38 G,32.00,01,0111396
+Nestle Kitkat Chunky Bitter 38 G,32.00,01,0111396
 Cedid Hurma Yumuşak 500 Gr,99.95,01,0116
 Ülker Pötibör Çokokrem Kremalı Sandviç 229 G,60.00,01,0118
 "Fanta Mandalina 2,5 L",89.95,01,0122
 Sofia Pamuk Katkılı Kağıt Havlu 8'li,129.95,01,
 Rebbi İran Hurma 300 Gr,39.95,01,0116
-Nestle Nesquik Kakaolu Buğday ve Mısır Gevreği 450 G,149.95,01,
+Nestle Nesquik Kakaolu Buğday ve Mısır Gevreği 450 G,149.95,01,0111401
 Knorr Hazır Çorba Tarhana Çorbası 74 G,39.95,01,0119
 Leva Çok Amaçlı Saklama Seti 6+1,99.95,01,
 Cem Gemlik Yağlı Sele Zeytin 351-380 Kalibre Kg,159.95,01,0117
@@ -576,7 +576,7 @@ Kahve Dünyası Orta Kavrulmuş Türk Kahvesi 100 Gr,92.95,01,0121
 Torku Yarım Yağlı Yoğurt 2 Kg,144.95,01,0114
 Binnur Klasik Beyaz Peynir Kg,399.95,01,0114
 Solo Peçete Süper 200 Lü,99.95,01,
-Süperfresh Milföy 1 Kg,189.90,01,
+Süperfresh Milföy 1 Kg,189.90,01,0119192
 Semiz Otu Demet,69.95,01,0117
 Portakal Sıkmalık Kg,39.99,01,0116
 Kavun Kg,49.99,01,0116
@@ -645,11 +645,11 @@ Marul Aysberk Adet,79.95,01,0117
 Çamlıca Gazoz 1.5 Lt,54.95,01,0122
 Çamlıca Portakallı Gazoz 1.5 Lt,54.95,01,0122
 Ülker Antep Fıstıklı Milfoy 28 Gr,20.00,01,0116854
-Cola Turka 1 Lt,49.95,01,
-Cola Turka 2.5 Lt,69.95,01,
+Cola Turka 1 Lt,49.95,01,0126003
+Cola Turka 2.5 Lt,69.95,01,0126003
 Cornflakes Mısır Gevreği 400 Gr,144.95,01,0111
-Cola Turka 330 Ml,34.95,01,
-Ülker Kremini Vişneli Şeker 44 Gr,23.00,01,
+Cola Turka 330 Ml,34.95,01,0126003
+Ülker Kremini Vişneli Şeker 44 Gr,23.00,01,0118995
 Hero Baby Armut Ananas Şeftali Kavanoz Mama 120 Ge,36.95,01,0116351
 Ülker Bitter Kare Çikolata %60 Kakaolu 60 Gr,69.95,01,0118
 Ülker Kremalı Sandviç Bisküvi 8'li 488 Gr,94.50,01,0111
@@ -657,7 +657,7 @@ Hero Baby Armut Ananas Şeftali Kavanoz Mama 120 Ge,36.95,01,0116351
 Caramio Bitter Baton Çikolata 35 Gr,14.95,01,0118512
 Ülker Çizi Peynirli Kraker 4'lü 280 Gr,56.00,01,0111
 Ülker Bütün Antep Fıstıklı Sütlü Baton Çikolata 30 Gr,52.50,01,0118
-Ülker Albeni Tane Tane 29 Gr,28.00,01,
+Ülker Albeni Tane Tane 29 Gr,28.00,01,0118512
 Ülker Bütün Antep Fıstıklı %60 Bitter Çikolata 65 Gr,104.95,01,0118512
 Alpella 3Gen Beyaz Gofret 28 Gr,16.00,01,0111396
 Ülker Çokokrem 400 Gr,112.50,01,0118
@@ -667,26 +667,26 @@ Hero Baby Şeftali Muz Püreli Kavanoz Mama 125 Gr,36.95,01,0116351
 Biskrem Kakaolu 100 Gr,25.00,01,0111
 Dankek Pöti Muffin Kek Meyveli 35 Gr,10.00,01,0111
 Cafe Crown 2'si 1 Arada Şekersiz Kahve 11 Gr,9.50,01,0122011
-Cafe Crown Gold Ekonomik Paket 100 Gr,198.95,01,
+Cafe Crown Gold Ekonomik Paket 100 Gr,198.95,01,0122012
 Hero Baby Yulaflı Karışık Meyve Püreli Kavanoz Mama 125 Gr,36.95,01,
 Ülker Yupo Jelly Kolalı Jelibon 80 Gr,32.50,01,0118
 Ülker Pembo Tutti Frutti Aromalı Sakız 22.5 Gr,13.50,01,0118994
 Ülker Yupo Metre Kola Aromalı 50 Gr,17.50,01,0126003
 Ülker Yupo Metre Çilek Aromalı 50 Gr,17.50,01,0116451
 "Ülker Çilekli Kanky Bulut Kornet Gofret 26,5 Gr",19.00,01,0111396
-Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,
+Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,0111392
 Şölen Biscolata Stix Karamel Parçacıklı 36 Gr,30.00,01,
 Lay's Yoğurt Mevsim Yeşillikleri Patates Cipsi Süper Boy 125 Gr,59.95,01,0117511
 Big Babol Fruit Mix Poşet 80 Gr,74.95,01,
-Peyman Nutzz Popzz Peynir Aromalı 100 Gr,30.00,01,
+Peyman Nutzz Popzz Peynir Aromalı 100 Gr,30.00,01,0117998
 Peyman Nutzz Popzz Kızartılmış Soğan 90 Gr,30.00,01,
-Peyman Nutzz Popzz Acı Baharat Aromalı 100 Gr,30.00,01,
+Peyman Nutzz Popzz Acı Baharat Aromalı 100 Gr,30.00,01,0117998
 Magnum Mini Klasik 330 Ml 6 lı,324.95,01,0118
 "Magnum Mini Double Çikolata, Karadut & Böğürtlen, Karamel Dondurma (6'lı)",324.95,01,0118
 Algida Magnum Mini Badem Dondurma 345 Ml,324.95,01,0118
 Peyman Nutzz Fıstık-Badem Popcorn 85 Gr,35.00,01,
 Peyman Nutzz Mevsim Yeşillikli & Parmesanlı Popcorn 85 Gr,35.00,01,
-Peyman Nutzz Popcorn Klasik 105 Gr,35.00,01,
+Peyman Nutzz Popcorn Klasik 105 Gr,35.00,01,0117998
 Magnum Mini Cookie & Badem Dondurma 345 Ml,324.95,01,0118
 Kula Sade Maden Suyu 200 Ml x 6 lı,51.00,01,0122
 Magnum Mini Classic-Badem-Beyaz Dondurma 345 Ml 6'lı,324.95,01,0118
@@ -748,7 +748,7 @@ Cornetto Classico Çilek Dondurma 120 Ml,50.00,01,0118
 Algida 4Köşe Vanilya Dondurma 48 Ml,10.00,01,0118601
 Carte Dor Selection Aşkın Büyüsü Dondurma 800 Ml,289.95,01,0118601
 Cornetto Disc Choco Coffee Dondurma 130 Ml,70.00,01,0118601
-Algida Frigola Bar 60 Ml,50.00,01,
+Algida Frigola Bar 60 Ml,50.00,01,0118601
 Carte Dor Selection Patisserie Dondurma 800 Ml,289.95,01,0118
 Magnum Double Chill Yaban Mersini Cookie Dondurma 85 Ml,85.00,01,0118601
 Algida Boom Boom Kat Kat 570 Ml,124.90,01,0118
@@ -757,8 +757,8 @@ Carte d'Or Vişne Vanilya Bitter Çikolata Dondurma 850 Ml,264.95,01,0118
 "Magnum Mini Double Çikolata, Karadut & Böğürtlen, Karamel Dondurma (6'lı)",324.95,01,0118
 Algida Carte d'Or Classic Bitter Çikolata Kaymak Antep Fıstık Dondurma 850 Ml,264.95,01,0118
 Algida Magnum Mini Badem Dondurma 345 Ml,324.95,01,0118
-Algida Carte d'Or Selection Meyve Şöleni 800 Ml,289.95,01,
-Algida Max Twister Island 65 Ml,15.00,01,
+Algida Carte d'Or Selection Meyve Şöleni 800 Ml,289.95,01,0118601
+Algida Max Twister Island 65 Ml,15.00,01,0118601
 Carte d'Or Antep Fıstığı Vanilya Bitter Çikolata Dondurma 850 Ml,264.95,01,0116854
 Carte d'Or Bal Badem Vanilya Karamel Dondurma 850 Ml,264.95,01,0118
 Carte d'Or Vişne Vanilya Bitter Çikolata Dondurma 850 Ml-eski,264.95,01,0118512
@@ -802,18 +802,18 @@ Felix Sığır Etli ve Tavuklu Yaş Kedi Maması 4x85 Gr,123.45,01,0112246
 Felix Kuzulu Yaş Kedi Maması 85 Gr,32.95,01,0112230
 Friskies Junior Tavuklu Ve Havuçlu Yavru Yaş Köpek Maması 100 Gr,43.50,01,0112246
 Friskies Sığır Etli ve Patatesli Yetişkin Yaş Köpek Maması 100 Gr,43.50,01,0117511
-Milupa Aptamil 2 Devam Sütü 800 Gr,1109.95,01,
+Milupa Aptamil 2 Devam Sütü 800 Gr,1109.95,01,0119212
 Bebelac Bebek Devam Sütü 4 Numara 400 Gr,379.95,01,0119212
 Bebelac Bebek Devam Sütü 3 Numara 400 Gr,379.95,01,0119212
 Bebelac Bebek Devam Sütü 2 Numara 400 Gr,379.95,01,0119212
 Bebelac Bebek Devam Sütü 1 Numara 400 Gr,379.95,01,0119212
-Milupa Aptamil 5 Devam Sütü 800 Gr,1109.95,01,
-Milupa Aptamil 4 800 Gr,1109.95,01,
-Milupa Aptamil 1 800 Gr,1109.95,01,
-Milupa Aptamil 3 800 Gr,1109.95,01,
+Milupa Aptamil 5 Devam Sütü 800 Gr,1109.95,01,0119212
+Milupa Aptamil 4 800 Gr,1109.95,01,0119212
+Milupa Aptamil 1 800 Gr,1109.95,01,0119212
+Milupa Aptamil 3 800 Gr,1109.95,01,0119212
 Algida Nogger Sandwich Çikolata Kaymak Dondurma 145 Ml,65.00,01,0118
 Algida Milka Stick Dondurma 82 Ml,50.00,01,0118
-Algida Frigola Bar 60 Ml,50.00,01,
+Algida Frigola Bar 60 Ml,50.00,01,0118601
 Sütaş Çilekli Puding 200 Gr,21.95,01,0114
 Sütaş Yayık Tereyağ 450 Gr,364.95,01,0115
 Sütaş Klasik Beyaz Peynir 3 Dilim 450 Gr,279.95,01,0114
@@ -854,7 +854,7 @@ Clear Men Arındırıcı Kömür 3'ü 1 Arada Şampuan ve Duş Jeli 350 ML,199.9
 Clear Men Cool Sport Menthol Ferahlatıcı Mentol Etkisi Kepeğe Karşı Etkili Şampuan 350 Ml,194.95,01,
 Lipton Yellow Label Demlik Çay 150 Adet,249.95,01,0123021
 Lipton Limonlu Bardak Poşet Yeşil Çay 20'li,89.95,01,0123021
-Lipton Rezene Bardak Poşet Bitki Çayı 20'li,89.95,01,
+Lipton Rezene Bardak Poşet Bitki Çayı 20'li,89.95,01,0123021
 Rexona Musk %0 Alüminyum 48 Saat Koruma Kadın Sprey Deodorant 150 Ml,199.95,01,
 Lipton Doğu Karadeniz Demlik Poşet Çay 100'Lü,199.95,01,0123021
 Rexona Shower Fresh 72 Saat Kesintisiz Koruma Kadın Sprey Deodorant 150 Ml,199.95,01,
@@ -881,7 +881,7 @@ Superfresh Tavuk Dönerli Dürüm Tost 180 Gr,109.95,01,0112246
 Superfresh Çıtır Soğan Halka Kroket 450 Gr,139.95,01,
 Superfresh Hamburger Köfte 500 Gr,649.95,01,0112
 Süperfresh Pizza 4 Lü King 780 Gr,349.90,01,0119
-Süperfresh Milföy 1 Kg,189.90,01,
+Süperfresh Milföy 1 Kg,189.90,01,0119192
 Sleepy Yüzey Temizlik Havlusu 100 lü,99.95,01,
 Ülker Ballı Bademli Krokanlı Sütlü Çikolata 60 Gr,56.95,01,0118512
 Ülker Antep Fıstıklı Milfoy 28 Gr,20.00,01,0116854
@@ -890,7 +890,7 @@ Sleepy Yüzey Temizlik Havlusu 100 lü,99.95,01,
 Caramio Bitter Baton Çikolata 35 Gr,14.95,01,0118512
 Ülker Çizi Peynirli Kraker 4'lü 280 Gr,56.00,01,0111
 Ülker Bütün Antep Fıstıklı Sütlü Baton Çikolata 30 Gr,52.50,01,0118
-Ülker Albeni Tane Tane 29 Gr,28.00,01,
+Ülker Albeni Tane Tane 29 Gr,28.00,01,0118512
 Ülker Bütün Antep Fıstıklı %60 Bitter Çikolata 65 Gr,104.95,01,0118512
 Alpella 3Gen Beyaz Gofret 28 Gr,16.00,01,0111396
 Ülker Kremalı Rondo Çilekli Bisküvi 61 Gr,13.00,01,0111393
@@ -898,21 +898,21 @@ Alpella 3Gen Beyaz Gofret 28 Gr,16.00,01,0111396
 Biskrem Kakaolu 100 Gr,25.00,01,0111
 Dankek Pöti Muffin Kek Meyveli 35 Gr,10.00,01,0111
 "Ülker Çilekli Kanky Bulut Kornet Gofret 26,5 Gr",19.00,01,0111396
-Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,
+Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,0111392
 Ülker Çilekli Mini Dankek Tart 150 Gr,54.95,01,0116451
 Ülker Çilekli Mini Kekstra 150 Gr,54.95,01,0116451
 Ülker Olala Tiramisu Dolgulu Kek 45 Gr,25.00,01,0111
 Ülker Dankek Mousse Kek 45 Gr,25.00,01,0111
 Ülker Çokonat Baklava 30 Gr,25.00,01,0111398
 Ülker Dido Trio Colors Çilekli 36.5 Gr,22.00,01,0116451
-Ülker Muzlu Mini Halley 66 Gr,22.00,01,
+Ülker Muzlu Mini Halley 66 Gr,22.00,01,0111393
 Ülker Kakao Kremalı Bisküvi 61 Gr,13.00,01,0111393
 Hanımeller Zeytinli Biberiyeli Tuzlu Kurabiye 81 Gr,20.00,01,0117476
 Ülker Çizi Çıtır Atıştırmalık Tulum Peynir & Köz Biber 80 Gr,30.00,01,0114503
 Ülker Altınbaşak Tahıl Cipsi 50 Gr,22.00,01,0111
 Ülker Çizi Çıtır Atıştırmalık Peynir & Soğan 80 Gr,30.00,01,
 Ülker Hanımeller Frambuaz Soslu Kurabiye 150 Gr,43.00,01,0111
-Ülker Biskrem Cookie 80 Gr,25.00,01,
+Ülker Biskrem Cookie 80 Gr,25.00,01,0111393
 Ülker Çikolata Fındık Rüyası 75 Gr,69.95,01,0118512
 Ülker Badem Kraker Sade 38 Gr,9.00,01,0111394
 Ülker Halley Muzlu Pasta Tadında Sandviç Bisküvi 210 Gr,94.95,01,0111393
@@ -997,7 +997,7 @@ Lav Çay BardağıDüz Demet 6Lı,179.95,01,0123021
 Caramio Bitter Baton Çikolata 35 Gr,14.95,01,0118512
 Ülker Çizi Peynirli Kraker 4'lü 280 Gr,56.00,01,0111
 Ülker Bütün Antep Fıstıklı Sütlü Baton Çikolata 30 Gr,52.50,01,0118
-Ülker Albeni Tane Tane 29 Gr,28.00,01,
+Ülker Albeni Tane Tane 29 Gr,28.00,01,0118512
 Ülker Bütün Antep Fıstıklı %60 Bitter Çikolata 65 Gr,104.95,01,0118512
 Alpella 3Gen Beyaz Gofret 28 Gr,16.00,01,0111396
 Ülker Kremalı Rondo Çilekli Bisküvi 61 Gr,13.00,01,0111393
@@ -1005,14 +1005,14 @@ Alpella 3Gen Beyaz Gofret 28 Gr,16.00,01,0111396
 Biskrem Kakaolu 100 Gr,25.00,01,0111
 Dankek Pöti Muffin Kek Meyveli 35 Gr,10.00,01,0111
 "Ülker Çilekli Kanky Bulut Kornet Gofret 26,5 Gr",19.00,01,0111396
-Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,
+Ülker 8 Kek Mini Muzlu 162 Gr,44.95,01,0111392
 Ülker Çilekli Mini Dankek Tart 150 Gr,54.95,01,0116451
 Ülker Çilekli Mini Kekstra 150 Gr,54.95,01,0116451
 Ülker Olala Tiramisu Dolgulu Kek 45 Gr,25.00,01,0111
 Ülker Dankek Mousse Kek 45 Gr,25.00,01,0111
 Ülker Çokonat Baklava 30 Gr,25.00,01,0111398
 Ülker Dido Trio Colors Çilekli 36.5 Gr,22.00,01,0116451
-Ülker Muzlu Mini Halley 66 Gr,22.00,01,
+Ülker Muzlu Mini Halley 66 Gr,22.00,01,0111393
 Ülker Kakao Kremalı Bisküvi 61 Gr,13.00,01,0111393
 Hanımeller Zeytinli Biberiyeli Tuzlu Kurabiye 81 Gr,20.00,01,0117476
 Ülker Çizi Çıtır Atıştırmalık Tulum Peynir & Köz Biber 80 Gr,30.00,01,0114503
@@ -1024,9 +1024,9 @@ Enjoy Kuzu Etli ve Pirinçli Yetişkin Kuru Köpek Maması 10 Kg,999.95,01,01111
 Jungle Bentonit İnce Natural Kedi Kumu 5 Lt,135.45,01,
 Superfresh Frambuaz 300 G,499.95,01,
 Superfresh Peynirli Kat Kat Börek 500 Gr,129.95,01,0111
-Superfresh Orman Meyveleri 300 G,339.95,01,
-Superfresh Böğürtlen 300 Gr,249.95,01,
-Superfresh Vişne 350 Gr,469.95,01,
+Superfresh Orman Meyveleri 300 G,339.95,01,0116451
+Superfresh Böğürtlen 300 Gr,249.95,01,0116451
+Superfresh Vişne 350 Gr,469.95,01,0116351
 Süperfresh Pizza 4 Lü King 780 Gr,349.90,01,0119
 Sütaş Yayık Tereyağ 450 Gr,364.95,01,0115
 Tukaş Çilek Reçeli 380 Gr,109.95,01,0116451
@@ -1064,7 +1064,7 @@ Rinso Argan Özü Renkliler Sıvı Çamaşır Deterjan 3 Lt,179.99,01,
 Maylo 3 Katlı Tuvalet Kağıdı 32'li,299.95,01,
 Nutella 750 Gr,272.50,01,0118
 Rinso Komple Bakım Serisi Renkliler İçin Sıvı Çamaşır Deterjanı 3 Lt,179.99,01,
-Çaykur Tiryaki Çayı 1 Kg,295.95,01,
+Çaykur Tiryaki Çayı 1 Kg,295.95,01,0123021
 Fairy Losyon Sıvı Bulaşık Deterjanı 1500 Ml,184.95,01,
 Olin Ayçiçek Yağı Pet 4 Lt,399.95,01,0115
 Rinso Siyahlar Sıvı Çamaşır Deterjanı 3 Lt,179.99,01,
