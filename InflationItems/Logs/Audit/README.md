@@ -1,5 +1,5 @@
 # 📊 TÜİK Inflation Data Collection — Daily Audit & CSV Matrix Dashboard
-> **Audit Date:** `2026-12-08` | **Updated At:** `2026-12-08 13:52:45` | **Overall Success:** `85/328` (**25.9%**) | **Total Items Collected:** `377,974`
+> **Audit Date:** `2026-12-08` | **Updated At:** `2026-12-08 14:57:58` | **Overall Success:** `107/328` (**32.6%**) | **Total Items Collected:** `449,328`
 
 🧭 **Quick Jump:** [💹 **1. Daily / Weekly / Monthly Inflation**](#1--inflation-summary-2026-12-08) | [📈 **2. 13 Categories Status**](#2--13-categories-daily-status-table) | [🗓️ **3. 7-Day CSV Matrices**](#3-️-7-day-csv-tracking-matrices)
 
@@ -10,24 +10,24 @@
 
 ## 1. 💹 Inflation Summary (`2026-12-08`)
 
-> **At a Glance:** TÜİK-weighted headline inflation is **-1.13%** today (`1d`), **+0.20%** this week (`7d`), **-0.57%** over 30 days (`30d`).
+> **At a Glance:** TÜİK-weighted headline inflation is **-0.07%** today (`1d`), **+0.55%** this week (`7d`), **-0.22%** over 30 days (`30d`).
 
-> 🔗 **Chained Daily CPI:** **Index:** `99.67` (base `2026-11-24=100`) | **Cumulative:** `-0.33%` | **Month-to-Date (`2026-12`):** `-0.40%`
+> 🔗 **Chained Daily CPI:** **Index:** `100.75` (base `2026-11-24=100`) | **Cumulative:** `+0.75%` | **Month-to-Date (`2026-12`):** `+0.68%`
 
 > 📈 **Accumulated History CSV (Daily / Weekly / Monthly + Chained):** [`daily_inflation_summary.csv`](./daily_inflation_summary.csv)
 
 | Metric | Daily (1d)<br>`vs 2026-12-07` | Weekly (7d)<br>`vs 2026-12-01` | Monthly (30d)<br>`vs 2026-11-08` |
 | :--- | :---: | :---: | :---: |
-| **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **-1.13%** | **+0.20%** | **-0.57%** |
-| **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -1.13% | +0.20% | -0.57% |
-| **Simple Average** *(Carli — equal product weight)* | +0.03% | +0.57% | +1.26% |
+| **Headline CPI** *(TÜİK-Weighted, incl. Rent)* | **-0.07%** | **+0.55%** | **-0.22%** |
+| **Product CPI** *(TÜİK-Weighted, excl. Rent)* | -0.12% | +0.62% | +1.22% |
+| **Simple Average** *(Carli — equal product weight)* | +0.14% | +0.67% | +1.66% |
 | **Basket Total Change** *(Dutot — sum of prices)* | +0.02% | +0.03% | -0.17% |
-| **Rent Only** *(Housing `0411`)* | N/A | N/A | N/A |
-| **Chained CPI** *(compounded daily `1d` links)* | **-1.13%** | **-0.62%** | N/A |
-| **Matched Products** *(same item on both dates)* | 266,193 | 207,079 | 176,859 |
-| **TÜİK Basket Coverage** *(share of CPI weight)* | 40.4% | 17.2% | 17.2% |
-| **Subcategory Coverage** *(COICOP subcategories)* | 216/428 (50.5%) | 122/428 (28.5%) | 122/428 (28.5%) |
-| **Price Changes** *(Up / Down / Same)* | 🔺 2.3% Up · 🔻 2.2% Down · ➖ 95.5% Same | 🔺 6.0% Up · 🔻 3.1% Down · ➖ 90.9% Same | 🔺 15.1% Up · 🔻 8.7% Down · ➖ 76.2% Same |
+| **Rent Only** *(Housing `0411`)* | -0.31% | +0.26% | -5.60% |
+| **Chained CPI** *(compounded daily `1d` links)* | **-0.07%** | **+0.45%** | N/A |
+| **Matched Products** *(same item on both dates)* | 328,506 | 269,515 | 235,198 |
+| **TÜİK Basket Coverage** *(share of CPI weight)* | 54.8% | 48.9% | 48.9% |
+| **Subcategory Coverage** *(COICOP subcategories)* | 279/428 (65.2%) | 257/428 (60.0%) | 257/428 (60.0%) |
+| **Price Changes** *(Up / Down / Same)* | 🔺 2.6% Up · 🔻 1.9% Down · ➖ 95.5% Same | 🔺 6.5% Up · 🔻 3.1% Down · ➖ 90.4% Same | 🔺 16.5% Up · 🔻 7.9% Down · ➖ 75.7% Same |
 
 <details open><summary><b>📊 Per-Category Inflation & Subcategory Coverage (01–13) (Click to collapse)</b></summary>
 
@@ -37,18 +37,18 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 
 | Code | Category | Weight | Scrapers | Daily (1d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Weekly (7d)<br><sub>Inflation · Weight Cov · Subcategories</sub> | Monthly (30d)<br><sub>Inflation · Weight Cov · Subcategories</sub> |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `01` | Gıda ve alkolsüz içecekler | 24.44% | 2/24 | **-2.47%**<br><sub>70.4% wt · 72/130 subcats</sub> | N/A<br><sub>0.0% wt · 0/130 subcats</sub> | N/A<br><sub>0.0% wt · 0/130 subcats</sub> |
+| `01` | Gıda ve alkolsüz içecekler | 24.44% | 18/24 | **+0.04%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+0.91%**<br><sub>100.0% wt · 130/130 subcats</sub> | **+2.45%**<br><sub>100.0% wt · 130/130 subcats</sub> |
 | `02` | Alkollü içecekler, tütün ve tütün ürünleri | 2.75% | 0/16 | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> | N/A<br><sub>0.0% wt · 0/6 subcats</sub> |
 | `03` | Giyim ve ayakkabı | 7.90% | 24/24 | **-0.05%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-0.04%**<br><sub>100.0% wt · 62/62 subcats</sub> | **-2.47%**<br><sub>100.0% wt · 62/62 subcats</sub> |
-| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | 0/21 | **-0.76%**<br><sub>20.7% wt · 2/14 subcats</sub> | N/A<br><sub>0.0% wt · 0/14 subcats</sub> | N/A<br><sub>0.0% wt · 0/14 subcats</sub> |
+| `04` | Konut, su, elektrik, gaz ve diğer yakıtlar | 11.40% | 0/21 | **-0.46%**<br><sub>80.0% wt · 3/14 subcats</sub> | **+0.26%**<br><sub>59.3% wt · 1/14 subcats</sub> | **-5.60%**<br><sub>59.3% wt · 1/14 subcats</sub> |
 | `05` | Mobilya, mefruşat ve ev ekipmanları | 7.92% | 2/32 | N/A<br><sub>0.0% wt · 0/54 subcats</sub> | N/A<br><sub>0.0% wt · 0/54 subcats</sub> | N/A<br><sub>0.0% wt · 0/54 subcats</sub> |
-| `06` | Sağlık | 2.79% | 1/20 | **+0.00%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.34%**<br><sub>100.0% wt · 19/19 subcats</sub> |
+| `06` | Sağlık | 2.79% | 1/20 | **-0.11%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 19/19 subcats</sub> | **+0.34%**<br><sub>100.0% wt · 19/19 subcats</sub> |
 | `07` | Ulaştırma | 16.62% | 1/36 | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> | N/A<br><sub>0.0% wt · 0/34 subcats</sub> |
 | `08` | Bilgi ve iletişim | 3.10% | 1/30 | **+0.27%**<br><sub>42.9% wt · 5/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> | N/A<br><sub>0.0% wt · 0/11 subcats</sub> |
 | `09` | Eğlence, dinlence, spor ve kültür | 4.34% | 2/31 | **-0.10%**<br><sub>52.9% wt · 15/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> | N/A<br><sub>0.0% wt · 0/30 subcats</sub> |
 | `10` | Eğitim hizmetleri | 2.02% | 12/12 | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> | **+0.00%**<br><sub>100.0% wt · 6/6 subcats</sub> |
 | `11` | Lokantalar ve konaklama hizmetleri | 11.13% | 0/33 | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> | N/A<br><sub>0.0% wt · 0/20 subcats</sub> |
-| `12` | Sigorta ve finansal hizmetler | 1.07% | 0/9 | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> | N/A<br><sub>0.0% wt · 0/7 subcats</sub> |
+| `12` | Sigorta ve finansal hizmetler | 1.07% | 6/9 | **+0.00%**<br><sub>39.9% wt · 4/7 subcats</sub> | **+0.90%**<br><sub>39.9% wt · 4/7 subcats</sub> | **+1.73%**<br><sub>39.9% wt · 4/7 subcats</sub> |
 | `13` | Kişisel bakım, sosyal koruma ve diğer | 4.49% | 40/40 | **+0.11%**<br><sub>100.0% wt · 35/35 subcats</sub> | **+0.81%**<br><sub>100.0% wt · 35/35 subcats</sub> | **+1.97%**<br><sub>100.0% wt · 35/35 subcats</sub> |
 
 </details>
@@ -59,7 +59,7 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 ## 2. 📈 13 Categories Daily Status Table
 | Category | Success / Total | Rate | Collected Items | Status | Category CSV Matrix |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`01_Food`** | 2 / 24 | 8.3% | 17,463 rows | 🔴 **Critical Missing** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
+| **`01_Food`** | 18 / 24 | 75.0% | 88,750 rows | 🟡 **Partial Success** | [📄 `01_Food_daily_status.csv`](./categories/01_Food_daily_status.csv) |
 | **`02_Alcohol_Tobacco`** | 0 / 16 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `02_Alcohol_Tobacco_daily_status.csv`](./categories/02_Alcohol_Tobacco_daily_status.csv) |
 | **`03_Clothing`** | 24 / 24 | 100.0% | 142,194 rows | 🟢 **Complete (100%)** | [📄 `03_Clothing_daily_status.csv`](./categories/03_Clothing_daily_status.csv) |
 | **`04_Housing`** | 0 / 21 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `04_Housing_daily_status.csv`](./categories/04_Housing_daily_status.csv) |
@@ -70,7 +70,7 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 | **`09_Recreation`** | 2 / 31 | 6.5% | 28,407 rows | 🔴 **Critical Missing** | [📄 `09_Recreation_daily_status.csv`](./categories/09_Recreation_daily_status.csv) |
 | **`10_Education`** | 12 / 12 | 100.0% | 3,709 rows | 🟢 **Complete (100%)** | [📄 `10_Education_daily_status.csv`](./categories/10_Education_daily_status.csv) |
 | **`11_Restaurants`** | 0 / 33 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `11_Restaurants_daily_status.csv`](./categories/11_Restaurants_daily_status.csv) |
-| **`12_Insurance`** | 0 / 9 | 0.0% | 0 rows | 🔴 **Critical Missing** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
+| **`12_Insurance`** | 6 / 9 | 66.7% | 67 rows | 🟡 **Partial Success** | [📄 `12_Insurance_daily_status.csv`](./categories/12_Insurance_daily_status.csv) |
 | **`13_Personal_Care`** | 40 / 40 | 100.0% | 117,147 rows | 🟢 **Complete (100%)** | [📄 `13_Personal_Care_daily_status.csv`](./categories/13_Personal_Care_daily_status.csv) |
 
 ---
@@ -78,34 +78,34 @@ _Each cell shows **Category Inflation %**, followed by **TÜİK weight coverage 
 ## 3. 🗓️ 7-Day CSV Tracking Matrices
 The tables below directly display the current contents of `categories/*_daily_status.csv` files:
 
-<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (2/24 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 01_Food — 7-Day CSV Matrix (18/24 Active)</b> — <a href='./categories/01_Food_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-12-02` | `2026-12-03` | `2026-12-04` | `2026-12-05` | `2026-12-06` | `2026-12-07` | `2026-12-08` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `A101` | ✅ (8,611) | ✅ (8,642) | ✅ (8,593) | ✅ (8,593) | ✅ (8,593) | ✅ (8,593) | ❌ MISSING |
-| `Arden` | ✅ (3,356) | ✅ (3,356) | ✅ (3,359) | ✅ (3,364) | ✅ (3,564) | ✅ (3,564) | ❌ MISSING |
-| `Basdas` | ✅ (2,779) | ✅ (2,781) | ✅ (2,764) | ✅ (2,764) | ✅ (2,764) | ✅ (2,667) | ❌ MISSING |
-| `Baskent` | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ❌ MISSING |
-| `BizimMarket` | ✅ (1,477) | ✅ (1,485) | ✅ (1,541) | ✅ (1,539) | ✅ (1,582) | ✅ (1,566) | ❌ MISSING |
-| `Cagri` | ✅ (7,004) | ✅ (6,996) | ✅ (7,022) | ✅ (7,033) | ✅ (7,028) | ✅ (7,026) | ❌ MISSING |
-| `CarrefourSA` | ✅ (4,597) | ✅ (4,558) | ✅ (4,689) | ✅ (4,779) | ✅ (4,805) | ✅ (4,449) | ❌ MISSING |
+| `A101` | ✅ (8,611) | ✅ (8,642) | ✅ (8,593) | ✅ (8,593) | ✅ (8,593) | ✅ (8,593) | ✅ (8,593) |
+| `Arden` | ✅ (3,356) | ✅ (3,356) | ✅ (3,359) | ✅ (3,364) | ✅ (3,564) | ✅ (3,564) | ✅ (3,563) |
+| `Basdas` | ✅ (2,779) | ✅ (2,781) | ✅ (2,764) | ✅ (2,764) | ✅ (2,764) | ✅ (2,667) | ✅ (2,668) |
+| `Baskent` | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) | ✅ (92) |
+| `BizimMarket` | ✅ (1,477) | ✅ (1,485) | ✅ (1,541) | ✅ (1,539) | ✅ (1,582) | ✅ (1,566) | ✅ (1,555) |
+| `Cagri` | ✅ (7,004) | ✅ (6,996) | ✅ (7,022) | ✅ (7,033) | ✅ (7,028) | ✅ (7,026) | ✅ (7,031) |
+| `CarrefourSA` | ✅ (4,597) | ✅ (4,558) | ✅ (4,689) | ✅ (4,779) | ✅ (4,805) | ✅ (4,449) | ✅ (4,739) |
 | `Getir` | ✅ (6,175) | ✅ (6,199) | ✅ (6,203) | ✅ (6,280) | ✅ (6,274) | ✅ (6,290) | ✅ (6,312) |
-| `Gurmar` | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ❌ MISSING |
+| `Gurmar` | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY | ⚠️ EMPTY |
 | `Hakmar` | ✅ (1,140) | ✅ (1,142) | ✅ (1,142) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Hapeloglu` | ✅ (5,063) | ✅ (4,995) | ✅ (4,917) | ✅ (4,876) | ✅ (4,850) | ✅ (4,795) | ❌ MISSING |
+| `Hapeloglu` | ✅ (5,063) | ✅ (4,995) | ✅ (4,917) | ✅ (4,876) | ✅ (4,850) | ✅ (4,795) | ✅ (4,749) |
 | `HappyCenter` | ✅ (5,945) | ✅ (5,945) | ✅ (5,945) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Ideal` | ✅ (2,700) | ✅ (2,699) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Kale` | ✅ (3,046) | ✅ (3,037) | ✅ (3,036) | ✅ (3,308) | ✅ (3,295) | ✅ (3,301) | ❌ MISSING |
-| `Kim` | ✅ (2,174) | ✅ (2,185) | ✅ (2,194) | ✅ (2,193) | ✅ (2,169) | ✅ (2,134) | ❌ MISSING |
-| `Macrocenter` | ✅ (7,897) | ✅ (7,637) | ✅ (7,437) | ✅ (7,823) | ✅ (8,287) | ✅ (8,208) | ❌ MISSING |
-| `Marketzade` | ✅ (2,733) | ✅ (2,765) | ✅ (2,765) | ✅ (2,785) | ✅ (2,785) | ✅ (2,785) | ❌ MISSING |
+| `Ideal` | ✅ (2,700) | ✅ (2,699) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING | ✅ (2,704) |
+| `Kale` | ✅ (3,046) | ✅ (3,037) | ✅ (3,036) | ✅ (3,308) | ✅ (3,295) | ✅ (3,301) | ✅ (3,300) |
+| `Kim` | ✅ (2,174) | ✅ (2,185) | ✅ (2,194) | ✅ (2,193) | ✅ (2,169) | ✅ (2,134) | ✅ (2,155) |
+| `Macrocenter` | ✅ (7,897) | ✅ (7,637) | ✅ (7,437) | ✅ (7,823) | ✅ (8,287) | ✅ (8,208) | ✅ (7,669) |
+| `Marketzade` | ✅ (2,733) | ✅ (2,765) | ✅ (2,765) | ✅ (2,785) | ✅ (2,785) | ✅ (2,785) | ✅ (2,785) |
 | `Migros` | ✅ (7,653) | ✅ (7,666) | ✅ (7,624) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `Mopas` | ✅ (5,527) | ✅ (5,461) | ✅ (5,481) | ✅ (5,515) | ✅ (5,540) | ✅ (5,466) | ❌ MISSING |
+| `Mopas` | ✅ (5,527) | ✅ (5,461) | ✅ (5,481) | ✅ (5,515) | ✅ (5,540) | ✅ (5,466) | ✅ (5,476) |
 | `Pazarama` | ✅ (10,860) | ✅ (11,371) | ✅ (11,379) | ✅ (11,169) | ✅ (11,173) | ✅ (11,174) | ✅ (11,151) |
-| `Sariyer` | ✅ (6,290) | ✅ (6,369) | ✅ (6,352) | ✅ (6,286) | ✅ (6,271) | ✅ (6,208) | ❌ MISSING |
+| `Sariyer` | ✅ (6,290) | ✅ (6,369) | ✅ (6,352) | ✅ (6,286) | ✅ (6,271) | ✅ (6,208) | ✅ (6,230) |
 | `Tarım Kredi Kooperatif` | ✅ (87) | ✅ (87) | ✅ (87) | ✅ (87) | ✅ (87) | ✅ (87) | ❌ MISSING |
-| `sehzade` | ✅ (9,189) | ✅ (9,178) | ✅ (9,164) | ✅ (9,146) | ✅ (7,999) | ✅ (7,922) | ❌ MISSING |
+| `sehzade` | ✅ (9,189) | ✅ (9,178) | ✅ (9,164) | ✅ (9,146) | ✅ (7,999) | ✅ (7,922) | ✅ (7,978) |
 | `sok_market` | ✅ (1,692) | ✅ (1,691) | ✅ (1,690) | ❌ MISSING | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
@@ -457,19 +457,19 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 </details>
 
-<details><summary><b>📂 12_Insurance — 7-Day CSV Matrix (0/9 Active)</b> — <a href='./categories/12_Insurance_daily_status.csv'>CSV File</a></summary>
+<details open><summary><b>📂 12_Insurance — 7-Day CSV Matrix (6/9 Active)</b> — <a href='./categories/12_Insurance_daily_status.csv'>CSV File</a></summary>
 
 
 | Scraper / Source | `2026-12-02` | `2026-12-03` | `2026-12-04` | `2026-12-05` | `2026-12-06` | `2026-12-07` | `2026-12-08` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `AnnualCreditCardFees/DenizBank` | ✅ (324) | ✅ (324) | ✅ (324) | ✅ (324) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `EarthquakeInsurance/DASK` | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ❌ MISSING |
-| `HealthInsurance/TamamlayiciSaglik` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ❌ MISSING |
-| `HealthInsurance/TurkiyeFinans` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ❌ MISSING |
-| `HomeInsurance/TurkiyeFinans` | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ❌ MISSING |
+| `EarthquakeInsurance/DASK` | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) | ✅ (14) |
+| `HealthInsurance/TamamlayiciSaglik` | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) | ✅ (12) |
+| `HealthInsurance/TurkiyeFinans` | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) | ✅ (2) |
+| `HomeInsurance/TurkiyeFinans` | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) | ✅ (3) |
 | `MoneyTransferFees/DenizBank` | ✅ (39) | ✅ (39) | ✅ (39) | ✅ (39) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
-| `MoneyTransferFees/YapiKredi` | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ❌ MISSING |
-| `MotorVehicleInsurance/EnuygunSigorta` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ❌ MISSING |
+| `MoneyTransferFees/YapiKredi` | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) | ✅ (27) |
+| `MotorVehicleInsurance/EnuygunSigorta` | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) | ✅ (9) |
 | `OtherBankingFees/DenizBank` | ✅ (245) | ✅ (245) | ✅ (245) | ✅ (245) | ❌ MISSING | ❌ MISSING | ❌ MISSING |
 
 
@@ -532,27 +532,11 @@ The tables below directly display the current contents of `categories/*_daily_st
 
 | Category | Scraper / Store | Status |
 | :--- | :--- | :---: |
-| `01_Food` | `A101` | ❌ MISSING |
-| `01_Food` | `Arden` | ❌ MISSING |
-| `01_Food` | `Basdas` | ❌ MISSING |
-| `01_Food` | `Baskent` | ❌ MISSING |
-| `01_Food` | `BizimMarket` | ❌ MISSING |
-| `01_Food` | `Cagri` | ❌ MISSING |
-| `01_Food` | `CarrefourSA` | ❌ MISSING |
-| `01_Food` | `Gurmar` | ❌ MISSING |
+| `01_Food` | `Gurmar` | ❌ EMPTY |
 | `01_Food` | `Hakmar` | ❌ MISSING |
-| `01_Food` | `Hapeloglu` | ❌ MISSING |
 | `01_Food` | `HappyCenter` | ❌ MISSING |
-| `01_Food` | `Ideal` | ❌ MISSING |
-| `01_Food` | `Kale` | ❌ MISSING |
-| `01_Food` | `Kim` | ❌ MISSING |
-| `01_Food` | `Macrocenter` | ❌ MISSING |
-| `01_Food` | `Marketzade` | ❌ MISSING |
 | `01_Food` | `Migros` | ❌ MISSING |
-| `01_Food` | `Mopas` | ❌ MISSING |
-| `01_Food` | `Sariyer` | ❌ MISSING |
 | `01_Food` | `Tarım Kredi Kooperatif` | ❌ MISSING |
-| `01_Food` | `sehzade` | ❌ MISSING |
 | `01_Food` | `sok_market` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AlkolFiyatlari` | ❌ MISSING |
 | `02_Alcohol_Tobacco` | `AntalyaHurses` | ❌ MISSING |
@@ -767,13 +751,7 @@ The tables below directly display the current contents of `categories/*_daily_st
 | `11_Restaurants` | `Restaurants/Tavuk Dünyası` | ❌ MISSING |
 | `11_Restaurants` | `Restaurants/Terra Pizza` | ❌ MISSING |
 | `12_Insurance` | `AnnualCreditCardFees/DenizBank` | ❌ MISSING |
-| `12_Insurance` | `EarthquakeInsurance/DASK` | ❌ MISSING |
-| `12_Insurance` | `HealthInsurance/TamamlayiciSaglik` | ❌ MISSING |
-| `12_Insurance` | `HealthInsurance/TurkiyeFinans` | ❌ MISSING |
-| `12_Insurance` | `HomeInsurance/TurkiyeFinans` | ❌ MISSING |
 | `12_Insurance` | `MoneyTransferFees/DenizBank` | ❌ MISSING |
-| `12_Insurance` | `MoneyTransferFees/YapiKredi` | ❌ MISSING |
-| `12_Insurance` | `MotorVehicleInsurance/EnuygunSigorta` | ❌ MISSING |
 | `12_Insurance` | `OtherBankingFees/DenizBank` | ❌ MISSING |
 
 </details>

@@ -1,0 +1,4 @@
+product_name,price,category_number,sub_category_number,ilanId,District,Rooms,ListingURL,Province,Neighborhood,PropertyType,AreaM2,Currency,ListingDate,CollectedAt
+Eldivan / Bahçelievler - 2+1,15000,4,0411001,148806-8,Eldivan,2+1,https://www.hepsiemlak.com/cankiri-eldivan-bahcelievler-kiralik/daire/148806-8,Çankırı,Bahçelievler,Daire,85,TRY,2026-11-19,2026-12-08T10:42:05+00:00
+Merkez / Cumhuriyet - 2+1,33000,4,0411001,0-47563469,Merkez,2+1,https://www.hepsiemlak.com/cankiri-merkez-cumhuriyet-kiralik/daire/0-47563469,Çankırı,Cumhuriyet,Daire,130,TRY,2026-10-30,2026-12-08T10:42:05+00:00
+Şabanözü / Yeni - 3+1,15000,4,0411001,163459-23,Şabanözü,3+1,https://www.hepsiemlak.com/cankiri-sabanozu-yeni-kiralik/daire/163459-23,Çankırı,Yeni,Daire,120,TRY,2026-10-08,2026-12-08T10:42:05+00:00
