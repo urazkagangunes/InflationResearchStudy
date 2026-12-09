@@ -1,0 +1,84 @@
+product_name,price,category_number,sub_category_number,ilanId,District,Rooms,ListingURL,Province,Neighborhood,PropertyType,AreaM2,Currency,ListingDate,CollectedAt
+Merkez / Zeytinlik - 2+1,30000,4,0411001,173517-5,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/173517-5,Sinop,Zeytinlik,Daire,110,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Yeni - 3+1,30000,4,0411001,142277-880,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-yeni-kiralik/daire/142277-880,Sinop,Yeni,Daire,145,TRY,2026-12-08,2026-12-08T21:21:46+00:00
+Merkez / Zeytinlik - 2+1,28000,4,0411001,170658-23,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/170658-23,Sinop,Zeytinlik,Daire,90,TRY,2026-12-08,2026-12-08T21:21:46+00:00
+Merkez / Zeytinlik - 1+1,20000,4,0411001,142277-853,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/142277-853,Sinop,Zeytinlik,Daire,70,TRY,2026-12-08,2026-12-08T21:21:46+00:00
+Merkez / Zeytinlik - 3+1,30000,4,0411001,168574-35,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/168574-35,Sinop,Zeytinlik,Daire,135,TRY,2026-12-03,2026-12-08T21:21:46+00:00
+Merkez / Kefevi - 2+1,28500,4,0411001,142277-862,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-kefevi-kiralik/daire/142277-862,Sinop,Kefevi,Daire,95,TRY,2026-12-02,2026-12-08T21:21:46+00:00
+Merkez / Korucuk - 1+1,20000,4,0411001,142277-786,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/142277-786,Sinop,Korucuk,Daire,50,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Gelincik - 2+1,29000,4,0411001,131396-430,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/131396-430,Sinop,Gelincik,Daire,110,TRY,2026-12-08,2026-12-08T21:21:46+00:00
+Merkez / Gelincik - 2+1,30000,4,0411001,112327-395,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/112327-395,Sinop,Gelincik,Daire,80,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Gelincik - 1+1,26000,4,0411001,160641-3,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/160641-3,Sinop,Gelincik,Daire,55,TRY,2026-12-03,2026-12-08T21:21:46+00:00
+Gerze / 19 Mayıs - 3+1,23000,4,0411001,0-47648309,Gerze,3+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/0-47648309,Sinop,19 Mayıs,Daire,125,TRY,2026-11-15,2026-12-08T21:21:46+00:00
+Merkez / Korucuk - 3+1,28500,4,0411001,131396-455,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/131396-455,Sinop,Korucuk,Daire,110,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Gelincik - 2+1,29000,4,0411001,160641-5,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/160641-5,Sinop,Gelincik,Daire,80,TRY,2026-12-03,2026-12-08T21:21:46+00:00
+Merkez / Kefevi - 3+1,30000,4,0411001,131396-460,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-kefevi-kiralik/daire/131396-460,Sinop,Kefevi,Daire,150,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Zeytinlik - 2+1,23000,4,0411001,170658-17,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/170658-17,Sinop,Zeytinlik,Daire,70,TRY,2026-12-08,2026-12-08T21:21:46+00:00
+Gerze / Atatürk - 3+1,25000,4,0411001,142277-855,Gerze,3+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/142277-855,Sinop,Atatürk,Daire,160,TRY,2026-11-27,2026-12-08T21:21:46+00:00
+Gerze / Çarşı - 2+1,18000,4,0411001,153381-248,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-carsi-kiralik/daire/153381-248,Sinop,Çarşı,Daire,90,TRY,2026-11-17,2026-12-08T21:21:46+00:00
+Gerze / Köşk - 2+1,25000,4,0411001,163143-46,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-kosk-kiralik/daire/163143-46,Sinop,Köşk,Daire,75,TRY,2026-12-05,2026-12-08T21:21:46+00:00
+Gerze / 19 Mayıs - 2+1,15000,4,0411001,152412-53,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/152412-53,Sinop,19 Mayıs,Daire,115,TRY,2026-12-04,2026-12-08T21:21:46+00:00
+Merkez / Kefevi - 2+1,25000,4,0411001,131396-459,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-kefevi-kiralik/daire/131396-459,Sinop,Kefevi,Daire,90,TRY,2026-12-07,2026-12-08T21:21:46+00:00
+Merkez / Korucuk - 2+1,16000,4,0411001,142277-842,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/142277-842,Sinop,Korucuk,Daire,90,TRY,2026-12-01,2026-12-08T21:21:46+00:00
+Gerze / Cumhuriyet - 2+1,20000,4,0411001,123442-274,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-cumhuriyet-kiralik/daire/123442-274,Sinop,Cumhuriyet,Daire,81,TRY,2026-12-05,2026-12-08T21:21:46+00:00
+Gerze / 19 Mayıs - 2+1,25000,4,0411001,163143-41,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/163143-41,Sinop,19 Mayıs,Daire,95,TRY,2026-12-05,2026-12-08T21:21:46+00:00
+Merkez / Zeytinlik - 2+1,30000,4,0411001,120761-185,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/120761-185,Sinop,Zeytinlik,Daire,110,TRY,2026-12-03,2026-12-08T21:21:46+00:00
+Merkez / Korucuk - 1+1,20000,4,0411001,142277-861,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/142277-861,Sinop,Korucuk,Daire,70,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Merkez / Zeytinlik - 1+1,25500,4,0411001,142277-870,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/142277-870,Sinop,Zeytinlik,Daire,60,TRY,2026-11-21,2026-12-08T21:21:54+00:00
+Merkez / Dibekli (Aklıman) - 2+1,25000,4,0411001,149785-51,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-dibekli-akliman-kiralik/daire/149785-51,Sinop,Dibekli (Aklıman),Daire,90,TRY,2026-10-27,2026-12-08T21:21:54+00:00
+Merkez / Kaleyazısı - 2+1,25750,4,0411001,139506-153,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-kaleyazisi-kiralik/daire/139506-153,Sinop,Kaleyazısı,Daire,100,TRY,2026-12-03,2026-12-08T21:21:54+00:00
+Gerze / Köşk - 2+1,20000,4,0411001,160192-12,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-kosk-kiralik/daire/160192-12,Sinop,Köşk,Daire,130,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Merkez / Gelincik - 1+1,15500,4,0411001,142277-863,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/142277-863,Sinop,Gelincik,Daire,60,TRY,2026-11-21,2026-12-08T21:21:54+00:00
+Durağan / Buzluk - 2+1,23000,4,0411001,84119-2699,Durağan,2+1,https://www.hepsiemlak.com/sinop-duragan-buzluk-kiralik/daire/84119-2699,Sinop,Buzluk,Daire,120,TRY,2026-11-01,2026-12-08T21:21:54+00:00
+Merkez / Meydankapı - 2+1,23000,4,0411001,131396-451,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-meydankapi-kiralik/daire/131396-451,Sinop,Meydankapı,Daire,130,TRY,2026-12-08,2026-12-08T21:21:54+00:00
+Merkez / Yeni - 2+1,30000,4,0411001,142277-854,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-yeni-kiralik/daire/142277-854,Sinop,Yeni,Daire,115,TRY,2026-11-21,2026-12-08T21:21:54+00:00
+Merkez / Zeytinlik - 2+1,32000,4,0411001,170658-22,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/170658-22,Sinop,Zeytinlik,Daire,110,TRY,2026-11-05,2026-12-08T21:21:54+00:00
+Merkez / Bostancılı - 2+0,15000,4,0411001,0-47765981,Merkez,2+0,https://www.hepsiemlak.com/sinop-merkez-bostancili-kiralik/daire/0-47765981,Sinop,Bostancılı,Daire,55,TRY,2026-12-05,2026-12-08T21:21:54+00:00
+Gerze / Hamidiye - 2+1,15000,4,0411001,0-47691548,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/0-47691548,Sinop,Hamidiye,Daire,65,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Gerze / Hamidiye - 3+1,40000,4,0411001,0-47466692,Gerze,3+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/mustakil-ev/0-47466692,Sinop,Hamidiye,Müstakil Ev,120,TRY,2026-10-13,2026-12-08T21:21:54+00:00
+Gerze / Atatürk - 2+1,18000,4,0411001,153381-257,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/153381-257,Sinop,Atatürk,Daire,90,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Gerze / Çarşı - 1+1,20000,4,0411001,160192-16,Gerze,1+1,https://www.hepsiemlak.com/sinop-gerze-carsi-kiralik/daire/160192-16,Sinop,Çarşı,Daire,230,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Gerze / Cumhuriyet - 2+1,13000,4,0411001,152412-52,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-cumhuriyet-kiralik/daire/152412-52,Sinop,Cumhuriyet,Daire,100,TRY,2026-11-25,2026-12-08T21:21:54+00:00
+Merkez / Gelincik - 2+1,25000,4,0411001,149785-52,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/149785-52,Sinop,Gelincik,Daire,120,TRY,2026-11-11,2026-12-08T21:21:54+00:00
+Merkez / Zeytinlik - 3+1,16750,4,0411001,139506-132,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/139506-132,Sinop,Zeytinlik,Daire,150,TRY,2026-12-03,2026-12-08T21:21:54+00:00
+Merkez / Camikebir - 2+1,26500,4,0411001,49196-1485,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-camikebir-kiralik/daire/49196-1485,Sinop,Camikebir,Daire,90,TRY,2026-11-17,2026-12-08T21:21:54+00:00
+Türkeli / Gemiyanı - 3+1,21000,4,0411001,0-47372129,Türkeli,3+1,https://www.hepsiemlak.com/sinop-turkeli-gemiyani-kiralik/daire/0-47372129,Sinop,Gemiyanı,Daire,140,TRY,2026-10-07,2026-12-08T21:21:54+00:00
+Merkez / Korucuk - 1+1,25000,4,0411001,131396-421,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/131396-421,Sinop,Korucuk,Daire,65,TRY,2026-12-06,2026-12-08T21:21:54+00:00
+Gerze / Köşk - 1+1,25000,4,0411001,160192-11,Gerze,1+1,https://www.hepsiemlak.com/sinop-gerze-kosk-kiralik/mustakil-ev/160192-11,Sinop,Köşk,Müstakil Ev,110,TRY,2026-11-24,2026-12-08T21:21:54+00:00
+Merkez / Gelincik - 2+1,26000,4,0411001,170658-15,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/170658-15,Sinop,Gelincik,Daire,85,TRY,2026-10-12,2026-12-08T21:21:54+00:00
+Gerze / Hamidiye - 1+1,13000,4,0411001,0-47503713,Gerze,1+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/0-47503713,Sinop,Hamidiye,Daire,50,TRY,2026-10-20,2026-12-08T21:21:54+00:00
+Merkez / Zeytinlik - 1+1,18000,4,0411001,120761-192,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/120761-192,Sinop,Zeytinlik,Daire,100,TRY,2026-11-18,2026-12-08T21:22:05+00:00
+Gerze / Hamidiye - 3+1,19000,4,0411001,125995-56,Gerze,3+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/125995-56,Sinop,Hamidiye,Daire,150,TRY,2026-11-28,2026-12-08T21:22:05+00:00
+Boyabat / Çamlıca - 2+1,16000,4,0411001,0-46065820,Boyabat,2+1,https://www.hepsiemlak.com/sinop-boyabat-camlica-kiralik/daire/0-46065820,Sinop,Çamlıca,Daire,120,TRY,2026-10-20,2026-12-08T21:22:05+00:00
+Gerze / Hamidiye - 2+1,22000,4,0411001,125995-55,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/125995-55,Sinop,Hamidiye,Daire,135,TRY,2026-11-28,2026-12-08T21:22:05+00:00
+Gerze / 19 Mayıs - 2+1,12500,4,0411001,153381-231,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/153381-231,Sinop,19 Mayıs,Daire,85,TRY,2026-11-18,2026-12-08T21:22:05+00:00
+Merkez / Yeni - 2+1,25000,4,0411001,125995-46,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-yeni-kiralik/daire/125995-46,Sinop,Yeni,Daire,100,TRY,2026-11-28,2026-12-08T21:22:05+00:00
+Gerze / Hamidiye - 2+1,24000,4,0411001,153381-230,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/153381-230,Sinop,Hamidiye,Daire,280,TRY,2026-11-16,2026-12-08T21:22:05+00:00
+Merkez / Ada - 3+1,35000,4,0411001,125995-10,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-ada-kiralik/daire/125995-10,Sinop,Ada,Daire,140,TRY,2026-11-29,2026-12-08T21:22:05+00:00
+Merkez / Gelincik - 1+1,35000,4,0411001,139506-159,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/139506-159,Sinop,Gelincik,Daire,55,TRY,2026-11-25,2026-12-08T21:22:05+00:00
+Merkez / Korucuk - 1+1,22000,4,0411001,170658-21,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/170658-21,Sinop,Korucuk,Daire,75,TRY,2026-10-17,2026-12-08T21:22:05+00:00
+Boyabat / Esentepe - 2+1,19000,4,0411001,158084-15,Boyabat,2+1,https://www.hepsiemlak.com/sinop-boyabat-esentepe-kiralik/daire/158084-15,Sinop,Esentepe,Daire,100,TRY,2026-10-28,2026-12-08T21:22:05+00:00
+Merkez / Zeytinlik - 2+1,24500,4,0411001,139506-151,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-zeytinlik-kiralik/daire/139506-151,Sinop,Zeytinlik,Daire,125,TRY,2026-12-03,2026-12-08T21:22:05+00:00
+Merkez / Gelincik - 2+1,25000,4,0411001,0-47380377,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/0-47380377,Sinop,Gelincik,Daire,100,TRY,2026-09-28,2026-12-08T21:22:05+00:00
+Gerze / Atatürk - 2+1,17000,4,0411001,153381-226,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/153381-226,Sinop,Atatürk,Daire,100,TRY,2026-11-09,2026-12-08T21:22:05+00:00
+Gerze / Cumhuriyet - 2+1,16000,4,0411001,153381-211,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-cumhuriyet-kiralik/daire/153381-211,Sinop,Cumhuriyet,Daire,90,TRY,2026-12-07,2026-12-08T21:22:05+00:00
+Gerze / Cumhuriyet - 2+1,28000,4,0411001,153381-188,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-cumhuriyet-kiralik/daire/153381-188,Sinop,Cumhuriyet,Daire,90,TRY,2026-11-17,2026-12-08T21:22:05+00:00
+Merkez / İncedayı - 1+1,20000,4,0411001,131396-437,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-incedayi-kiralik/daire/131396-437,Sinop,İncedayı,Daire,50,TRY,2026-12-06,2026-12-08T21:22:05+00:00
+Gerze / Atatürk - 2+1,16000,4,0411001,153381-184,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/153381-184,Sinop,Atatürk,Daire,90,TRY,2026-11-10,2026-12-08T21:22:05+00:00
+Merkez / Korucuk - 1+1,27000,4,0411001,131396-436,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-korucuk-kiralik/daire/131396-436,Sinop,Korucuk,Daire,65,TRY,2026-12-06,2026-12-08T21:22:05+00:00
+Gerze / Atatürk - 2+1,15000,4,0411001,153381-182,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/153381-182,Sinop,Atatürk,Daire,90,TRY,2026-12-08,2026-12-08T21:22:05+00:00
+Merkez / Ada - 2+1,25000,4,0411001,0-40084697,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-ada-kiralik/daire/0-40084697,Sinop,Ada,Daire,105,TRY,2026-10-18,2026-12-08T21:22:05+00:00
+Türkeli / Gemiyanı - 3+1,21000,4,0411001,0-47287525,Türkeli,3+1,https://www.hepsiemlak.com/sinop-turkeli-gemiyani-kiralik/daire/0-47287525,Sinop,Gemiyanı,Daire,140,TRY,2026-09-11,2026-12-08T21:22:05+00:00
+Merkez / Gelincik - 2+1,30000,4,0411001,0-45867101,Merkez,2+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/0-45867101,Sinop,Gelincik,Daire,70,TRY,2026-10-16,2026-12-08T21:22:05+00:00
+Gerze / Hamidiye - 4+1,24000,4,0411001,123442-260,Gerze,4+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/123442-260,Sinop,Hamidiye,Daire,111,TRY,2026-10-10,2026-12-08T21:22:05+00:00
+Merkez / Gelincik - 3+1,30000,4,0411001,49196-1450,Merkez,3+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/49196-1450,Sinop,Gelincik,Daire,125,TRY,2026-09-24,2026-12-08T21:22:15+00:00
+Gerze / Hamidiye - 2+1,16500,4,0411001,125995-38,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/125995-38,Sinop,Hamidiye,Daire,110,TRY,2026-11-28,2026-12-08T21:22:15+00:00
+Gerze / Hamidiye - 2+1,12000,4,0411001,125995-37,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/125995-37,Sinop,Hamidiye,Daire,100,TRY,2026-11-28,2026-12-08T21:22:15+00:00
+Merkez / Gelincik - 1+1,19000,4,0411001,125995-3,Merkez,1+1,https://www.hepsiemlak.com/sinop-merkez-gelincik-kiralik/daire/125995-3,Sinop,Gelincik,Daire,55,TRY,2026-11-29,2026-12-08T21:22:15+00:00
+Gerze / 19 Mayıs - 4+1,28000,4,0411001,153381-225,Gerze,4+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/153381-225,Sinop,19 Mayıs,Daire,170,TRY,2026-11-08,2026-12-08T21:22:15+00:00
+Gerze / Atatürk - 2+1,13000,4,0411001,153381-210,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-ataturk-kiralik/daire/153381-210,Sinop,Atatürk,Daire,80,TRY,2026-12-07,2026-12-08T21:22:15+00:00
+Gerze / Cumhuriyet - 2+1,17000,4,0411001,153381-187,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-cumhuriyet-kiralik/daire/153381-187,Sinop,Cumhuriyet,Daire,90,TRY,2026-11-13,2026-12-08T21:22:15+00:00
+Gerze / Hamidiye - 2+1,15000,4,0411001,153381-185,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/153381-185,Sinop,Hamidiye,Daire,75,TRY,2026-11-15,2026-12-08T21:22:15+00:00
+Boyabat / Esentepe - 3+1,13000,4,0411001,158084-19,Boyabat,3+1,https://www.hepsiemlak.com/sinop-boyabat-esentepe-kiralik/daire/158084-19,Sinop,Esentepe,Daire,110,TRY,2026-10-28,2026-12-08T21:22:15+00:00
+Gerze / Hamidiye - 2+1,9750,4,0411001,125995-39,Gerze,2+1,https://www.hepsiemlak.com/sinop-gerze-hamidiye-kiralik/daire/125995-39,Sinop,Hamidiye,Daire,125,TRY,2026-11-28,2026-12-08T21:22:15+00:00
+Gerze / 19 Mayıs - 1+1,8000,4,0411001,153381-30,Gerze,1+1,https://www.hepsiemlak.com/sinop-gerze-19-mayis-kiralik/daire/153381-30,Sinop,19 Mayıs,Daire,60,TRY,2026-10-05,2026-12-08T21:22:15+00:00
