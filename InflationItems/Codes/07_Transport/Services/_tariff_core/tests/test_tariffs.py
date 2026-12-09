@@ -25,8 +25,10 @@ DAY = date(2026, 11, 20)
 class FixtureClient:
     def __init__(self, responses):
         self.responses = responses
+        self.calls = []
 
     def fetch(self, url, *, name, **kwargs):
+        self.calls.append((name, kwargs))
         content = self.responses[name]
         return content.encode("utf-8") if isinstance(content, str) else content
 
@@ -91,11 +93,11 @@ def cargo_fixture():
                  {"Name": "ADRES TESLİM", "IsSelected": True, "Price": 3, "Vat": 0.6},
                  {"Name": "EXTRA", "IsSelected": False, "Price": 100, "Vat": 20}]}
     fixtures = {"calculator.html": "KDV ve posta hizmet bedeli (%2,35) dahildir"}
-    for index, (city, county) in enumerate([("ankara", "çankaya"), ("istanbul", "kadıköy"), ("izmir", "konak")]):
+    for index, (city, county) in enumerate([("ankara", "çankaya"), ("istanbul", "kadıköy"), ("izmir", "konak"), ("bursa", "osmangazi"), ("antalya", "murat paşa")]):
         fixtures[f"district-{index}.json"] = json.dumps([{"CityName": city, "CountyName": county,
                                                         "CityId": index + 1, "CountyId": index + 10}])
-    for origin, destination in [(0, 1), (1, 2), (2, 0)]:
-        for weight in (1, 5):
+    for origin, destination in [(a, b) for a in range(5) for b in range(5) if a != b]:
+        for weight in (1, 2, 5, 10):
             fixtures[f"quote-{origin}-{destination}-{weight}kg.json"] = json.dumps([offer])
     return fixtures
 
@@ -210,10 +212,20 @@ class TariffTests(unittest.TestCase):
             tuv_turk(FixtureClient({"inspection-prices.html": "<html>Unavailable</html>"}), DAY)
 
     def test_cargo_total_uses_selected_services_vat_not_campaign(self):
-        rows, _ = yurtici_cargo(FixtureClient(cargo_fixture()), DAY)
-        self.assertEqual(len(rows), 6)
+        client = FixtureClient(cargo_fixture())
+        rows, details = yurtici_cargo(client, DAY)
+        self.assertEqual(len(rows), 80)
         self.assertEqual({r["price"] for r in rows}, {"18.00"})
         self.assertTrue(all(r["sub_category_number"] == "0741201" for r in rows))
+        quotes = [kw["data"] for _, kw in client.calls if kw.get("method") == "POST"]
+        self.assertEqual(len(quotes), len(rows))
+        self.assertEqual(len({(q['SourceCityId'], q['DestinationCityId'], q['TotalKgds']) for q in quotes}), 80)
+        self.assertTrue(all(q['SourceCityId'] != q['DestinationCityId'] for q in quotes))
+        self.assertTrue(all(q['TotalKgds'] == q['CampaignPackageRequest[0][Weight]'] for q in quotes))
+        # Every historical basket remains present, and reverse routes are separate requests.
+        for a, b in [(1, 2), (2, 3), (3, 1), (2, 1)]:
+            for w in [1, 5]:
+                self.assertIn((a, b, w), {(q['SourceCityId'], q['DestinationCityId'], q['TotalKgds']) for q in quotes})
 
     def check_bad_cargo(self, mutate):
         fixture = cargo_fixture()
@@ -228,6 +240,15 @@ class TariffTests(unittest.TestCase):
 
     def test_cargo_subtotal_mismatch_rejected(self):
         self.check_bad_cargo(lambda offer: offer.update(TotalPrice=1))
+
+    def test_cargo_float_tail_allowed_but_one_kurus_mismatch_rejected(self):
+        fixture = cargo_fixture()
+        quote = json.loads(fixture['quote-0-1-2kg.json'])
+        quote[0]['ProductPrice'] = 9.999999999999998
+        fixture['quote-0-1-2kg.json'] = json.dumps(quote)
+        rows, _ = yurtici_cargo(FixtureClient(fixture), DAY)
+        self.assertEqual({r['price'] for r in rows}, {'18.00'})
+        self.check_bad_cargo(lambda offer: offer.update(TotalPrice=15.01))
 
     def test_cargo_changed_default_services_rejected(self):
         self.check_bad_cargo(lambda offer: offer["ComplementaryProducts"][0].update(IsSelected=False))
@@ -293,7 +314,7 @@ class RunnerRoutingTests(unittest.TestCase):
                         "Opet": ("FuelAndTariffs", "opet", 246),
                         "IsikSurucu": ("Services", "isik_surucu", 6),
                         "TUVTURK": ("Services", "tuvturk", 5),
-                        "YurticiKargo": ("Services", "yurtici_kargo", 6)}
+                        "YurticiKargo": ("Services", "yurtici_kargo", 80)}
             self.assertEqual(len(list(output.rglob("*.csv"))), len(expected))
             self.assertFalse((output / "07_Transport/AdditionalTariffs").exists())
             for source, (group, slug, count) in expected.items():

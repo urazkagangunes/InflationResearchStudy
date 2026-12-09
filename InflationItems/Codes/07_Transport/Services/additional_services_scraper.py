@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
 
 import requests
 from bs4 import BeautifulSoup
@@ -112,6 +113,7 @@ def parse_metro_trips(html: str, journey_date: str, departure: str, destination:
         raise ValueError("Metro search did not confirm the requested journey date")
     keys = ["SEFERDATE", "SEFERNO", "COMPANYCODE", "SIRANO1", "SIRANO2", "BUSTYPE", "BUSDESCRIPTIONID", "BEGINID", "ENDID", "BEGINARAYOLID", "ENDARAYOLID", "GUZERGAH", "STOPHOUR", "ENDHOUR", "INTPRICE", "INDIRIMLIFIYAT", "FIYAT", "CARDPRICE", "SATILABLE"]
     trips = []
+    seen = {}
     for tr in soup.select("tr[id^=gridLine]"):
         cells = tr.find_all("td", recursive=False)
         if len(cells) == 1 and cells[0].has_attr("colspan"):
@@ -133,6 +135,12 @@ def parse_metro_trips(html: str, journey_date: str, departure: str, destination:
             continue
         if not re.fullmatch(r"\d{2}:\d{2}", trip["STOPHOUR"]):
             raise ValueError("Invalid Metro departure time")
+        identity = (trip["SEFERNO"], trip["STOPHOUR"], trip["BEGINID"], trip["ENDID"])
+        if identity in seen:
+            if seen[identity] != trip:
+                raise ValueError("Conflicting repeated Metro journey")
+            continue
+        seen[identity] = trip
         trips.append(trip)
     return sorted(trips, key=lambda item: (item["STOPHOUR"], item["SEFERNO"]))
 
@@ -165,7 +173,7 @@ def fetch_metro(ev: Path, observed: datetime, config_path: Path | None = None) -
     response = session.get(SOURCES["metro"][0], timeout=(15, 45))
     response.raise_for_status()
     (ev / "booking_form.html").write_bytes(response.content)
-    observations, journey_evidence = [], []
+    observations, journey_evidence, route_coverage = [], [], []
     for destination in cohort["destinations"]:
         code = destination["code"]
         query = {"affiliateCode": "", "Page": "getTrips", "isacikbilet": "false", "bothway": "false", "departure": cohort["departure"], "destination": code, "date": formatted_day, "returndate": (day + timedelta(days=1)).strftime("%d.%m.%Y")}
@@ -174,14 +182,19 @@ def fetch_metro(ev: Path, observed: datetime, config_path: Path | None = None) -
         result.raise_for_status()
         trips = parse_metro_trips(result.text, formatted_day, cohort["departure"], code)
         candidates = [item for item in trips if cohort["earliest_departure"] <= item["STOPHOUR"] < cohort["latest_departure"]]
-        chosen = None
+        collected = 0
+        checked = []
         for trip in candidates[:cohort["max_seat_maps_per_route"]]:
+            time.sleep(0.4)
             query = {key: value for key, value in trip.items() if key != "SATILABLE"}
             query.update({"Page": "getBusSchema", "isReturn": "false", "isBothWay": "false", "From": cohort["departure"], "Destination": code})
             seats = session.get("https://online.metroturizm.com.tr/AjaxHelper.aspx", params=query, timeout=(15, 45))
             (ev / f"{code}_{trip['SEFERNO']}_seats.html").write_bytes(seats.content)
             seats.raise_for_status()
             seat_prices = parse_available_metro_seats(seats.text)
+            checked.append({"trip_number": trip["SEFERNO"], "departure_time": trip["STOPHOUR"],
+                            "available_seats": len(seat_prices), "response_file": f"{code}_{trip['SEFERNO']}_seats.html",
+                            "sha256": hashlib.sha256(seats.content).hexdigest()})
             if not seat_prices:
                 continue
             fare = min(seat_prices)
@@ -189,10 +202,16 @@ def fetch_metro(ev: Path, observed: datetime, config_path: Path | None = None) -
             observations.append((name, fare))
             chosen = {"route": f"{cohort['departure']} - {code}", "journey_date": day.isoformat(), "departure_time": trip["STOPHOUR"], "trip_number": trip["SEFERNO"], "bus_class": trip["BUSTYPE"], "available_seats": len(seat_prices), "lowest_available_seat_price_try": str(fare), "trip_response_sha256": hashlib.sha256(result.content).hexdigest(), "seat_response_sha256": hashlib.sha256(seats.content).hexdigest()}
             journey_evidence.append(chosen)
-            break
-        if chosen is None:
+            collected += 1
+        route_coverage.append({"destination": code, "candidate_departures": len(candidates),
+                               "seat_maps_checked": len(checked), "published_departures": collected,
+                               "capped": len(candidates) > cohort["max_seat_maps_per_route"], "checks": checked})
+        if not collected:
             raise ValueError(f"No verified available Metro departure in cohort: {code} {day.isoformat()}; checked at most {cohort['max_seat_maps_per_route']} seat maps")
-    return observations, {"price_basis": "live_next_day_bus_search_and_available_seat_map", "cohort": config, "journeys": journey_evidence, "limitations": "First available departure from 12:00 to before 18:00, checking at most five departures per route. Cheapest selectable regular adult seat on that departure, no membership discount or seat reservation. Bus class and departure may differ by day and are included in the product name. Seat restrictions and availability can change before checkout."}
+    return observations, {"price_basis": "live_next_day_bus_search_and_available_seat_map", "cohort": config,
+        "journeys": journey_evidence, "route_coverage": route_coverage,
+        "sample_version": "2026-12-09", "partial": any(r["capped"] for r in route_coverage),
+        "limitations": "Each available next-day departure, chronologically up to the configured seat-map budget per route. Cheapest selectable regular adult seat per departure, no membership discount or seat reservation. Time, class and trip number remain distinct identities. Availability can change before checkout."}
 
 
 def collect(source: str, output_root: Path, evidence_root: Path, observed: datetime, config_path: Path | None = None) -> dict:
@@ -232,7 +251,7 @@ def collect(source: str, output_root: Path, evidence_root: Path, observed: datet
             pending.write_bytes(payload)
             os.replace(pending, target)
         meta.update(detail)
-        meta.update({"status": "ok", "rows": len(rows), "csv": str(target), "csv_sha256": hashlib.sha256(target.read_bytes()).hexdigest()})
+        meta.update({"status": "partial" if detail.get("partial") else "ok", "rows": len(rows), "csv": str(target), "csv_sha256": hashlib.sha256(target.read_bytes()).hexdigest()})
     except Exception as exc:
         meta["error"] = f"{type(exc).__name__}: {exc}"
     (ev / "result.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

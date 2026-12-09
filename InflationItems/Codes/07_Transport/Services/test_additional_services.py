@@ -4,10 +4,13 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 import sys
+import json
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 from additional_services_scraper import TSI, parse_available_metro_seats, parse_metro_trips
+import additional_services_scraper as services
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "PublicTransportation" / "Flights"))
 from flight_quotes import parse_quotes, write_observations
 
@@ -86,6 +89,31 @@ class LiveQuoteValidationTests(unittest.TestCase):
     def test_metro_rejects_wrong_confirmed_date(self):
         with self.assertRaisesRegex(ValueError, "requested journey date"):
             parse_metro_trips('<input id="hdnDateConfirm" value="01.01.2000">', "02.01.2000", "BAYRAMPASA", "ANKARA")
+
+    def test_metro_collects_multiple_departures_and_reports_budget_cap(self):
+        config = {'journey_offset_days': 1, 'adult_count': 1, 'metro_bus': {
+            'departure': 'BAYRAMPASA', 'departure_label': 'İstanbul Bayrampaşa',
+            'destinations': [{'code': 'ANKARA', 'label': 'Ankara'}],
+            'earliest_departure': '00:00', 'latest_departure': '24:00', 'max_seat_maps_per_route': 2}}
+        trips = [{'STOPHOUR': hour, 'SEFERNO': str(i), 'BUSTYPE': '2+1', 'SATILABLE': '22'}
+                 for i, hour in enumerate(['08:00', '13:00', '17:00'])]
+        response = Mock(content=b'fixture', text='fixture')
+        session = Mock()
+        session.get.return_value = response
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / 'config.json').write_text(json.dumps(config), 'utf8')
+            with patch.object(services.requests, 'Session', return_value=session), \
+                 patch.object(services, 'parse_metro_trips', return_value=trips), \
+                 patch.object(services, 'parse_available_metro_seats', return_value=[Decimal('50'), Decimal('70')]), \
+                 patch.object(services.time, 'sleep'):
+                rows, detail = services.fetch_metro(path, self.now, path / 'config.json')
+            self.assertEqual(len(rows), 2)  # no early break after the first fare
+            self.assertEqual({price for _, price in rows}, {Decimal('50')})
+            self.assertNotEqual(rows[0][0], rows[1][0])
+            self.assertTrue(detail['partial'])
+            self.assertEqual(detail['route_coverage'][0]['candidate_departures'], 3)
+            self.assertEqual(detail['route_coverage'][0]['seat_maps_checked'], 2)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,15 @@ is the overall Datas directory, not a category or source directory.
 | [Opet](https://www.opet.com.tr/akaryakit-fiyatlari) | 0722101, 0722201 | Complete provincial list from the public `allprices` API: A100 unleaded 95, A121 UltraForce diesel and A128 EcoForce diesel, kept as separate products. Provider-recommended pump prices in TRY/litre, VAT included; individual stations may charge differently. Heating fuels and kerosene are excluded. |
 | [Işık Sürücü Kursu](https://www.isikpsikoteknik.com/kurs-ucretleri) | 0724302 | Sivas initial A1/A2/A/B/manual-automatic/accessible licence course fees. Current-year statement required; VAT included. Exam fees, licence taxes and card charges excluded. This is one provider/locality, not a national average. |
 | [TÜVTÜRK](https://www.tuvturk.com.tr/hizmetlerimiz/muayene-hizmetleri/arac-muayene-fiyatlari) | 0724304 | Current-year vehicle inspection and emissions tariff, VAT included. Source's complete vehicle groups retained, including combined commercial/private groups. Late fees and card-payment service fees excluded. Next.js inert JSON is parsed, never executed. |
-| [Yurtiçi Kargo](https://www.yurticikargo.com/tr/online-servisler/fiyat-hesapla) | 0741201 | Live standard parcel quotes: Ankara/Çankaya to İstanbul/Kadıköy, İstanbul/Kadıköy to İzmir/Konak, İzmir/Konak to Ankara/Çankaya; 1 kg and 5 kg; one 10x10x10 cm parcel. List-price total includes pickup, delivery, VAT and postal contribution. Internet campaign discount is excluded. No booking is submitted. |
+| [Yurtiçi Kargo](https://www.yurticikargo.com/tr/online-servisler/fiyat-hesapla) | 0741201 | Live standard parcel quotes: every directional intercity pair among Ankara/Çankaya, İstanbul/Kadıköy, İzmir/Konak, Bursa/Osmangazi and Antalya/Muratpaşa; 1, 2, 5 and 10 kg; one 10x10x10 cm parcel. 20 routes × 4 weights = 80 separately requested quotes. List-price total includes pickup, delivery, VAT and postal contribution. Internet campaign discount excluded; no booking. |
+
+The cargo sample expanded on 2026-12-09 from 3 routes × 2 weights. Every original
+route/weight identity remains, so compare common baskets across the transition.
+Reverse routes are separately queried, never copied. The geocoder must resolve
+each city/county to one ID pair; spacing/accents are normalised. The source can
+encode binary floating-point tails in component prices; subtotals reconcile at
+kuruş precision, while a one-kuruş disagreement still fails. Missing/error quotes
+fail the source instead of silently reducing the configured 80-basket coverage.
 
 The filename is the **observation date**, not a claim that an annual tariff was
 introduced that day. Published validity year/date, public quote parameters,
