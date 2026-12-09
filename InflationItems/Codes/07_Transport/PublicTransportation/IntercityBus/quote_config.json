@@ -8,8 +8,8 @@
       {"code": "ANKARA", "label": "Ankara"},
       {"code": "IZMIR", "label": "İzmir"}
     ],
-    "earliest_departure": "12:00",
-    "latest_departure": "18:00",
-    "max_seat_maps_per_route": 5
+    "earliest_departure": "00:00",
+    "latest_departure": "24:00",
+    "max_seat_maps_per_route": 30
   }
 }
