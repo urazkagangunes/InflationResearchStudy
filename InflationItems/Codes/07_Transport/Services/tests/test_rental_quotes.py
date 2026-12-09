@@ -1,5 +1,6 @@
 """Offline rental identity, fee and date regressions; synthetic prices only."""
 import copy
+import json
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -8,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rental_quotes import TSI, validate_offer, validate_parameters
+from rental_quotes import TSI, validate_offer, validate_parameters, product_row, validate_detail
 
 
 def offer_fixture():
@@ -30,6 +31,33 @@ def offer_fixture():
 
 
 class RentalTests(unittest.TestCase):
+    def test_models_are_separate_stable_products_at_same_fixed_conditions(self):
+        names = []
+        for brand, model in [("Hyundai", "i20"), ("Hyundai", "i10"), ("Renault", "Clio")]:
+            offer = offer_fixture()
+            offer['vehicle'].update(brand=brand, name=model)
+            total = validate_offer(offer)
+            names.append(product_row(offer, total)['product_name'])
+        self.assertEqual(len(set(names)), 3)
+        self.assertTrue(all('+1 gün 10:00 - +2 gün 10:00' in name for name in names))
+        self.assertTrue(all('123.45' not in name for name in names))
+
+    def test_detail_rejects_wrong_model_and_mandatory_visible_total_change(self):
+        original = offer_fixture()
+        original['referenceId'] = 'quote1'
+        detail = {'reservation': copy.deepcopy(original), 'searchParameters': {}}
+        def markup():
+            data = {'props': {'pageProps': {'reservation': detail}}}
+            return '<script id="__NEXT_DATA__">' + json.dumps(data) + '</script>Kartınızdan çekilecek tutar' + ''.join(
+                f'<span data-testid="{key}">123,45 TL</span>' for key in ['total-price', 'creditCard-price', 'daily-price', 'days-total-price'])
+        with patch('rental_quotes.validate_parameters'):
+            self.assertEqual(validate_detail(markup(), original, date(2026, 12, 9))[2], Decimal('123.45'))
+            with self.assertRaisesRegex(ValueError, 'totals disagree'):
+                validate_detail(markup().replace('123,45 TL', '124,45 TL', 1), original, date(2026, 12, 9))
+            detail['reservation']['vehicle']['name'] = 'i10'
+            with self.assertRaisesRegex(ValueError, 'Vehicle changed'):
+                validate_detail(markup(), original, date(2026, 12, 9))
+
     def test_exact_target_and_platform_total_excludes_deposit(self):
         self.assertEqual(validate_offer(offer_fixture()), Decimal("123.45"))
         offer = offer_fixture()

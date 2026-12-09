@@ -249,7 +249,10 @@ def tuv_turk(client, day):
 
 def normalized(value):
     value = value.replace("ı", "i").replace("İ", "I").casefold()
-    return "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
+    # The official geocoder spells Muratpaşa as 'murat paşa'. Ignore spacing
+    # and accents, still require one exact city/county ID pair (never fuzzy-match).
+    return "".join(c for c in unicodedata.normalize("NFKD", value)
+                   if not unicodedata.combining(c) and not c.isspace())
 
 
 def yurtici_cargo(client, day):
@@ -257,7 +260,8 @@ def yurtici_cargo(client, day):
     text = page.get_text(" ", strip=True)
     if "posta hizmet bedeli (%2,35) dahildir" not in text or "KDV" not in text:
         raise ValueError("Cargo calculator's tax/postal contribution statement changed")
-    places = [("Ankara", "Çankaya"), ("İstanbul", "Kadıköy"), ("İzmir", "Konak")]
+    places = [("Ankara", "Çankaya"), ("İstanbul", "Kadıköy"), ("İzmir", "Konak"),
+              ("Bursa", "Osmangazi"), ("Antalya", "Muratpaşa")]
     resolved = []
     for index, (city, county) in enumerate(places):
         raw = client.fetch(CARGO_GEO, name=f"district-{index}.json", params={"address": f"{city} {county}", "count": 20, "excludeCyprus": "true", "language": "tr"})
@@ -267,11 +271,13 @@ def yurtici_cargo(client, day):
             raise ValueError(f"Cargo city/county lookup ambiguous for {city}/{county}")
         resolved.append((*next(iter(ids)), f"{city}/{county}"))
     rows, quotes = [], []
-    # A small stable consumer parcel basket. Dimensions are fixed at 10 cm per
-    # edge (1/3 desi), so actual weight determines chargeable weight.
-    for origin_index, destination_index in [(0, 1), (1, 2), (2, 0)]:
+    # Fixed consumer baskets, including every original route/weight identity.
+    # Each directional route/weight receives its own live calculator request.
+    # Dimensions stay 10 cm per edge, so actual weight determines the tariff.
+    routes = [(a, b) for a in range(len(places)) for b in range(len(places)) if a != b]
+    for origin_index, destination_index in routes:
         origin, destination = resolved[origin_index], resolved[destination_index]
-        for weight in (1, 5):
+        for weight in (1, 2, 5, 10):
             model = {"SourceCityId": origin[0], "SourceCountyId": origin[1], "DestinationCityId": destination[0], "DestinationCountyId": destination[1], "TotalKgds": weight, "ShipmentType": 2, "TotalCount": 1}
             package = {"Width": 10, "Height": 10, "Length": 10, "Weight": weight, "Desi": "0.3333333333333333", "Kg": weight, "Kgds": weight, "Count": 1}
             model.update({f"CampaignPackageRequest[0][{k}]": v for k, v in package.items()})
@@ -289,7 +295,9 @@ def yurtici_cargo(client, day):
             if len(selected) != 2 or set(service_names) != {"ADRES ALIM", "ADRES TESLİM"}:
                 raise ValueError(f"Cargo default service selection changed: {service_names}")
             subtotal = money(offer["ProductPrice"]) + sum((money(x["Price"]) for x in selected), Decimal(0))
-            if subtotal != money(offer["TotalPrice"]):
+            # API components sometimes carry binary float tails (e.g.
+            # 377.66999999999996), while TotalPrice is in whole kuruş.
+            if subtotal.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) != money(offer["TotalPrice"]).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP):
                 raise ValueError("Cargo subtotal does not match selected services")
             vat = money(offer["ProductVat"]) + sum((money(x["Vat"]) for x in selected), Decimal(0))
             rate = Decimal(str(offer["TaxRate"]))
@@ -301,6 +309,8 @@ def yurtici_cargo(client, day):
             rows.append(row(f"Yurtiçi Kargo | STANDART | {origin[2]} -> {destination[2]} | 1 paket {weight} kg 10x10x10 cm | Adresten alım ve adrese teslim | Liste fiyatı; KDV ve posta hizmet bedeli dahil", total, "0741201"))
             quotes.append({"response_file": name, "origin": origin[2], "destination": destination[2], "weight_kg": weight, "dimensions_cm": [10, 10, 10], "selected_services": service_names, "subtotal_try": str(subtotal), "vat_try": str(vat), "total_try": str(total)})
     return rows, {"source": CARGO_PAGE, "quote_observation_date": day.isoformat(), "quotes": quotes,
+                  "sample_version": "2026-12-09", "directional_routes": len(routes),
+                  "weights_kg": [1, 2, 5, 10], "expected_quotes": len(routes) * 4,
                   "price_basis": "Live public calculator STANDART list price; pickup and delivery, VAT and postal contribution included; no internet campaign discount"}
 
 
