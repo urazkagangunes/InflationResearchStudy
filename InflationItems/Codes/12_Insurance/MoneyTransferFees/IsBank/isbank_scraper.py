@@ -68,7 +68,7 @@ def extract_eft(html: str):
                 if low is None or high is None or low != high:
                     LOGGER.info("Skipping non-fixed fee: %s / %s", channel, name)
                     continue
-                records.append({"product_name": f"İş Bankası - {channel} - {name}", "price": f"{low:.2f}"})
+                records.append({"product_name": f"İş Bankası - {channel} - {name}", "price": f"{low:.2f}", "category_number": "12", "sub_category_number": "1229101"})
     if not records:
         raise ValueError("No fixed EFT fees found; website layout may have changed.")
     return records
@@ -95,7 +95,7 @@ def main():
     target = root / "InflationItems" / "Datas" / "12_Insurance" / "MoneyTransferFees" / "IsBank" / f"isbank_eft_{args.date}.csv"
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["product_name", "price"])
+        writer = csv.DictWriter(f, fieldnames=["product_name", "price", "category_number", "sub_category_number"])
         writer.writeheader()
         writer.writerows(rows)
     LOGGER.info("Extracted %d fixed TRY EFT fees", len(rows))

@@ -109,6 +109,8 @@ def scrape():
             records.append({
                 "product_name": product_name,
                 "price": str(price),
+                "category_number": "12",
+                "sub_category_number": "1222002",
             })
 
     if not records:
@@ -138,7 +140,7 @@ def scrape():
     with output_file.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(
             file,
-            fieldnames=["product_name", "price"],
+            fieldnames=["product_name", "price", "category_number", "sub_category_number"],
         )
         writer.writeheader()
         writer.writerows(records)

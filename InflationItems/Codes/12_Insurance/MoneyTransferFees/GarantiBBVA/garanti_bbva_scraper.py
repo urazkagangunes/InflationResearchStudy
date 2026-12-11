@@ -104,8 +104,8 @@ def main() -> None:
     path = output_dir / f"garanti_bbva_eft_{args.date}.csv"
     with path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
-        writer.writerow(["product_name", "price"])
-        writer.writerows((name, f"{price:.2f}") for name, price in sorted(items))
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
+        writer.writerows((name, f"{price:.2f}", "12", "1229101") for name, price in sorted(items))
     LOG.info("Saved %d fees to %s", len(items), path)
     LOG.info("Prices reflect the website at run time; --date only labels the output file")
 
