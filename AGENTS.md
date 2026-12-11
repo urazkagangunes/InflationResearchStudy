@@ -6,3 +6,4 @@ REPO RULES TO ABIDE TO:
 5. Pull regularly, and always before you push.
 6. Do not put any file thats not in your category's codes folder (`InflationItems/Codes/<Category>/<Store>/`) or datas folder. those files will be deleted by repo admins.
 7. Do NOT force push or squash git history. You will be kicked from the repo PERMANENTLY if you do so.
+8. NEVER commit private or server-specific information (IP addresses, server usernames/paths, passwords, SSH keys, or API tokens). Use placeholders or environment variables instead.
