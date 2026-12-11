@@ -72,6 +72,8 @@ def extract_table(table, results):
         results.append({
             "product_name": f"Akbank {name} Annual Credit Card Fee",
             "price": str(fee),
+            "category_number": "12",
+            "sub_category_number": "1222002",
             "currency": "TRY",
             "bank": "Akbank",
             "card_name": name,

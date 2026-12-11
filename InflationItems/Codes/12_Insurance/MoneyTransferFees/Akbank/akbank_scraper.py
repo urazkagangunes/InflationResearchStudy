@@ -99,10 +99,10 @@ def scrape():
 
     with output_file.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
-        writer.writerow(["product_name", "price"])
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
 
         for name, price in results:
-            writer.writerow([name, f"{price:.2f}"])
+            writer.writerow([name, f"{price:.2f}", "12", "1229101"])
 
     print(f"Successfully extracted {len(results)} fixed fees.")
     print(f"CSV saved to: {output_file}")

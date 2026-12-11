@@ -214,8 +214,8 @@ def main():
 
     with output.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["product_name", "price"])
-        writer.writerows(sorted(records.items()))
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
+        writer.writerows((name, price, "12", "1222001") for name, price in sorted(records.items()))
 
     print("Successfully extracted:", len(records), "fee components")
     print("Section counts:")
