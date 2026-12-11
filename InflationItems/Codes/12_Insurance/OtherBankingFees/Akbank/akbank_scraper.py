@@ -154,8 +154,22 @@ def extract_table(table, section_name, results):
         else:
             fee_type = "Minimum"
 
+        # The index needs one TL price per row: the fixed/minimum TL amount,
+        # otherwise the TL cap. Percentage-only or foreign-currency fees have
+        # no TL price and are left out.
+        tl_units = {"TL", "TRY", "₺"}
+        if min_amount is not None and min_currency in tl_units:
+            price = min_amount
+        elif max_amount is not None and max_currency in tl_units:
+            price = max_amount
+        else:
+            continue
+
         results.append({
             "product_name": f"Akbank {name}",
+            "price": str(price),
+            "category_number": "12",
+            "sub_category_number": "1222001",
             "bank": "Akbank",
             "fee_name": name,
             "category": section_name,

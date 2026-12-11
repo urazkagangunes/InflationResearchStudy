@@ -9,7 +9,7 @@
 #   ./runs/run_group3.sh --list         # List all 19 configured scrapers
 #
 # Cron example (daily at 00:00):
-#   0 0 * * * /home/onurkaandemirtas/InflationResearchStudy/runs/run_group3.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group03_cron.log 2>&1
+#   0 0 * * * /path/to/InflationResearchStudy/runs/run_group3.sh >> /path/to/InflationResearchStudy/logs/group03_cron.log 2>&1
 
 set -e
 

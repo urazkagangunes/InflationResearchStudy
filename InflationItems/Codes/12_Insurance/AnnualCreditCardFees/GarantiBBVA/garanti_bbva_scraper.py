@@ -163,8 +163,8 @@ def main():
 
     with output.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
-        writer.writerow(["product_name", "price"])
-        writer.writerows(unique_records)
+        writer.writerow(["product_name", "price", "category_number", "sub_category_number"])
+        writer.writerows((name, price, "12", "1222002") for name, price in unique_records)
 
     print(f"Successfully extracted {len(unique_records)} fee records.")
     print(f"Skipped rows requiring review: {len(skipped)}")

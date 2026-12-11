@@ -2,8 +2,8 @@
 # run_group10.sh — Master execution runner for TÜİK Group 10 (Education Services)
 # Aligned with TÜİK COICOP 2026 standards.
 #
-# Cron on server (185.254.28.210):
-#   0 3 * * * /home/onurkaandemirtas/InflationResearchStudy/runs/run_group10.sh >> /home/onurkaandemirtas/InflationResearchStudy/logs/group10_cron.log 2>&1
+# Cron on server:
+#   0 3 * * * /path/to/InflationResearchStudy/runs/run_group10.sh >> /path/to/InflationResearchStudy/logs/group10_cron.log 2>&1
 
 set -e
 

@@ -93,10 +93,18 @@ def scrape():
             for tier, price in zip(
                 ["Low", "Medium", "High"], prices
             ):
+                transfer_type, channel_name = channel.split(" - ")
                 records.append({
+                    "product_name": (
+                        f"DenizBank {transfer_type} - {channel_name} - "
+                        f"{transaction} - {tier}"
+                    ),
+                    "price": f"{price:.2f}",
+                    "category_number": "12",
+                    "sub_category_number": "1229101",
                     "bank": "DenizBank",
-                    "transfer_type": channel.split(" - ")[0],
-                    "channel": channel.split(" - ")[1],
+                    "transfer_type": transfer_type,
+                    "channel": channel_name,
                     "transaction": transaction,
                     "tier": tier,
                     "fee_tl": price,
