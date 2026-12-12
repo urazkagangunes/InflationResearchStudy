@@ -210,6 +210,83 @@ def candidates(offers):
     return selected, rejected
 
 
+class SearchCatalog:
+    """Keep the displayed order as the site appends each page of cards."""
+
+    def __init__(self):
+        self.offers = []
+        self.request_ids = []
+        self.total = self.page_size = None
+        self.error = None
+
+    def append(self, data, pagination):
+        meta = data["pagination"]
+        number, size, total = (meta[k] for k in ("page", "limit", "total"))
+        if (any(type(n) is not int for n in (number, size, total)) or size <= 0
+                or total < 0 or number != len(self.request_ids) + 1
+                or pagination != {"page": number, "limit": size}):
+            raise ValueError("Out-of-order or invalid search page")
+        if self.request_ids and (total != self.total or size != self.page_size or len(self.offers) >= total):
+            raise ValueError("Rental inventory or page size changed while scrolling")
+        batch = data["reservations"]
+        if not isinstance(batch, list) or len(batch) != min(size, total - len(self.offers)):
+            raise ValueError("Unexpected number of offers on search page")
+        if not data.get("requestId"):
+            raise ValueError("Missing rental search identifier")
+        self.total, self.page_size = total, size
+        self.request_ids.append(data["requestId"])
+        self.offers.extend(batch)
+
+    def detail_request(self, index, detail):
+        # The site can retain the first request ID on a later card's detail.
+        # Its own offer reference must still match exactly (validate_detail).
+        page = index // self.page_size
+        request_id = detail.get("requestId")
+        if request_id not in (self.request_ids[0], self.request_ids[page]):
+            raise ValueError("Detail is not from the selected rental search")
+        return request_id
+
+
+def search_response(response):
+    return response.url.split("?")[0] == API and response.request.method == "POST"
+
+
+def load_catalog(page, response, expected, day, save_page, wanted=None):
+    """Discover the whole inventory once. Fresh lookups stop at the target card."""
+    catalog = SearchCatalog()
+    while True:
+        try:
+            if catalog.request_ids:
+                # Enuygun loads the next batch when its last card scrolls into view.
+                last = page.get_by_test_id(f"rentNow_button-{len(catalog.offers) - 1}")
+                with page.expect_response(search_response, timeout=45000) as result:
+                    last.scroll_into_view_if_needed(timeout=20000)
+                response = result.value
+            raw = response.body()
+            if len(raw) > 5_000_000 or response.status != 200:
+                raise ValueError("Rental search response unavailable or too large")
+            payload = json.loads(response.request.post_data)
+            if {k: v for k, v in payload.items() if k != "pagination"} != expected:
+                raise ValueError("Public rental form sent different search parameters")
+            search = json.loads(raw, parse_float=Decimal)
+            if search.get("status") != "OK":
+                raise ValueError("Rental search returned an error")
+            data = search["data"]
+            validate_parameters(data["searchParameters"], day)
+            catalog.append(data, payload["pagination"])
+        except Exception as exc:
+            if not catalog.request_ids or wanted is not None:
+                raise
+            # Preserve only verified earlier pages and flag incomplete discovery.
+            catalog.error = f"{type(exc).__name__}: {exc}"
+            return catalog
+        save_page(len(catalog.request_ids), raw, payload)
+        if len(catalog.offers) == catalog.total:
+            return catalog
+        if wanted is not None and wanted in candidates(data["reservations"])[0]:
+            return catalog
+
+
 def collect(output_root, evidence_root):
     day = now().date()
     folder = evidence_root / str(day) / "EnuygunWindyCar"
@@ -247,38 +324,27 @@ def collect(output_root, evidence_root):
                    "dropOffDate": str(day + timedelta(days=2)), "dropOffTime": "10:00",
                    "pickUpLocation": LOCATION, "dropOffLocation": LOCATION, "driverAge": "30",
                    "filters": {"sort": "recommended", "company": [PROVIDER]}, "campaigns": [],
-                   "order": {}, "pagination": {"page": 1, "limit": 10}}
+                   "order": {}}
         search_url = "https://www.enuygun.com/arac-kiralama/arama/?" + urlencode({
-            k: v for k, v in payload.items() if k not in {"filters", "campaigns", "order", "pagination"}})
+            k: v for k, v in payload.items() if k not in {"filters", "campaigns", "order"}})
         from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
         products = []
 
-        def search_office(page, key):
-            with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=65000):
+        def search_office(page, key, wanted=None):
+            def save_page(number, raw, actual):
+                suffix = "" if number == 1 else f"-page-{number:03d}"
+                record(raw, f"{key}-search{suffix}.json", url=API, method="POST", payload=actual,
+                       status=200, via="unmodified public browser form", search_url=search_url)
+
+            with page.expect_response(search_response, timeout=65000):
                 response = page.goto(search_url, wait_until="domcontentloaded", timeout=60000)
                 if response is None or response.status >= 400:
                     raise ValueError("Rental search page unavailable")
             company = page.get_by_test_id("car-rental-filter-windy-car-label").or_(
                 page.get_by_test_id("car-rental-filter-windy-car-row"))
-            with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=45000) as result:
+            with page.expect_response(search_response, timeout=45000) as result:
                 company.click(timeout=20000)
-            response = result.value
-            raw = response.body()
-            if len(raw) > 5_000_000 or response.status != 200:
-                raise ValueError("Rental search response unavailable or too large")
-            actual_payload = json.loads(response.request.post_data)
-            if actual_payload != payload:
-                raise ValueError("Public rental form sent different search parameters")
-            record(raw, key + "-search.json", url=API, method="POST", payload=actual_payload,
-                   status=response.status, via="unmodified public browser form", search_url=search_url)
-            search = json.loads(raw, parse_float=Decimal)
-            if search.get("status") != "OK":
-                raise ValueError("Rental search returned an error")
-            data = search["data"]
-            validate_parameters(data["searchParameters"], day)
-            if data["pagination"]["page"] != 1:
-                raise ValueError("Unexpected first page")
-            return data
+            return load_catalog(page, result.value, payload, day, save_page, wanted)
 
         with sync_playwright() as browser_api:
             browser = browser_api.chromium.launch(headless=True)
@@ -296,13 +362,14 @@ def collect(output_root, evidence_root):
                             raise
                         receipt["discovery_timeout_retried"] = True
                         time.sleep(2)
-                selected, rejected = candidates(first["reservations"])
+                selected, rejected = candidates(first.offers)
                 receipt["discovered_products"] = list(selected)
                 receipt["rejected_candidates"] = rejected
-                receipt["catalog_total"] = first["pagination"]["total"]
-                receipt["catalog_seen"] = len(first["reservations"])
-                if receipt["catalog_total"] != receipt["catalog_seen"]:
-                    receipt["failures"].append(dict(error="Incomplete search pagination"))
+                receipt["catalog_total"] = first.total
+                receipt["catalog_seen"] = len(first.offers)
+                receipt["catalog_pages"] = len(first.request_ids)
+                if first.error:
+                    receipt["failures"].append(dict(page=len(first.request_ids) + 1, error=first.error))
                 for number, name in enumerate(selected, 1):
                     key = f"quote-{number:03d}"
                     try:
@@ -310,13 +377,13 @@ def collect(output_root, evidence_root):
                             data = first
                         else:
                             page = browser.new_page(locale="tr-TR", timezone_id="Europe/Istanbul")
-                            data = search_office(page, key)
-                        offers = data["reservations"]
+                            data = search_office(page, key, name)
+                        offers = data.offers
                         index = candidates(offers)[0].get(name)
                         if index is None:
                             raise ValueError("Original vehicle and terms no longer uniquely available")
                         original = offers[index]
-                        reference = first["reservations"][selected[name]]["vehicle"].get("referenceId")
+                        reference = first.offers[selected[name]]["vehicle"].get("referenceId")
                         if not reference or original["vehicle"].get("referenceId") != reference:
                             raise ValueError("Vehicle reference changed since discovery")
                         page.get_by_test_id(f"rentNow_button-{index}").click(timeout=20000)
@@ -329,10 +396,12 @@ def collect(output_root, evidence_root):
                         record(markup, key + "-detail.html", url=page.url, method="GET",
                                via="rendered public quote detail before driver information")
                         detail, offer, total, visible = validate_detail(markup, original, day)
-                        conditions(TERMS + data["requestId"] + "/" + original["referenceId"], key + "-conditions.json")
+                        request_id = data.detail_request(index, detail)
+                        conditions(TERMS + request_id + "/" + original["referenceId"], key + "-conditions.json")
                         row = product_row(offer, total)
                         receipt["offers"].append(dict(model="-".join(vehicle_key(offer)[:2]), evidence_key=key,
-                            product_name=name, search_index=index, total_try=str(total),
+                            product_name=name, search_index=index, search_page=index // data.page_size + 1,
+                            total_try=str(total),
                             service_fee_try=str(amount(offer["price"].get("service", 0), allow_zero=True)),
                             deposit_try=str(amount(offer["provision"]["price"])), visible_totals=visible,
                             provider_internal_cache=detail["searchParameters"].get("cache"),

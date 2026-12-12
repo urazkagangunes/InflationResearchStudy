@@ -6,10 +6,11 @@ from decimal import Decimal
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rental_quotes import TSI, candidates, product_name, validate_offer, validate_parameters, product_row, validate_detail
+from rental_quotes import (TSI, candidates, load_catalog, product_name, validate_offer,
+                           validate_parameters, product_row, validate_detail)
 
 
 def offer_fixture():
@@ -28,6 +29,79 @@ def offer_fixture():
                            {"currency": "TRY", "type": "drop", "totalPrice": 0},
                            {"currency": "TRY", "type": "extraServices", "totalPrice": 0}],
             "provision": {"currency": "TRY", "price": 1000}}
+
+
+class PaginationTests(unittest.TestCase):
+    @staticmethod
+    def response(number, total=5, size=2):
+        meta = {"page": number, "limit": size}
+        offers = []
+        for index in range((number - 1) * size, min(total, number * size)):
+            offer = offer_fixture()
+            offer["vehicle"]["name"] = f"Car {index}"
+            offers.append(offer)
+        response = MagicMock(status=200)
+        response.request.post_data = json.dumps({"pagination": meta})
+        data = {"requestId": f"search-{number}", "pagination": dict(meta, total=total),
+                "reservations": offers, "searchParameters": {}}
+        response.body.return_value = json.dumps({"status": "OK", "data": data}).encode()
+        return response
+
+    def load(self, first, *next_pages, wanted=None):
+        page = MagicMock()
+        handlers = []
+        for response in next_pages:
+            handler = MagicMock()
+            handler.__enter__.return_value.value = response
+            handlers.append(handler)
+        page.expect_response.side_effect = handlers
+        saved = []
+        with patch("rental_quotes.validate_parameters"):
+            catalog = load_catalog(page, first, {}, date(2026, 12, 12),
+                                   lambda n, raw, payload: saved.append(n), wanted)
+        self.assertEqual(saved, list(range(1, len(catalog.request_ids) + 1)))
+        return catalog, [call.args[0] for call in page.get_by_test_id.call_args_list]
+
+    def test_discovery_crosses_ten_and_handles_short_final_page(self):
+        data, cards = self.load(*(self.response(n, 23, 10) for n in (1, 2, 3)))
+        self.assertIsNone(data.error)
+        self.assertEqual(len(data.offers), 23)
+        self.assertEqual(len(candidates(data.offers)[0]), 23)
+        self.assertEqual(cards, ["rentNow_button-9", "rentNow_button-19"])
+        self.assertEqual(data.offers[22]["vehicle"]["name"], "Car 22")
+
+    def test_lookup_stops_on_matching_page_and_checks_request(self):
+        offer = offer_fixture()
+        offer["vehicle"]["name"] = "Car 3"
+        data, cards = self.load(self.response(1), self.response(2), wanted=product_name(offer))
+        self.assertEqual(cards, ["rentNow_button-1"])
+        self.assertEqual(candidates(data.offers)[0][product_name(offer)], 3)
+        for request in ("search-1", "search-2"):
+            self.assertEqual(data.detail_request(3, {"requestId": request}), request)
+        with self.assertRaises(ValueError):
+            data.detail_request(3, {"requestId": "unrelated"})
+
+    def test_broken_pagination_keeps_only_confirmed_pages(self):
+        for invalid in [self.response(1), self.response(3), self.response(2, total=6),
+                        self.response(2, size=3), MagicMock(status=503)]:
+            data, cards = self.load(self.response(1), invalid)
+            self.assertTrue(data.error)
+            self.assertEqual(len(data.offers), 2)
+            self.assertEqual(cards, ["rentNow_button-1"])
+
+    def test_empty_or_exact_page_does_not_scroll(self):
+        for total in (0, 2):
+            data, cards = self.load(self.response(1, total))
+            self.assertEqual(cards, [])
+            self.assertEqual(len(data.offers), total)
+            self.assertIsNone(data.error)
+
+    def test_changed_search_filters_cannot_supply_later_results(self):
+        changed = self.response(2)
+        changed.request.post_data = json.dumps({"filters": {}, "pagination": {"page": 2, "limit": 2}})
+        data, _ = self.load(self.response(1), changed)
+        self.assertIn("different search parameters", data.error)
+        self.assertEqual(len(data.offers), 2)
 
 
 class RentalTests(unittest.TestCase):
