@@ -1,4 +1,4 @@
-"""Observe a fixed basket of public rental prequotes; never book or provide personal data.
+"""Observe available WindyCar models at one fixed office, without booking.
 
 Price is the platform's pre-driver-information total, not a verified final
 payment/tax invoice. VAT is not itemised or expressly confirmed by this quote.
@@ -28,7 +28,10 @@ TERMS = "https://cr-core.enuygun.com/api/v1/rental-conditions/"
 LOCATION = "istanbul-yenikapi"
 PROVIDER = "windy-car"
 OFFICE_ID = "535"
-MODELS = (("Hyundai", "i20"), ("Hyundai", "i10"), ("Renault", "Clio"))
+CORE_MODELS = (("Hyundai", "i20"), ("Hyundai", "i10"), ("Renault", "Clio"))
+# Search uses Turkish class labels, detail pages use the corresponding slugs.
+CLASSES = {"economic": "ekonomik", "intermediate": "orta", "premium": "üst",
+           "suv": "suv", "van": "minibüs", "luxury": "lüks"}
 FIELDS = ["product_name", "price", "category_number", "sub_category_number"]
 
 
@@ -59,17 +62,37 @@ def validate_parameters(parameters, day):
         raise ValueError("Rental response is not a fresh same-day search")
 
 
-def target(offer, model=None):
+def vehicle_key(offer):
+    """Use the quoted class, never infer it from the example model or body style."""
     vehicle = offer.get("vehicle", {})
-    identity = (vehicle.get("brand"), vehicle.get("name"))
-    return (offer.get("provider") == PROVIDER and identity in MODELS
-            and (model is None or identity == model) and vehicle.get("class") in {"Ekonomik", "economic"}
-            and vehicle.get("fuel") == "Benzin" and vehicle.get("transmission") == "Otomatik")
+    fields = [vehicle.get(k) for k in ("brand", "name", "class", "fuel", "transmission")]
+    if any(not isinstance(v, str) or not v.strip() or v.strip().lower() in {"-", "unknown", "null"}
+           or re.search(r"[|\r\n;]", v) for v in fields):
+        raise ValueError("Missing or ambiguous rental vehicle attributes")
+    brand, name, segment, fuel, gearbox = (" ".join(v.split()) for v in fields)
+
+    def lower(s):
+        return s.translate(str.maketrans("Iİ", "ıi")).lower()
+
+    segment = CLASSES.get(segment, lower(segment))
+    if segment not in CLASSES.values():
+        raise ValueError(f"Unverified rental class: {segment}")
+    return brand, name, segment, lower(fuel), lower(gearbox)
+
+
+def target(offer, model=None):
+    if offer.get("provider") != PROVIDER:
+        return False
+    try:
+        key = vehicle_key(offer)
+    except ValueError:
+        return False
+    return model is None or key[:2] == model
 
 
 def validate_offer(offer):
     if not target(offer) or offer.get("days") != 1:
-        raise ValueError("The fixed economy vehicle/one-day offer changed")
+        raise ValueError("Invalid provider, vehicle or rental duration")
     if offer.get("orderId") is not None or offer.get("status") != "INIT":
         raise ValueError("Expected an unbooked public prequote")
     if offer["location"]["slug"] != LOCATION or offer["dropOffLocation"]["slug"] != LOCATION:
@@ -91,6 +114,8 @@ def validate_offer(offer):
     total = amount(price["totalPrice"])
     if total != amount(price["chargePrice"]) + amount(price["officePrice"], allow_zero=True):
         raise ValueError("Charge-now plus office-payment amounts do not equal the quote total")
+    if amount(price["officePrice"], allow_zero=True):
+        raise ValueError("Separate office payment cannot be verified from the displayed card total")
     if amount(price["dailyPrice"]) != total:
         raise ValueError("Daily and one-day totals differ")
     if amount(price.get("extraServicesServicePrice", 0), allow_zero=True) != 0 or offer.get("extraServices"):
@@ -125,11 +150,14 @@ def validate_detail(markup, original, day):
     offer = detail["reservation"]
     if offer["referenceId"] != original["referenceId"] or offer["office"] != original["office"]:
         raise ValueError("Detail response refers to a different offer or office")
-    # The detail view translates 'Ekonomik' to 'economic'; all other vehicle
-    # attributes must be identical, including the model's provider reference.
-    identity = lambda o: {k: v for k, v in o["vehicle"].items() if k != "class"}
-    if identity(offer) != identity(original):
+    # Only the translated class label may differ. Keep the provider model ID.
+    def identity(o):
+        return {k: v for k, v in o["vehicle"].items() if k != "class"}
+
+    if vehicle_key(offer) != vehicle_key(original) or identity(offer) != identity(original):
         raise ValueError("Vehicle changed between search and detail")
+    if product_name(offer) != product_name(original):
+        raise ValueError("Rental terms changed between search and detail")
     total = validate_offer(offer)
     if total != validate_offer(original):
         raise ValueError("Search price changed at detail; a consistent new observation is required")
@@ -151,14 +179,35 @@ def validate_detail(markup, original, day):
     return detail, offer, total, visible
 
 
-def product_row(offer, total):
-    deposit = amount(offer["provision"]["price"])
-    vehicle = offer["vehicle"]
-    name = (f"Enuygun / Windy Car | İstanbul Yenikapı aynı ofisten alım-iade | {vehicle['brand']} {vehicle['name']} veya benzeri; ekonomik; benzin; otomatik | "
+def product_name(offer):
+    deposit = format(amount(offer["provision"]["price"]).normalize(), "f")
+    brand, model, segment, fuel, gearbox = vehicle_key(offer)
+    return (f"Enuygun / Windy Car | İstanbul Yenikapı aynı ofisten alım-iade | {brand} {model} veya benzeri; {segment}; {fuel}; {gearbox} | "
             f"+1 gün 10:00 - +2 gün 10:00; 1 gün; sürücü 30 yaş; ek sürücü yok | "
             f"{offer['limitedKm']} km; en az {offer['minDriverLicenceYear']} yıl ehliyet; depozito {deposit} TL hariç | "
             "Ek hizmet seçilmemiş ön teklif toplamı; KDV ayrımı açıklanmıyor")
+
+
+def product_row(offer, total):
+    name = product_name(offer)
     return dict(zip(FIELDS, [name, str(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)), "07", "0724401"]))
+
+
+def candidates(offers):
+    """Index unambiguous products by stable name, independent of card order."""
+    selected, rejected, ambiguous = {}, [], set()
+    for index, offer in enumerate(offers):
+        try:
+            validate_offer(offer)
+            key = product_name(offer)
+            if key in selected or key in ambiguous:
+                ambiguous.add(key)
+                selected.pop(key, None)
+                raise ValueError("Multiple offers with the same rental identity")
+            selected[key] = index
+        except (KeyError, ValueError, TypeError, AttributeError) as exc:
+            rejected.append(dict(index=index, error=str(exc)))
+    return selected, rejected
 
 
 def collect(output_root, evidence_root):
@@ -166,10 +215,10 @@ def collect(output_root, evidence_root):
     folder = evidence_root / str(day) / "EnuygunWindyCar"
     folder.mkdir(parents=True, exist_ok=True)
     receipt = {"started_at": now().isoformat(), "observation_date": str(day), "requests": [],
-               "sample_version": "2026-12-09", "expected_models": MODELS, "offers": [], "failures": [],
+               "sample_version": "2026-12-12", "core_models": CORE_MODELS, "offers": [], "failures": [],
                "price_basis": "public platform prequote before driver information/payment; tax component not separately disclosed or expressly confirmed",
                "vat_verified": False, "final_payment_quote": False,
-               "limitations": "Three fixed economy gasoline automatic models at the same provider/office. No optional services, extra driver, fuel consumption or tolls. Deposit is a separate security amount. Not a completed transaction or guaranteed delivered model."}
+               "limitations": "Available verified vehicles at one office. No optional services, extra driver, fuel consumption or tolls. Deposit is separate. Example models are not guaranteed."}
     session = requests.Session()
     session.headers.update({"User-Agent": "InflationResearchStudy/1.0 (academic price observation)",
                             "Origin": "https://www.enuygun.com", "Referer": "https://www.enuygun.com/"})
@@ -201,48 +250,76 @@ def collect(output_root, evidence_root):
                    "order": {}, "pagination": {"page": 1, "limit": 10}}
         search_url = "https://www.enuygun.com/arac-kiralama/arama/?" + urlencode({
             k: v for k, v in payload.items() if k not in {"filters", "campaigns", "order", "pagination"}})
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
         products = []
+
+        def search_office(page, key):
+            with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=65000):
+                response = page.goto(search_url, wait_until="domcontentloaded", timeout=60000)
+                if response is None or response.status >= 400:
+                    raise ValueError("Rental search page unavailable")
+            company = page.get_by_test_id("car-rental-filter-windy-car-label").or_(
+                page.get_by_test_id("car-rental-filter-windy-car-row"))
+            with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=45000) as result:
+                company.click(timeout=20000)
+            response = result.value
+            raw = response.body()
+            if len(raw) > 5_000_000 or response.status != 200:
+                raise ValueError("Rental search response unavailable or too large")
+            actual_payload = json.loads(response.request.post_data)
+            if actual_payload != payload:
+                raise ValueError("Public rental form sent different search parameters")
+            record(raw, key + "-search.json", url=API, method="POST", payload=actual_payload,
+                   status=response.status, via="unmodified public browser form", search_url=search_url)
+            search = json.loads(raw, parse_float=Decimal)
+            if search.get("status") != "OK":
+                raise ValueError("Rental search returned an error")
+            data = search["data"]
+            validate_parameters(data["searchParameters"], day)
+            if data["pagination"]["page"] != 1:
+                raise ValueError("Unexpected first page")
+            return data
+
         with sync_playwright() as browser_api:
             browser = browser_api.chromium.launch(headless=True)
             try:
-                for brand, model in MODELS:
-                    key = f"{brand}-{model}"
+                # One normal search discovers the day's basket. Re-select each
+                # offer by its exact identity, even if the UI changes its order.
+                for attempt in range(2):
                     page = browser.new_page(locale="tr-TR", timezone_id="Europe/Istanbul")
                     try:
-                        # Each model uses a fresh ordinary public search and its
-                        # own quote detail. No booking or driver form is opened.
-                        with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=65000):
-                            response = page.goto(search_url, wait_until="domcontentloaded", timeout=60000)
-                            if response is None or response.status >= 400:
-                                raise ValueError("Rental search page unavailable")
-                        company = page.get_by_test_id("car-rental-filter-windy-car-label").or_(
-                            page.get_by_test_id("car-rental-filter-windy-car-row"))
-                        with page.expect_response(lambda r: r.url.split("?")[0] == API, timeout=45000) as result:
-                            company.click(timeout=20000)
-                        response = result.value
-                        raw = response.body()
-                        if len(raw) > 5_000_000 or response.status != 200:
-                            raise ValueError("Rental search response unavailable or too large")
-                        actual_payload = json.loads(response.request.post_data)
-                        if actual_payload != payload:
-                            raise ValueError("Public rental form sent different search parameters")
-                        record(raw, key + "-search.json", url=API, method="POST", payload=actual_payload,
-                               status=response.status, via="unmodified public browser form", search_url=search_url)
-                        search = json.loads(raw, parse_float=Decimal)
-                        if search.get("status") != "OK":
-                            raise ValueError("Rental search returned an error")
-                        data = search["data"]
-                        validate_parameters(data["searchParameters"], day)
+                        first = search_office(page, "quote-001")
+                        break
+                    except BrowserTimeout:
+                        page.close()
+                        if attempt:
+                            raise
+                        receipt["discovery_timeout_retried"] = True
+                        time.sleep(2)
+                selected, rejected = candidates(first["reservations"])
+                receipt["discovered_products"] = list(selected)
+                receipt["rejected_candidates"] = rejected
+                receipt["catalog_total"] = first["pagination"]["total"]
+                receipt["catalog_seen"] = len(first["reservations"])
+                if receipt["catalog_total"] != receipt["catalog_seen"]:
+                    receipt["failures"].append(dict(error="Incomplete search pagination"))
+                for number, name in enumerate(selected, 1):
+                    key = f"quote-{number:03d}"
+                    try:
+                        if number == 1:
+                            data = first
+                        else:
+                            page = browser.new_page(locale="tr-TR", timezone_id="Europe/Istanbul")
+                            data = search_office(page, key)
                         offers = data["reservations"]
-                        if data["pagination"]["total"] != len(offers):
-                            raise ValueError("Fixed-office result is paginated/incomplete; review basket")
-                        matches = [i for i, offer in enumerate(offers) if target(offer, (brand, model))]
-                        if len(matches) != 1:
-                            raise ValueError(f"Expected exactly one {brand} {model} quote; got {len(matches)}")
-                        original = offers[matches[0]]
-                        validate_offer(original)
-                        page.get_by_test_id(f"rentNow_button-{matches[0]}").click(timeout=20000)
+                        index = candidates(offers)[0].get(name)
+                        if index is None:
+                            raise ValueError("Original vehicle and terms no longer uniquely available")
+                        original = offers[index]
+                        reference = first["reservations"][selected[name]]["vehicle"].get("referenceId")
+                        if not reference or original["vehicle"].get("referenceId") != reference:
+                            raise ValueError("Vehicle reference changed since discovery")
+                        page.get_by_test_id(f"rentNow_button-{index}").click(timeout=20000)
                         page.wait_for_function("location.pathname.includes('/detay/') || document.body.innerText.includes('Seçimimle devam et')", timeout=15000)
                         if "/detay/" not in page.url:
                             page.get_by_text("Seçimimle devam et", exact=True).click(timeout=15000)
@@ -253,21 +330,26 @@ def collect(output_root, evidence_root):
                                via="rendered public quote detail before driver information")
                         detail, offer, total, visible = validate_detail(markup, original, day)
                         conditions(TERMS + data["requestId"] + "/" + original["referenceId"], key + "-conditions.json")
-                        products.append(product_row(offer, total))
-                        receipt["offers"].append(dict(model=key, total_try=str(total),
+                        row = product_row(offer, total)
+                        receipt["offers"].append(dict(model="-".join(vehicle_key(offer)[:2]), evidence_key=key,
+                            product_name=name, search_index=index, total_try=str(total),
                             service_fee_try=str(amount(offer["price"].get("service", 0), allow_zero=True)),
                             deposit_try=str(amount(offer["provision"]["price"])), visible_totals=visible,
                             provider_internal_cache=detail["searchParameters"].get("cache"),
                             quote_search_parameters=detail["searchParameters"], vehicle=offer["vehicle"],
                             office=offer["office"], conditions=offer["details"], breakdowns=offer["breakdowns"]))
+                        products.append(row)
                     except Exception as exc:
-                        receipt["failures"].append(dict(model=key, error=f"{type(exc).__name__}: {exc}"))
+                        receipt["failures"].append(dict(product_name=name, evidence_key=key, error=f"{type(exc).__name__}: {exc}"))
                     finally:
                         page.close()
             finally:
                 browser.close()
+        verified = {vehicle_key(o) for o in receipt["offers"]}
+        receipt["missing_core_models"] = [list(m) for m in CORE_MODELS
+                                          if (*m, "ekonomik", "benzin", "otomatik") not in verified]
         if not products:
-            raise ValueError("No verified fixed-model prequotes; see per-model failures")
+            raise ValueError("No verified rental prequotes; see search and per-offer diagnostics")
         if now().date() != day:
             raise ValueError("Istanbul date changed during collection")
         if len({p["product_name"] for p in products}) != len(products):
@@ -284,10 +366,10 @@ def collect(output_root, evidence_root):
         temporary = path.with_suffix(".csv.tmp")
         temporary.write_bytes(content)
         temporary.replace(path)
-        partial = bool(receipt["failures"])
+        partial = bool(receipt["failures"] or rejected or receipt["missing_core_models"])
         receipt.update(status="partial" if partial else "ok", rows=len(products), output=str(path),
                        output_sha256=hashlib.sha256(content).hexdigest())
-        print(f"EnuygunWindyCar: {receipt['status']} {len(products)}/{len(MODELS)} prequotes -> {path}", flush=True)
+        print(f"EnuygunWindyCar: {receipt['status']} {len(products)}/{len(selected)} prequotes -> {path}", flush=True)
         return 1 if partial else 0
     except Exception as exc:
         receipt.update(status="failed", error=f"{type(exc).__name__}: {exc}")

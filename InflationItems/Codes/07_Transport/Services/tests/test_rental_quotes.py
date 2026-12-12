@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rental_quotes import TSI, validate_offer, validate_parameters, product_row, validate_detail
+from rental_quotes import TSI, candidates, product_name, validate_offer, validate_parameters, product_row, validate_detail
 
 
 def offer_fixture():
@@ -41,6 +41,51 @@ class RentalTests(unittest.TestCase):
         self.assertEqual(len(set(names)), 3)
         self.assertTrue(all('+1 gün 10:00 - +2 gün 10:00' in name for name in names))
         self.assertTrue(all('123.45' not in name for name in names))
+        self.assertIn('Hyundai i20 veya benzeri; ekonomik; benzin; otomatik |', names[0])
+
+    def test_absence_of_all_core_models_still_yields_valid_products(self):
+        offers = []
+        for brand, model, segment, fuel in [
+                ('Hyundai', 'Bayon', 'Ekonomik', 'Benzin'),
+                ('Citroen', 'C4 X', 'Orta', 'Benzin'),
+                ('Peugeot', '3008', 'Üst', 'Hibrit'),
+                ('Hyundai', 'Staria', 'Minibüs', 'Dizel')]:
+            offer = offer_fixture()
+            offer['vehicle'].update(brand=brand, name=model, fuel=fuel)
+            offer['vehicle']['class'] = segment
+            offers.append(offer)
+        selected, rejected = candidates(offers)
+        self.assertFalse(rejected)
+        self.assertEqual(len(selected), 4)
+        self.assertIn('3008 veya benzeri; üst; hibrit; otomatik', product_name(offers[2]))
+        self.assertIn('Staria veya benzeri; minibüs; dizel; otomatik', product_name(offers[3]))
+        reordered = candidates(offers[::-1])[0]
+        self.assertEqual(reordered, {name: 3 - i for name, i in selected.items()})
+        self.assertEqual(set(candidates(offers[1:])[0]), set(selected) - {product_name(offers[0])})
+
+    def test_duplicate_and_ineligible_offers_do_not_displace_other_models(self):
+        new = offer_fixture()
+        new['vehicle'].update(brand='Kia', name='Xceed')
+        wrong = offer_fixture()
+        wrong['provider'] = 'another-company'
+        selected, rejected = candidates([offer_fixture(), wrong, new, offer_fixture(), offer_fixture()])
+        self.assertEqual(selected, {product_name(new): 2})
+        self.assertEqual(len(rejected), 3)
+
+    def test_changed_terms_and_transmission_keep_distinct_identities(self):
+        manual, shorter, base = offer_fixture(), offer_fixture(), offer_fixture()
+        manual['vehicle']['transmission'] = 'Manuel'
+        shorter['limitedKm'] = 100
+        self.assertEqual(len(candidates([base, manual, shorter])[0]), 3)
+        formatted = offer_fixture()
+        formatted['provision']['price'] = '1000.00'
+        self.assertEqual(product_name(base), product_name(formatted))
+
+    def test_unverified_class_and_split_payment_excluded(self):
+        unknown, split = offer_fixture(), offer_fixture()
+        unknown['vehicle']['class'] = 'Another class'
+        split['price'].update(officePrice=23.45, chargePrice=100)
+        self.assertFalse(candidates([unknown, split])[0])
 
     def test_detail_rejects_wrong_model_and_mandatory_visible_total_change(self):
         original = offer_fixture()
@@ -54,6 +99,16 @@ class RentalTests(unittest.TestCase):
             self.assertEqual(validate_detail(markup(), original, date(2026, 12, 9))[2], Decimal('123.45'))
             with self.assertRaisesRegex(ValueError, 'totals disagree'):
                 validate_detail(markup().replace('123,45 TL', '124,45 TL', 1), original, date(2026, 12, 9))
+            detail['reservation']['vehicle']['class'] = 'economic'
+            validate_detail(markup(), original, date(2026, 12, 9))
+            detail['reservation']['limitedKm'] = 300
+            with self.assertRaisesRegex(ValueError, 'Rental terms changed'):
+                validate_detail(markup(), original, date(2026, 12, 9))
+            detail['reservation']['limitedKm'] = original['limitedKm']
+            detail['reservation']['vehicle']['class'] = 'premium'
+            with self.assertRaisesRegex(ValueError, 'Vehicle changed'):
+                validate_detail(markup(), original, date(2026, 12, 9))
+            detail['reservation']['vehicle']['class'] = 'economic'
             detail['reservation']['vehicle']['name'] = 'i10'
             with self.assertRaisesRegex(ValueError, 'Vehicle changed'):
                 validate_detail(markup(), original, date(2026, 12, 9))
@@ -64,13 +119,13 @@ class RentalTests(unittest.TestCase):
         offer["vehicle"]["class"] = "economic"  # detail page's untranslated code
         self.assertEqual(validate_offer(offer), Decimal("123.45"))
 
-    def test_other_office_or_model_rejected(self):
+    def test_other_office_or_missing_model_rejected(self):
         for field in ("office", "vehicle"):
             offer = offer_fixture()
             if field == "office":
                 offer["office"]["dropOff"]["referenceId"] = "999"
             else:
-                offer["vehicle"]["name"] = "Different model"
+                offer["vehicle"]["name"] = " "
             with self.subTest(field=field), self.assertRaises(ValueError):
                 validate_offer(offer)
 
