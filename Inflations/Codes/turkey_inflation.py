@@ -316,6 +316,9 @@ def _load_store_csv(fpath: Path, store: str, sector: str, tuik_code: str) -> pd.
 # Stores permanently excluded from inflation calculation (volatile/unreliable pricing)
 _SKIP_STORES: set[str] = {"EnglishHome", "Diagnostic&Surgical Services"}
 
+# Stores that intentionally split a day's scrape across multiple CSVs (e.g. by school level)
+_MULTI_FILE_STORES: set[str] = {"Kolejo"}
+
 # ── Sector-based auto-discovery registry ─────────────────────────────────────
 
 # Maps sector directory name → (tuik_code, sector_label, date_granularity)
@@ -385,7 +388,7 @@ def _load_sector(
             continue
         if store_dir.name in _SKIP_STORES:
             continue
-        if all_day_files:
+        if all_day_files or store_dir.name in _MULTI_FILE_STORES:
             # Opt-in: all of the day's files, since a store may split one day into several
             # CSVs (phones + repair prices, mobile + internet tariffs, one file per province).
             # Monthly sectors fall back to one file of the month.
