@@ -100,12 +100,12 @@ def scrape_category(cat: dict) -> list[dict]:
         if not soup:
             continue
 
-        cards = soup.select(".product-item, .showcase, .product-card")
+        cards = soup.select(".product-item, .showcase, .product-card, .dermo-card-body")
         if not cards:
             break
 
         for c in cards:
-            title_el = c.select_one("a[title], .product-title, .title")
+            title_el = c.select_one("a[title], .product-title, .title, .dermo-card-title")
             title = title_el.get("title") or title_el.get_text(strip=True) if title_el else ""
             if not title or title in seen:
                 continue
