@@ -137,6 +137,9 @@ def split_variants(name):
         # Touch Blue / Gray / White, Slims Ivory / White, King Size Navy / Sky.
         if prefix and key(part) in VARIANT_ENDINGS and key(part) != key(prefix):
             part = f"{prefix} {part}"
+        # Slims and Slender each have a Q Line at a different price.
+        elif key(part) == "q line":
+            part = f"{rest[0].split()[0]} {part}"
         result.append(normalize(f"{brand} {part}"))
     return result
 
@@ -219,6 +222,13 @@ def parse_page(html, collected_at):
             match = re.fullmatch(rf"(Camel Yellow\s+\d+(?:[,.]\d+)?\s*(?:gram|gr|g))\s+sarmalık\s+kıyılmış\s+tütün\s+fiyatı\s+({NUMBER}\s*(?:TL|₺))\.?", text, re.I)
             if match and group == "JTI":
                 add(match[1], match[2], group, section_date(), tobacco=True)
+            change = re.search(rf"(Camel Yellow\s+\d+(?:[,.]\d+)?\s*(?:gram|gr|g))\s+sarmalık\s+kıyılmış\s+tütünün\s+fiyatı\s+(\d+ \w+ \d{{4}})\s+itibarıyla\s+({NUMBER}\s*(?:TL|₺))\S*\s+({NUMBER}\s*(?:TL|₺))", text, re.I)
+            if change and group == "JTI":
+                since = price_date(change[2])
+                if since and since <= collected_at[:10]:
+                    add(change[1], change[4], group, since, tobacco=True)
+                else:
+                    add(change[1], change[3], group, "", tobacco=True)
             continue
         table_count += 1
         if not section:
@@ -238,12 +248,16 @@ def parse_page(html, collected_at):
         header = [normalize(c.get_text(" ", strip=True)) for c in trs[0].find_all(["td", "th"])]
         dated_columns = [(i, price_date(h)) for i, h in enumerate(header) if price_date(h)]
         date = section_date()
-        if any("zam öncesi" in key(h) for h in header):
-            if len(dated_columns) != 1:
-                raise ValueError(f"Tablo {table_count}: yeni fiyat sutunu belirsiz")
-            price_i, date = dated_columns[0]
+        # The page lists a price rise before it takes effect; until then the old column holds.
+        effective = [column for column in dated_columns if column[1] <= collected_at[:10]]
+        if effective:
+            price_i, date = max(effective, key=lambda column: column[1])
         else:
-            price_cols = [i for i, h in enumerate(header) if "fiyat" in key(h)]
+            previous = [i for i, h in enumerate(header) if re.search(r"eski|öncesi", key(h))]
+            price_cols = previous if dated_columns else [
+                i for i, h in enumerate(header) if "fiyat" in key(h) and i not in previous]
+            if dated_columns:
+                date = ""
             if len(price_cols) != 1:
                 raise ValueError(f"Tablo {table_count}: fiyat sutunu bulunamadi: {header}")
             price_i = price_cols[0]

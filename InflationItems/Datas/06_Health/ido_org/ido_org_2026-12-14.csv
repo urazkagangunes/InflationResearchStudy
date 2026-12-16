@@ -1,0 +1,295 @@
+﻿product_name,price,category_number,sub_category_number
+Dişhekimi Muayenesi,1650.0,06,0623101
+Uzman Dişhekimi Muayenesi,2035.0,06,0623101
+Kontrol Hekim Muayenesi,1430.0,06,0623101
+Konsültasyon,1110.0,06,0623101
+Uzman Dişhekimi Konsültasyonu,1445.0,06,0623101
+Hipnoz (Seans Başına),1580.0,0,0
+Akupunktur Uygulama (Seans Başına),2750.0,0,0
+Teşhis ve Tedavi Planlaması,1535.0,06,0623101
+Oral Hijyen Eğitimi,1175.0,0,0
+Tükürük Akış Hızı ve Tamponlama Kapasitesi Tayini,1670.0,06,0641008
+Tükürükte Mikrobiyolojik Analiz,2805.0,06,0641008
+"Gnatoloji, T.M.E. Kas Muayenesi (Oklüzyon Kontrolü)",5280.0,06,0623101
+Vitalite Kontrolu (Diş Başına),235.0,06,0623101
+Diş Röntgen Filmi (Periapikal),830.0,06,0641001
+Oklüzal Film,865.0,06,0641001
+Bite - Wing Radyografi,830.0,06,0641001
+Ekstra Oral Röntgen Filmi,955.0,06,0641001
+Panaromik Film,2040.0,06,0641001
+Lateral Sefalometrik Film,2050.0,06,0641001
+Antero-Posterior Sefalometrik Film,2030.0,06,0641001
+İntra Oral Dijital Radyografi (RVG veya Fosfor Plak),990.0,06,0641001
+El Bilek Filmi,2030.0,06,0641001
+Siyalografi,2310.0,06,0641001
+Tomografi (Bölgesel),2750.0,06,0641001
+Tomografi (Tek Çene),4400.0,06,0641001
+Tomografi (İki Çene Çene),5940.0,06,0641001
+Eklem Tomografisi (Çift Taraflı),6660.0,06,0641001
+Bilgisayarlı Büyük T.M.E. Fonksiyon Testi,13200.0,0,0
+Bilgisayarlı Kas Tonus Analizi,5995.0,0,0
+T.M.E. Filmi ve Tetkiki,2670.0,06,0641001
+Lokal Anestezi (Enjeksiyon - İnfiltratif),370.0,0,0
+Lokal Anestezi (Rejyonal),370.0,0,0
+Raporlama,2000.0,0,0
+Ağız İçi Dijital Tarama,2750.0,0,0
+Amalgam Dolgu (Bir Yüzlü),2845.0,06,0622902
+Amalgam Dolgu (İki Yüzlü),3805.0,06,0622902
+Amalgam Dolgu (Üç Yüzlü),4845.0,06,0622902
+Kompozit Dolgu (Bir Yüzlü),3375.0,06,0622902
+Kompozit Dolgu (İki Yüzlü),4235.0,06,0622902
+Kompozit Dolgu (Üç Yüzlü),5300.0,06,0622902
+Direkt Kompozit Laminate Restorasyonu,9295.0,06,0622908
+Black V Kole Dolgusu (Kompozit),2720.0,06,0622902
+Cam İonomer Dolgu,2675.0,06,0622902
+Black V Kole Dolgusu (Cam İonomer),2115.0,06,0622902
+İnley Dolgu * (Bir Yüzlü),6285.0,06,0622902
+İnley Dolgu * (İki Yüzlü),6490.0,06,0622902
+İnley Dolgu * (Üç Yüzlü),6770.0,06,0622902
+Kompozit İnley Dolgu (Bir Yüzlü),6050.0,06,0622902
+Kompozit İnley Dolgu (İki Yüzlü),6050.0,06,0622902
+Kompozit İnley Dolgu (Üç Yüzlü),6050.0,06,0622902
+Seramik İnley Dolgu (Bir Yüzlü),15620.0,06,0622902
+Seramik İnley Dolgu (İki Yüzlü),15620.0,06,0622902
+Seramik İnley Dolgu (Üç Yüzlü),15620.0,06,0622902
+Onley *,7780.0,06,0622902
+Onley * (Seramik),15620.0,06,0622902
+Pinley *,7865.0,06,0622902
+Dolgu (Restorasyon) Tamiri,2920.0,06,0622902
+Dolgu Sökümü (Tek Diş),1480.0,0,0
+Kuafaj (Dolgu Hariç),440.0,0,0
+Ekstirpasyon (Her Kanal İçin),2010.0,0,0
+Kanal Tedavisi - Tek Kanal (Dolgu Hariç),4610.0,06,0622907
+Kanal Tedavisi - İki Kanal (Dolgu Hariç),7220.0,06,0622907
+Kanal Tedavisi - Üç Kanal (Dolgu Hariç),10350.0,06,0622907
+Kanal Tedavisi - İlave Her Kanal İçin,2500.0,06,0622907
+Periapikal Lezyonlu Dişte Kanal Tedavisi - Tek Kanal (Dolgu Hariç),5055.0,06,0622907
+Periapikal Lezyonlu Dişte Kanal Tedavisi - İki Kanal (Dolgu Hariç),7700.0,06,0622907
+Periapikal Lezyonlu Dişte Kanal Tedavisi - Üç Kanal (Dolgu Hariç),10980.0,06,0622907
+Kanal Dolgusu Sökümü (Her Kanal İçin),1740.0,0,0
+Kanal Dolgusu Tekrarı (Retreatment - Her Kanal İçin - Dolgu Hariç),4510.0,06,0622907
+Kanal Pansumanı (Seans Başı),1205.0,0,0
+Kanal İçi Hazır Post Uygulaması (Metal) (Dolgu Ücreti Hariç),3075.0,06,0622908
+Kanal İçi Fiber Post Uygulaması (Dolgu Ücreti Hariç),4950.0,06,0622908
+Kanaldan Kırılmış Materyal Çıkartılması,6875.0,0,0
+Kanalda Perforasyon Tamiri (MTA vb.),3280.0,06,0622907
+Dentin Pini Uygulaması (Her Pin Başına),555.0,06,0622902
+Endokron,13750.0,06,0622908
+Hassasiyet Tedavisi (Tek Diş),1220.0,0,0
+Hassasiyet Tedavisi (Tam Çene),3520.0,0,0
+Diş Ağartma (Beyazlatma Vital Tek Diş En Çok 4 Adet) (Malzeme Ücreti Hariç),2145.0,0,0
+Diş Ağartma (Beyazlatma - Devital Tek Diş ) (Seans Başına - Dolgu Hariç),2475.0,0,0
+Diş Ağartma (Beyazlatma - Tek Çene) (Malzeme Ücreti Hariç),11935.0,0,0
+Rubber-Dam Uygulaması,1155.0,0,0
+Aşındırma ile Sürme Rehberliği (Seans Başına),1640.0,0,0
+Fissür Örtülmesi (Sealant - Tek Diş),1445.0,0,0
+Yüzeysel Flor Uygulaması (Yarım Çene),1375.0,0,0
+Kompomer Dolgu,4180.0,06,0622902
+Rezin İnfilitrasyonu Tedavisi,7150.0,0,0
+Amputasyon (Dolgu-Kron Üst Yapı-Biyomateryal Hariç),3850.0,0,0
+Süt Dişi Kanal Tedavisi,6765.0,06,0622907
+Açık Apeksli Dişte Kanal Tedavisi (Her Kanal İçin - Dolgu Hariç) (Pansuman Ücretleri Hariç),12780.0,06,0622907
+Açık Apeksli Dişte Apikal Bariyer (Her Kanal İçin - Dolgu ve Pansuman Ücretleri Hariç),5830.0,06,0622907
+Yer Tutucu (Sabit),7480.0,0,0
+Yer Tutucu (Hareketli),10010.0,0,0
+Prefabrike Kron *,3810.0,06,0622908
+Strip Kron,3575.0,06,0622908
+Travma Splinti,8195.0,0,0
+Çocuk Protezi,9350.0,06,0622908
+Çocuk Protezi (Akrilik - Bölümlü - Tek Çene),15050.0,06,0622908
+Çocuk Protezi (Akrilik - Tam - Tek Çene),16995.0,06,0622908
+Avülsiyon Tedavisi,18700.0,0,0
+Tam Protez (Akrilik - Tek Çene),31900.0,06,0622908
+Bölümlü Protez (Akrilik - Tek Çene),30690.0,06,0622908
+Tam Protez (Döküm Metal ile Güçlendirilmiş - Tek Çene),39600.0,06,0622908
+Bölümlü Protez (Döküm Metal ile Güçlendirilmiş - Tek Çene),38500.0,06,0622908
+Hassas Tutuculu Protezler (Hassas Tutucu Ücreti Hariç - Tek Çene),40150.0,06,0622908
+İmplant Destekli Hareketli Protezler (Hassas Tutucu Ücreti Hariç - Tek Çene),40700.0,06,0622908
+Geçici (İmmediat) Protez (Akrilik - Tek Çene),22285.0,06,0622908
+Besleme (Tek Çene),11965.0,06,0622908
+Kaide Yenileme (Rebazaj - Tek Çene),12430.0,06,0622908
+Proteze Yumuşak Akrilik Uygulaması (Geçici Tek Çene),8070.0,06,0622908
+Proteze Yumuşak Akrilik Uygulaması (Daimi Tek Çene),12610.0,06,0622908
+"Tamir (Akrilik Protezler, Kırık veya Çatlak)",3805.0,06,0622908
+Kroşe İlavesi,4290.0,06,0622908
+Metal İskelet Tamiri,4180.0,06,0622908
+Diş İlavesi (Tek Diş),4180.0,06,0622908
+Roach Köprü,7645.0,06,0622908
+Gece Plağı (Yumuşak),5885.0,0,0
+Gece Plağı (Sert Oklüzal Splintleme),20240.0,0,0
+Pinley ve Çeşitleri *,8740.0,06,0622902
+Tek Parça Döküm Kuron,7735.0,06,0622908
+Veneer Kuron (Akrilik),11220.0,06,0622908
+Veneer Kuron ** (Seramik),12100.0,06,0622908
+İmplant Üstü Veneer Kuron (Seramik) (Abutment Ücreti Hariç),13680.0,06,0622908
+Laminate Veneer Kompozit,9295.0,06,0622908
+Laminate Veneer (Akrilik),10785.0,06,0622908
+Laminate Veneer (Seramik),26400.0,06,0622908
+Jaket Kuron (Akrilik),7480.0,06,0622908
+Jaket Kuron (Kompozit),7205.0,06,0622908
+Tam Seramik Kuron (Metal Desteksiz),21450.0,06,0622908
+Teleskop Kuron* (Koping),9895.0,06,0622908
+Kuronlarda Freze Tekniği Farkı,1595.0,06,0622908
+Döküm Post Core (Pivo) (Üst Yapı Hariç),6860.0,06,0622908
+Adeziv Köprü (Maryland vb. gibi),11550.0,06,0622908
+Geçici Kuron (Tek Diş İçin),2245.0,06,0622908
+Kuron Sökümü (Tek Sabit Üye İçin),1875.0,0,0
+Düşmüş Kuron ve Köprü Simantasyonu (Her Sabit Üye İçin),1225.0,06,0622908
+Kuron Köprü Tamiri * (Her Üye İçin),5005.0,06,0622908
+Diş Üstü Protezi (Overdenture - Tek Çene) (**),26055.0,06,0622908
+Damak Yarığı Protezi (Velum Uzantılı Aparey) (**),26185.0,0,0
+Yeni Doğanda Preoperatif Aparey (Vida Ücreti Ayrıca Alınır) (**),22030.0,0,0
+Geçici Obturatörler (**),19235.0,0,0
+Basit Çene Defektlerinde Protetik Tedavi (**),35210.0,0,0
+Komplike Çene Defektlerinde Protetik Tedavi (**),42275.0,0,0
+Yüz Protezleri (Yumuşak Akrilik İle),68750.0,0,0
+Göz Protezi (Oküler),72695.0,0,0
+Oklüzal Aşındırmalar,6820.0,0,0
+Oklüzyon Düzeltilmesi,10150.0,0,0
+T.M.E. Stabilizasyon Splinti,19800.0,0,0
+İmplant Rehberi (Yarım Çene),9735.0,0,0
+İmplant Rehberi (Tam Çene),14300.0,0,0
+Zirkonyum Kron,13750.0,06,0622908
+Diş Çekimi,2475.0,0,0
+Komplikasyonlu Diş Çekimi,4950.0,0,0
+Gömülü Diş Operasyonu,7975.0,0,0
+Gömülü Diş Operasyonu (Kemik Retansiyonlu),11715.0,0,0
+Tek Kökte Kök Ucu Rezeksiyonu (Kanal Tedavisi ve Dolgu Hariç),10450.0,0,0
+İki Kökte Kök Ucu Rezeksiyonu (Kanal Tedavisi ve Dolgu Hariç),12925.0,0,0
+Üç Kökte Kök Ucu Rezeksiyonu (Kanal Tedavisi ve Dolgu Hariç),15125.0,0,0
+Alveolit Cerrahi Tedavisi,7455.0,0,0
+Kanama Müdahalesi (Basit),2560.0,0,0
+Kanama Müdahalesi (Dikişli),4755.0,0,0
+Alveol Plastiği (Yarım Çene),10395.0,0,0
+Alveol Düzeltilmesi (Yarım Çene),10395.0,0,0
+Kist Operasyonu (Küçük),11055.0,0,0
+Kist Operasyonu (1 Cm Büyük),16500.0,0,0
+Epulis Operasyonu,7150.0,0,0
+Osteomyelitis veya Osteitis Operasyonu (Tek Çene Basit),19250.0,0,0
+Çene Lüksasyonu,3795.0,0,0
+Vestibüloplasti (Yarım Çene),20900.0,0,0
+Sinüs Plastiği,12650.0,0,0
+Sert Doku Greftleme (Greft Ücreti Hariç),15950.0,0,0
+Yumuşak Doku Greftleme (Greft Ücreti Hariç),13200.0,0,0
+Sinüs Lifting (Biomateryal Ücreti Hariç),14465.0,0,0
+Biyopsi,6380.0,0,0
+Fibrom Operasyonu,6645.0,0,0
+Apse Drenajı ve Tedavisi (Extraoral),11165.0,0,0
+Apse Drenajı ve Tedavisi (İntraoral),8790.0,0,0
+Kapişon İzalesi - İmplant Üstü Açılması,3640.0,06,0622906
+Stomatit Tedavisi,2395.0,0,0
+Fizik Tedavi (İnfraruj Seansı),2105.0,06,0623103
+Çene Kırığı (Basit),22550.0,06,0631002
+Çene Kırığı (Komplike - Materyal Ücreti Hariç),63800.0,06,0631002
+Reimplantasyon,11550.0,0,0
+Ototransplantasyon,17050.0,0,0
+Kemik İçi İmplant (Tek Silindirik İmplant Ücreti Hariç),22440.0,06,0622906
+Torus Operasyonu (Yarım Çene),10780.0,0,0
+Odontogenik Tümör Operasyonu (Küçük),20350.0,0,0
+Odontogenik Tümör Operasyonu (Büyük),26950.0,0,0
+Nevralji Tedavisi (Alkol Enjeksiyonu),3850.0,0,0
+Nevralji Tedavisi Cerrahi (Nöroktomi vb.),10450.0,0,0
+Tükürük Bezi Kanalından Taş Çıkarma (Basit),7975.0,0,0
+Tükürük Bezi Kanalından Taş Çıkarma (Komplike),12650.0,0,0
+Ortodontik Tedavi Amaçlı Gömük Dişlerin Üzerinin Açılması,10450.0,0,0
+T.M.E. Mekonoterapi,3575.0,0,0
+T.M.E. İçi Enjeksiyon (Tek Taraflı),7150.0,0,0
+Artrosentez (Tek Taraflı),4915.0,0,0
+Açık Eklem Cerrahisi (Tek Taraflı),82500.0,06,0631002
+Genioplasti,82500.0,06,0631002
+Segmental Osteotomi,88000.0,06,0631002
+Osteotomi (Tek Çene),92400.0,06,0631002
+Dişhekimliğinde Botulinum Toksin Uygulaması,11550.0,0,0
+İmplant Çıkartılması,10450.0,0,0
+Ankraj Amaçlı Plak Yerleştirme (Malzeme Ücreti Hariç),11220.0,0,0
+Ankraj Amaçlı Plak Çıkarma,6600.0,0,0
+Zigoma İmplant (İmplant Ücreti Hariç),49500.0,06,0622906
+Koronektomi,10450.0,0,0
+Detartraj (Diş Taşı Temizliği - Tek Çene),3300.0,0,0
+Subgingival Küretaj (Tek Diş),1870.0,0,0
+Subgingival İlaç Uygulaması,330.0,0,0
+Gingivoplasti (Tek Diş),3135.0,0,0
+Gingivektomi (Tek Diş),3245.0,0,0
+Flap Operasyonu (Subgingival Küretaj Dahil - Tek Diş),5225.0,0,0
+Tunnel Operasyonu (Tek Diş),4445.0,0,0
+Hemiseksiyon (Kök Amputasyonu - Kanal Tedavisi Hariç),3845.0,0,0
+Serbest Diş Eti Grefti (Tek Diş),5380.0,0,0
+"Saplı Yumuşak Doku Grefti (Koronale Kaydırma, Yana Kaydırma,Tek Diş)",4250.0,0,0
+Periodontal Splint (Daimi),6370.0,0,0
+Periodontal Splint (Geçici),8070.0,0,0
+Periodontal Şine (Splint - Geçici - Yarım Çene),3690.0,0,0
+Biyomateryal Uygulaması (Tek Diş - Flap Op. ve Biomateryal Ücreti Hariç),1375.0,0,0
+Membran Uygulaması (Tek Diş - Flap Op. ve Membran Ücreti Hariç),1360.0,0,0
+Vestibül Plak (Diş Eti Protezi - Çene Başına),9020.0,0,0
+Subepitelyal Bağ Dokusu Grefti,14850.0,0,0
+Frenektomi - Frenetomi,7700.0,0,0
+Peri-İmplantitis (Cerrahi) (Biomaterial ve Membran Ücreti Hariç) (Tek İmp.),6875.0,0,0
+Peri-İmplantitis (Cerrahi Olmayan) (Tek İmp.),1185.0,0,0
+Papil Oluşturma (Cerrahi) (Tek Papil),2910.0,0,0
+Papil Oluşturma (Cerrahi Olmayan) (Tek Papil),2885.0,0,0
+Fiberotomi,2750.0,0,0
+Lateral Sefalometrik Film Analizi,1675.0,0,0
+Antero Posterior Sefalometrik Film Analizi (Frontal Film Analizi),1870.0,0,0
+Kemik Yaşı Tayini,645.0,0,0
+Ortodontik Fotoğraf,990.0,0,0
+Ortodontik Fotoğraf Tetkiki,605.0,0,0
+Ortodontik Model Yapımı,1210.0,0,0
+Ortodontik Model Analizi,1480.0,0,0
+Ara Dönem Sefalometrik Film Analizi,990.0,0,0
+Ara Dönem Model Yapımı,1875.0,0,0
+Angle Sınıf I Anomalilerinin Ortodontik Tedavisi,40910.0,0,0
+Angle Sınıf II Anomalilerinin Ortodontik Tedavisi,51395.0,0,0
+Angle Sınıf III Anomalilerinin Ortodontik Tedavisi,62675.0,0,0
+Sabit Kapanış Yükseltici Tatbiki (Kısa Süreli),3410.0,0,0
+Lingual Teknikle Angle Sınıf I Anomalilerinin Ortodontik Tedavisi,41965.0,0,0
+Lingual Teknikle Angle Sınıf II Anomalilerinin Ortodontik Tedavisi,48400.0,0,0
+Lingual Teknikle Angle Sınıf III Anomalilerinin Ortodontik Tedavisi,57200.0,0,0
+Açık Kapanışın Ortodontik Tedavisi,61030.0,0,0
+Önleyici Ortodontik Tedavi,26125.0,0,0
+Kısa Süreli Ortodontik Tedavi,23290.0,0,0
+Pekiştirme Tedavisi,9295.0,0,0
+Pekiştirme Aygıtı (Hawley Aygıtı vb.),6765.0,0,0
+Sabit Pekiştirme Aygıtı (Lingual Retainer),9625.0,0,0
+Dudak Yastıkçığı (Lip Bumper),10725.0,0,0
+Tek Çeneyi İlgilendiren Aparey Yapımı (Vida Hariç),7535.0,0,0
+Çift Çeneyi İlgilendiren Aparey Yapımı (Frankel Aygıtları - Aktivatör - Bionatör),12265.0,0,0
+Vida Uygulaması (Tek Vida),1965.0,0,0
+Sabit Fonksiyonel Aygıt Uygulaması (Jasper - Jumper - Herbest Aygıtı),20900.0,0,0
+Kayıp Apareyin Yeniden Yapımı (Tek Çene),6435.0,0,0
+Aparey Tamiri,3025.0,0,0
+Ağız Dışı Aparey Tatbiki (Headgear - Chincap),6875.0,0,0
+Reverse Headgear,19635.0,0,0
+Düz Ark Teli Tatbiki (Tek Çene NİTİ Telleri),2255.0,0,0
+Büküm İçeren Tel Tatbiki (Tek Çene),2475.0,0,0
+Segmental Ark veya Tork Arkı Tatbiki,2090.0,0,0
+Bant Tatbiki (Tek Diş),2255.0,0,0
+Braket Tatbiki (Tek Diş),1925.0,0,0
+Lingual Braket Tatbiki (Tek Diş),1925.0,0,0
+Düşen Bant Tatbiki (Tek Diş),2255.0,0,0
+Düşen Braket Tatbiki (Tek Diş),1925.0,0,0
+Bant veya Braket Çıkarılması (Tek Diş),785.0,0,0
+Lingual Ataçman Tatbiki,2090.0,0,0
+Lingual Ark,7425.0,0,0
+Nance Apareyi,11275.0,0,0
+Hızlı Maksiller Genişletme Apareyi,13750.0,0,0
+Preoperatif Dudak Damak Yarığı (Ortodontik Tedavi),33550.0,0,0
+Postoperatif Dudak Damak Yarığı (Ortodontik Tedavi),14025.0,0,0
+T.M.E. Splint Yapımı,13695.0,0,0
+Model Set-Up,6435.0,0,0
+Positioner Yapımı,15125.0,0,0
+Sefalometrik Cerrahi Planı,3355.0,0,0
+Ortodontik Modellerin Face - Bow ile Artikülatöre Taşınması,7150.0,0,0
+Model Cerrahisi,4070.0,0,0
+Oklüzal Cerrahi Splint (Tek Çene),12150.0,0,0
+Ortodontik Ameliyat Arkı (Tek Çene),21080.0,0,0
+Sürme Rehberliği,17765.0,0,0
+Ağız İçi Distalizasyon Apareyi (Pendex vb.),15895.0,0,0
+Gömülü Dişin Diş Dizisinde Yerine Yerleştirilmesi (Tek Diş),21065.0,0,0
+Reserve Curve'li Niti Ark Tatbiki,3575.0,0,0
+Ortognatik Cerrahi Ortodontik Tedavisi,69480.0,0,0
+Mini Vida Uygulaması,4950.0,0,0
+İnterproksimal Aşındırma (Tek Diş),1265.0,0,0
+Şeffaf Plaklar ile Ortodontik Tedavi (Hafif) (Plak Ücreti Hariç),53900.0,0,0
+Şeffaf Plaklar ile Ortodontik Tedavi (Orta) (Plak Ücreti Hariç),69300.0,0,0
+Şeffaf Plaklar ile Ortodontik Tedavi (Ağır) (Plak Ücreti Hariç),95700.0,0,0
+Ağız İçi Koruyucu Aparey,11000.0,0,0
