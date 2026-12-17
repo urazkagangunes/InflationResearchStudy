@@ -13,6 +13,8 @@ Generates:
      InflationItems/Logs/Audit/daily_audit_history.csv
   4. Daily summary reports:
      InflationItems/Logs/Audit/daily_report_YYYY-MM-DD.txt (.json)
+     including "possibly stale" warnings: a store whose file today is byte-identical to its
+     files of the previous days (a scraper that re-saves an old file reports SUCCESS otherwise).
 
 Usage:
     python check_daily_data.py                     # Audit today across all categories
@@ -25,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -178,11 +181,44 @@ def get_all_store_dirs(category_filter: str | None = None) -> list[Path]:
                 continue
             rel_store_str = store_dir.relative_to(cat_dir).as_posix()
             if is_store_excluded(cat, rel_store_str) or is_store_excluded(cat, store_dir.name):
+                # e.g. 04_Housing/Hepsiemlak/<city>/: the cities are not on the allow-list, but
+                # their included parent is the store. Audit the parent instead of dropping them.
+                parent = _included_parent(cat, cat_dir, store_dir)
+                if parent is not None:
+                    stores.add(parent)
                 continue
             stores.add(store_dir)
         all_stores.extend(sorted(list(stores)))
 
     return all_stores
+
+
+def _included_parent(cat: str, cat_dir: Path, store_dir: Path) -> Path | None:
+    """Nearest ancestor of an excluded folder that is itself on the category's allow-list
+    (INCLUDED_STORES), e.g. Hepsiemlak for 04_Housing/Hepsiemlak/Adana. None otherwise."""
+    allowed = INCLUDED_STORES.get(cat)
+    if not allowed:
+        return None
+    p = store_dir.parent
+    while p != cat_dir and cat_dir in p.parents:
+        rel = p.relative_to(cat_dir).as_posix()
+        if p.name.lower() in allowed and not is_store_excluded(cat, rel):
+            return p
+        p = p.parent
+    return None
+
+
+def _subfolder_files(store_dir: Path, category: str, pattern: str) -> list[Path]:
+    """Files for the date in subfolders that are not audited on their own (e.g. one folder per
+    city under Hepsiemlak). Used only when the store folder has no file of its own that day."""
+    cat_dir = DATAS_DIR / category
+    out = []
+    for f in sorted(store_dir.rglob(pattern)):
+        if f.parent == store_dir:
+            continue
+        if is_store_excluded(category, f.parent.relative_to(cat_dir).as_posix()):
+            out.append(f)
+    return out
 
 
 def get_active_store_dirs(days_cutoff: int = 7, category_filter: str | None = None) -> list[Path]:
@@ -200,6 +236,22 @@ def audit_store(store_dir: Path, target_date: str) -> dict:
 
     pattern = f"*{target_date}*.csv"
     matches = list(store_dir.glob(pattern))
+
+    if not matches:
+        sub = _subfolder_files(store_dir, category, pattern)
+        if sub:
+            rows = sum(count_csv_rows(f) for f in sub)
+            return {
+                "category": category,
+                "subcategory": subcategory,
+                "store": store_name,
+                "relative_dir": str(rel_path),
+                "status": "SUCCESS" if rows > 0 else "EMPTY",
+                "file_name": f"{len(sub)} files in subfolders",
+                "file_path": "",
+                "row_count": rows,
+                "file_size_kb": round(sum(f.stat().st_size for f in sub) / 1024.0, 1),
+            }
 
     if not matches:
         return {
@@ -370,6 +422,76 @@ def get_previous_day_data(target_date: str, compare_date: str | None = None) -> 
             prev_data[(res["category"], res["store"])] = res
 
     return ref_date, prev_data
+
+
+STALE_MIN_DAYS = 3        # flag a file identical to the files of the previous 2+ collected days
+STALE_LOOKBACK_DAYS = 90
+STALE_MAX_GAP_DAYS = 3    # stop looking back after this many consecutive days without a file
+
+
+def _file_md5(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def detect_stale_files(
+    results: list[dict],
+    target_date: str,
+    min_days: int = STALE_MIN_DAYS,
+    min_rows: int = 10,
+) -> list[dict]:
+    """
+    Stores whose file for target_date is byte-identical to their files of the previous
+    collected days. A scraper that fails and re-saves an old file still reports SUCCESS
+    with a normal row count, so its prices look frozen (0 % inflation) until someone looks.
+    Fixed tariff lists can legitimately stay identical for weeks; large retail catalogues
+    cannot. Only files are compared (size first, then MD5), never their contents.
+    """
+    warnings = []
+    day0 = datetime.strptime(target_date, "%Y-%m-%d")
+    for r in results:
+        if r.get("status") != "SUCCESS" or not r.get("file_path") or r.get("row_count", 0) < min_rows:
+            continue
+        cur = Path(r["file_path"])
+        store_dir = cur.parent
+        try:
+            size = cur.stat().st_size
+        except OSError:
+            continue
+        cur_hash = None
+        same, since, gap = 0, target_date, 0
+        for i in range(1, STALE_LOOKBACK_DAYS + 1):
+            d = (day0 - timedelta(days=i)).strftime("%Y-%m-%d")
+            prev = list(store_dir.glob(f"*{d}*.csv"))
+            if not prev:
+                gap += 1
+                if gap > STALE_MAX_GAP_DAYS:
+                    break
+                continue
+            gap = 0
+            prev_file = max(prev, key=lambda f: f.stat().st_size)
+            if prev_file.stat().st_size != size:
+                break
+            cur_hash = cur_hash or _file_md5(cur)
+            if _file_md5(prev_file) != cur_hash:
+                break
+            same += 1
+            since = d
+        if same + 1 >= min_days:
+            warnings.append({
+                "category": r.get("category", ""),
+                "subcategory": r.get("subcategory", ""),
+                "store": r.get("store", ""),
+                "relative_dir": r.get("relative_dir", ""),
+                "identical_since": since,
+                "identical_files": same + 1,
+                "row_count": r.get("row_count", 0),
+            })
+    warnings.sort(key=lambda w: (w["identical_files"], w["row_count"]), reverse=True)
+    return warnings
 
 
 def detect_data_loss_warnings(
@@ -813,6 +935,7 @@ def record_audit_results(
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
     inflation_data: dict | None = None,
+    stale_warnings: list[dict] | None = None,
 ) -> None:
     """
     Records audit results:
@@ -913,6 +1036,7 @@ def record_audit_results(
         ref_date=ref_date,
         loss_threshold_pct=loss_threshold_pct,
         inflation_data=inflation_data,
+        stale_warnings=stale_warnings,
     )
     with open(daily_md_file, "w", encoding="utf-8") as f:
         f.write(md_content)
@@ -981,6 +1105,7 @@ def generate_report_markdown(
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
     inflation_data: dict | None = None,
+    stale_warnings: list[dict] | None = None,
 ) -> str:
     """Formats audit results and 7-day CSV matrices into a rich GitHub Flavored Markdown dashboard."""
     category_names_set = set(ALL_13_CATEGORIES) | {c.lower() for c in ALL_13_CATEGORIES}
@@ -1223,6 +1348,24 @@ def generate_report_markdown(
     elif ref_date:
         md.append(f"### ✅ 5. Data Loss Audit: No significant data loss detected in collected datasets compared to `{ref_date}`.\n")
 
+    # 6. Possibly stale files (today's file byte-identical to the previous days' files)
+    md.append("\n---\n")
+    stale_warnings = stale_warnings or []
+    if stale_warnings:
+        md.append(f"<details open><summary><b>⚠️ 6. Possibly Stale Files ({len(stale_warnings)} scraper(s): "
+                  "today's file is byte-identical to the previous days' files)</b></summary>\n\n")
+        md.append("Prices in these files have not changed since the date shown. Fixed tariff lists can be "
+                  "legitimately unchanged; a large product catalogue usually means the scraper re-saved an old file.\n")
+        md.append("| Category | Scraper / Store | Identical since | Identical files | Rows |")
+        md.append("| :--- | :--- | :---: | :---: | :---: |")
+        for w in stale_warnings:
+            store_name = w["relative_dir"].replace(f"{w['category']}/", "")
+            md.append(f"| `{w['category']}` | `{store_name}` | {w['identical_since']} | "
+                      f"**{w['identical_files']}** | {w['row_count']:,} |")
+        md.append("\n</details>\n")
+    else:
+        md.append("### ✅ 6. Stale File Audit: no file is identical to the previous days' files.\n")
+
     return "\n".join(md)
 
 
@@ -1234,6 +1377,7 @@ def generate_report_text(
     ref_date: str | None = None,
     loss_threshold_pct: float = 10.0,
     inflation_data: dict | None = None,
+    stale_warnings: list[dict] | None = None,
 ) -> str:
     """Formats audit results into a readable text report covering all 13 categories."""
     lines = []
@@ -1310,6 +1454,18 @@ def generate_report_text(
         else:
             lines.append("  ✓ No significant data loss detected in collected datasets.")
 
+    stale_warnings = stale_warnings or []
+    lines.append("\n" + "=" * 80)
+    lines.append("POSSIBLY STALE FILES (today's file identical to the previous days' files):")
+    lines.append("-" * 80)
+    if stale_warnings:
+        for w in stale_warnings:
+            path_display = w["relative_dir"].replace(f"{w['category']}/", "")
+            lines.append(f"  ⚠️  [{w['category']}] {path_display:<35} : identical since {w['identical_since']} "
+                         f"({w['identical_files']} files, {w['row_count']:,} rows)")
+    else:
+        lines.append("  ✓ No stale files detected.")
+
     lines.append("\n" + "=" * 80)
     lines.append("OVERALL AUDIT SUMMARY:")
     overall_pct = (total_success / total_checked * 100) if total_checked > 0 else 0.0
@@ -1320,6 +1476,7 @@ def generate_report_text(
     if ref_date:
         threshold_str = f"{loss_threshold_pct:g}"
         lines.append(f"  Data Loss Warnings     : {len(loss_warnings)} scraper(s) dropped >= {threshold_str}%")
+    lines.append(f"  Possibly Stale Files   : {len(stale_warnings)} scraper(s)")
     if inflation_data and inflation_data.get("intervals"):
         for lbl in ["1d", "7d", "30d"]:
             idata = inflation_data["intervals"].get(lbl)
@@ -1352,6 +1509,7 @@ def run_audit_for_date(
     loss_threshold_pct: float = 10.0,
     min_rows: int = 10,
     compute_inflation: bool = True,
+    stale_days: int = STALE_MIN_DAYS,
 ) -> tuple[int, int, int]:
     """Runs a single audit pass for target_date across all 13 categories and records all outputs."""
     checked_at = get_istanbul_now().strftime("%Y-%m-%d %H:%M:%S")
@@ -1377,6 +1535,7 @@ def run_audit_for_date(
         loss_threshold_pct=loss_threshold_pct,
         min_rows=min_rows,
     )
+    stale_warnings = detect_stale_files(results, target_date, min_days=stale_days)
 
     inflation_data = None
     if compute_inflation and not category_filter:
@@ -1392,6 +1551,7 @@ def run_audit_for_date(
         ref_date=ref_date,
         loss_threshold_pct=loss_threshold_pct,
         inflation_data=inflation_data,
+        stale_warnings=stale_warnings,
     )
 
     if not quiet:
@@ -1403,6 +1563,7 @@ def run_audit_for_date(
             ref_date=ref_date,
             loss_threshold_pct=loss_threshold_pct,
             inflation_data=inflation_data,
+            stale_warnings=stale_warnings,
         )
         print(report_text)
 
@@ -1426,6 +1587,8 @@ def main():
     parser.add_argument("--compare-date", type=str, default=None, help="Explicit reference date YYYY-MM-DD for comparison (default: previous day)")
     parser.add_argument("--fail-on-loss", action="store_true", help="Exit with 1 if any data loss warning is detected")
     parser.add_argument("--no-inflation", action="store_true", help="Skip daily inflation calculation")
+    parser.add_argument("--stale-days", type=int, default=STALE_MIN_DAYS,
+                        help=f"Flag a store whose file is identical to its last N-1 files (default: {STALE_MIN_DAYS})")
     args = parser.parse_args()
 
     # Backfill mode
@@ -1442,6 +1605,7 @@ def main():
                 loss_threshold_pct=args.loss_threshold,
                 min_rows=args.min_rows,
                 compute_inflation=not args.no_inflation,
+                stale_days=args.stale_days,
             )
             print(f"  Day {day_str}: {s} collected, {m} missing, {l} data loss warnings.")
         print(f"✅ Backfill complete! Matrices updated in {CATEGORIES_LOG_DIR}/")
@@ -1458,6 +1622,7 @@ def main():
         loss_threshold_pct=args.loss_threshold,
         min_rows=args.min_rows,
         compute_inflation=not args.no_inflation,
+        stale_days=args.stale_days,
     )
 
     if args.fail_on_loss and loss_count > 0:
