@@ -110,6 +110,9 @@ def find_brand(name):
 def split_variants(name):
     """Ortak marka/seri adlarini koru; kullanicinin onayladigi HD satirini ac."""
     name = normalize(name)
+    # The page varies the spelling of these names; prices are matched by exact name.
+    name = re.sub(r"\((tüm\s+(?:ürünler|çeşitler))\)", r"\1", name, flags=re.I)
+    name = re.sub(r"\bDrange\b", "D Range", name, flags=re.I)
     if key(name) == "hd red / blue / sky kısa-uzun":
         return [f"HD {color} {size}" for color in ("Red", "Blue", "Sky") for size in ("Kısa", "Uzun")]
     if re.search(r"tüm\s+(?:ürünler|çeşitler)", name, re.I):
