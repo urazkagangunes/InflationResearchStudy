@@ -52,7 +52,10 @@ def parse(html):
             cells=[clean(c.get_text(' ',strip=True)) for c in tr.find_all(['td','th'])];assert len(cells)==2
             add(cells[0],money(cells[1]))
     for li in body.select('li'):
-        text=clean(li.get_text(' ',strip=True));m=re.fullmatch(r'(.+?):\s*(.+ TL)',text);assert m,text
+        text=clean(li.get_text(' ',strip=True))
+        # The post also lists links to the site's other price threads.
+        if li.find('a') and not text.endswith(' TL'):continue
+        m=re.fullmatch(r'(.+?):\s*(.+ TL)',text);assert m,text
         add(m[1],money(m[2]))
     print('WOW conflicting entries excluded:',len(excluded),excluded,flush=True)
     if not records:raise ValueError('Kaynakta fiyat bulunamadi')
