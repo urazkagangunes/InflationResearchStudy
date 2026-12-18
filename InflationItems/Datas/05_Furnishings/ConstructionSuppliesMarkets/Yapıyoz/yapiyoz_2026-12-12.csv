@@ -1,9 +1,9 @@
 product_name,price,category_number,sub_category_number
-100 cm Yuvarlak Mermer Desenli Katlanır Ayaklı Yer Sofrası,1750.00,0,0
+100 cm Yuvarlak Mermer Desenli Katlanır Ayaklı Yer Sofrası,1750.00,05,0511102
 3/8 Şok Kapatmalı Flatör,450.00,04,0431108
-70MAI TP05 Şarjlı Akıllı Araç Hava Kompresörü,1500.00,0,0
+70MAI TP05 Şarjlı Akıllı Araç Hava Kompresörü,1500.00,07,0721302
 "Active One Gömme Rezervuar Seti, Krom - A89P060121",3950.00,04,0431108
-Aircharger Drive Pro Qi2/magsafe Özellikli 15W Iphone/android Soğutuculu Kablosuz Hızlı Şarj Öz,3100.00,04,0431109
+Aircharger Drive Pro Qi2/magsafe Özellikli 15W Iphone/android Soğutuculu Kablosuz Hızlı Şarj Öz,3100.00,0,0
 Al-Fa Tools AF-MS03 Maket Bıçağı Seti 8 parça,190.00,0,0
 Alfa Krom Mutfak Eviye Bataryası AL8500,3300.00,04,0431108
 Anadolu Basmalı Rezervuar İç Takımı,590.00,04,0431108
@@ -19,11 +19,11 @@ Black+Decker BEMW451BH-QS Elektrikli Çim Biçme Makinesi,2290.00,0,0
 Black+Decker BEMW461BH-QS Elektrikli Çim Biçme Makinesi,3250.00,0,0
 Black+Decker BEMW471BH-QS Elektrikli Çim Biçme Makinesi,4000.00,0,0
 Black+Decker BEW230K-QS Elektrikli Zımpara,1350.00,0,0
-Black+Decker BXPW1700E-TR Basınçlı Yıkama Makinesi,4690.00,05,0531401
+Black+Decker BXPW1700E-TR Basınçlı Yıkama Makinesi,4690.00,0,0
 Black+Decker GL250 Kenar Kesme,800.00,0,0
 Black+Decker GL360SB Kenar Kesme,800.00,0,0
 Black+Decker KS801SE-QS Dekupaj Testere,1850.00,0,0
-Black+Decker MT300KA-QS Raspalama Makinesi,5500.00,04,0431101
+Black+Decker MT300KA-QS Raspalama Makinesi,5500.00,0,0
 "Bocchi Tuğla Duvar Gömme Rezervuar 3/6 Lt - 8,5 Cm 8000-1000",3250.00,04,0431108
 Bolat Atak BY-570 Motorlu Yan Tırpan,9100.00,0,0
 Bolat BS-520 Sırt Tipi Motorlu Tırpan,4800.00,0,0
@@ -32,7 +32,7 @@ Bolat F-768 Sırt Tipi Benzinli İlaçlama Makinesi,4750.00,0,0
 Bolat SB-10 1 inç Benzinli Su Motoru,3590.00,0,0
 Bolat SB-230 2 inç Benzinli Su Motoru,5890.00,0,0
 Bolat SB-330 Benzinli 3 inç Su Motoru,6400.00,0,0
-Bosch Advanced Aquatak 160 Basınçlı Yıkama Makinesi - 06008A7800,14350.00,05,0531401
+Bosch Advanced Aquatak 160 Basınçlı Yıkama Makinesi - 06008A7800,14350.00,0,0
 Bosch ARM 32 Elektrikli Çim Biçme Makinesi - 0600885B03,5550.00,0,0
 Bosch ARM 34 Elektrikli Çim Biçme Makinesi - 06008A6101,7450.00,0,0
 Bosch ARM 36 Çim Biçme Makinesi - 06008A6200,9150.00,0,0
@@ -40,9 +40,9 @@ Bosch ARM 37 Elektrikli Çim Biçme Makinesi - 06008A6201,9950.00,0,0
 Bosch ART 24 Kenar Kesme Makinesi - 06008A5800,1650.00,0,0
 Bosch ART 27 Kenar Kesme Makinesi - 06008A5200,3825.00,0,0
 Bosch ART 30 Kenar Kesme Makinesi - 06008A5400,2250.00,0,0
-Bosch EasyAquatak 100 Yüksek Basınçlı Yıkama Cihazı - 06008A7E01,3050.00,05,0531401
-Bosch EasyAquatak 110 Yüksek Basınçlı Yıkama Cihazı - 06008A7F00,3699.00,05,0531401
-Bosch Easy Aquatak 120 Basınçlı Yıkama Makinesi - 06008A7901,3450.00,05,0531401
+Bosch EasyAquatak 100 Yüksek Basınçlı Yıkama Cihazı - 06008A7E01,3050.00,0,0
+Bosch EasyAquatak 110 Yüksek Basınçlı Yıkama Cihazı - 06008A7F00,3699.00,0,0
+Bosch Easy Aquatak 120 Basınçlı Yıkama Makinesi - 06008A7901,3450.00,0,0
 Bosch Easy Grass Cut 23 Elektrikli Kenar Kesme - 06008C1H01,1450.00,0,0
 Bosch Easy Impact 600 Darbeli Matkap - 0603133000,1250.00,0,0
 Bosch EasyRotak 32-235 Elektrikli Çim Biçme Makinesi - 06008A6303,6500.00,0,0
@@ -59,7 +59,7 @@ Bosch GCM 18V-305 GDC Professional Akülü Gönye Testere - 0601B43000,40750.00,
 Bosch GCM 216 Professional Gönye Kesme Makinesi - 0601B33000,11250.00,0,0
 Bosch GCM 340-305 D Gönye Kesme Makinesi - 0601B60000,31750.00,0,0
 Bosch GCM 8 SJL Professional Gönye Kesme - 0601B19100,19250.00,0,0
-Bosch GCO 14-24 J Profil Kesim Makinesi,5460.00,04,0431109
+Bosch GCO 14-24 J Profil Kesim Makinesi,5460.00,0,0
 Bosch GDR 120-LI + GSR 120-LI Akülü Somun Sıkma + Vidalama Set - 06019G8023,6350.00,0,0
 Bosch GDR 120-Li Tek Akülü Darbeli Somun Sıkma - 06019F007,2450.00,0,0
 Bosch GDS 18V-400 Professional Solo Akülü Somun Sıkma - 06019K0021,9250.00,0,0
@@ -71,12 +71,12 @@ Bosch GHG 20-63 Professional Sıcak Hava Tabancası - 06012A6200,3125.00,0,0
 Bosch GHG 23-66 Sıcak Hava Tabancası,3790.00,0,0
 Bosch GHO 18V-LI Professional Solo Akülü Planya – 06015A0300,11950.00,0,0
 Bosch GHO 6500 Elektrikli El Planyası - 0601596000,3875.00,0,0
-Bosch GHP 5-75 Professional Yüksek Basınçlı Yıkama - 0600910700,26290.00,05,0531401
+Bosch GHP 5-75 Professional Yüksek Basınçlı Yıkama - 0600910700,26290.00,0,0
 Bosch GKF 550 Professional Freze - 06016A0020,2200.00,0,0
 Bosch GKS 600 Professional Daire Testere - 06016A9020,4425.00,0,0
 Bosch GKS 65 GCE Daire Testere - 0601668900,8390.00,0,0
 Bosch GKS 190 Professional Daire Testere - 060162300,4760.00,0,0
-Bosch GlassVAC Şarjlı Cam ve Yüzey Temizeyici - 06008B7000,2300.00,0,0
+Bosch GlassVAC Şarjlı Cam ve Yüzey Temizeyici - 06008B7000,2300.00,05,0532102
 Bosch GLL 80-33 G Professional Lazer Çizgi Hizalama - 0601065500,16950.00,0,0
 Bosch GLM 40 Professional Lazerli Uzaklık Ölçer - 0601072900,2175.00,0,0
 Bosch GLM 50-22 Professional Lazerli Uzaklık Ölçer - 0601072S00,5350.00,0,0
@@ -139,8 +139,8 @@ Bosch PSA 900 E Tilki Kuyruğu/Panter Testere - 06033A6000,3250.00,0,0
 Bosch PSS 250 AE Titreşimli Zımpara Makinesi - 0603340200,1825.00,0,0
 Bosch PST 650 Easy Dekupaj Testere - 06033A0700,1950.00,0,0
 Bosch PTK 14 EDT Elektrikli Zımba Makinesi – 0603265500,2950.00,0,0
-Bosch Universal Aquatak 125 Basınçlı Yıkama - 06008A7A00,4850.00,05,0531401
-Bosch Universal Aquatak 135 Basınçlı Yıkama Makinesi - 06008A7C00,6500.00,05,0531401
+Bosch Universal Aquatak 125 Basınçlı Yıkama - 06008A7A00,4850.00,0,0
+Bosch Universal Aquatak 135 Basınçlı Yıkama Makinesi - 06008A7C00,6500.00,0,0
 Bosch Universal Chain 40 Elektrikli Zincirli Ağaç Kesme Testeresi - 06008B8402,5050.00,0,0
 Bosch Universal GardenTidy Yaprak Toplama/Üfleme Makinesi - 06008B1000,3865.00,0,0
 Bosch Universal Impact 800 Darbeli Matkap - 0603131100,2200.00,0,0
@@ -160,7 +160,7 @@ Catpower 1162 Sessiz Yağsız Kompresör 50 lt,6750.00,0,0
 Catpower 1209 Sunta Kesme,3550.00,0,0
 Catpower 1330 Akülü Dal Budama Makinesi,2325.00,0,0
 Catpower 1380 Kömürsüz Akülü 4’lü Set Darbeli Vidalama / Kırıcı-Delici / Avuç Taşlama / Somun Sıkma,7950.00,0,0
-Catpower 1410 Akülü Fayans Titreşim 20v 2.0ah,2690.00,04,0431102
+Catpower 1410 Akülü Fayans Titreşim 20v 2.0ah,2690.00,0,0
 Catpower 1570 4Ah Çift Akülü 850Nm Tork Somun Sıkma Makinesi,4990.00,0,0
 Catpower 1712 Dekupaj,850.00,0,0
 Catpower 1715 Dekupaj,1490.00,0,0
@@ -221,7 +221,7 @@ Catpower 6680 Polisaj Makinesi,2790.00,0,0
 Catpower 676 Dalgıç Pompa Kirli Su,3250.00,0,0
 Catpower 6890 Mop Zımpara,3390.00,0,0
 Catpower 701 Betoncu Vibratör,5950.00,0,0
-Catpower 701 Şişe Hortum 38 mm 4 mt,3350.00,05,0540102
+Catpower 701 Şişe Hortum 38 mm 4 mt,3350.00,0,0
 Catpower 7226 Radyalli Sütunlu Matkap 16mm 550W,13250.00,0,0
 Catpower 7750 Elektrikli Vinç 600-1200 Kg,5350.00,0,0
 Catpower 7911 Sds Max Kırıcı,8990.00,0,0
@@ -259,24 +259,24 @@ Dewalt DCH133NT 4Ah Çift Akülü Kömürsüz Sds-Plus Kırıcı Delici,19150.00
 Dewalt DCH133NT-XJ Solo Kömürsüz Akülü Kırıcı Delici,8850.00,0,0
 Dewalt DW088K Çizgi Lazer Hizalama,4950.00,0,0
 Dewalt DWE305PK-QS Profesyonel Tilki Kuyruğu,4450.00,0,0
-Dewalt DWE315KT-QS Çok Amaçlı Raspalama Makinesi,5350.00,04,0431101
+Dewalt DWE315KT-QS Çok Amaçlı Raspalama Makinesi,5350.00,0,0
 Dewalt DWE7492-QS 2000W 250mm Tezgâh Tipi Testere,27300.00,0,0
 Dewalt DWP849X-QS 180 mm Polisaj Makinesi,6000.00,0,0
-Dijitsu DWF30 Endüstriyel Duvar Tipi Vantilatör,9500.00,05,0531301
+Dijitsu DWF30 Endüstriyel Duvar Tipi Vantilatör,9500.00,05,0532102
 "Dikenli Tel 1,30 mm X 1,30 mm 250 mt",1500.00,04,0431109
 Duxxa Q1 - Altın - Tuvalet Kağıtlık,1250.00,04,0431108
 Duxxa Q1 Rozetli Süngerlik-altın A.2706.a,950.00,04,0431108
 Duxxa Q1 Set Askılık-altın A.2729.a,1950.00,04,0431108
 Duxxa Q1 Tuvalet Kağıtlık Kapaklı Parlak Altın A.2708.a,1250.00,04,0431108
-ECA 102109275 Pınar Uzun Süzgeçli Musluk Krom,1150.00,05,0540301
-Eca Pınar Kısa Musluk Süzgeçli 102109274 Krom,850.00,05,0540301
+ECA 102109275 Pınar Uzun Süzgeçli Musluk Krom,1150.00,04,0431108
+Eca Pınar Kısa Musluk Süzgeçli 102109274 Krom,850.00,04,0431108
 "Einhell 18V 2,5Ah PXC Starter Kit PXC Başlangıç Kiti - 4512097",1020.00,0,0
 Einhell ARCURRA 18/55 Akülü Çit Budama - 3410920,1825.00,0,0
 Einhell AXXIO 18/125 Solo Akülü Avuç Taşlama - 4431140,3625.00,0,0
-Einhell BRILLIANTO Solo Akülü Cam Temizleyicisi – 3437100,1450.00,0,0
-Einhell CC-AC 35/10 12V Mini Hava Kompresörü - 2072121,900.00,0,0
+Einhell BRILLIANTO Solo Akülü Cam Temizleyicisi – 3437100,1450.00,05,0532102
+Einhell CC-AC 35/10 12V Mini Hava Kompresörü - 2072121,900.00,07,0721302
 Einhell CC-BC 12 Akü Şarj Cihazı - 1056721,1790.00,0,0
-"Einhell CE-AP 18 + CE-CC 18 + 2,0 Ah Kit Akülü Araç Kompresör Seti - 2070111",4190.00,0,0
+"Einhell CE-AP 18 + CE-CC 18 + 2,0 Ah Kit Akülü Araç Kompresör Seti - 2070111",4190.00,07,0721302
 Einhell CE-BC 1M Akü Şarj Cihazı - 1002205,915.00,0,0
 Einhell CE-BC 2 M Akü Şarj Cihazı - 1002215,975.00,0,0
 Einhell CE-BC 6M Akü Şarj Cihazı - 1002235,1450.00,0,0
@@ -294,7 +294,7 @@ Einhell GC-EM 1800/43 Elektrikli Çim Biçme Makinesi - 3400090,8850.00,0,0
 Einhell GC-ET 2522 Elektrikli Kenar Kesme - 3402040,999.00,0,0
 Einhell GC-ET 3023 Elektrikli Kenar Kesme - 3402050,750.00,0,0
 Einhell GC-ET 4530 Set Elektrikli Kenar Kesme - 3402022,1350.00,0,0
-Einhell GC-WW 1045 N Hidrofor - 4173520,4200.00,04,0431108
+Einhell GC-WW 1045 N Hidrofor - 4173520,4200.00,0,0
 Einhell GE-CH 1846 Li-Solo Akülü Çit Budama - 3410642,1450.00,0,0
 Einhell GE-CS 18 Li-Solo Akülü Zincir Bileme - 4499940,1100.00,0,0
 Einhell GE-DP 7330 LL ECO Kirli Su Dalgıç Pompa - 4170790,2750.00,0,0
@@ -320,7 +320,7 @@ Einhell TC-EH 250 Elektrikli Vinç - 2255130,4150.00,0,0
 Einhell TC-EH 500 Elektrikli Vinç - 2255140,6250.00,0,0
 Einhell TC-EH 600 Elektrikli Vinç - 2255150,6190.00,0,0
 Einhell TC-HA 2000/1 Sıcak Hava Tabancası - 4520184,1300.00,0,0
-Einhell TC-HP 170 Yüksek Basınçlı Yıkama Makinesi,11650.00,05,0531401
+Einhell TC-HP 170 Yüksek Basınçlı Yıkama Makinesi,11650.00,0,0
 Einhell TC-ID 1000 E Darbeli Matkap - 4259825,2100.00,0,0
 Einhell TC-ID 1000 E Kit Darbeli Matkap Seti - 4259844,3350.00,0,0
 Einhell TC-ID 650 E Darbeli Matkap - 4258682,1250.00,0,0
@@ -348,7 +348,7 @@ Einhell TC-SY 400 P Sprey Boya Tabancası - 4260005,2275.00,0,0
 Einhell TC-SY 600 S Sprey Boya Sistemi – 4260015,2575.00,0,0
 Einhell TC-TS 210 Tezgah Testere - 4340425,8990.00,0,0
 Einhell TC-US 380 Tezgah Zımpara - 4419257,4050.00,0,0
-Einhell TC-WG 200 Islak-Kuru Taş Motoru - 4418008,3690.00,05,0531401
+Einhell TC-WG 200 Islak-Kuru Taş Motoru - 4418008,3690.00,0,0
 Einhell TE-AG 125/1010 CE Q Devir Ayarlı Avuç Taşlama - 4430890,1550.00,0,0
 Einhell TE-AG 125 CE Kit Avuç Taşlama Seti - 4430865,2890.00,0,0
 Einhell TE-AG 18/115 Li Kit Akülü Avuç Taşlama - 4431119,2100.00,0,0
@@ -368,8 +368,8 @@ Einhell TE-CS 18/150 Li – Solo Akülü Daire Testere - 4331220,3250.00,0,0
 Einhell TE-CS 18/165-1 Li – Solo Akülü Daire Testere - 4331207,2890.00,0,0
 Einhell TE-DW 18/225 Li - Solo Akülü Alçıpan Zımpara - 4259990,6350.00,0,0
 Einhell TE-DW 225 X Alçıpan Zımpara Makinesi - 4259960,9950.00,0,0
-Einhell TE-HP 140 Yüksek Basınçlı Yıkama – 4140760,7500.00,05,0531401
-Einhell TE-HP 170 Yüksek Basınçlı Yıkama - 4140770,11650.00,05,0531401
+Einhell TE-HP 140 Yüksek Basınçlı Yıkama – 4140760,7500.00,0,0
+Einhell TE-HP 170 Yüksek Basınçlı Yıkama - 4140770,11650.00,0,0
 Einhell TE-ID 500 E Darbeli Matkap - 4259610,1090.00,0,0
 Einhell TE-ID 650 E Darbeli Matkap - 4259735,1250.00,0,0
 Einhell TE-LL 360 Lazer Hizalama - 2270110,4350.00,0,0
@@ -402,21 +402,21 @@ Erbauer ETS2000 Ayaklı Tezgâh Testere 2000W,11950.00,0,0
 "Gold Akü Takviye Kablosu 1200 Amper 2,3 Mt",650.00,07,0721302
 Gönen Döküm Minimax PPRC Boru Kaynak Makinesi,790.00,0,0
 Good Home Mobil Klima 9000 BTU Soğutma,15500.00,05,0531301
-GRAVITY Ankastre Sol Damlalıklı Eviye Paslanmaz Çelik 86 cm 115120041,2350.00,05,0540301
-Gree All Seasons Evaporatif Soğutucu ve Isıtıcı,7390.00,05,0531303
+GRAVITY Ankastre Sol Damlalıklı Eviye Paslanmaz Çelik 86 cm 115120041,2350.00,04,0431108
+Gree All Seasons Evaporatif Soğutucu ve Isıtıcı,7390.00,05,0532102
 Gree Aphro GWH18ALD-K6 A++ 18000 BTU Duvar Tipi Inverter Klima,45000.00,05,0531301
 Gree Aphro GWH24ALD-K6 A++ 24000 BTU Duvar Tipi Inverter Klima,57500.00,05,0531301
-Gree Fantastic Ayaklı Vantilatör,7500.00,05,0531301
+Gree Fantastic Ayaklı Vantilatör,7500.00,05,0532102
 Grundig GEBM12302ZG Standart Ankastre Fırın,14450.00,05,0531108
 Grundig GPDH9644 9 Kg Kurutma Makinesi Gri,35000.00,05,0531202
 Bosch GSR 18v-50 + GDX 18v-200 Akülü Vidalama + Darbeli Somun Sıkma Seti - 06019J2220,9100.00,0,0
 Bosch GST 8000 E Professional Dekupaj Testeresi - 060158H000,4230.00,0,0
-Hanki 132 cm Gri 5 Kanat Tavan Vantilatörü,7150.00,05,0531301
+Hanki 132 cm Gri 5 Kanat Tavan Vantilatörü,7150.00,05,0532102
 HB Garden Tools Şarjlı ve Kollu İlaçlama Pompası 16 lt,1950.00,0,0
-Hemel Hickson Decor Bp Polar White Hg 5 Litre,5950.00,04,0431109
-"Hickson Decor Aqua Colorant Ahşap Renklendirici - 2,5 Lt Hd 2033",1690.00,04,0431109
-Hickson Decor Aqua Su Bazlı 1 Lt Chesnut,1100.00,04,0431109
-Hickson Decor Aqua Su Bazlı 1 Lt Teak,1150.00,04,0431109
+Hemel Hickson Decor Bp Polar White Hg 5 Litre,5950.00,04,0431101
+"Hickson Decor Aqua Colorant Ahşap Renklendirici - 2,5 Lt Hd 2033",1690.00,04,0431101
+Hickson Decor Aqua Su Bazlı 1 Lt Chesnut,1100.00,04,0431101
+Hickson Decor Aqua Su Bazlı 1 Lt Teak,1150.00,04,0431101
 Hıckson Decor Bp Polar White - Örtücü Dış Cephe Beyaz Boya Parlak-1 Lt,1225.00,04,0431101
 Hıckson Decor Ultra Aqua Wood Stain Dış Cephe Ahşap Boyası 1 L Light,1150.00,04,0431101
 Hıckson Decor Ultra Aqua Wood Stain Dış Cephe Ahşap Boyası 1 L Rosewood,1250.00,04,0431101
@@ -436,13 +436,13 @@ Hickson Decor Ultra Aqua Wood Stain - Renkli Ahşap Vernik 2500 ML Rosewood,2250
 Hickson Decor Ultra Aqua Wood Stain - Renkli Ahşap Vernik 2500 ML Teak,2250.00,04,0431101
 Hickson Decor Ultra Aqua Wood Stain - Renkli Ahşap Vernik 2500 ML Western,2350.00,04,0431101
 Hickson Decor Ultra Plus Wood Dış Cephe Ahşap Boyası 2.5 L Calif,2450.00,04,0431101
-Hickson Decor Wood Stain 5 Lt Creol,4690.00,04,0431109
+Hickson Decor Wood Stain 5 Lt Creol,4690.00,04,0431101
 Hikoki DH26PC2 830W Sds Plus Kırıcı Delici,6250.00,0,0
 Honeywell 1035456 Gaz Maskesi Yedek Filtre Kartuşu,790.00,0,0
-Hozelock 2425 Hortum Makara Seti 10 Mt,1650.00,0,0
-Hozelock H2480 Makaralı Sulama Kiti 25 mt,3990.00,0,0
+Hozelock 2425 Hortum Makara Seti 10 Mt,1650.00,04,0431108
+Hozelock H2480 Makaralı Sulama Kiti 25 mt,3990.00,04,0431108
 Ibeltech Jl3709A 600W 6 Mm Freze Fornika Makinesi,850.00,0,0
-Infant Od Mikro Keten Dokulu Tek Gözlü Sol Damlalıklı Eviye (TEKA.40109740),2250.00,05,0540301
+Infant Od Mikro Keten Dokulu Tek Gözlü Sol Damlalıklı Eviye (TEKA.40109740),2250.00,04,0431108
 Ingco CSDLI0802 Li-ion Akülü Vidalama,1750.00,0,0
 Ingco FBLI2001 20V 2.0 Ah Yedek Akü,575.00,0,0
 Ingco FBLI2002 20V 4.0 Ah Yedek Akü,950.00,0,0
@@ -466,16 +466,16 @@ Kaan GD680 20 cm Toprak Burgu Makinesi,14250.00,0,0
 Kaan K16A Mekanik Kollu Sırt İlaçlama Pompası,890.00,0,0
 Kaan Kst-45 Benzinli Arabalı İlaçlama Makinesi 45 Lt,10500.00,0,0
 Kaan KST-800 Benzinli Sırt Tipi İlaçlama Makinesi,6150.00,0,0
-Kaan KST-800BY Tekerlekli Benzinli İlaçlama Makinesi 25 lt,8950.00,04,0431109
+Kaan KST-800BY Tekerlekli Benzinli İlaçlama Makinesi 25 lt,8950.00,0,0
 Kaan T-100B Benzinli Ilaclama Makinesi,21950.00,0,0
 Catpower 5351 Darbesiz Matkap,1250.00,0,0
 Karbosan Turbo Elmas Kesici 230 mm,575.00,0,0
-Karcher K2 Classic 110 Bar Basınçlı Yıkama Makinesi,4690.00,05,0531401
-Karcher K4 Power Control 130 Bar Basınçlı Yıkama Makinesi,15250.00,05,0531401
-Karcher K4 Power Control Flex 130 Bar Basınçlı Yıkama Makinesi,16250.00,05,0531401
-Karcher K6 Special 160 Bar Basınçlı Yıkama Makinesi,23750.00,05,0531401
+Karcher K2 Classic 110 Bar Basınçlı Yıkama Makinesi,4690.00,0,0
+Karcher K4 Power Control 130 Bar Basınçlı Yıkama Makinesi,15250.00,0,0
+Karcher K4 Power Control Flex 130 Bar Basınçlı Yıkama Makinesi,16250.00,0,0
+Karcher K6 Special 160 Bar Basınçlı Yıkama Makinesi,23750.00,0,0
 Karcher WD 3 S V-17/6/20 Araç Tipi Islak Kuru Elektrikli Süpürge,7250.00,05,0531401
-Kare Küp Set Üstü Bahçe Armatürü Plastik,240.00,05,0531108
+Kare Küp Set Üstü Bahçe Armatürü Plastik,240.00,0,0
 Kare Sabunluk Krom,450.00,04,0431108
 Karona Italy HX-16C Şarjlı İlaçlama Makinesi 16 Lt,2190.00,0,0
 KLPro KLPM2601 Profesyonel Kırıcı/Delici,3050.00,0,0
@@ -503,8 +503,8 @@ Kwb Elmas Granit Kesici Disk 125 mm - 722540,450.00,0,0
 Kwb Elmas Kesici Disk 115 mm - 797170,125.00,0,0
 Leto Seramik ve Fayans Kesme Makinası 470 Mm,2750.00,0,0
 Livea Mare Sıyah Ikili Askılık,490.00,04,0431108
-Lutian LT701-2200A 170 Bar Basınçlı Yıkama Makinesi,6750.00,05,0531401
-Lutian LT701G-2500 195 Bar 220 Volt 2500 W Basınçlı Yıkama Makinası İndiksüyon Motor Kömürsüz,8650.00,05,0531401
+Lutian LT701-2200A 170 Bar Basınçlı Yıkama Makinesi,6750.00,0,0
+Lutian LT701G-2500 195 Bar 220 Volt 2500 W Basınçlı Yıkama Makinası İndiksüyon Motor Kömürsüz,8650.00,0,0
 Mac Allister MSSP1200 Polisaj Makinesi,3500.00,0,0
 Makita 9558HNRG Avuç Taşlama 125 mm,5390.00,0,0
 Makita BO6030 Devir Ayarlı Dairesel Titreşim Zımpara,11750.00,0,0
@@ -524,7 +524,7 @@ Max Extra MXP21400 180mm Taşlama,2290.00,0,0
 "Max Extra WP15 1,5 inç Benzinli Su Pompası",3925.00,0,0
 Max Extra WP20 2.0 inç Benzinli Su Pompası,6500.00,0,0
 Max Extra WP30 3.0 inç Benzinli Su Pompası,5590.00,0,0
-Medop İpli Kulak Tıkacı Kulaklık,40.00,08,0814001
+Medop İpli Kulak Tıkacı Kulaklık,40.00,0,0
 "Metal 60 cm Davul Soba - Yufka, Gözleme, Ekmek Pişirme Sobası - Odun Sobası",2490.00,05,0531303
 "MIKE AKN 12 Li 1,3Ah Çift Akülü Darbeli Vidalama + 24 Parça Aksesuar Seti",1750.00,0,0
 Motor Max 1:24 1958 Chevy Impala Model Araba - Kırmızı,1190.00,09,0921204
@@ -554,16 +554,16 @@ Mytol MYK0502 50 Litre 2 Hp Yüksek Hızlı Sessiz Kompresör,7450.00,0,0
 Nail CN55 25-50 mm Endüstriyel Havalı Çivi Tabancası,10990.00,0,0
 Nail CN70 45-70 mm Endüstriyel Havalı Çivi Tabancası,13950.00,0,0
 Natura Klozet Fırçası A.1130,850.00,05,0561915
-"Neon Kanalsız Beyaz Duvara Sıfır Klozet Takımı A151111H, Nkp Yavaş Kapak",19500.00,05,0521904
-Ø90 Multi LED Ikaz Lamba ms 743.2.85-260VAC,1790.00,05,0552203
+"Neon Kanalsız Beyaz Duvara Sıfır Klozet Takımı A151111H, Nkp Yavaş Kapak",19500.00,04,0431108
+Ø90 Multi LED Ikaz Lamba ms 743.2.85-260VAC,1790.00,0,0
 Oleo-Mac BCH 40 T Motorlu Yan Tırpan,7650.00,0,0
 Oleo-Mac GS 41 Motorlu Testere,10740.60,0,0
 Oleo-Mac GS 451 Motorlu Testere,7650.00,0,0
 Omega 3/8 Flatör Palstik Dişli,350.00,04,0431108
 Onno Mikra Serisi Diş Fırçalık,275.00,04,0431108
 Onno Sienna Serisi Sabunluk -,390.00,04,0431108
-Opp Ayaklı 40 cm Beyaz Vantilatör 45 Watt 90 Derece,880.00,05,0531301
-Ortimax C-600 8in1 Su Kalite Test Cihazı 8 Fonksiyonlu,2990.00,04,0431109
+Opp Ayaklı 40 cm Beyaz Vantilatör 45 Watt 90 Derece,880.00,05,0532102
+Ortimax C-600 8in1 Su Kalite Test Cihazı 8 Fonksiyonlu,2990.00,0,0
 Osmanlı Filim1Kat Filinkot Su Bazlı Su Yalıtım İzolasyonu 15 Kg,1690.00,04,0431109
 "Hemel Paint Stripper- Jel Vernik / Boya Sökücü 0,75 LT",625.00,04,0431101
 Palmera BG520A Benzinli Sırt Tırpanı,6250.00,0,0
@@ -576,7 +576,7 @@ Palmera PA15T Benzinli Su Motoru,7090.00,0,0
 Palmera PA350JE Benzinli Jeneratör 2.8 Kw,6550.00,0,0
 Palmera SLP500 Benzinli Çit Budama,4075.00,0,0
 Palmera ZL2501 Motorlu Testere,3350.00,0,0
-"Panel Door Paint Beyaz 0,75 Lt",650.00,04,0431109
+"Panel Door Paint Beyaz 0,75 Lt",650.00,04,0431101
 "Petite Kanalsız Duvara Sıfır Klozet A101101h, Yavaş Kapak",17950.00,04,0431108
 Plastik Yüksek Kalite Çim Ayırıcı 25 M Yeşil Esnek Materyal ile Peyzaj Ayrımı İçin,1150.00,0,0
 Pro-Cut PR51131 230B Sürekli Elmas Kesici Disk,790.00,0,0
@@ -640,16 +640,16 @@ Stayer S110PE Lazerli Dekupaj Testere 780W,3990.00,0,0
 Stayer S90PE Lazerli Dekupaj Testere 750W,3690.00,0,0
 Stayer SCR255CW Lazerli Radyal Gönye Kesme Makinesi,18950.00,0,0
 Stayer TM6BA Darbesiz Matkap,1690.00,0,0
-Su 45x65 cm Etajerli Mobilya Dolap Uyumlu Lavabo SU065,3250.00,05,0511116
-Su Etajerli Lavabo Beyaz 75CM,4950.00,05,0511116
+Su 45x65 cm Etajerli Mobilya Dolap Uyumlu Lavabo SU065,3250.00,04,0431108
+Su Etajerli Lavabo Beyaz 75CM,4950.00,04,0431108
 "Tek Kibrit ile Yanan Pratik Mangal Kömürü 1,5 kg",150.00,05,0561915
-Tp-lınk Re225be Wıfı7 Be3600 Menzil Genişletici Priz Tip,4950.00,04,0431109
+Tp-lınk Re225be Wıfı7 Be3600 Menzil Genişletici Priz Tip,4950.00,0,0
 Trapez Sac Camlı Amortisörlü Çatı Çıkış Kapağı Dayanıklı Tasarım,2950.00,04,0431109
 "Ultra Plus Wood Dış Cephe Ahşap Boyası Creol 2,5 lt Üstün Koruma ve Kolay Uygulama",2350.00,04,0431101
 Veito V1200 Ani Su Isıtıcı Elektrikli Şofben 8000W,3950.00,05,0531306
 Verve Duvara Monte Otomatik Geri Sarmalı Hortum Makarası 25 Metre,4890.00,0,0
 Verve Spiral Hortum Seti 15 Metre,875.00,04,0431108
-Veta 10S Sırt Tipi Elektrikli Sisleme Makinesi,3750.00,04,0431109
+Veta 10S Sırt Tipi Elektrikli Sisleme Makinesi,3750.00,0,0
 Veta 16A Şarjlı Basınçlı Püskürtücü İlaçlama,1490.00,0,0
 Veta 2T10 İki Zamanlı Motor Yağı 1 Lt,140.00,07,0722401
 Veta Olive VO-750 Zeytin Hasat Makinası,6150.00,0,0
@@ -667,9 +667,9 @@ Welly 1:24 Pagani Huayra Model Araba - Beyaz,1190.00,09,0921204
 Welly 1:24 Pagani Huayra Model Araba - Kırmızı,1190.00,09,0921204
 Welly 1:24 Trabant 601 Model Araba - Krem,950.00,09,0921204
 Welly 1:24 Trabant 601 Model Araba - Mavi,950.00,09,0921204
-Wood Stain 5 Lt Calif,4850.00,04,0431109
-Wood Stain 5 Lt Walnut,4650.00,04,0431109
+Wood Stain 5 Lt Calif,4850.00,04,0431101
+Wood Stain 5 Lt Walnut,4650.00,04,0431101
 Worldforce 11501 S-Ultra 114 Parça Profesyonel Lokma Takımı 1/4'' 1/2'',12950.00,0,0
-Yeşil Renk Yonca Desenli Mebran Şıngıl 5 Metre,1400.00,0,0
+Yeşil Renk Yonca Desenli Mebran Şıngıl 5 Metre,1400.00,04,0431109
 Zomax ZM5030T Benzinli Motorlu Testere,4390.00,0,0
 Zomax ZM5410 Motorlu Testere,6950.00,0,0
