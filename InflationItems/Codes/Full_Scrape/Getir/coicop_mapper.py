@@ -159,9 +159,13 @@ class CoicopMapper:
             return best_item.division, best_item.code
 
         for item in self.items:
-            if item.division == target_div:
+            if item.division == target_div or item.division in (2, 4, 10, 11, 12):
                 continue
-            if item.norm_name and len(item.norm_name) >= 4 and item.norm_name in context_norm:
+            if (
+                item.norm_name
+                and len(item.norm_name) >= 4
+                and re.search(rf"\b{re.escape(item.norm_name)}\b", context_norm)
+            ):
                 return item.division, item.code
 
         return target_div, "0"
