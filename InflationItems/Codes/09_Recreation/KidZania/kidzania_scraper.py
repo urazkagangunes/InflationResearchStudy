@@ -30,6 +30,9 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 START_URL = "https://www.kidzania.com.tr/"
 BASE_URL = "https://istanbul.kidzania.com"
@@ -84,10 +87,18 @@ def parse_try(text):
 
 
 def get_homepage(session):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(START_URL, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{START_URL}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response
             logging.warning(f"HTTP {response.status_code} for {START_URL} (attempt {attempt})")
         except RequestException as error:
@@ -146,11 +157,19 @@ def fetch_individual_tickets(session, html, page_url, date):
     payload = {"category_id": INDIVIDUAL_CATEGORY_ID, "date": date, "ticketDateControl": "false"}
 
     tickets = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.post(TICKET_API, json=payload, headers=headers, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{TICKET_API}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                break
             if response.status_code == 200:
                 tickets = response.json()
+                blockwait.ok()
                 break
             logging.warning(f"HTTP {response.status_code} for {TICKET_API} (attempt {attempt})")
         except (RequestException, ValueError) as error:
@@ -219,7 +238,7 @@ def main():
         table_rows = parse_table(html, page_url)
         shop_rows = []
         if not args.table_only:
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
             shop_date = TODAY if args.date == TODAY or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date) else args.date
             shop_rows = fetch_individual_tickets(session, html, page_url, shop_date)
 
@@ -234,7 +253,7 @@ def main():
         sys.exit(1)
 
     save_to_csv(rows, OUTPUT_DIR / f"kidzania_{args.date}.csv")
-    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows: {len(rows)}")
+    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows: {len(rows)}; {blockwait.summary()}")
 
 
 if __name__ == "__main__":

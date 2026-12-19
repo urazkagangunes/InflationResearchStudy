@@ -23,12 +23,16 @@ import csv
 import json
 import logging
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://dugunbuketi.com"
@@ -77,12 +81,20 @@ logging.basicConfig(
 
 
 def fetch_page_data(session, url, referer):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, headers={"Referer": referer}, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
                 match = PAGE_JSON_RE.search(response.text)
                 if match:
+                    blockwait.ok()
                     return json.loads(match.group(1))
                 logging.warning(f"No Inertia page data in {url} (attempt {attempt})")
             else:
@@ -214,7 +226,7 @@ def scrape_city(session, city, max_pages, stats, first_page=None):
             break
         referer = page_url
         page += 1
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
     return rows
 
@@ -258,10 +270,14 @@ def main():
 
         # Homepage first.
         try:
-            session.get(HOME_URL, timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(HOME_URL, timeout=REQUEST_TIMEOUT)
+                if not (blockwait.blocked(home) and blockwait.wait(
+                        f"{HOME_URL}: HTTP {home.status_code}", home.headers.get("Retry-After"))):
+                    break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         # The İstanbul listing page also carries the site's city list.
         first_city = wanted[0] if wanted else "istanbul"
@@ -274,7 +290,7 @@ def main():
         city_names = {city.get("slug"): clean(city.get("name")) for city in site_cities}
         slugs = wanted or [city.get("slug") for city in site_cities if city.get("slug")]
         logging.info(f"{len(slugs)} cities to scrape")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         for slug in slugs:
             city = {"slug": slug, "name": city_names.get(slug, slug)}
@@ -285,12 +301,13 @@ def main():
                     continue
                 seen.add(key)
                 rows.append(row)
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
 
     per_person = sum(1 for row in rows if row["price_type"] == "per_person")
     logging.info(
         f"Rows: {len(rows)} ({per_person} per person, {len(rows) - per_person} package); "
-        f"venues skipped without a usable price: {stats['skipped']}; failed pages: {stats['failed_pages']}"
+        f"venues skipped without a usable price: {stats['skipped']}; failed pages: {stats['failed_pages']}; "
+        f"{blockwait.summary()}"
     )
 
     if rows:

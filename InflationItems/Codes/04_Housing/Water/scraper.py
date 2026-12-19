@@ -56,6 +56,9 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 from pypdf import PdfReader
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 ISKI_URL = "https://iski.istanbul/abone-hizmetleri/abone-rehberi/su-birim-fiyatlari/"
 ASKI_PAGE = "https://www.aski.gov.tr/tr/ucretler.aspx"
 ASKI_PDF = "https://www.aski.gov.tr/Yukle/Dosya/SuTarifesi.pdf"  # fallback if the page link moves
@@ -86,8 +89,10 @@ class Client:
         self.session = requests.Session(impersonate="chrome")
 
     def get(self, url: str):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -96,7 +101,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -177,8 +187,12 @@ def iski_pdf_months(client: Client, pdf_url: str) -> list[tuple[str, list[tuple]
     for line in text.splitlines():
         key = next((k for k in ISKI_PDF_TIERS if line.startswith(k)), None)
         if key:
-            nums = [tr_number(n) for n in re.findall(r"\d+,\d{2}", line)]
-            columns[key] += [tuple(nums[i:i + 3]) for i in range(0, len(nums) - 2, 3)]
+            # the 3.12.2026 column has "99,5" for 99,50, so one decimal digit is allowed too
+            nums = [tr_number(n) for n in re.findall(r"\d+,\d{1,2}", line)]
+            triples = [tuple(nums[i:i + 3]) for i in range(0, len(nums) - 2, 3)]
+            if bad := [t for t in triples if abs(t[0] + t[1] - t[2]) > 0.015]:
+                raise RuntimeError(f"İSKİ PDF: {key} su + atık su != toplam in {bad}; line {line!r}")
+            columns[key] += triples
     if not dates or any(len(c) != len(dates) for c in columns.values()):
         raise RuntimeError(f"İSKİ PDF: {len(dates)} month dates but Konut columns "
                            f"{ {k: len(c) for k, c in columns.items()} }")
@@ -355,7 +369,8 @@ def main():
         paths = [args.output]
     else:
         paths = write_store_csvs(rows, date.today().isoformat(), collected_at)
-    log.info("wrote %d rows to %s in %.1f s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started,
+             blockwait.summary())
     if failed:
         log.error("incomplete run, failed: %s", ", ".join(failed))
         sys.exit(1)

@@ -15,6 +15,9 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -218,11 +221,19 @@ def build_session():
 
 
 def get_with_retry(session, url, **kwargs):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT, **kwargs)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise RequestException(f"Giving up on {url}: blocked (HTTP {response.status_code})")
             if response.status_code not in (429, 500, 502, 503, 504):
                 response.raise_for_status()
+                blockwait.ok()
                 return response
             logger.warning("HTTP %s for %s (attempt %d)", response.status_code, url, attempt)
         except RequestException as exc:
@@ -287,7 +298,7 @@ def collect_event_urls(session):
         if not items:
             break
 
-        time.sleep(DETAIL_DELAY_SECONDS)
+        blockwait.pause(DETAIL_DELAY_SECONDS)
 
     return sorted(event_urls)
 
@@ -510,7 +521,7 @@ def collect_cinema_films(session):
 
     # The listing has been complete on the first page (GetMoreItems -> hasMore false);
     # check once so a longer listing is not silently cut.
-    time.sleep(CINEMA_DELAY_SECONDS)
+    blockwait.pause(CINEMA_DELAY_SECONDS)
     response = get_with_retry(
         session,
         MORE_ITEMS_URL,
@@ -554,7 +565,7 @@ def collect_cinema_venues(session, film_urls, dates):
     venues = {}
 
     for index, film_url in enumerate(film_urls, start=1):
-        time.sleep(CINEMA_DELAY_SECONDS)
+        blockwait.pause(CINEMA_DELAY_SECONDS)
         try:
             event_id, city_ids = parse_film_page(fetch_html(session, film_url))
         except RequestException as exc:
@@ -569,7 +580,7 @@ def collect_cinema_venues(session, film_urls, dates):
 
         for city_id in city_ids:
             for date in dates:
-                time.sleep(CINEMA_DELAY_SECONDS)
+                blockwait.pause(CINEMA_DELAY_SECONDS)
                 try:
                     response = get_with_retry(
                         session,
@@ -660,7 +671,7 @@ def save_known_cinemas(venues):
 def scrape_cinema(session, max_films, max_venues):
     # Homepage first (also when the theatre part ran before in the same session).
     get_with_retry(session, BASE_URL + "/tr-tr")
-    time.sleep(CINEMA_DELAY_SECONDS)
+    blockwait.pause(CINEMA_DELAY_SECONDS)
     film_urls = collect_cinema_films(session)[:max(0, max_films)]
 
     today = datetime.today()
@@ -683,7 +694,7 @@ def scrape_cinema(session, max_films, max_venues):
 
     rows = []
     for index, (url, name) in enumerate(venue_items, start=1):
-        time.sleep(CINEMA_DELAY_SECONDS)
+        blockwait.pause(CINEMA_DELAY_SECONDS)
         try:
             venue_rows = parse_cinema_page(fetch_html(session, url), url, name)
         except RequestException as exc:
@@ -835,7 +846,7 @@ def scrape_theatre(session, max_events):
             )
 
         if DETAIL_DELAY_SECONDS > 0:
-            time.sleep(DETAIL_DELAY_SECONDS)
+            blockwait.pause(DETAIL_DELAY_SECONDS)
 
     return event_urls, rows
 
@@ -953,6 +964,7 @@ def main():
     if kept_rows:
         print("Rows kept from the existing CSV:", len(kept_rows))
     print("File:", output_file)
+    print("Blocks:", blockwait.summary())
     print("------------------------------------------")
 
 

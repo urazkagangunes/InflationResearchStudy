@@ -6,7 +6,6 @@ import html
 import logging
 import re
 import sys
-import time
 from collections import OrderedDict
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +15,9 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 logging.basicConfig(
@@ -160,7 +162,8 @@ def build_session():
         read=5,
         status=5,
         backoff_factor=1,
-        status_forcelist=[429, 500, 502, 503, 504],
+        # 429/503 are left to blockwait (gradual wait) in fetch_html.
+        status_forcelist=[500, 502, 504],
         allowed_methods=["GET"],
         respect_retry_after_header=True,
     )
@@ -300,18 +303,24 @@ def convert_price(value):
 
 
 def fetch_html(session, url):
-    response = session.get(
-        url,
-        timeout=REQUEST_TIMEOUT,
-    )
+    while True:
+        response = session.get(
+            url,
+            timeout=REQUEST_TIMEOUT,
+        )
 
-    if response.status_code == 403:
+        if not blockwait.blocked(response):
+            break
+        if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+            continue
+        # Block-wait budget used up.
         raise RuntimeError(
-            f"Jolly returned HTTP 403 for {url}. "
+            f"Jolly returned HTTP {response.status_code} (block) for {url}. "
             "The site may be temporarily blocking automated requests."
         )
 
     response.raise_for_status()
+    blockwait.ok()
 
     if (
         not response.encoding
@@ -913,7 +922,7 @@ def scrape_listing(
             break
 
         page_number += 1
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
 
     result = list(
         all_items.values()
@@ -1285,7 +1294,7 @@ def main():
                     source_items
                 )
 
-                time.sleep(
+                blockwait.pause(
                     REQUEST_DELAY
                 )
 
@@ -1425,6 +1434,7 @@ def main():
         "File:",
         output_file,
     )
+    print("Blocks:", blockwait.summary())
     print("------------------------------------------")
 
 

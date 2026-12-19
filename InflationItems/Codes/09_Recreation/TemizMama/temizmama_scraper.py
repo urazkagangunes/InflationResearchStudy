@@ -30,6 +30,9 @@ from urllib.parse import urlparse
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 BASE_URL = "https://www.temizmama.com"
 SITEMAP_URL = BASE_URL + "/sitemap-products.xml"
@@ -72,10 +75,19 @@ def normalize(text):
 
 
 def fetch(session, url):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.warning(f"HTTP {response.status_code} for {url} (blocked)")
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.text
             if response.status_code == 404:
                 return None
@@ -174,7 +186,7 @@ def scrape(limit):
         logger.error("Homepage request failed")
         return []
 
-    time.sleep(REQUEST_DELAY)
+    blockwait.pause(REQUEST_DELAY)
     urls = product_urls(session)
     logger.info(f"{len(urls)} product URLs in the sitemap")
     if limit:
@@ -182,7 +194,7 @@ def scrape(limit):
 
     rows = []
     for index, url in enumerate(urls, start=1):
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
         page = fetch(session, url)
         if page is None:
             logger.warning(f"Skipping {url}")
@@ -220,7 +232,7 @@ def main():
 
     path = write_csv(rows, args.date)
     food = sum(1 for row in rows if row["sub_category_number"] == PET_FOOD_CODE)
-    logger.info(f"Wrote {len(rows)} rows ({food} pet food, {len(rows) - food} other pet products) to {path.name}")
+    logger.info(f"Wrote {len(rows)} rows ({food} pet food, {len(rows) - food} other pet products) to {path.name}; {blockwait.summary()}")
     return 0
 
 

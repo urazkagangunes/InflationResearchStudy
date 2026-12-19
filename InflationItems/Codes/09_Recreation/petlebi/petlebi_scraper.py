@@ -4,7 +4,6 @@ import json
 import logging
 import re
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -13,6 +12,9 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -177,7 +179,8 @@ def build_session():
         read=5,
         status=5,
         backoff_factor=1,
-        status_forcelist=[429, 500, 502, 503, 504],
+        # 429 and 503 are not retried here: fetch_html() waits on them with blockwait.
+        status_forcelist=[500, 502, 504],
         allowed_methods=["GET"],
         respect_retry_after_header=True
     )
@@ -199,8 +202,15 @@ def add_page_number(url, page_number):
 
 
 def fetch_html(session, url, timeout=40):
-    response = session.get(url, timeout=timeout)
+    while True:
+        response = session.get(url, timeout=timeout)
+        if blockwait.blocked(response) and blockwait.wait(
+            f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")
+        ):
+            continue  # same page again
+        break
     response.raise_for_status()
+    blockwait.ok()
     if not response.encoding or response.encoding.lower() == "iso-8859-1":
         response.encoding = response.apparent_encoding or "utf-8"
     return response.text
@@ -480,7 +490,7 @@ def scrape_category(session, category_name, category_url, scan_limit, max_pages,
         if new_count == 0:
             break
 
-        time.sleep(delay)
+        blockwait.pause(delay)
 
     logger.info("%s: collected %d unique listing products", category_name, len(results))
     return results
@@ -726,6 +736,7 @@ def main():
     print("Other source categories:", len(OTHER_CATEGORIES))
     print("Other raw category products:", sum(len(items) for items in other_by_category.values()))
     print("Minimum accepted price:", f"{args.min_price:.2f} TL")
+    print("Block wait:", blockwait.summary())
     print("File:", output_file)
     print("----------------------------")
 

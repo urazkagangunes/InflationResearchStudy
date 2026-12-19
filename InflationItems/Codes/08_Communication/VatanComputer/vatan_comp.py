@@ -15,6 +15,8 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 class VatanScraper:
@@ -70,7 +72,6 @@ class VatanScraper:
         self.seen_product_urls = set()
         self.visited_category_urls = set()
         self.total_written = 0
-        self.rate_limited_streak = 0
         self.banned = False
 
     @staticmethod
@@ -88,40 +89,40 @@ class VatanScraper:
         text_lower = (text or "").lower()
 
         return (
-            status_code in (403, 429)
+            blockwait.is_block(status_code, text if status_code == 200 else "")
             or "error 1015" in text_lower
             or "rate limited" in text_lower
             or "you are being rate limited" in text_lower
         )
 
     def fetch_html(self, url):
-        # Cloudflare 1015 is an IP ban that lasted >30 min on 2026-09-28: once
-        # three URLs in a row end rate-limited, stop crawling and keep what
-        # was written instead of waiting out the cron timeout.
+        # Cloudflare 1015 is an IP ban that lasted >30 min on 2026-09-28: on a
+        # rate limit / 403 wait with growing pauses (Codes/blockwait.py); once its
+        # waiting budget is used up, stop crawling and keep what was written
+        # instead of waiting out the cron timeout.
         if self.banned:
             return None
-        for attempt in range(1, 4):
+        attempt = 0
+        while attempt < 3:
+            attempt += 1
             try:
                 response = self.session.get(url, timeout=30)
                 text = response.text or ""
 
                 if self.is_rate_limited(response.status_code, text):
-                    if attempt == 3:
-                        self.rate_limited_streak += 1
-                        if self.rate_limited_streak >= 3:
-                            self.banned = True
-                            print("Cloudflare rate limit sürüyor, tarama durduruluyor (toplanan veri kaydedilir).")
-                            return None
-                    wait_time = 120 * attempt
-                    print(f"Rate limit/403 geldi. {wait_time} saniye bekleniyor...")
-                    time.sleep(wait_time)
-                    continue
+                    print(f"Rate limit/403 geldi (HTTP {response.status_code}), kademeli bekleniyor...")
+                    if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                        attempt -= 1  # a block does not use up an error retry
+                        continue
+                    self.banned = True
+                    print("Cloudflare rate limit sürüyor, tarama durduruluyor (toplanan veri kaydedilir).")
+                    return None
 
                 if response.status_code >= 400:
                     print(f"HTTP hata {response.status_code}: {url}")
                     return None
 
-                self.rate_limited_streak = 0
+                blockwait.ok()
                 return text
 
             except Exception as e:
@@ -391,7 +392,7 @@ class VatanScraper:
 
                 for sub_url in subcategory_links:
                     self.scrape_category(sub_url, writer, csv_file, depth=depth + 1)
-                    time.sleep(random.uniform(2.0, 4.0))
+                    blockwait.pause(2.0, 4.0)
 
                 return
 
@@ -435,8 +436,9 @@ class VatanScraper:
                 self.seen_product_urls.add(product_url)
 
                 # ortak 08 kolonları: product_name, price, category_number, sub_category_number
-                item = tuik08.classify(name, category_url)
-                writer.writerow([name, self.price_number(price), tuik08.category_of(item), item, code, product_url])
+                sub_code = tuik08.classify_any(name, category_url)
+                writer.writerow([name, self.price_number(price), tuik08.category_number(sub_code),
+                                 sub_code, code, product_url])
 
                 self.total_written += 1
                 new_count += 1
@@ -459,12 +461,12 @@ class VatanScraper:
                 break
 
             # slower than upstream (0.5-1.1 s): Cloudflare banned the IP after a day of runs
-            time.sleep(random.uniform(1.5, 3.0))
+            blockwait.pause(1.5, 3.0)
 
             if page_no % 80 == 0:
                 break_time = random.uniform(20, 45)
                 print(f"{indent}Mini mola: {int(break_time)} saniye")
-                time.sleep(break_time)
+                blockwait.pause(break_time)
 
     def run(self):
         self.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -479,11 +481,11 @@ class VatanScraper:
 
                 category_break = random.uniform(2, 6)
                 print(f"Kategori arası mola: {int(category_break)} saniye")
-                time.sleep(category_break)
+                blockwait.pause(category_break)
 
         print("\nBitti.")
         print(f"Dosya: {self.OUTPUT_FILE}")
-        print(f"Toplam yazılan ürün: {self.total_written}")
+        print(f"Toplam yazılan ürün: {self.total_written} ({blockwait.summary()})")
         if self.banned:
             # non-zero exit so log.txt shows FAILED: this day's file is partial
             print("UYARI: Cloudflare rate limit yüzünden dosya eksik.")

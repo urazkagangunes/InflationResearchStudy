@@ -60,9 +60,11 @@ from sitemap_sweep import sweep
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 # Samsung's own top-level categories map 1:1 to TÜİK items; anything else
-# (washers & dryers, sitemap-sweep "Other (...)") falls back to the name rules.
+# (home appliances, sitemap-sweep "Other (...)") falls back to the name rules.
 TUIK_ITEMS = {
     "Smartphones": tuik08.MOBILE_PHONE,
     "Tablets": tuik08.COMPUTER,
@@ -78,20 +80,22 @@ TUIK_ITEMS = {
     "Audio Devices": tuik08.AUDIO_VIDEO,
     "Monitors": tuik08.PERIPHERALS,
     "Memory & Storage": tuik08.PERIPHERALS,
-    # home appliances are items of division 05 (washer-dryers and dryers go by name)
-    "Refrigerators": tuik08.REFRIGERATOR,
-    "Air Purifier": tuik08.AIR_CONDITIONER,
-    "Air Conditioners": tuik08.AIR_CONDITIONER,
-    "Vacuum Cleaners": tuik08.VACUUM_CLEANER,
-    "Cooking Appliances": tuik08.OVEN,
-    "Dishwashers": tuik08.DISHWASHER,
-    "Microwave Ovens": tuik08.OVEN,
+    "Washers & Dryers": tuik08.NOT_IN_BASKET,
+    "Refrigerators": tuik08.NOT_IN_BASKET,
+    "Air Purifier": tuik08.NOT_IN_BASKET,
+    "Air Conditioners": tuik08.NOT_IN_BASKET,
+    "Vacuum Cleaners": tuik08.NOT_IN_BASKET,
+    "Cooking Appliances": tuik08.NOT_IN_BASKET,
+    "Dishwashers": tuik08.NOT_IN_BASKET,
+    "Microwave Ovens": tuik08.NOT_IN_BASKET,
 }
 
 
 def _tuik_row(p: dict) -> dict:
     """Shared 08 columns first (product_name, price, category_number, sub_category_number)."""
-    item = TUIK_ITEMS.get(p["category"]) or tuik08.classify(p["product_name"], p["category"])
+    item = TUIK_ITEMS.get(p["category"])
+    if not item or item == tuik08.NOT_IN_BASKET:
+        item = tuik08.classify_any(p["product_name"], p["category"])
     rest = {k: v for k, v in p.items() if k not in ("product_name", "price")}
     return tuik08.with_category(p["product_name"], p["price"], item, **rest)
 
@@ -372,7 +376,7 @@ def run_scraper(args: argparse.Namespace) -> None:
     final_count = _dedup_csv()
 
     logger.info("Done! Total unique products: %d", final_count)
-    logger.info("Output → %s", config.CSV_OUTPUT_FILE)
+    logger.info("Output → %s; %s", config.CSV_OUTPUT_FILE, blockwait.summary())
 
     # 7. Calculate Inflation (no-op if the inflation module is unavailable).
     if inflation is not None:

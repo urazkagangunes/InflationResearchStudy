@@ -13,12 +13,17 @@ Finds priced Samsung Türkiye products that the category pass missed.
 
 import logging
 import re
+import sys
 import time
+from pathlib import Path
 
 import requests
 
 import config
 from product_fetcher import _parse_model
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 logger = logging.getLogger(__name__)
 
@@ -27,10 +32,18 @@ _CODE_RE = re.compile(r"[a-z]{2,3}-[a-z0-9]{6,}|[a-z]{2}\d{2}[a-z0-9]{6,}")
 
 
 def _get(session, url, **kwargs):
-    for attempt in range(1, config.MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < config.MAX_RETRIES:
+        attempt += 1
         try:
             resp = session.get(url, timeout=30, **kwargs)
+            if blockwait.blocked(resp):
+                if blockwait.wait(f"sweep {url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             resp.raise_for_status()
+            blockwait.ok()
             return resp
         except requests.RequestException as exc:
             logger.warning("Sweep request failed (%s), attempt %d", exc, attempt)
@@ -89,6 +102,6 @@ def sweep(session, known_ids: set) -> list[dict]:
                 if record is not None:
                     known_ids.add(code)
                     found.append(record)
-        time.sleep(config.REQUEST_DELAY)
+        blockwait.pause(config.REQUEST_DELAY)
     logger.info("Sitemap sweep added %d priced products", len(found))
     return found

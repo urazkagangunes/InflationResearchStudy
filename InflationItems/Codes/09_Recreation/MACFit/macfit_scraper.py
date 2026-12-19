@@ -45,6 +45,9 @@ except ImportError:
 
 import requests
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 # ── Configuration & Constants ──────────────────────────────────────────────────
 CATEGORY_NUMBER = 9
 SUB_CATEGORY_NUMBER = "0946201"
@@ -101,7 +104,9 @@ def request_get_json(
     retry_statuses: Tuple[int, ...] = RETRY_STATUSES,
 ) -> Optional[Dict[str, Any]]:
     """Execute GET request with retry and JSON response parsing."""
-    for attempt in range(1, retries + 1):
+    attempt = 0
+    while attempt < retries:
+        attempt += 1
         try:
             if curl_requests is not None:
                 resp = curl_requests.get(
@@ -117,7 +122,14 @@ def request_get_json(
                     timeout=timeout,
                 )
 
+            if blockwait.blocked(resp):
+                if blockwait.wait(f"GET {url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.error("GET %s failed with HTTP %d", url, resp.status_code)
+                return None
             if resp.status_code == 200:
+                blockwait.ok()
                 return resp.json()
             elif resp.status_code in retry_statuses and attempt < retries:
                 wait_sec = attempt * 5
@@ -136,7 +148,9 @@ def request_get_json(
 
 def request_post_json(url: str, payload: Dict[str, Any], timeout: int = 15, retries: int = 3) -> Optional[Dict[str, Any]]:
     """Execute POST request with retries for transient gateway failures."""
-    for attempt in range(1, retries + 1):
+    attempt = 0
+    while attempt < retries:
+        attempt += 1
         try:
             if curl_requests is not None:
                 resp = curl_requests.post(
@@ -154,7 +168,15 @@ def request_post_json(url: str, payload: Dict[str, Any], timeout: int = 15, retr
                     timeout=timeout,
                 )
 
+            if blockwait.blocked(resp):
+                if blockwait.wait(f"POST {url} club {payload.get('clubId')}: HTTP {resp.status_code}",
+                                  resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.warning("POST %s failed with HTTP %d for club %s", url, resp.status_code, payload.get("clubId"))
+                return None
             if resp.status_code == 200:
+                blockwait.ok()
                 return resp.json()
             if resp.status_code == 404 and attempt < retries:
                 wait_sec = random.uniform(3, 4)
@@ -378,13 +400,19 @@ def fetch_public_price_list() -> List[Dict[str, Any]]:
     (MACRaw, MACFit, MAC/One, MACStudio), not the per-club plans of the gateway.
     """
     try:
-        if curl_requests is not None:
-            resp = curl_requests.get(
-                PUBLIC_PRICE_URL, headers=COMMON_HEADERS, impersonate="chrome", timeout=30
-            )
-        else:
-            resp = requests.get(PUBLIC_PRICE_URL, headers=COMMON_HEADERS, timeout=30)
-        if resp.status_code != 200:
+        while True:
+            if curl_requests is not None:
+                resp = curl_requests.get(
+                    PUBLIC_PRICE_URL, headers=COMMON_HEADERS, impersonate="chrome", timeout=30
+                )
+            else:
+                resp = requests.get(PUBLIC_PRICE_URL, headers=COMMON_HEADERS, timeout=30)
+            if blockwait.blocked(resp) and blockwait.wait(
+                f"GET {PUBLIC_PRICE_URL}: HTTP {resp.status_code}", resp.headers.get("Retry-After")
+            ):
+                continue
+            break
+        if resp.status_code != 200 or blockwait.blocked(resp):
             logger.error("GET %s failed with HTTP %d", PUBLIC_PRICE_URL, resp.status_code)
             return []
         html_text = resp.content.decode("utf-8", errors="replace")
@@ -444,7 +472,8 @@ def scrape_macfit(
             writer.writeheader()
             writer.writerows(records)
         tmp_path.replace(output_path)
-        logger.warning("Gateway down: saved %d fallback concept prices to %s", len(records), output_path)
+        logger.warning("Gateway down: saved %d fallback concept prices to %s; %s",
+                       len(records), output_path, blockwait.summary())
         return output_path, len(records)
 
     # Filter active clubs and exclude virtual ones (e.g. MAC+ Dijital)
@@ -530,7 +559,7 @@ def scrape_macfit(
         writer.writerows(deduped)
 
     tmp_path.replace(output_path)
-    logger.info("Successfully saved %d items to %s", len(deduped), output_path)
+    logger.info("Successfully saved %d items to %s; %s", len(deduped), output_path, blockwait.summary())
 
     return output_path, len(deduped)
 

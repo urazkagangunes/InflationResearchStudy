@@ -33,6 +33,8 @@ from curl_cffi import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 OUT_ROOT = REPO_ROOT / "InflationItems" / "Datas" / "08_Communication"
@@ -47,6 +49,10 @@ log = logging.getLogger("telecom")
 
 class Blocked(Exception):
     pass
+
+
+class Unreachable(Blocked):
+    """Network errors only (no HTTP answer at all) until the retries/patience ran out."""
 
 
 class Skipped(Exception):
@@ -115,27 +121,58 @@ def row(operator, fields=FIELDS, **kw):
 class Fetcher:
     """One session per operator: homepage first, then serial requests with jitter."""
 
-    def __init__(self, home, verify=True, headers=None):
-        self.s = requests.Session(impersonate="chrome124", verify=verify)
-        self.s.headers.update(headers or {})
+    net_patience = 0  # class defaults: internet.py turknet() builds one via Fetcher.__new__
+    block_wait = True
+
+    def __init__(self, home, verify=True, headers=None, net_patience=0, block_wait=True):
+        """net_patience: seconds a URL may keep failing with network errors (no HTTP answer) before
+        giving up, retried every 5-12 s on a new connection (cookies kept); 0 = the usual 4 attempts
+        with 10/20/40/80 s backoff on the same session.
+        block_wait: on 403/429/503 or a bot-check page wait with growing pauses (Codes/blockwait.py)
+        and retry; False = raise Blocked at once (turknet: the browser-cookie fallback comes first)."""
+        self.verify, self.headers = verify, headers or {}
+        self.s = self._session()
         self.n = 0
+        self.net_patience = net_patience
+        self.block_wait = block_wait
         self.get(home)
+
+    def _session(self):
+        s = requests.Session(impersonate="chrome124", verify=self.verify)
+        s.headers.update(self.headers)
+        return s
+
+    def reconnect(self):
+        """Drop the connection, keep the cookies: retries on a connection the server keeps
+        resetting fail forever (Türk Telekom 2026-12-01: 37 resets in 5 min on one HTTP/2 connection
+        while new connections got through about half the time)."""
+        old, self.s = self.s, self._session()
+        self.s.cookies.update(old.cookies)
+        old.close()
 
     def get(self, url, min_len=5000):
         attempt = 0
         not_found_retries = 0
         retry_wait = None
+        net_since = None
         while attempt < 4:
             if retry_wait is not None:
                 time.sleep(retry_wait)
                 retry_wait = None
             elif self.n:
-                time.sleep(random.uniform(1.5, 3.5))
+                blockwait.pause(1.5, 3.5)
             self.n += 1
             try:
                 r = self.s.get(url, timeout=40)
             except Exception as e:  # network error -> retry
                 log.warning("GET %s failed: %s", url, e)
+                if self.net_patience:
+                    net_since = net_since or time.monotonic()
+                    if time.monotonic() - net_since < self.net_patience:
+                        self.reconnect()
+                        retry_wait = random.uniform(5, 12)
+                        continue
+                    raise Unreachable(f"{url}: no answer for {self.net_patience}s")
                 time.sleep(10 * 2 ** attempt)
                 attempt += 1
                 not_found_retries = 0
@@ -149,6 +186,12 @@ class Fetcher:
                             url, not_found_retries, retry_wait)
                 continue
             not_found_retries = 0
+            body = r.text if r.status_code == 200 else ""
+            challenge = re.search(r"cf-chl-|px-captcha|_Incapsula_Resource|<title>Access Denied", body[:20000], re.I)
+            if self.block_wait and (blockwait.is_block(r.status_code, body) or challenge):
+                if blockwait.wait(f"{url}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    continue  # same request again; a block does not use up an error retry
+                raise Blocked(f"{url} -> {r.status_code}, still blocked after waiting")
             if r.status_code == 429 or r.status_code >= 500:
                 wait = int(r.headers.get("Retry-After") or 10 * 2 ** attempt)
                 log.warning("GET %s -> %s, retry in %ss", url, r.status_code, wait)
@@ -159,6 +202,7 @@ class Fetcher:
             if r.status_code == 403 or len(body) < min_len or re.search(
                     r"cf-chl-|px-captcha|_Incapsula_Resource|<title>Access Denied", body[:20000], re.I):
                 raise Blocked(f"{url} -> {r.status_code}, {len(body)} bytes")
+            blockwait.ok()
             return body
         raise Blocked(f"{url}: retries exhausted")
 
@@ -309,6 +353,14 @@ def vodafone(limit):
 # ---------------------------------------------------------------- türk telekom
 
 TT = "https://bireysel.turktelekom.com.tr"
+# Since 2026-12-01 bireysel.turktelekom.com.tr drops connections (curl 92 HTTP/2 stream reset /
+# 56 connection closed, HTTP/1.1 alike): about half of new connections get no answer at all.
+# A connection that starts failing keeps failing, so network errors are retried on a new
+# connection every 5-12 s for up to TT_PATIENCE s per URL (Fetcher.reconnect), and pages
+# still unreachable are retried once more at the end; only then does the operator fail.
+# "/" now 301s to the corporate www site, so the session warms up on /mobil instead.
+TT_HOME = TT + "/mobil"
+TT_PATIENCE = 300
 TT_SKIP = ("kampanya", "musteri-alimina-kapatilan", "-secimi", "basvuru")
 
 
@@ -325,57 +377,77 @@ def tt_details(section, limit, skip=TT_SKIP, depth=1):
 
     Listing pages render only 12 cards and page through the robots-disallowed
     /_layouts/ XHR, so every tariff/package page is read on its own instead."""
-    f = Fetcher(TT)
+    f = Fetcher(TT_HOME, net_patience=TT_PATIENCE)
     sitemap = f.get(TT + "/sitemap.xml", min_len=1000)
     marker = f"/{section}/"
     urls = sorted({u for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap)
                    if marker in u and not any(s in u for s in skip)
                    and u.split(marker, 1)[1].count("/") >= depth})
     log.info("turktelekom/%s: %d candidate detail URLs from sitemap", section, len(urls))
-    n = 0
+    found, deferred = [], []
     for i, url in enumerate(urls, 1):
-        if limit and n >= limit:
+        if limit and len(found) >= limit:
             break
         if i % 50 == 0:
-            log.info("turktelekom/%s: %d/%d pages, %d products", section, i, len(urls), n)
-        html = f.get(url)
-        if html is None:
+            log.info("turktelekom/%s: %d/%d pages, %d products", section, i, len(urls), len(found))
+        try:
+            d = tt_parse(f.get(url), url, marker)
+        except Unreachable as e:
+            log.warning("turktelekom/%s: %s, retrying at the end", section, e)
+            deferred.append((i, url))
             continue
-        product = None
-        for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
-            try:
-                o = json.loads(blob)
-            except ValueError:
-                continue
-            if isinstance(o, dict) and o.get("@type") == "Product" and o.get("offers"):
-                product = o
-        if not product:  # info page, not a tariff/package
+        if d:
+            found.append((i, d))
+    if deferred:
+        log.info("turktelekom/%s: retrying %d unreachable pages", section, len(deferred))
+    for i, url in deferred:  # a second Unreachable here fails the operator, as before
+        if limit and len(found) >= limit:
+            break
+        d = tt_parse(f.get(url), url, marker)
+        if d:
+            found.append((i, d))
+    for _, d in sorted(found, key=lambda x: x[0]):  # sitemap order, as before the retry pass
+        yield d
+
+
+def tt_parse(html, url, marker):
+    """One Türk Telekom detail page -> dict, or None for 404s, info pages and closed campaigns."""
+    if html is None:
+        return None
+    product = None
+    for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try:
+            o = json.loads(blob)
+        except ValueError:
             continue
-        if "müşteri alımına kapatılmıştır" in html:  # old campaign page still listed in the sitemap
+        if isinstance(o, dict) and o.get("@type") == "Product" and o.get("offers"):
+            product = o
+    if not product:  # info page, not a tariff/package
+        return None
+    if "müşteri alımına kapatılmıştır" in html:  # old campaign page still listed in the sitemap
+        return None
+    soup = BeautifulSoup(html, "html.parser")
+    note = soup.select_one('[id$="_divPrice"] .note')
+    term = soup.select_one('[id$="_nonPricingTableDiv"] > p')
+    lst = None
+    content = ""
+    for tr in soup.select("table.properties-table tr"):
+        th, td = tr.find("th"), tr.find("td")
+        if not (th and td):
             continue
-        soup = BeautifulSoup(html, "html.parser")
-        note = soup.select_one('[id$="_divPrice"] .note')
-        term = soup.select_one('[id$="_nonPricingTableDiv"] > p')
-        lst = None
-        content = ""
-        for tr in soup.select("table.properties-table tr"):
-            th, td = tr.find("th"), tr.find("td")
-            if not (th and td):
-                continue
-            head = tr_lower(th.get_text(" ", strip=True))
-            if "taahhütsüz" in head and "fiyat" in head:
-                lst = tl(td.get_text(" ", strip=True))
-            elif "içeriği" in head:
-                content = td.get_text(" ", strip=True)
-        path = url.split(marker, 1)[1]
-        price = tl(product["offers"].get("price"))
-        n += 1
-        yield dict(
-            url=url, path=path, group=path.rsplit("/", 1)[0], name=product.get("name", "").strip(),
-            price=price, list_price=lst if lst and lst != price else None, content=content, soup=soup,
-            period=norm_period(note.get_text(" ", strip=True) if note else ""),
-            commitment_months=commitment(term.get_text(" ", strip=True) if term else ""),
-        )
+        head = tr_lower(th.get_text(" ", strip=True))
+        if "taahhütsüz" in head and "fiyat" in head:
+            lst = tl(td.get_text(" ", strip=True))
+        elif "içeriği" in head:
+            content = td.get_text(" ", strip=True)
+    path = url.split(marker, 1)[1]
+    price = tl(product["offers"].get("price"))
+    return dict(
+        url=url, path=path, group=path.rsplit("/", 1)[0], name=product.get("name", "").strip(),
+        price=price, list_price=lst if lst and lst != price else None, content=content,
+        period=norm_period(note.get_text(" ", strip=True) if note else ""),
+        commitment_months=commitment(term.get_text(" ", strip=True) if term else ""),
+    )
 
 
 def turktelekom(limit):
@@ -481,7 +553,7 @@ def run(operators, dir_names, out_root, fields, log_name, doc, sub_category, kin
         # a bounded test run must never overwrite the day's full snapshot
         suffix = "_limit" if args.limit else ""
         out = write(out_root / dir_names[name] / f"{name}{kind}_{TODAY}{suffix}.csv", rows, fields)
-        log.info("%s: %d rows -> %s", name, len(rows), out.relative_to(REPO_ROOT))
+        log.info("%s: %d rows -> %s; %s", name, len(rows), out.relative_to(REPO_ROOT), blockwait.summary())
     if failed:
         log.error("failed operators: %s", ", ".join(failed))
         sys.exit(1)

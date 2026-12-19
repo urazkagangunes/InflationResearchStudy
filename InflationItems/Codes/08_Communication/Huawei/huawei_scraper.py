@@ -33,6 +33,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 BASE = "https://consumer.huawei.com"
 CATALOG_API = f"{BASE}/.rest/service/ecommerce/v1/products/tr"
@@ -82,10 +84,18 @@ log = logging.getLogger("huawei")
 
 
 def get(session, url, **kwargs):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             r = session.get(url, timeout=REQUEST_TIMEOUT, **kwargs)
+            if blockwait.blocked(r):
+                if blockwait.wait(f"{url}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             r.raise_for_status()
+            blockwait.ok()
             return r
         except requests.RequestException as e:
             log.warning("%s attempt %d/%d failed: %s", url, attempt, MAX_RETRIES, e)
@@ -105,7 +115,7 @@ def listed_names(session):
         for name, pid in found:
             names.setdefault(pid, (name.strip(), category))
         log.info("[%s] %d products on listing page", category, len(set(p for _, p in found)))
-        time.sleep(1)
+        blockwait.pause(1)
     return names
 
 
@@ -124,7 +134,7 @@ def fetch_prices(session, ids):
         for row in rows:
             if row.get("minUnitPrice") is not None:
                 prices[str(row.get("productId"))] = float(row["minUnitPrice"])
-        time.sleep(0.5)
+        blockwait.pause(0.5)
     return prices
 
 
@@ -170,7 +180,9 @@ def main():
         else:
             continue  # priced id with neither a name nor a catalogue entry
         url = BASE + link.replace("/content/huawei-cbg-site", "").replace(".html", "/") if link else ""
-        item = TUIK_ITEMS.get(category) or tuik08.classify(name, category)
+        item = TUIK_ITEMS.get(category)
+        if not item or item == tuik08.NOT_IN_BASKET:
+            item = tuik08.classify_any(name, category)
         rows.append(tuik08.with_category(name, prices[pid], item, **{
             "Product ID": pid, "Category": category, "listed_on_site": listed, "Product URL": url}))
 
@@ -183,8 +195,8 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    log.info("Saved %d products (%d listed on site) to %s",
-             len(rows), sum(r["listed_on_site"] for r in rows), out_file)
+    log.info("Saved %d products (%d listed on site) to %s; %s",
+             len(rows), sum(r["listed_on_site"] for r in rows), out_file, blockwait.summary())
 
 
 if __name__ == "__main__":

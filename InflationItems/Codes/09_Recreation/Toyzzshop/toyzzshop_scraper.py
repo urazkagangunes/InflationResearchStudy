@@ -10,6 +10,9 @@ from pathlib import Path
 
 from curl_cffi import requests
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -175,7 +178,13 @@ def canonical_product_key(name):
 def new_session():
     session = requests.Session(impersonate="chrome")
     # Homepage first, so the API calls come from a session that loaded the site.
-    response = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+    while True:
+        response = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+        if blockwait.blocked(response) and blockwait.wait(
+            f"homepage: HTTP {response.status_code}", response.headers.get("Retry-After")
+        ):
+            continue
+        break
     logger.info("Homepage HTTP status: %s", response.status_code)
     return session
 
@@ -183,10 +192,21 @@ def new_session():
 def fetch_products_page(session, category_id, page_number):
     url = API_URL.format(category_id=category_id)
     params = {"limit": PAGE_SIZE, "order": "ocd", "page": page_number}
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, params=params, headers=API_HEADERS, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"category {category_id} page {page_number}: HTTP {response.status_code}",
+                                  response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.warning("API HTTP %s for category %s page %d (blocked)",
+                               response.status_code, category_id, page_number)
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.json()
             logger.warning("API HTTP %s for category %s page %d (attempt %d)",
                            response.status_code, category_id, page_number, attempt)
@@ -253,7 +273,7 @@ def scrape_category(session, category_name, category_id, sub_category_number, ma
             break
         if new_count == 0:
             break
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
     logger.info("%s: extracted %d unique products", category_name, len(results))
     return results
 
@@ -447,7 +467,7 @@ def main():
         candidates[
             category["sub_category_number"]
         ][category_name] = items
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
 
 
     global_urls = set()
@@ -486,6 +506,7 @@ def main():
     print("Other output limit:", args.other_limit)
     print("Wheeled output limit:", args.wheeled_limit)
     print("Source scan limit/category:", scan_limit if scan_limit > 0 else "none")
+    print("Block wait:", blockwait.summary())
     print("File:", output_file)
     print("----------------------------")
 

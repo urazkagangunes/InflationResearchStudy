@@ -34,6 +34,8 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://www.dr.com.tr"
@@ -180,10 +182,18 @@ def _make_session() -> requests.Session:
 
 def _fetch_html(session: requests.Session, url: str) -> str:
     last_error: Exception | None = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise RuntimeError(f"Could not fetch {url}: blocked (HTTP {response.status_code})")
             response.raise_for_status()
+            blockwait.ok()
             return response.text
         except requests.RequestException as exc:
             last_error = exc
@@ -372,12 +382,12 @@ def _parse_card(card: Any, category: Category) -> dict[str, Any] | None:
     if subcategory in EXCLUDED_SUBCATEGORIES:
         return None
 
-    code = tuik08.classify(product_name, f"{mid_category} {subcategory}")
+    sub_code = tuik08.classify_any(product_name, f"{mid_category} {subcategory}")
     return {
         "product_name": product_name,
         "price": current_price,
-        "category_number": tuik08.category_of(code),
-        "sub_category_number": code,
+        "category_number": tuik08.category_number(sub_code),
+        "sub_category_number": sub_code,
         "Product Original Cost": original_price if original_price is not None else current_price,
         "Currency": _normalise_text(str(gtm.get("currency", "TRY"))) or "TRY",
         "Product ID": product_id,
@@ -417,7 +427,7 @@ def _scrape_category(category: Category, page_limit: int | None = None) -> list[
         if page_number == 1:
             soup = first_page_soup
         else:
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
             try:
                 soup = BeautifulSoup(_fetch_html(session, _build_page_url(category.url, page_number)), "lxml")
             except RuntimeError as exc:
@@ -587,7 +597,7 @@ def main() -> None:
     logging.info("Raw rows collected: %d", len(all_products))
     logging.info("Duplicates removed: %d", duplicates_removed)
     logging.info("Final unique products: %d", len(deduped_products))
-    logging.info("Saved CSV to %s", output_path)
+    logging.info("Saved CSV to %s; %s", output_path, blockwait.summary())
 
 
 if __name__ == "__main__":

@@ -16,12 +16,16 @@ import argparse
 import csv
 import logging
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://www.grupanya.com"
@@ -122,7 +126,9 @@ def clean(text):
 
 
 def fetch_page(session, url, page):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(
                 url,
@@ -130,8 +136,16 @@ def fetch_page(session, url, page):
                 headers={**JSON_HEADERS, "Referer": url},
                 timeout=REQUEST_TIMEOUT,
             )
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url} page {page}: HTTP {response.status_code}",
+                                  response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
-                return response.json()
+                data = response.json()
+                blockwait.ok()
+                return data
             if response.status_code == 404:
                 logging.info(f"HTTP 404 for {url} (no such listing)")
                 return None
@@ -245,7 +259,7 @@ def scrape_listing(session, city_slug, category_slug, max_pages):
 
     while page <= max_pages:
         payload = fetch_page(session, url, page)
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
         if payload is None:
             break
 
@@ -317,10 +331,14 @@ def main():
 
         # Homepage first, then the JSON listing calls.
         try:
-            session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+                if not (blockwait.blocked(home) and blockwait.wait(
+                        f"{BASE_URL}/: HTTP {home.status_code}", home.headers.get("Retry-After"))):
+                    break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         for city_slug in cities:
             for category_slug in CATEGORY_SLUGS[: args.categories]:
@@ -342,7 +360,7 @@ def main():
     counts = {}
     for row in rows:
         counts[row["sub_category_number"]] = counts.get(row["sub_category_number"], 0) + 1
-    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows per code: {counts}")
+    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows per code: {counts}; {blockwait.summary()}")
 
 
 if __name__ == "__main__":

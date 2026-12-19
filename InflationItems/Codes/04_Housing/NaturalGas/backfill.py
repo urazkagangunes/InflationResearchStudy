@@ -43,6 +43,7 @@ from pathlib import Path
 from scraper import (BACKFILL_DIR, BASKENT_API, BASKENT_PRICE_MENU, CATEGORY_NUMBER, FEE_ITEM, IZMIRGAZ, REPO_ROOT,
                      STORES, Client, baskent_month, baskent_pdf, gas_row, igdas_month, izmirgaz_client,
                      izmirgaz_fees, norm, write_csv, write_store_csvs)
+import blockwait  # noqa: E402  (Codes/blockwait.py, on sys.path via scraper.py)
 
 SOURCES = ["igdas", "baskentgaz", "izmirgaz", "fees"]
 FEES_TRANSCRIBED = Path(__file__).resolve().parent / "fees_transcribed.csv"
@@ -191,7 +192,8 @@ def main():
     collected_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     csv_path = BACKFILL_DIR / f"natural_gas_{start}_{date.today().isoformat()}.csv"
     write_csv(csv_path, rows, collected_at)
-    log.info("wrote %d rows to %s in %.1f s", len(rows), csv_path.relative_to(REPO_ROOT), time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(rows), csv_path.relative_to(REPO_ROOT),
+             time.monotonic() - started, blockwait.summary())
     if args.no_daily:
         pass
     elif failed or set(args.source) != set(SOURCES):  # day files are never rewritten, so only from complete runs

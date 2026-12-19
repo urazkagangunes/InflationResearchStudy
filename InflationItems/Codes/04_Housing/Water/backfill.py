@@ -33,6 +33,7 @@ from pathlib import Path
 
 from scraper import (ASKI_PDF, BACKFILL_DIR, IZSU_URL, REPO_ROOT, Client, aski, aski_parse, iski, iski_markup,
                      iski_pdf_links, iski_pdf_months, izsu, izsu_parse, water_row, write_csv, write_store_csvs)
+import blockwait  # noqa: E402  (Codes/blockwait.py, on sys.path via scraper.py)
 
 WAYBACK_CDX = "https://web.archive.org/cdx/search/cdx?url={url}&output=json&collapse=digest&from={year}"
 WAYBACK_RAW = "https://web.archive.org/web/{ts}id_/{url}"
@@ -163,7 +164,8 @@ def main():
     collected_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     csv_path = BACKFILL_DIR / f"water_{start}_{date.today().isoformat()}.csv"
     write_csv(csv_path, rows, collected_at)
-    log.info("wrote %d rows to %s in %.1f s", len(rows), csv_path.relative_to(REPO_ROOT), time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(rows), csv_path.relative_to(REPO_ROOT),
+             time.monotonic() - started, blockwait.summary())
     if args.no_daily:
         pass
     elif failed or set(args.source) != set(SOURCES):  # day files are never rewritten, so only from complete runs

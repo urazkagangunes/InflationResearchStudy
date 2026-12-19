@@ -6,6 +6,7 @@ import csv
 import html
 import random
 import re
+import sys
 import time
 import unicodedata
 from datetime import datetime, timezone
@@ -17,6 +18,9 @@ from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 
 import requests
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 BASE_URL = "https://www.zuhalmuzik.com"
 USER_AGENT = "InflationResearchStudy/1.0 (academic product-price research)"
@@ -362,7 +366,8 @@ def main():
         kwargs.setdefault("timeout", REQUEST_TIMEOUT)
         attempt = 1
         while True:
-            pause = REQUEST_DELAY - (time.monotonic() - last_request_started)
+            # the spacing is stretched by blockwait while a block is recent
+            pause = REQUEST_DELAY * (1 + blockwait.level()) - (time.monotonic() - last_request_started)
             if pause > 0:
                 time.sleep(pause)
             try:
@@ -378,15 +383,25 @@ def main():
                 continue
 
             status = response.status_code
-            if status == 429 or status in (408, 425) or 500 <= status <= 599:
+            # HTTP 403/429/503 or a verification page: wait with growing pauses (blockwait) and ask
+            # again; once the block-wait budget is used up the response goes back to the caller,
+            # which skips the category (403/429/503) or stops the crawl (verification page).
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{response.url}: HTTP {status}", response.headers.get("Retry-After")):
+                    response.close()
+                    continue
+                return response
+            if status in (408, 425) or 500 <= status <= 599:
                 fallback = RETRY_BASE_SECONDS + attempt - 1
                 wait = retry_after_seconds(response, fallback)
-                reason = "rate limit" if status == 429 else f"temporary HTTP {status} error"
+                reason = f"temporary HTTP {status} error"
                 print(f"  {reason} (attempt {attempt}); waiting {wait} seconds and retrying.")
                 response.close()
                 time.sleep(wait)
                 attempt += 1
                 continue
+            if status == 200:
+                blockwait.ok()
             return response
 
     # Reuse same-day output, migrating legacy rows to the four-column format and
@@ -444,8 +459,9 @@ def main():
     )
     print(f"CSV: {output_path}")
     print(f"At least {REQUEST_DELAY:.0f} seconds will separate request starts.")
-    print("Temporary connection/server errors and HTTP 429 are retried with increasing waits.")
-    print("HTTP 403 pages/categories are skipped; duplicate product names are not added.")
+    print("Temporary connection/server errors are retried with increasing waits.")
+    print("HTTP 403/429/503 and verification pages wait with growing pauses (block-wait budget),")
+    print("then the page/category is skipped; duplicate product names are not added.")
     print(f"Unique products loaded from the existing CSV: {len(products)}")
     print("CSV columns: product_name, price, category_number, sub_category_number.\n")
 
@@ -648,6 +664,7 @@ def main():
     print(f"Unique products kept in COICOP-09 subset: {len(products)}")
     print(f"Out-of-scope/uncertain products skipped from fetched pages: {filtered_product_count}")
     print(f"Out-of-scope rows removed from the existing daily CSV: {removed_existing_rows}")
+    print(f"Block wait: {blockwait.summary()}")
     print(f"CSV: {output_path}")
 
 

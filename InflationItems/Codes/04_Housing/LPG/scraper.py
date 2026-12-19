@@ -72,6 +72,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 AYGAZ_PAGE = "https://www.aygaz.com.tr/fiyatlar/tupgaz"
 AYGAZ_TOKEN = "https://www.aygaz.com.tr/api/session-token"
 AYGAZ_API = "https://www.aygaz.com.tr/api/proxy?type=Njg="  # base64("68")
@@ -131,8 +134,10 @@ class Client:
         self.session = requests.Session(impersonate="chrome")
 
     def request(self, method: str, url: str, **kwargs):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -141,7 +146,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -434,7 +444,8 @@ def main():
         paths = [path]
     else:
         paths = write_store_csvs(rows, date.today().isoformat())
-    log.info("wrote %d rows to %s in %.1f s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started,
+             blockwait.summary())
     if args.backfill_from:
         written, skipped = write_daily(rows, args.backfill_from)
         log.info("day files: %d written, %d already existed (kept)", written, skipped)

@@ -49,13 +49,17 @@ API-based scrapers (Rossmann, Migros) in this repository::
 """
 
 import logging
-import random
+import sys
 import time
+from pathlib import Path
 from typing import Optional
 
 import requests
 
 import config
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 logger = logging.getLogger(__name__)
 
@@ -243,21 +247,23 @@ def _fetch_page(
         "onlyFilterInfoYN": "N",
     }
 
-    for attempt in range(1, config.MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < config.MAX_RETRIES:
+        attempt += 1
         try:
             resp = session.get(
                 config.PRODUCT_FINDER_URL, params=params, timeout=30
             )
-            if resp.status_code == 403:
-                logger.warning(
-                    "403 Forbidden for type=%s start=%d — backing off.",
-                    type_code, start,
-                )
-                time.sleep(config.RETRY_BACKOFF * attempt)
-                continue
+            if blockwait.blocked(resp):
+                if blockwait.wait(f"type={type_code} start={start}: HTTP {resp.status_code}",
+                                  resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
 
             resp.raise_for_status()
             data = resp.json() or {}
+            blockwait.ok()
             rd = (data.get("response") or {}).get("resultData")
             # ``resultData`` is explicitly ``null`` when ``num`` is out
             # of range or when no products match.  Treat as empty page.
@@ -388,7 +394,7 @@ def fetch_products_for_category(
             )
             break
 
-        time.sleep(delay * random.uniform(config.JITTER_MIN, config.JITTER_MAX))
+        blockwait.pause(delay * config.JITTER_MIN, delay * config.JITTER_MAX)
 
     logger.info(
         "[%s] Completed: %d SKUs from %s families across %d page(s).",

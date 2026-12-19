@@ -29,6 +29,8 @@ from curl_cffi import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 HOME = "https://www.mi.com/tr/"
 API = "https://go.buy.mi.com/tr"
@@ -47,7 +49,7 @@ MAX_PAGES = 50
 DELAY = 0.5
 FIELDS = tuik08.COLUMNS + ["Product ID", "Commodity ID"]
 
-# leaf category_tag -> TÜİK item code (other leaves and no leaf: name rules, with the leaf as hint)
+# leaf category_tag -> TÜİK item code (other leaves: "0"; no leaf at all: name rules)
 TUIK_ITEMS = {
     **dict.fromkeys(["xiaomi", "redmi", "poco-x", "poco-f", "poco-m", "poco-c"], tuik08.MOBILE_PHONE),
     "tablet": tuik08.COMPUTER,
@@ -67,12 +69,20 @@ log = logging.getLogger("xiaomi")
 
 
 def get_json(session, url, **params):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             r = session.get(url, params=params, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(r):
+                if blockwait.wait(f"{url}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             r.raise_for_status()
             j = r.json()
             if j.get("errno") == 0:
+                blockwait.ok()
                 return j["data"]
             log.warning("%s errno=%s %s", url, j.get("errno"), j.get("errmsg"))
         except (requests.RequestsError, ValueError) as e:
@@ -106,7 +116,7 @@ def product_list(session, tag=""):
             break
         for p in found:
             products[p["product"]["id"]] = p
-        time.sleep(DELAY)
+        blockwait.pause(DELAY)
     return products
 
 
@@ -115,7 +125,11 @@ def main():
     out_file = OUT_DIR / f"xiaomi_urunler_{datetime.now():%Y-%m-%d}.csv"
 
     session = requests.Session(impersonate="chrome")
-    session.get(HOME, headers={"Accept-Language": HEADERS["Accept-Language"]}, timeout=REQUEST_TIMEOUT)
+    while True:  # homepage for cookies; only a block is retried (after a gradual wait)
+        r = session.get(HOME, headers={"Accept-Language": HEADERS["Accept-Language"]}, timeout=REQUEST_TIMEOUT)
+        if not (blockwait.blocked(r) and blockwait.wait(f"homepage: HTTP {r.status_code}",
+                                                        r.headers.get("Retry-After"))):
+            break
     session.headers.update(HEADERS)
     log.info("Homepage cookies: %s", ", ".join(sorted(session.cookies.keys())) or "none")
 
@@ -140,7 +154,9 @@ def main():
             if not price:
                 continue
             name = " ".join(c["name"].split())
-            item = TUIK_ITEMS.get(tag) or tuik08.classify(name, tag or "")
+            item = TUIK_ITEMS.get(tag) if tag else None
+            if not item or item == tuik08.NOT_IN_BASKET:
+                item = tuik08.classify_any(name)
             rows.append(tuik08.with_category(name, float(price), item, **{"Product ID": pid, "Commodity ID": c["id"]}))
 
     if not rows:
@@ -152,7 +168,8 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    log.info("Saved %d commodities of %d products to %s", len(rows), len(catalogue), out_file)
+    log.info("Saved %d commodities of %d products to %s; %s", len(rows), len(catalogue), out_file,
+             blockwait.summary())
 
 
 if __name__ == "__main__":

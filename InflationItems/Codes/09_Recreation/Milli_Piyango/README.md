@@ -41,6 +41,12 @@ Milli Piyango Online (`millipiyangoonline.com` / Sisal Şans - Milli Piyango İd
 - Yalnızca sayfada canlı bulunan fiyatlar yazılır. Bulunamayan kalem loglanır ve atlanır; hiçbir
   fiyat bulunamazsa CSV yazılmaz (çıkış kodu 1). Eskiden koddaki sabit "yedek" fiyatlar sessizce
   yazılıyordu ve `requests` her seferinde zaman aşımına düştüğü için bütün satırlar bu sabitlerden geliyordu.
+- **2026-12-08'den beri** Akamai, anasayfa dışındaki içerik sayfalarına JavaScript doğrulama sayfası
+  döndürüyor (200, ~2,7 KB, `sec-if-cpt-container`). curl_cffi bunu geçemez. Scraper bu sayfayı ilk
+  gördüğünde tek bir headless Chrome (`undetected_chromedriver`, kurulu Chrome sürümüyle; gerekirse
+  `CHROME_VERSION_MAIN`) açar ve kalan sayfaları onunla yükler. Her sayfa ~12-17 sn sürer, bütün çalışma
+  ~1,5-2 dk. Chrome profili `TMPDIR` altında açılır ve çalışma bitince silinir. Doğrulama kalkarsa
+  scraper kendiliğinden yine curl_cffi ile çalışır.
 - "Standart Çekiliş" biletleri kaldırıldı: güncel fiyatları sitede yayınlanmıyor (kurallar sayfası
   hâlâ eski 24/12/6 TL fiyatlarını gösteriyor).
 

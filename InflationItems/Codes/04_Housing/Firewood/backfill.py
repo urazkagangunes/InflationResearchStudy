@@ -29,6 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from scraper import (KOMURDEPOSU_URL, ODUNMARKET, Client, day_path, komurdeposu_rows, odunmarket_rows,
                      tetik_rows, write_csv)
+import blockwait  # noqa: E402  (Codes/blockwait.py, on sys.path via scraper.py)
 
 CDX = "https://web.archive.org/cdx/search/cdx"
 WAYBACK_RAW = "https://web.archive.org/web/{ts}id_/{url}"
@@ -84,8 +85,8 @@ def main():
                 write_csv(path, rows, datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat())
                 written += 1
             day += timedelta(days=1)
-        log.info("%s: %d copy days (%s), %d day files written, %d kept", store, len(copies),
-                 ", ".join(sorted(copies)), written, kept)
+        log.info("%s: %d copy days (%s), %d day files written, %d kept; %s", store, len(copies),
+                 ", ".join(sorted(copies)), written, kept, blockwait.summary())
 
 
 if __name__ == "__main__":

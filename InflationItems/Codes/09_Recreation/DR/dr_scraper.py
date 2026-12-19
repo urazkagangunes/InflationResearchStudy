@@ -25,6 +25,9 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 CATEGORY_NUMBER = 9
 BASE_URL = "https://www.dr.com.tr"
 # The shared four columns stay first; D&R's stable product ID is the source-specific field.
@@ -214,11 +217,21 @@ class FetchError(RuntimeError):
 def fetch_html(session: requests.Session, url: str) -> requests.Response:
     last_error: Exception | None = None
     status: int | None = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             r = session.get(url, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(r):
+                if blockwait.wait(f"{url}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise FetchError(f"Could not fetch {url}: blocked (HTTP {r.status_code})", r.status_code)
             r.raise_for_status()
+            blockwait.ok()
             return r
+        except FetchError:
+            raise
         except Exception as exc:  # noqa: BLE001 - requests, urllib3, ssl, decode errors: all retryable
             last_error = exc
             status = getattr(getattr(exc, "response", None), "status_code", None)
@@ -477,7 +490,7 @@ def scrape_category(
             slug = link.rstrip("/").rsplit("/", 1)[-1].lower()
             if book and slug in BOOK_SKIP_SLUGS:
                 continue
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
             sub_name = f"{name} > {slug[:40]}"
             try:
                 scrape_category(
@@ -539,7 +552,7 @@ def scrape_category(
             continue
         if stop_event.is_set():
             return
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
         if stop_event.is_set():
             return
         fetched = fetch_listing_page(session, page_url(url, number), name, number, pages)
@@ -1014,7 +1027,7 @@ def main() -> None:
                 f"Checkpoint {checkpoint_path} içinde duruyor; aynı gün tekrar çalıştırılırsa kaldığı yerden devam eder."
             )
         checkpoint_path.unlink(missing_ok=True)
-        log.info("Tarama tamamlandı. Toplam %d satır kaydedildi: %s", len(rows), out)
+        log.info("Tarama tamamlandı. Toplam %d satır kaydedildi: %s; %s", len(rows), out, blockwait.summary())
     finally:
         checkpoint.close()
 
