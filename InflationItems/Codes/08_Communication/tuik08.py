@@ -17,6 +17,7 @@ outside 08 first, then accessories (so "iPhone 17 kılıfı" is not a phone), th
 """
 
 import re
+import unicodedata
 
 CATEGORY_NUMBER = 8
 COLUMNS = ["product_name", "price", "category_number", "sub_category_number"]
@@ -68,7 +69,7 @@ _ASCII = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaii
 
 def _norm(text):
     """Lowercase, Turkish letters to ASCII, punctuation/URL separators to spaces."""
-    text = (text or "").replace("İ", "i").replace("I", "ı").lower().translate(_ASCII)
+    text = unicodedata.normalize("NFC", text or "").replace("İ", "i").replace("I", "ı").lower().translate(_ASCII)
     return " " + re.sub(r"[^a-z0-9+]+", " ", text).strip() + " "
 
 
@@ -157,6 +158,165 @@ def classify(name, hint=""):
             if rule.search(text):
                 return code
     return NOT_IN_BASKET
+
+
+# --- Never-"0" classifier -------------------------------------------------------------------
+# ``classify`` returns "0" for products outside the 08 basket (n11/PttAvm use that to skip them).
+# The store scrapers must still write a real item code on every row, so they call
+# ``classify_any``: classify() first, then the extra rules below (first match wins), then an
+# "other" code. The "other" codes are guesses, not TÜİK's own mapping.
+OTHER_08 = OTHER_DEVICES   # 0819103
+OTHER_TOYS = "0921204"     # Other toys
+
+
+def _c(rules):
+    return [(code, re.compile(pattern)) for code, pattern in rules]
+
+
+PRE = _c([  # before classify()
+    ("0813101", r"(?!.*(kilif|cover|case|kalem| pen | klavye ile birlikte))^.*( pad (pro|mini|se|plus|[0-9])| (xiaomi|redmi|poco|honor|oppo) pad)"),
+    ("0531301", r" (tower|standing|circulation|pedestal) .*fan| fan heater| dehumidifier| air circulat"),
+])
+
+EXTRA = _c([  # when classify() says "0"
+    ("0122011", r" cekirdek kahve| kahve (250|500|1000) ?g| filtre kahve (250|500)| turk kahvesi [0-9]| nescafe"),
+    ("0561902", r" vakum (poset|rulo|baslangic|kutu|kap|saklama)| stretch film| strec"),
+    ("0922102", r" jump rope| ip atlama| sinav"),
+    ("0922103", r" camping| lantern| sup board| sisme (deniz|sup)"),
+    ("0531303", r" radyator"),
+    ("0531108", r" isitma cekmece| cekmecesi"),
+    ("0532901", r" buharli duzlestirici| kirisik| kirisiklik"),
+    ("1311103", r" airstyl| blow dry| air ?styl"),
+    ("1311101", r" one blade| hair clipper| clipper| tuy alma makine| tuy alma"),
+    ("0561915", r" difuzor| aroma"),
+    ("0521209", r" yastik| destegi| minder"),
+    ("1329101", r" backpack| organizer| sirt cantasi"),
+    ("0532101", r" rondo"),
+    ("0814001", r" fo[rt]o ?gra[fg]| amplifier| amfi| ses kaydedici| diktafon| player"),
+    ("1311104", r" smart scale| scale "),
+    ("0552203", r" night light| light "),
+    ("0721302", r" compressor"),
+    ("0819103", r" lisans| yazilim| garanti paketi| hizmet paketi| odeme jeton| jamf| office | microsoft 365"),
+    ("0511105", r" oyuncu .*koltu| gaming chair| oyuncu ve calisma koltu| koltugu "),
+    ("0921207", r" cocuk scooter| scooter .*cocuk"),
+    ("0713001", r" scooter"),
+    ("0921204", r" drone| dron | mavic| pervane| fly more| street fighter| arcade"),
+    ("0819201", r" montaj aparat| aparati | osmo | gimbal| deklansor| kumandasi| presenter| sunum| pointer"),
+    ("0814001", r" tv stick| tv box"),
+    ("0814007", r" (qned|oled|qled|uhd|neo|micro rgb|mini ?led|nanocell|4k|smart) .*tv | tv "),
+    ("0814001", r" kamera| camera| fotograf makina| instax| film | film$| subwoofer| sinema sistem| casette| kaset"
+                r"| muzik (sistem|kutusu|oynatici)| hoparlor| soundbar| ses sistem| player| oynatici| radyo| pikap"
+                r"| dijital cerceve| times frame| uydu (alici|iletisim)| lnb | alici "),
+    ("0552203", r" lighting| aydinlatma| lamba| ampul| spot | led (serit|spot|ampul|panel)| hue | fener| duvar paneli"
+                r"| rgb[a-z]* .*panel| isik | reading light| light bar| led "),
+    ("0552201", r" priz| akim koruyucu| uzatma| tornavida| screwdriver| rotary tool| laser measure| lux metre| ratchet"
+                r"| thermal pad| tamir| matkap| ayarli anahtar| drill"),
+    ("0819103", r" akilli (cocuk |ev |kapi )?(kilit|sensor|su kacagi|ev|dedektor)| kapi kilid| parmak izi| guvenlik sistem"
+                r"| alarm| dedektor| sensor| gateway| zigbee| akilli kontrol| ev kontrol| apple home| find my| takip"
+                r"| gps cihaz| inreach| etrex| spor saati| fitness saati| saati| nabiz bandi| hrm | watch| tag |bileklik| uydu iletisim"),
+    ("0813209", r" wifi| wi fi| repeater| range extender| sinyal| cpe | access ?point| a point| poe | ethernet| cat[5678]"
+                r"| sfp| ddr[2345]| psu| power supply| harddisk| hard disk| nvme| m 2| usb ?[23]| pcie| port kart| lpt "
+                r"| barkod| etiket| filament| toner| muadil| dvr| kayit cihaz| yazici| cevirici| hdmi| hub | hub$| dock"
+                r"| [0-9]+ ?tb | [0-9]+ ?tb$| t9 | usb| para sayma| kablo cat| dymo| letratag"),
+    ("0813101", r" mate ?book| matebook| matepad| (xiaomi|redmi|poco|mi) pad| pad (mini|[0-9])| (v|g)[0-9]+ .*laptop"
+                r"|gaming .*(core|ryzen)| (core|ryzen) .*(rtx|gb)| proart| rog strix| legion"),
+    ("0819201", r" kartlik| cuzdan| sarj| kablo| konnektor| anten| uydu| cable| adapter| aski| kilif| pen$| pen | smart pen"
+                r"| focus pen| earphone| stand | fotograf cerceve| araci| arac sarj"),
+    ("0531101", r" humidor| puro dolab| sarap dolab| dolabi "),
+    ("0531108", r" ocak| davlumbaz| aspirator| domino| ankastre| firin| bbq| grill smoker| pizza firin| tandir"),
+    ("0531306", r" sofben| kombi"),
+    ("0532102", r" wedding set| lint remover| tuy toplama| cirpma makine| su sebili| su aritici| damacana| soda makine"
+                r"| soda maker| kahve| demlik| cezve| multicooker| slow cooker| pisirici| izgara| grill| tost| sandwich| waffle"
+                r"| dondurma| buz | buz$| pamuk seker| popcorn| sut kopur| kurutucu| elektrikli tencere| vakum makine"
+                r"| mutfak tarti| terazi| tarti| makarna makine| pasta| pizza"),
+    ("0532101", r" mutfak sef| mutfak asistan| kmix| kitchen machine| kiyma| rende| ogut| sikac| presi| cirpma| hamur| dilimleyici"
+                r"| dograyici| meyve pres| yogurma| aparat"),
+    ("1311104", r" vucut analiz| banyo terazi| analiz tarti| oksimetre| masaj| terapi| theragun| perkusif| kupa| dermaroller"
+                r"| yuz (maske|bakim|temizle)| vucut (temizle|firca|bakim)| nokta temizleme| groom| bakim (kiti|seti)| dezenfeksiyon"
+                r"| epilasyon| cilt"),
+    ("0613318", r" tansiyon| ates olcer| kalp atis| nabiz| oksimetre| olcer "),
+    ("1311101", r" sakal| tiras| kulak ve burun| burun ve kulak| kulak burun| duzeltici| kesme makine| trimmer"),
+    ("1311103", r" bukle| dalga masa| sekillendirici| curl| masasi| fon "),
+    ("0521206", r" isitmali| battaniye| yatakalti"),
+    ("0561106", r" paspas| mop seti| silme bezi| bez "),
+    ("0561103", r" solusyon| sivisi| sprey| temizleyici sivi| deterjan"),
+    ("0531401", r" temizlik makine| temizleme (robot|makine|basl)| yikama makine| koltuk yikama| leke cikar| spot ?clean| buharli temizle"
+                r"| zemin temizle| cam sil| silme robot| temizlik robot| mop| unite| motorhead| piston| silindir| filtre| toz torba"
+                r"| emis gucu| ayakli| basligi| aquaclean| elektrikli mop| vakum poset| yikama| temizle| hali | rulo firca| firca"),
+    ("0540316", r" termos| bardak| mug | mug$| tumbler| bottle| sise| stanley| matara| flask"),
+    ("0540314", r" tava| non stick"),
+    ("0540301", r" tencere| tamper| kase| set$| seti| cirpma kase| cezve| tepsi| kap | tabak| bicak| catal| kasik"),
+    ("0540201", r" corkscrew| sarap acacagi| wine opener| acacak"),
+    ("0721302", r" kompres| oto | arac ici| araba"),
+    ("0932204", r" pet | evcil| feeder| kedi| kopek"),
+    ("0552201", r" batarya| pil "),
+    ("0532102", r" makine| makina| cihazi| pisirme| sistemi "),
+])
+
+R09 = _c([  # 09 stores, before classify()
+    ("0932201", r" (kedi|kopek|kus|balik|kemirgen|hamster|muhabbet)\b.*(mama|yem|odul|konserve|biskuvi|mamasi)| mamasi| mama |"
+                r" pouch mama| yas mama| kuru mama| kopek odul| kedi odul"),
+    ("0932204", r" kedi| kopek| kus | kafes| akvaryum| evcil| tasma| balik tut| pet | hayvan| at kosum| yem "),
+    ("0971102", r" soru bank| deneme| test(i|leri)? | tyt | ayt | yks | lgs | konu anlatim| fasikul| yaprak test| kavrama| ales | kpss| dgs"),
+    ("0971103", r" ders kitab| ders notu| ogretmen kitab| calisma kitab| okuma kitab"),
+    ("0971901", r" cocuk (kitab|hikaye)| masal| hikayeler| boyama kitab| okul oncesi| bebek kitab| etkinlik kitab| peygamber"),
+    ("0971902", r" kitab| roman| ansiklopedi| sozluk| atlas| haritasi| harita | dergi| hikaye| siir| otobiyografi| felsefe| tarih "
+                r"| mukaddesat| kur an| yasin| cilt | baski| yayinlari| yayinevi"),
+    ("0974001", r" defter| ajanda| planlayici| bloknot| not defteri"),
+    ("0974004", r" boya| suluboya| akrilik| tuval| firca| palet| vernik| pastel| crayon| guaj| ebru| terebentin| canson| resim"),
+    ("0974003", r" kalem| pen | marker| keceli| tukenmez| dolma | silgi| kursun| kalemtras| roller| highlighter"),
+    ("0974005", r" kagit| karton| fotokopi| a4 | a3 | blok "),
+    ("0974009", r" dosya| klasor| zimba| atac| makas| yapistirici| cetvel| kirtasiye| hesap| sticker| etiket| damga| lamine"),
+    ("0921207", r" pedalli| cocuk scooter| tricycle| salincak| ride on| akulu araba| denge bisiklet| 3 tekerlek"),
+    ("0921204", r" oyuncak| lego| puzzle| yapboz| figur| bebek| pelus| model | maket| kutu oyun| zeka| oyun seti| oyun hamur"
+                r"| slime| balon| kum seti| bruder| tank | tombala| satranc| rc | uzaktan kumandali| tren seti| helikopter"
+                r"| mancala| okey| iskambil| kart oyun| hobi| el isi| boncuk| orgu| dikis| nakis| lastik| rubik"),
+    ("0922102", r" dambil| halter| agirlik| kettlebell| pilates| yoga| direnc lastigi| egzersiz| mekik| kosu bandi| ip atlama"
+                r"| jimnastik| fitness| barfiks| step | spinning| kondisyon| germe| foam roller| masaj topu| bel kemeri"),
+    ("0922107", r" spor (corap|tayt|tisort|sort|forma|esofman|mayo|bere|bandana|ayakkabi|canta)| forma | tayt| mayo| kosu "
+                r"| esofman| krampon| calim| atki| bandana| bone | havlu"),
+    ("0922103", r" top |raket| kamp | kamp$| cadir| uyku tulum| olta| balik av| dalis| snorkel| yuzme| bot | kayak| snowboard| paten"
+                r"| kaykay| bisiklet| kask| dirsek| diz | eldiven| boks| kum torba| tirmanis| harness| karabina| trekking| masa tenis"
+                r"| dart| okcu| yay | airsoft| paintball| golf| hedef| tenis| basketbol| futbol| voleybol| hentbol| outdoor| termal"
+                r"| matara| fener| pusula| durbun| spor "),
+])
+
+
+def classify_any(name, hint="", division="08"):
+    """Like ``classify`` but never ``"0"``: always a 7-digit item code.
+
+    division: "08" (default) | "09" | "09pet" (a store that sells only pet goods).
+    """
+    nm = re.sub(r"(?i)lisansl[ıi]", " ", unicodedata.normalize("NFC", name or ""))
+    n = _norm(nm)
+    h = _norm(hint)
+    if division in ("09", "09pet"):
+        for code, rx in R09:
+            if rx.search(n):
+                return code
+        code = classify(nm, hint)
+        if code != NOT_IN_BASKET:
+            return code
+        for code, rx in EXTRA:
+            if rx.search(n):
+                return code
+        return "0932201" if division == "09pet" else OTHER_TOYS
+    for code, rx in PRE:
+        if rx.search(n):
+            return code
+    code = classify(nm, hint)
+    if code != NOT_IN_BASKET:
+        return code
+    for text in (n, h):
+        for code, rx in EXTRA:
+            if rx.search(text):
+                return code
+    return OTHER_08
+
+
+def category_number(sub_category_number):
+    """First two digits of the item code as an int ("0531401" -> 5, "1311103" -> 13)."""
+    return int(str(sub_category_number)[:2])
 
 
 def with_category(product_name, price, sub_category_number, **rest):
