@@ -23,6 +23,9 @@ from pathlib import Path
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -86,11 +89,20 @@ def clean(fragment):
 def get(session, url, referer=None):
     headers = {"Referer": referer} if referer else None
 
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
 
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise RuntimeError(f"Could not fetch {url}: HTTP {response.status_code} (blocked)")
+
             if response.status_code == 200:
+                blockwait.ok()
                 return response
 
             logger.warning("HTTP %s for %s (attempt %d)", response.status_code, url, attempt)
@@ -200,7 +212,7 @@ def main():
 
     try:
         get(session, BASE_URL)
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
         page = get(session, PAGE_URL, referer=BASE_URL)
     finally:
         session.close()
@@ -218,6 +230,7 @@ def main():
     print("VetArt veterinary fee scraping completed.")
     print("sub_category_number:", SUBCATEGORY_NUMBER)
     print("Rows:", len(rows))
+    print("Block wait:", blockwait.summary())
     print(f"Time: {time.perf_counter() - started:.1f} s")
     print("File:", output_file)
     print("------------------------------------------")

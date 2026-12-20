@@ -9,6 +9,9 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -63,13 +66,22 @@ HEADERS = {
 
 
 def fetch_html(url, timeout=30):
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=timeout
-    )
+    while True:
+        response = requests.get(
+            url,
+            headers=HEADERS,
+            timeout=timeout
+        )
+
+        if blockwait.blocked(response):
+            if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                continue
+            response.raise_for_status()
+            raise RuntimeError(f"bot-check page for {url}")
+        break
 
     response.raise_for_status()
+    blockwait.ok()
     return response.text
 
 
@@ -246,7 +258,7 @@ def scrape_category(category_name, category_id):
                 page_number
             )
 
-        time.sleep(2)
+        blockwait.pause(2)
 
     logger.info(
         "%s: extracted %d unique products",
@@ -364,6 +376,7 @@ def main():
     print("Scraping completed.")
     print("Total unique products:", len(all_items))
     print("File:", output_file)
+    print("Blocks:", blockwait.summary())
     print("----------------------------")
 
 

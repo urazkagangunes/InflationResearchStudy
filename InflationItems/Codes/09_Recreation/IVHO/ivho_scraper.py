@@ -45,6 +45,9 @@ from urllib.parse import urljoin, urlparse
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -183,7 +186,9 @@ def _download_intermediate_bytes(url):
         raise RuntimeError(f"Refusing to fetch an intermediate certificate from {url}")
 
     last_error = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = requests.get(
                 url,
@@ -191,7 +196,14 @@ def _download_intermediate_bytes(url):
                 timeout=(CONNECT_TIMEOUT, 30),
                 allow_redirects=False,
             )
+            if blockwait.is_block(response.status_code):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise RuntimeError(f"Unexpected answer for the intermediate certificate ({url}): "
+                                   f"blocked (HTTP {response.status_code})")
             if response.status_code == 200 and 0 < len(response.content) <= MAX_INTERMEDIATE_BYTES:
+                blockwait.ok()
                 return response.content
             last_error = f"HTTP {response.status_code}, {len(response.content)} bytes"
         except RequestException as error:
@@ -364,7 +376,13 @@ class IVHOClient:
                     self._retry_sleep(attempt)
                 continue
 
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    continue  # a block does not use up an error retry
+                raise RuntimeError(f"Could not fetch {url}: blocked (HTTP {response.status_code})")
+
             if response.status_code == 200:
+                blockwait.ok()
                 return response
 
             attempt += 1
@@ -415,6 +433,14 @@ class IVHOClient:
                     allow_redirects=False,
                     stream=True,
                 )
+
+                if blockwait.is_block(response.status_code):
+                    # Status only: the streamed body must not be read here.
+                    started_wait = time.monotonic()
+                    if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                        deadline += time.monotonic() - started_wait  # block waits do not eat the download time
+                        continue  # a block does not use up an error retry
+                    raise RuntimeError(f"Could not fetch {url}: blocked (HTTP {response.status_code})")
 
                 if response.status_code == 304 and not buf and cached_bytes:
                     logger.info("Tariff PDF unchanged (304 Not Modified); using cached copy")
@@ -489,6 +515,7 @@ class IVHOClient:
                     raise RuntimeError(f"Response is not a PDF: {url}")
 
                 active_meta["content_length"] = len(buf)
+                blockwait.ok()
                 return bytes(buf), active_meta, False
 
             except RequestException as error:
@@ -610,6 +637,18 @@ def period_of(url):
     return (int(match.group("year")), int(match.group("half") or 0)) if match else (0, 0)
 
 
+def _get_blockwait(session, url, **kwargs):
+    """session.get(), waiting gradually (blockwait) while the site answers 403/429/503 or a bot check.
+    When the block-wait budget is used up the blocked response is returned and fails as before."""
+    while True:
+        response = session.get(url, **kwargs)
+        if not blockwait.blocked(response):
+            blockwait.ok()
+            return response
+        if not blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+            return response
+
+
 def choose_tariff_pdf():
     """Newest "Alt Ücret Tarifesi" PDF linked on the discovery pages; the known URL is the floor."""
     candidates = {KNOWN_PDF_URL}
@@ -618,9 +657,9 @@ def choose_tariff_pdf():
         for page_url in DISCOVERY_PAGES:
             try:
                 origin = f"{urlparse(page_url).scheme}://{urlparse(page_url).netloc}/"
-                session.get(origin, timeout=30)
-                time.sleep(REQUEST_DELAY)
-                resp = session.get(page_url, timeout=30)
+                _get_blockwait(session, origin, timeout=30)
+                blockwait.pause(REQUEST_DELAY)
+                resp = _get_blockwait(session, page_url, timeout=30)
                 if resp.status_code != 200:
                     logger.warning("HTTP %s for %s", resp.status_code, page_url)
                     continue
@@ -636,7 +675,7 @@ def choose_tariff_pdf():
                 if "tarife" in name and "ciftlik" not in name:
                     candidates.add(url)
 
-            time.sleep(REQUEST_DELAY)
+            blockwait.pause(REQUEST_DELAY)
 
     url = max(candidates, key=period_of)
     year, half = period_of(url)
@@ -929,7 +968,7 @@ def main():
         else:
             # Homepage first, then the tariff PDF.
             client.get(BASE_URL)
-            time.sleep(REQUEST_DELAY)
+            blockwait.pause(REQUEST_DELAY)
             pdf_url, period = choose_tariff_pdf()
 
         logger.info("Tariff PDF: %s", pdf_url)
@@ -984,6 +1023,7 @@ def main():
     print("Rows:", len(output), counts)
     print("Tariff period:", period)
     print("File:", output_file)
+    print("Blocks:", blockwait.summary())
     print("------------------------------------------")
 
 

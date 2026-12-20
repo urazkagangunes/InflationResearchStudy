@@ -21,6 +21,7 @@ import argparse
 import csv
 import logging
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://spor.istanbul"
@@ -136,7 +140,9 @@ def classify(section, item, unit):
 
 
 def fetch_json(session, params):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(
                 PAGES_API,
@@ -144,14 +150,21 @@ def fetch_json(session, params):
                 headers={"Accept": "application/json", "Referer": BASE_URL + "/"},
                 timeout=REQUEST_TIMEOUT
             )
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{PAGES_API} {params}: HTTP {response.status_code}",
+                                  response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logging.warning(f"HTTP {response.status_code} for {PAGES_API} {params} (blocked)")
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.json()
             logging.warning(f"HTTP {response.status_code} for {PAGES_API} {params} (attempt {attempt})")
 
         except (RequestException, ValueError) as error:
             logging.warning(f"Request failed for {PAGES_API} {params} (attempt {attempt}): {error}")
 
-        # 429 backs off longer than the normal spacing.
         time.sleep(REQUEST_DELAY * attempt * 2)
 
     return None
@@ -170,7 +183,7 @@ def find_tariff_page(session):
             return page
 
     logging.warning(f"No tariff table on slug '{TARIFF_SLUG}'; searching pages for '{TARIFF_SEARCH}'")
-    time.sleep(REQUEST_DELAY)
+    blockwait.pause(REQUEST_DELAY)
     pages = fetch_json(session, {"search": TARIFF_SEARCH, "per_page": 100, "_fields": fields})
     for page in pages or []:
         if has_tariff(page):
@@ -272,7 +285,7 @@ def save_to_csv(products, output_file):
         writer.writeheader()
         writer.writerows(products)
 
-    logging.info(f"Saved {len(products)} rows to {output_file}")
+    logging.info(f"Saved {len(products)} rows to {output_file}; {blockwait.summary()}")
 
 
 def main():
@@ -293,10 +306,16 @@ def main():
 
         # Homepage first, then the REST call.
         try:
-            session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+                if blockwait.blocked(home) and blockwait.wait(
+                    f"homepage: HTTP {home.status_code}", home.headers.get("Retry-After")
+                ):
+                    continue
+                break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
 
         page = find_tariff_page(session)
 

@@ -3,7 +3,7 @@ import csv
 import logging
 import os
 import re
-import time
+import sys
 
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
@@ -13,6 +13,9 @@ from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import HTTPError, RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://www.decathlon.com.tr"
@@ -302,14 +305,23 @@ def fetch_page(session, category_url, category_code, page_number):
     )
 
     try:
-        response = session.get(
-            category_url,
-            params={
-                "from": offset,
-                "size": PAGE_SIZE
-            },
-            timeout=REQUEST_TIMEOUT
-        )
+        while True:
+            response = session.get(
+                category_url,
+                params={
+                    "from": offset,
+                    "size": PAGE_SIZE
+                },
+                timeout=REQUEST_TIMEOUT
+            )
+            # On a block wait with growing pauses and ask again; once the block-wait budget is
+            # used up the 429/403 handling below stops the run as before.
+            if blockwait.blocked(response) and blockwait.wait(
+                f"page {page_number}: HTTP {response.status_code}",
+                response.headers.get("Retry-After")
+            ):
+                continue
+            break
 
     except RequestException as error:
         logger.error(
@@ -351,6 +363,7 @@ def fetch_page(session, category_url, category_code, page_number):
 
         return None, "http_error"
 
+    blockwait.ok()
     soup = BeautifulSoup(
         response.text,
         "html.parser"
@@ -433,7 +446,7 @@ def scrape_category(session, url, code, max_pages, all_products, products_by_key
         )
 
         if page_number < max_pages:
-            time.sleep(REQUEST_DELAY)
+            blockwait.pause(REQUEST_DELAY)
 
     return stats, stop_reason
 
@@ -456,8 +469,14 @@ def scrape(categories, max_pages=None):
 
     # Homepage first so the Cloudflare cookies are set before the listing requests.
     try:
-        session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
-        time.sleep(2)
+        while True:
+            home = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(home) and blockwait.wait(
+                f"homepage: HTTP {home.status_code}", home.headers.get("Retry-After")
+            ):
+                continue
+            break
+        blockwait.pause(2)
     except RequestException as error:
         logger.warning("Homepage request failed: %s", error)
 
@@ -466,7 +485,7 @@ def scrape(categories, max_pages=None):
     try:
         for index, (group, path, code, cap) in enumerate(categories):
             if index:
-                time.sleep(REQUEST_DELAY)
+                blockwait.pause(REQUEST_DELAY)
 
             pages = max_pages if max_pages else cap
             url = f"{BASE_URL}/{path}"
@@ -501,7 +520,7 @@ def scrape(categories, max_pages=None):
             reason
         )
 
-    logger.info("CSV rows: %s", len(all_products))
+    logger.info("CSV rows: %s; %s", len(all_products), blockwait.summary())
     logger.info("Output: %s", OUTPUT_FILE)
 
 

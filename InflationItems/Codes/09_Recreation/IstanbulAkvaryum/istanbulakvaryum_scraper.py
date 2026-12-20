@@ -26,6 +26,9 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 BASE_URL = "https://www.istanbulakvaryum.com"
 TICKET_URL = f"{BASE_URL}/ziyaretinizi-planlayin/biletal"
@@ -77,11 +80,19 @@ def parse_try(text):
 
 
 def fetch(session, url, referer=None):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             headers = {"Referer": referer} if referer else None
             response = session.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.text
             logging.warning(f"HTTP {response.status_code} for {url} (attempt {attempt})")
         except RequestException as error:
@@ -186,10 +197,14 @@ def main():
 
         # Homepage first, then the ticket page.
         try:
-            session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+                if not (blockwait.blocked(home) and blockwait.wait(
+                        f"{BASE_URL}/: HTTP {home.status_code}", home.headers.get("Retry-After"))):
+                    break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         html = fetch(session, TICKET_URL, referer=BASE_URL + "/")
 
@@ -202,7 +217,7 @@ def main():
         sys.exit(1)
 
     save_to_csv(rows, OUTPUT_DIR / f"istanbulakvaryum_{args.date}.csv")
-    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows: {len(rows)}")
+    logging.info(f"Scraping completed in {time.time() - started:.0f} s. Rows: {len(rows)}; {blockwait.summary()}")
 
 
 if __name__ == "__main__":

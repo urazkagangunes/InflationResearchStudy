@@ -37,6 +37,7 @@ import io
 import logging
 import random
 import re
+import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -44,6 +45,9 @@ from urllib.parse import quote
 
 import openpyxl
 from curl_cffi import requests
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 BASE = "https://www.epdk.gov.tr"
 PAGE_URL = f"{BASE}/Detay/Icerik/3-1327/elektrik-faturalarina-esas-tarife-tablolari"
@@ -79,8 +83,10 @@ class Client:
         self.request("GET", PAGE_URL)
 
     def request(self, method: str, url: str, **kwargs):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -89,7 +95,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -241,7 +252,8 @@ def main():
     collected_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     csv_path = Path(args.output) if args.output else day_path(date.today().isoformat())
     write_csv(csv_path, csv_rows(tariffs, eff, entry, url), collected_at)
-    log.info("wrote %d rows to %s in %.1f s", len(tariffs), csv_path, time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(tariffs), csv_path, time.monotonic() - started,
+             blockwait.summary())
 
 
 def day_path(day: str) -> Path:

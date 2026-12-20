@@ -73,6 +73,15 @@ Outlier filtering:
   underlying prices are nullified for those rows so they do not bias the Dutot
   index either.
 
+Match-collapse guard:
+  A store (per sector) is left out of a comparison when fewer than
+  _MIN_MATCH_SHARE (25 %) of its products in the earlier period can be matched
+  in the later one, provided it had at least _MIN_MATCH_BASE (50) products. This
+  is a scraper change or a partial scrape, not inflation: e.g. Tarım Kredi's
+  files switched from tkkoop_ to tarimkredi_ on 2026-11-04 (≈2,700 → 11–200
+  rows, truncated names), and the ≈90 products that still matched showed a
+  −18 % "price cut". Dropped stores are logged with a warning.
+
 Alternative methods (for sensitivity analyses; defaults above are unchanged):
   _compute_metrics(..., outlier=, threshold=, cross_store=)
     outlier "band" (default, T = threshold or _OUTLIER_THRESHOLD; T = 900 gives
@@ -151,6 +160,11 @@ logger = logging.getLogger(__name__)
 # artefacts (e.g. a unit-price recorded at the kg-price scale).
 # Documented at module level for reproducibility; run sensitivity analyses at ±20 pp.
 _OUTLIER_THRESHOLD = 80.0
+
+# Match-collapse guard (see module docstring): skip a store whose matched share of its
+# earlier-period products is below _MIN_MATCH_SHARE, if it had >= _MIN_MATCH_BASE products.
+_MIN_MATCH_SHARE = 0.25
+_MIN_MATCH_BASE = 50
 
 # Products whose price relative falls within ±_ZERO_CHANGE_TOL % are classified as
 # "unchanged". Floating-point arithmetic can produce non-zero relatives for products
@@ -629,6 +643,27 @@ def _outlier_mask(matched: pd.DataFrame, rule: str, threshold: float) -> pd.Seri
     raise ValueError(f"unknown outlier rule {rule!r}; use one of {OUTLIER_RULES}")
 
 
+def _drop_collapsed_stores(matched: pd.DataFrame, df_past: pd.DataFrame, min_share: float) -> pd.DataFrame:
+    """Remove (store, sector) pairs whose matched products fall below min_share of their
+    earlier-period products (a scraper change or partial scrape, not a price change)."""
+    if matched.empty or not min_share:
+        return matched
+    keys = ["store", "sector"]
+    n_past = df_past.groupby(keys)["canonical_key"].nunique()
+    n_match = matched.groupby(keys)["canonical_key"].nunique().reindex(n_past.index, fill_value=0)
+    share = n_match / n_past
+    bad = share[(n_past >= _MIN_MATCH_BASE) & (share < min_share) & (n_match > 0)]
+    if bad.empty:
+        return matched
+    for (store, sector), sh in bad.items():
+        logger.warning(
+            "  match-collapse guard: %s (%s) dropped — only %d of %d earlier products matched (%.0f %%)",
+            store, sector, n_match[(store, sector)], n_past[(store, sector)], sh * 100,
+        )
+    drop = matched.set_index(keys).index.isin(bad.index)
+    return matched.loc[~drop]
+
+
 def _gmean_pct(rel: pd.Series) -> float:
     """Geometric mean of percentage relatives, as a percentage."""
     return float(np.expm1(np.log1p(rel.astype(float) / 100.0).mean()) * 100.0)
@@ -640,6 +675,7 @@ def _compute_metrics(
     outlier: str = "band",
     threshold: float | None = None,
     cross_store: str = "mean",
+    min_match_share: float | None = None,
 ) -> tuple[pd.DataFrame, float | None, float | None, float | None, float | None, dict, dict]:
     """Match products of two dates and compute the product-level metrics.
 
@@ -647,6 +683,7 @@ def _compute_metrics(
                   _OUTLIER_THRESHOLD), "none", or "tukey" (see _outlier_mask).
     cross_store : how one product's relatives in several stores/sectors are combined:
                   "mean" (default, arithmetic) or "geomean" (geometric, Jevons-consistent).
+    min_match_share : match-collapse guard (default _MIN_MATCH_SHARE; 0 disables).
     """
     if df_past.empty:
         return pd.DataFrame(), None, None, None, None, {}, {}
@@ -656,6 +693,8 @@ def _compute_metrics(
     merge_keys = ["store", "canonical_key", "tuik_category", "sector"]
     past_sub = df_past[merge_keys + ["price"]].rename(columns={"price": "past_price"})
     matched = df_current.merge(past_sub, on=merge_keys, how="inner")
+    matched = _drop_collapsed_stores(matched, df_past,
+                                     _MIN_MATCH_SHARE if min_match_share is None else min_match_share)
 
     if matched.empty:
         return pd.DataFrame(), None, None, None, None, {}, {}

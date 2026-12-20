@@ -20,12 +20,16 @@ import html
 import json
 import logging
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://dugun.com"
@@ -79,10 +83,18 @@ logging.basicConfig(
 
 
 def fetch_html(session, url, referer):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, headers={"Referer": referer}, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.text
             logging.warning(f"HTTP {response.status_code} for {url} (attempt {attempt})")
         except RequestException as error:
@@ -223,7 +235,7 @@ def scrape_city(session, slug, max_pages, stats, first_html=None):
             break
         referer = page_url
         page += 1
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
     return rows
 
@@ -267,10 +279,14 @@ def main():
 
         # Homepage first.
         try:
-            session.get(HOME_URL, timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(HOME_URL, timeout=REQUEST_TIMEOUT)
+                if not (blockwait.blocked(home) and blockwait.wait(
+                        f"{HOME_URL}: HTTP {home.status_code}", home.headers.get("Retry-After"))):
+                    break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         # The /dugun-salonlari index only links the biggest cities; the Istanbul
         # listing page links every province, so it doubles as the city list.
@@ -282,7 +298,7 @@ def main():
         stats["requests"] += 1
         slugs = wanted or city_slugs(first_html)
         logging.info(f"{len(slugs)} cities to scrape")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         for slug in slugs:
             for row in scrape_city(session, slug, args.max_pages, stats, first_html if slug == first_slug else None):
@@ -291,13 +307,13 @@ def main():
                     continue
                 seen.add(key)
                 rows.append(row)
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
 
     per_person = sum(1 for row in rows if row["price_type"] == "per_person")
     logging.info(
         f"Rows: {len(rows)} ({per_person} per person, {len(rows) - per_person} package); "
         f"skipped without a TRY price: {stats['skipped_no_price']}; "
-        f"failed pages: {stats['failed_pages']}; listing requests: {stats['requests']}"
+        f"failed pages: {stats['failed_pages']}; listing requests: {stats['requests']}; {blockwait.summary()}"
     )
 
     if rows:

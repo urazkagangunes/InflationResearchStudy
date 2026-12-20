@@ -3,7 +3,6 @@ import csv
 import logging
 import re
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -12,6 +11,9 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 logging.basicConfig(
@@ -83,7 +85,8 @@ def build_session():
         connect=4,
         read=4,
         backoff_factor=1,
-        status_forcelist=[429, 500, 502, 503, 504],
+        # 429/503 are left to blockwait (gradual wait) in fetch_html.
+        status_forcelist=[500, 502, 504],
         allowed_methods=["GET"],
     )
 
@@ -118,12 +121,21 @@ def add_page_number(url, page_number):
 
 
 def fetch_html(session, url, timeout=30):
-    response = session.get(
-        url,
-        timeout=timeout
-    )
+    while True:
+        response = session.get(
+            url,
+            timeout=timeout
+        )
+
+        if blockwait.blocked(response):
+            if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                continue
+            response.raise_for_status()
+            raise RuntimeError(f"bot-check page for {url}")
+        break
 
     response.raise_for_status()
+    blockwait.ok()
     return response.text
 
 
@@ -535,7 +547,7 @@ def scrape_category(
             )
             break
 
-        time.sleep(
+        blockwait.pause(
             REQUEST_DELAY
         )
 
@@ -694,6 +706,7 @@ def main():
         len(all_items)
     )
     print("File:", output_file)
+    print("Blocks:", blockwait.summary())
     print("----------------------------")
 
 

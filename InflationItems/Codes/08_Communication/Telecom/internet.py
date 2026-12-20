@@ -357,12 +357,12 @@ def browser_cookies(home):
 
 def turknet(limit):
     try:
-        f = Fetcher(TURKNET)
+        f = Fetcher(TURKNET, block_wait=False)  # a 403 goes to the browser-cookie fallback at once
         html = f.get(TURKNET + "/tarifelerimiz")
     except Blocked:
         cookies, ua = browser_cookies(TURKNET + "/")
         f = Fetcher.__new__(Fetcher)  # skip the homepage GET: the browser already did it
-        f.s, f.n = requests.Session(impersonate="chrome124"), 0
+        f.s, f.n, f.block_wait = requests.Session(impersonate="chrome124"), 0, True
         f.s.headers.update({"User-Agent": ua, "Referer": TURKNET + "/"})
         f.s.cookies.update(cookies)
         html = f.get(TURKNET + "/tarifelerimiz")

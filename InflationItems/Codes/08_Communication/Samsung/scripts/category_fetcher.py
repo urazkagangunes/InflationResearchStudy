@@ -38,12 +38,17 @@ full coverage without duplicating SKUs.
 """
 
 import logging
+import sys
 import time
+from pathlib import Path
 from typing import Optional
 
 import requests
 
 import config
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 logger = logging.getLogger(__name__)
 
@@ -82,13 +87,24 @@ def _probe_total_count(
         "sort":             config.DEFAULT_SORT,
         "onlyFilterInfoYN": "N",
     }
-    for attempt in range(1, config.MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < config.MAX_RETRIES:
+        attempt += 1
         try:
             resp = session.get(
                 config.PRODUCT_FINDER_URL, params=params, timeout=30
             )
+            if blockwait.blocked(resp):
+                if blockwait.wait(f"probe type={type_code}: HTTP {resp.status_code}",
+                                  resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.error("Failed to probe totalRecord for type=%s: blocked (HTTP %d)",
+                             type_code, resp.status_code)
+                return None
             resp.raise_for_status()
             data = resp.json() or {}
+            blockwait.ok()
             rd = (data.get("response") or {}).get("resultData")
             if not rd:
                 return None
@@ -158,7 +174,7 @@ def fetch_categories(
             }
         )
         # Tiny pause between probes to be polite to the API.
-        time.sleep(0.2)
+        blockwait.pause(0.2)
 
     logger.info("Total scrapable categories: %d", len(categories))
     return categories

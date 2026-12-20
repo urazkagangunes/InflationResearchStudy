@@ -11,11 +11,15 @@ from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import quote, unquote, urljoin
 
 import requests
 from pypdf import PdfReader
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 logging.basicConfig(
@@ -53,10 +57,19 @@ CATEGORY_NUMBER = "9"
 SUBCATEGORY_NUMBER = "0980008"
 
 
-PDF_URL = (
-    "https://hacumre.diyanet.gov.tr/Documents/"
-    "2026-2027%202.%20D%C3%96NEM%20UMRE%20TURLARI%20BRO%C5%9E%C3%9CR.pdf"
-)
+SITE_URL = "https://hacumre.diyanet.gov.tr/"
+
+# Diyanet publishes one brochure per season and replaces it when the season's application
+# deadlines run out (2. Dönem ended 10.12.2026; Ramazan/Şevval 2027 deadlines run to 01.2027).
+# Known brochures are always tried; brochures linked from the site's announcements whose file
+# name contains "UMRE TUR" are found too, so a new season's brochure is picked up on its own.
+KNOWN_BROCHURE_URLS = [
+    SITE_URL + "Documents/2026-2027%202.%20D%C3%96NEM%20UMRE%20TURLARI%20BRO%C5%9E%C3%9CR.pdf",
+    SITE_URL + "Documents/" + quote("2027  RAMAZAN VE ŞEVVAL AYI UMRE TURLARI.pdf"),
+]
+
+DETAIL_LINK_PATTERN = re.compile(r'href="([^"]*/Detay/\d+/[^"]*)"', re.IGNORECASE)
+PDF_LINK_PATTERN = re.compile(r'href="([^"]+\.pdf)"', re.IGNORECASE)
 
 TCMB_URL = "https://www.tcmb.gov.tr/kurlar/today.xml"
 
@@ -100,17 +113,36 @@ TOUR_PATTERN = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 
+# Bank codes are one or two letters + 6 digits + room letter (N021310D, RN271002D, HY102401D);
+# the last two digits are the tour number.
 PRICE_CODE_PATTERN = re.compile(
     r"(?P<usd>\d{3,4})\s+"
-    r"(?P<code>[A-Z]\d+[BCD])",
+    r"(?P<code>[A-Z]{1,2}\d{6}[BCD])\b",
     re.IGNORECASE,
 )
+
+# Ramazan pages have no "N. TUR" cell: each row starts with its application deadline.
+DEADLINE_ROW_PATTERN = re.compile(
+    r"(?P<deadline>\d{2}\.\d{2}\.\d{4})\s+"
+    r"(?P<body>.*?)"
+    r"(?=\d{2}\.\d{2}\.\d{4}|$)",
+    re.DOTALL,
+)
+
+# Ramazan/Şevval brochures label every price table "RAMAZAN SERVİSLİ 11 GÜNLÜK"; matched on
+# accent-folded text. These programs are named with their season so they never share a name
+# with the regular-season programs.
+SEASON_PROGRAM_PATTERN = re.compile(
+    r"\b(ramazan|sevval)\s+(servisli|yurume)\s+(\d+)\s+gunluk"
+)
+SEASON_NAMES = {"ramazan": "Ramazan", "sevval": "Şevval"}
+SEASON_KINDS = {"servisli": "Servisli Normal Konaklama", "yurume": "Yürüme Normal Konaklama"}
 
 # OCR. Every bank code in the brochure is letter + 6 digits + room letter, and its 6th-7th
 # characters are the tour number (N021310D = tour 10), so a code read by OCR carries its own
 # tour and a misread digit count is rejected. OCR often reads 0 as O inside codes.
 OCR_SCALE = 3.0
-OCR_CODE_PATTERN = re.compile(r"^([A-Z])([0-9O]{6})([BCD])$")
+OCR_CODE_PATTERN = re.compile(r"^([A-Z]{1,2})([0-9O]{6})([BCD])$")
 OCR_PRICE_PATTERN = re.compile(r"^\d{3,4}$")
 OCR_TOUR_PATTERN = re.compile(r"(\d{1,2})\s*\.\s*TUR\b", re.IGNORECASE)
 OCR_DATE_PATTERN = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
@@ -132,7 +164,8 @@ def build_session():
         read=5,
         status=5,
         backoff_factor=1,
-        status_forcelist=[429, 500, 502, 503, 504],
+        # 429/503 are left to blockwait (gradual wait) in get_blockwait.
+        status_forcelist=[500, 502, 504],
         allowed_methods=["GET"],
         respect_retry_after_header=True,
     )
@@ -146,6 +179,22 @@ def build_session():
     return session
 
 
+def get_blockwait(session, url, **kwargs):
+    """session.get(), waiting gradually (blockwait) while the site answers 403/429/503 or a bot check.
+    When the block-wait budget is used up the blocked response is returned and fails as before."""
+    while True:
+        response = session.get(url, **kwargs)
+        # Only HTML bodies are checked for bot-check markers (PDF bodies are not decoded).
+        html = "html" in response.headers.get("Content-Type", "").lower()
+        text = response.text if response.status_code == 200 and html else ""
+        if blockwait.is_block(response.status_code, text):
+            if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                continue
+            return response
+        blockwait.ok()
+        return response
+
+
 def normalize_text(value):
     return " ".join(str(value or "").replace("\xa0", " ").split()).strip()
 
@@ -156,7 +205,8 @@ def get_usd_try(session, override=None):
         logger.info("Using manual USD/TRY rate: %s", rate)
         return rate
 
-    response = session.get(
+    response = get_blockwait(
+        session,
         TCMB_URL,
         timeout=REQUEST_TIMEOUT,
     )
@@ -187,26 +237,113 @@ def get_usd_try(session, override=None):
     return rate
 
 
-def download_pdf(session):
-    logger.info("Downloading official Diyanet brochure...")
+def canonical_url(url):
+    return quote(unquote(url), safe=":/")
 
-    response = session.get(
-        PDF_URL,
-        timeout=REQUEST_TIMEOUT,
+
+def discover_brochure_urls(session):
+    """Umrah brochure PDFs linked from the site's home page and its announcements."""
+    found = []
+
+    try:
+        home = get_blockwait(session, SITE_URL, timeout=REQUEST_TIMEOUT)
+        home.raise_for_status()
+
+        pages = [home.text]
+
+        for link in dict.fromkeys(DETAIL_LINK_PATTERN.findall(home.text)):
+            if "umre" not in fold_text(unquote(link)):
+                continue
+
+            response = get_blockwait(session, urljoin(SITE_URL, link), timeout=REQUEST_TIMEOUT)
+
+            if response.ok:
+                pages.append(response.text)
+
+        for page in pages:
+            for link in PDF_LINK_PATTERN.findall(page):
+                name = fold_text(unquote(link).rsplit("/", 1)[-1])
+
+                if "umre tur" in " ".join(name.split()):
+                    found.append(urljoin(SITE_URL, link))
+
+    except requests.RequestException as error:
+        logger.warning("Brochure discovery failed (%s); using the known brochures", error)
+
+    return found
+
+
+def has_text_layer(pdf_bytes):
+    return any(
+        (page.extract_text() or "").strip()
+        for page in PdfReader(BytesIO(pdf_bytes)).pages
     )
 
-    response.raise_for_status()
 
-    if not response.content.startswith(b"%PDF"):
+def download_pdfs(session):
+    known = {canonical_url(url) for url in KNOWN_BROCHURE_URLS}
+    urls = {}
+
+    for url in KNOWN_BROCHURE_URLS + discover_brochure_urls(session):
+        urls.setdefault(canonical_url(url), url)
+
+    brochures = []
+
+    for key, url in urls.items():
+        name = unquote(url).rsplit("/", 1)[-1]
+        logger.info("Downloading Diyanet brochure: %s", name)
+
+        try:
+            response = get_blockwait(session, url, timeout=REQUEST_TIMEOUT)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            logger.warning("%s: download failed (%s); skipped", name, error)
+            continue
+
+        if not response.content.startswith(b"%PDF"):
+            logger.warning("%s: response is not a PDF; skipped", name)
+            continue
+
+        if key not in known and not has_text_layer(response.content):
+            # Older campaign brochures (Ekim kampanyası, ara/yarıyıl tatili, ...) are scanned
+            # images in a layout this parser does not read; OCRing them costs ~10 min a day.
+            logger.warning(
+                "%s: image-only brochure, not parsed; if it has open tours, add it to "
+                "KNOWN_BROCHURE_URLS and check its layout",
+                name,
+            )
+            continue
+
+        brochures.append((name, response.content))
+
+    if not brochures:
         raise RuntimeError(
-            "Diyanet response is not a PDF. "
-            "The official brochure URL may have changed."
+            "No Diyanet brochure could be downloaded. "
+            "The official brochure URLs may have changed."
         )
 
-    return response.content
+    return brochures
+
+
+def season_program_name(page_text):
+    match = SEASON_PROGRAM_PATTERN.search(
+        fold_text(normalize_text(page_text))
+    )
+
+    if not match:
+        return None
+
+    season, kind, duration = match.groups()
+
+    return f"{SEASON_NAMES[season]} {SEASON_KINDS[kind]} {duration} Günlük"
 
 
 def detect_program_name(page_text):
+    season_name = season_program_name(page_text)
+
+    if season_name:
+        return season_name
+
     flat = normalize_text(page_text)
 
     for pattern in PROGRAM_PATTERNS:
@@ -253,19 +390,30 @@ def text_layer_entries(raw_text):
         raw_text
     )
 
-    for tour_match in TOUR_PATTERN.finditer(
-        flat
-    ):
+    rows = list(TOUR_PATTERN.finditer(flat)) or list(
+        DEADLINE_ROW_PATTERN.finditer(flat)
+    )
+
+    for row_match in rows:
         for price_match in PRICE_CODE_PATTERN.finditer(
-            tour_match.group("body")
+            row_match.group("body")
         ):
-            entries[price_match.group("code").upper()] = (
-                int(tour_match.group("tour")),
-                tour_match.group("deadline"),
+            code = price_match.group("code").upper()
+
+            entries[code] = (
+                tour_number_of(code, row_match),
+                row_match.group("deadline"),
                 price_match.group("usd"),
             )
 
     return program_name, entries
+
+
+def tour_number_of(code, row_match):
+    if "tour" in row_match.groupdict():
+        return int(row_match.group("tour"))
+
+    return int(code[-3:-1])
 
 
 def fold_text(value):
@@ -320,9 +468,9 @@ def ocr_entries(ocr_result):
         " ".join(token["text"] for token in tokens)
     )
 
-    program_name = None
+    program_name = season_program_name(folded)
 
-    for pattern, template in OCR_PROGRAM_PATTERNS:
+    for pattern, template in ([] if program_name else OCR_PROGRAM_PATTERNS):
         match = pattern.search(folded)
 
         if match:
@@ -377,9 +525,23 @@ def ocr_entries(ocr_result):
             continue
 
         code = match.group(1) + match.group(2).replace("O", "0") + match.group(3)
-        tour_number = int(code[5:7])
+        tour_number = int(code[-3:-1])
+        deadline = deadlines.get(tour_number)
 
-        if tour_number not in deadlines:
+        if deadline is None and not anchors:
+            # Ramazan tables have no "N. TUR" cell: the deadline is the leftmost date on the
+            # code's row.
+            row_dates = [
+                date
+                for date in dates
+                if date["x1"] <= token["x0"]
+                and abs(date["y"] - token["y"]) < max(date["h"], token["h"]) * 1.5
+            ]
+
+            if row_dates:
+                deadline = min(row_dates, key=lambda date: date["x0"])["text"]
+
+        if deadline is None:
             continue
 
         left_prices = [
@@ -399,14 +561,15 @@ def ocr_entries(ocr_result):
 
         entries[code] = (
             tour_number,
-            deadlines[tour_number],
+            deadline,
             usd,
         )
 
     return program_name, entries
 
 
-def render_page_images(pdf_bytes):
+def render_page_images(pdf_bytes, wanted):
+    """One image per page; None for pages not in `wanted` (0-based indexes)."""
     import numpy as np
     import pypdfium2 as pdfium
 
@@ -416,6 +579,10 @@ def render_page_images(pdf_bytes):
 
     try:
         for index in range(len(document)):
+            if index not in wanted:
+                yield None
+                continue
+
             image = document[index].render(
                 scale=OCR_SCALE
             ).to_pil().convert("RGB")
@@ -440,17 +607,33 @@ def parse_brochure(
         for page in reader.pages
     ]
 
+    today = datetime.today().date()
+
     if extract == "ocr":
         from rapidocr_onnxruntime import RapidOCR
 
         engine = RapidOCR()
+
+        # OCR (slow on the server: ~25 s a page) only the pages that can add rows: pages
+        # without a text layer and pages with at least one tour still open.
+        wanted = set()
+
+        for index, raw_text in enumerate(page_texts):
+            _, entries = text_layer_entries(raw_text)
+
+            if not raw_text.strip() or any(
+                include_expired
+                or datetime.strptime(deadline_text, "%d.%m.%Y").date() >= today
+                for _, deadline_text, _ in entries.values()
+            ):
+                wanted.add(index)
+
         page_images = render_page_images(
-            pdf_bytes
+            pdf_bytes,
+            wanted,
         )
     else:
         page_images = (None for _ in page_texts)
-
-    today = datetime.today().date()
 
     rows = []
     mismatches = 0
@@ -681,19 +864,29 @@ def main():
             args.usd_try,
         )
 
-        pdf_bytes = download_pdf(
+        brochures = download_pdfs(
             session
         )
 
     finally:
         session.close()
 
-    rows = parse_brochure(
-        pdf_bytes,
-        usd_try_rate,
-        include_expired=args.include_expired,
-        extract=args.extract,
-    )
+    unique = {}
+
+    for name, pdf_bytes in brochures:
+        brochure_rows = parse_brochure(
+            pdf_bytes,
+            usd_try_rate,
+            include_expired=args.include_expired,
+            extract=args.extract,
+        )
+
+        logger.info("%s: %d current rows", name, len(brochure_rows))
+
+        for row in brochure_rows:
+            unique[row["product_name"]] = row
+
+    rows = list(unique.values())
 
     if not rows:
         logger.error(
@@ -713,6 +906,7 @@ def main():
     print("Rows:", len(rows))
     print("USD/TRY:", usd_try_rate)
     print("File:", output_file)
+    print("Blocks:", blockwait.summary())
     print("------------------------------------------")
 
 

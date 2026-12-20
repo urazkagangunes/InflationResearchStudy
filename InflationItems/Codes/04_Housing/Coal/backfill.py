@@ -26,6 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from scraper import (IMAGE_DIR, IMAGE_EXT, PAGE_URL, TRANSCRIBED, Client, append_transcribed, auto_transcription,
                      check, csv_rows, day_path, ocr_draft, price_image_url, read_transcribed, write_csv, write_draft)
+import blockwait  # noqa: E402  (Codes/blockwait.py, on sys.path via scraper.py)
 
 CDX = "https://web.archive.org/cdx/search/cdx?url=www.tki.gov.tr/komur-fiyatlarips&from={year}&output=json" \
       "&collapse=digest&filter=statuscode:200"
@@ -124,8 +125,8 @@ def main():
             write_csv(path, csv_rows(entries, url, page, collected_at))
             written += 1
         day += timedelta(days=1)
-    log.info("lists valid from %s; day files: %d written, %d already existed (kept), %.1f s",
-             ", ".join(sorted(versions)), written, kept, time.monotonic() - started)
+    log.info("lists valid from %s; day files: %d written, %d already existed (kept), %.1f s; %s",
+             ", ".join(sorted(versions)), written, kept, time.monotonic() - started, blockwait.summary())
 
 
 if __name__ == "__main__":

@@ -60,6 +60,9 @@ from curl_cffi import requests
 from curl_cffi.requests.exceptions import CertificateVerifyError
 from pypdf import PdfReader
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 IGDAS_FEES_URL = "https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/baglanti-guvence-ve-hizmet-bedelleri"
 IGDAS_PRICE_PAGE = "https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/perakende-satis-fiyatlari"
 IGDAS_API = "https://api.igdas.istanbul/Sap/Sap/PerakendeSatisFiyati"
@@ -73,6 +76,9 @@ IZMIRGAZ_FEES = [f"{IZMIRGAZ}/pages/musteri_hizmetleri/abone_baglanti.php", f"{I
 # issuer of the *.izmirgaz.com.tr certificate (its AIA caIssuers URL); the server does not send it
 IZMIRGAZ_INTERMEDIATE = "http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt"
 BACKOFF = [2, 5, 10]  # seconds waited after each failed request, then give up
+# api.igdas.istanbul sometimes answers HTTP 403 for a while (2026-12-12 00:37, gone by 07:41): when İGDAŞ fails,
+# the other sources run first and İGDAŞ is tried again after each of these waits (seconds; the cron timeout is 15 min)
+IGDAS_LATE_RETRIES = [120, 300]
 SOURCES = ["igdas", "baskentgaz", "izmirgaz", "fees"]
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -102,8 +108,10 @@ class Client:
         self.session = requests.Session(impersonate="chrome", verify=verify)
 
     def request(self, method: str, url: str, **kwargs):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -114,7 +122,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -392,7 +405,7 @@ def main():
 
     rows, failed, igdas_fees, baskent_fees = [], [], {}, {}
     steps = {"igdas": "İGDAŞ", "baskentgaz": "Başkentgaz", "izmirgaz": "İzmirgaz", "fees": "fees"}
-    izmir_client = None
+    izmir_client, fee_rows = None, []
     for src in [s for s in SOURCES if s in args.source]:
         try:
             if src == "igdas":
@@ -404,7 +417,7 @@ def main():
                 got = izmirgaz(izmir_client)
             else:
                 izmir_client = izmir_client or izmirgaz_client(args.delay)
-                got = izmirgaz_fees(izmir_client)
+                got = fee_rows = izmirgaz_fees(izmir_client)
                 baskent_fees = baskentgaz_fees(Client(args.delay))
                 cross_check_fees(got, igdas_fees, baskent_fees)
             log.info("%s: %d rows", steps[src], len(got))
@@ -412,6 +425,20 @@ def main():
         except Exception as exc:
             log.error("%s failed: %s", steps[src], exc)
             failed.append(steps[src])
+
+    for wait in IGDAS_LATE_RETRIES if "İGDAŞ" in failed else []:
+        log.info("İGDAŞ: trying again in %d s", wait)
+        time.sleep(wait)
+        try:
+            got, igdas_fees = igdas(Client(args.delay), today)
+        except Exception as exc:
+            log.error("İGDAŞ failed again: %s", exc)
+            continue
+        log.info("İGDAŞ: %d rows (late retry)", len(got))
+        rows += got
+        failed.remove("İGDAŞ")
+        cross_check_fees(fee_rows, igdas_fees, {})
+        break
 
     if not rows:
         log.error("every source failed; no CSV written")
@@ -422,7 +449,8 @@ def main():
         paths = [args.output]
     else:
         paths = write_store_csvs(rows, today.isoformat(), collected_at)
-    log.info("wrote %d rows to %s in %.1f s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started)
+    log.info("wrote %d rows to %s in %.1f s; %s", len(rows), ", ".join(map(str, paths)), time.monotonic() - started,
+             blockwait.summary())
     if failed:
         log.error("incomplete run, failed: %s", ", ".join(failed))
         sys.exit(1)

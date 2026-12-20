@@ -1,7 +1,7 @@
 import csv
 import json
 import logging
-import time
+import sys
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
@@ -9,6 +9,9 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://www.korayspor.com"
@@ -103,7 +106,12 @@ def scrape_category(session, category):
                 headers=HEADERS,
                 timeout=30
             )
+            if blockwait.blocked(response) and blockwait.wait(
+                f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")
+            ):
+                continue  # same page again
             response.raise_for_status()
+            blockwait.ok()
 
         except RequestException as error:
             logging.error(f"Request failed: {error}")
@@ -121,7 +129,7 @@ def scrape_category(session, category):
 
         products.extend(page_products)
         page += 1
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
     logging.info(f"Extracted {len(products)} products")
 
@@ -204,7 +212,7 @@ def save_to_csv(products):
         writer.writerows(products)
 
     logging.info(
-        f"Saved {len(products)} products to {OUTPUT_FILE}"
+        f"Saved {len(products)} products to {OUTPUT_FILE}; {blockwait.summary()}"
     )
 
 
@@ -216,10 +224,16 @@ def main():
 
         # Homepage first so the Cloudflare cookie is set before category pages.
         try:
-            session.get(BASE_URL + "/", headers=HEADERS, timeout=30)
+            while True:
+                home = session.get(BASE_URL + "/", headers=HEADERS, timeout=30)
+                if blockwait.blocked(home) and blockwait.wait(
+                    f"homepage: HTTP {home.status_code}", home.headers.get("Retry-After")
+                ):
+                    continue
+                break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         for category in CATEGORIES:
             products = scrape_category(session, category)
@@ -229,7 +243,7 @@ def main():
                     seen_urls.add(product["product_url"])
                     all_products.append(product)
 
-            time.sleep(2)
+            blockwait.pause(2)
 
     if all_products:
         save_to_csv(all_products)

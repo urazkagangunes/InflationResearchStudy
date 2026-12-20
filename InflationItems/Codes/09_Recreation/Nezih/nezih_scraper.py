@@ -19,6 +19,7 @@ import json
 import logging
 import os
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -34,6 +35,9 @@ try:
     from curl_cffi import requests as curl_requests
 except ImportError:  # optional: only used when the plain request is blocked
     curl_requests = None
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://www.nezih.com.tr"
@@ -160,17 +164,26 @@ def _page_title(html: str) -> str:
 
 def _fetch_html(session: requests.Session, url: str) -> str:
     last_error: Exception | None = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT)
             if response.status_code == 200 and "PRODUCT_DATA" in response.text:
+                blockwait.ok()
                 return response.text
 
             # Bot protection or a changed page: retry with a browser TLS fingerprint.
             fallback_html = _fetch_html_browser_tls(url)
             if fallback_html is not None:
                 logging.info("Fetched %s with curl_cffi fallback", url)
+                blockwait.ok()
                 return fallback_html
+
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
 
             response.raise_for_status()
             raise requests.RequestException(
@@ -209,7 +222,9 @@ def _build_page_url(category_url: str, page_number: int) -> str:
 def _parse_total_pages(html: str) -> int:
     soup = BeautifulSoup(html, "html.parser")
     page_numbers: list[int] = []
-    for link in soup.select("div.pagination a[href*='pg=']"):
+    # The old `div.pagination` wrapper is gone (Dec 2026); links carry
+    # data-qa="pagination-link"/"pagination-next" instead, so match any pg= link.
+    for link in soup.select("a[href*='pg=']"):
         href = link.get("href", "")
         query = dict(parse_qsl(urlsplit(href).query, keep_blank_values=True))
         raw_page = query.get("pg", "").strip()
@@ -548,7 +563,7 @@ def main() -> None:
     unique_rows = _dedupe_products(rows)
     output_path = args.output or _default_output_path()
     _write_rows(unique_rows, output_path)
-    logging.info("Saved %d unique products to %s", len(unique_rows), output_path)
+    logging.info("Saved %d unique products to %s; %s", len(unique_rows), output_path, blockwait.summary())
 
 
 if __name__ == "__main__":

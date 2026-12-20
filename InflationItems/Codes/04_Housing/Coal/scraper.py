@@ -58,6 +58,9 @@ from pathlib import Path
 
 from curl_cffi import requests
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 PAGE_URL = "https://www.tki.gov.tr/komur-fiyatlarips"
 BACKOFF = [2, 5, 10]  # seconds waited after each failed request, then give up
 
@@ -94,8 +97,10 @@ class Client:
         self.session = requests.Session(impersonate="chrome")
 
     def get(self, url: str):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -104,7 +109,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -381,8 +391,8 @@ def main():
     csv_path = Path(args.output) if args.output else day_path(date.today().isoformat())
     write_csv(csv_path, rows)
     (CODE_DIR / f"pending_{sha[:12]}.csv").unlink(missing_ok=True)  # the reviewed draft is in transcribed.csv now
-    log.info("wrote %d rows (valid from %s) to %s in %.1f s", len(rows), rows[0]["valid_from"], csv_path,
-             time.monotonic() - started)
+    log.info("wrote %d rows (valid from %s) to %s in %.1f s; %s", len(rows), rows[0]["valid_from"], csv_path,
+             time.monotonic() - started, blockwait.summary())
 
 
 if __name__ == "__main__":

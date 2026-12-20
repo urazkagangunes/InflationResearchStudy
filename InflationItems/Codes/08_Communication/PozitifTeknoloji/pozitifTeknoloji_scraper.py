@@ -27,6 +27,8 @@ import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 BASE_URL = "https://www.pt.com.tr"
 STORE_API = f"{BASE_URL}/wp-json/wc/store/v1/products"
@@ -61,13 +63,22 @@ log = logging.getLogger("pozitif")
 
 def fetch_page(session, page):
     """Returns (products, total_pages) or (None, None) after all retries fail."""
-    for attempt in range(1, RETRY_COUNT + 1):
+    attempt = 0
+    while attempt < RETRY_COUNT:
+        attempt += 1
         try:
             r = session.get(STORE_API, params={"per_page": PER_PAGE, "page": page}, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(r):
+                if blockwait.wait(f"page {page}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None, None
             if r.status_code == 400 and page > 1:
                 return [], None  # past the last page
             r.raise_for_status()
-            return r.json(), int(r.headers.get("X-WP-TotalPages") or 0) or None
+            data = r.json(), int(r.headers.get("X-WP-TotalPages") or 0) or None
+            blockwait.ok()
+            return data
         except (requests.RequestException, ValueError) as e:
             log.warning("page %d attempt %d/%d failed: %s", page, attempt, RETRY_COUNT, e)
             time.sleep(3 * attempt)
@@ -109,7 +120,7 @@ def to_row(p):
     if p.get("type") == "bundle" and not price:
         price, regular = html_amounts(p.get("price_html"))
     return tuik08.with_category(
-        name, price, tuik08.classify(name, path),
+        name, price, tuik08.classify_any(name, path),
         # deepest category is listed last by WooCommerce (e.g. Mac > MacBook Air)
         category=names[-1] if names else "",
         regular_price=regular,
@@ -146,7 +157,7 @@ def main():
             rows.append(row)
         log.info("page %d/%s: %d products (total %d)", page, total_pages or "?", len(products), len(rows))
         page += 1
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
     if not rows:
         log.error("No products collected.")
@@ -158,8 +169,9 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    log.info("Saved %d products (%d in stock, %d outlet) to %s", len(rows),
-             sum(r["in_stock"] for r in rows), sum(r["is_outlet"] for r in rows), OUTPUT_FILE)
+    log.info("Saved %d products (%d in stock, %d outlet) to %s; %s", len(rows),
+             sum(r["in_stock"] for r in rows), sum(r["is_outlet"] for r in rows), OUTPUT_FILE,
+             blockwait.summary())
 
 
 if __name__ == "__main__":

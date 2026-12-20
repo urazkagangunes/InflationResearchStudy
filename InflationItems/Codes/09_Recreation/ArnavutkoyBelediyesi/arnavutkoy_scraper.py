@@ -18,6 +18,7 @@ import argparse
 import csv
 import logging
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -26,6 +27,9 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 
 BASE_URL = "https://spor.arnavutkoy.bel.tr"
@@ -110,10 +114,18 @@ def classify(group, item):
 
 
 def fetch_html(session, url, referer):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(url, headers={"Referer": referer}, timeout=REQUEST_TIMEOUT)
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response.text
             logging.warning(f"HTTP {response.status_code} for {url} (attempt {attempt})")
 
@@ -252,7 +264,7 @@ def main():
 
         # Homepage first, then the facility list and the facility pages.
         homepage = fetch_html(session, BASE_URL + "/", BASE_URL + "/")
-        time.sleep(REQUEST_DELAY)
+        blockwait.pause(REQUEST_DELAY)
 
         index = fetch_html(session, FACILITY_INDEX, BASE_URL + "/")
         links = facility_links(index or "") or facility_links(homepage or "")
@@ -264,7 +276,7 @@ def main():
         logging.info(f"{len(links)} facility pages")
 
         for url in links:
-            time.sleep(REQUEST_DELAY)
+            blockwait.pause(REQUEST_DELAY)
             html = fetch_html(session, url, FACILITY_INDEX)
             if html is None:
                 logging.error(f"Giving up on {url}")
@@ -285,7 +297,7 @@ def main():
     by_code = {}
     for product in all_products:
         by_code[product["sub_category_number"]] = by_code.get(product["sub_category_number"], 0) + 1
-    logging.info(f"Scraping completed. Rows per code: {by_code}")
+    logging.info(f"Scraping completed. Rows per code: {by_code}; {blockwait.summary()}")
 
 
 if __name__ == "__main__":

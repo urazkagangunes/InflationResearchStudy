@@ -26,6 +26,9 @@ from pathlib import Path
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 BASE_URL = "https://www.sportive.com.tr"
 
@@ -106,14 +109,24 @@ def extract_listing(html):
 
 def fetch_listing(session, path, page):
     url = BASE_URL + path
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.get(
                 url, params={"page": page} if page > 1 else None, timeout=REQUEST_TIMEOUT
             )
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{path} page {page}: HTTP {response.status_code}",
+                                  response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logging.warning(f"HTTP {response.status_code} for {path} page {page} (blocked)")
+                return None
             if response.status_code == 200:
                 listing = extract_listing(response.text)
                 if listing is not None:
+                    blockwait.ok()
                     return listing
                 logging.warning(f"No listing data in {path} page {page} (attempt {attempt})")
             else:
@@ -161,7 +174,7 @@ def scrape_category(session, path, sub_category, max_pages, name_filter=None):
         if not listing.get("products"):
             break
         page += 1
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
     return products, True
 
 
@@ -171,7 +184,7 @@ def save_to_csv(products, output_file):
         writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(products)
-    logging.info(f"Saved {len(products)} products to {output_file}")
+    logging.info(f"Saved {len(products)} products to {output_file}; {blockwait.summary()}")
 
 
 def main():
@@ -193,10 +206,16 @@ def main():
         session.headers.update(HEADERS)
         # Homepage first (same as a browser visit), then the listings.
         try:
-            session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+            while True:
+                home = session.get(BASE_URL + "/", timeout=REQUEST_TIMEOUT)
+                if blockwait.blocked(home) and blockwait.wait(
+                    f"homepage: HTTP {home.status_code}", home.headers.get("Retry-After")
+                ):
+                    continue
+                break
         except RequestException as error:
             logging.warning(f"Homepage request failed: {error}")
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
 
         for group, path, sub_category in categories:
             found, ok = scrape_category(
@@ -209,7 +228,7 @@ def main():
                 if product["id"] not in seen:
                     seen.add(product["id"])
                     products.append(product)
-            time.sleep(PAGE_DELAY)
+            blockwait.pause(PAGE_DELAY)
 
     if failed:
         logging.error(f"Failed categories: {', '.join(failed)}. CSV not written.")

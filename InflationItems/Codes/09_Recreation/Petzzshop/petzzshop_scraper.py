@@ -26,6 +26,9 @@ from pathlib import Path
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 BASE_URL = "https://www.petzzshop.com"
 CATEGORY_NUMBER = "9"
@@ -103,10 +106,19 @@ def fold(text):
 
 
 def fetch_with_retry(call, description):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = call()
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{description}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                logger.warning(f"HTTP {response.status_code} for {description} (blocked)")
+                return None
             if response.status_code == 200:
+                blockwait.ok()
                 return response
             logger.warning(f"HTTP {response.status_code} for {description} (attempt {attempt})")
         except (RequestException, ValueError) as error:
@@ -313,7 +325,7 @@ def scrape(max_pages):
     seen_products = 0
 
     while page <= min(total_pages or max_pages, max_pages):
-        time.sleep(PAGE_DELAY)
+        blockwait.pause(PAGE_DELAY)
         result = search_page(session, config, page)
         if result is None:
             logger.error(f"Giving up on page {page}")
@@ -359,7 +371,7 @@ def main():
 
     path = write_csv(rows, args.date)
     food = sum(1 for row in rows if row["sub_category_number"] == PET_FOOD_CODE)
-    logger.info(f"Wrote {len(rows)} rows ({food} pet food, {len(rows) - food} other pet products) to {path.name}")
+    logger.info(f"Wrote {len(rows)} rows ({food} pet food, {len(rows) - food} other pet products) to {path.name}; {blockwait.summary()}")
     return 0
 
 

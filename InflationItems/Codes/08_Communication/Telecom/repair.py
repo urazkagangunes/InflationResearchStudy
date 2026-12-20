@@ -14,15 +14,14 @@ Usage:  python repair.py [--operator apple|samsung|huawei|gsmiletisim|all] [--li
 """
 
 import json
-import random
 import re
-import time
 
 from bs4 import BeautifulSoup
 
 from scraper import OUT_ROOT, Blocked, Fetcher, log, row, run, tl, tr_lower
 
 import tuik08  # noqa: E402  (scraper.py put 08_Communication/ on sys.path)
+import blockwait  # noqa: E402  (scraper.py put Codes/ on sys.path: gradual wait on 403/429/challenge)
 
 FIELDS = tuik08.COLUMNS + ["date", "operator", "group", "product_id", "service", "list_price", "url"]
 
@@ -151,14 +150,22 @@ def huawei(limit):
         return ((jsonp(body).get("responseData") or {}).get("productList") or []) if body else []
 
     def price(sku):
-        for _ in range(2):
-            time.sleep(random.uniform(1.5, 3.5))
+        tries = 0
+        while tries < 2:
+            tries += 1
+            blockwait.pause(1.5, 3.5)
             f.n += 1
             r = f.s.post(f"{HUAWEI_API}/cspm/queryMaterialPrice/1000", timeout=40,
                          headers={"Content-Type": "application/json"},
                          data=json.dumps({"countryCode": "TR", "languageCode": "tr", "timeZone": "GMT+03:00",
                                           "skuCode": sku, "siteCode": "tr_TR"}))
+            if blockwait.blocked(r):
+                if blockwait.wait(f"huawei price {sku}: HTTP {r.status_code}", r.headers.get("Retry-After")):
+                    tries -= 1  # a block does not use up a retry
+                    continue
+                break
             if r.status_code == 200:
+                blockwait.ok()
                 return jsonp(r.text).get("responseData") or {}
         raise Blocked(f"huawei price {sku}: HTTP {r.status_code}")
 

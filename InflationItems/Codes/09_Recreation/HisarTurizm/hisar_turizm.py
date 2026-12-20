@@ -15,6 +15,9 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 from curl_cffi.requests.exceptions import RequestException
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -184,7 +187,9 @@ def build_session():
 
 
 def request_with_retry(session, method, url, **kwargs):
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while attempt < MAX_RETRIES:
+        attempt += 1
         try:
             response = session.request(
                 method,
@@ -193,8 +198,15 @@ def request_with_retry(session, method, url, **kwargs):
                 **kwargs,
             )
 
+            if blockwait.blocked(response):
+                if blockwait.wait(f"{url}: HTTP {response.status_code}", response.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
+                raise RequestException(f"Giving up on {url}: blocked (HTTP {response.status_code})")
+
             if response.status_code not in (429, 500, 502, 503, 504):
                 response.raise_for_status()
+                blockwait.ok()
                 return response
 
             logger.warning(
@@ -331,7 +343,7 @@ def fetch_tours(session, url):
 
     while page <= MAX_PAGES:
         if page > 1:
-            time.sleep(PAGE_DELAY_SECONDS)
+            blockwait.pause(PAGE_DELAY_SECONDS)
 
         response = request_with_retry(
             session,
@@ -436,10 +448,15 @@ def get_tcmb_rates(
             "EUR": Decimal(str(eur_override)),
         }
 
-    response = session.get(
-        TCMB_URL,
-        timeout=REQUEST_TIMEOUT,
-    )
+    while True:
+        response = session.get(
+            TCMB_URL,
+            timeout=REQUEST_TIMEOUT,
+        )
+
+        if not (blockwait.blocked(response) and blockwait.wait(
+                f"{TCMB_URL}: HTTP {response.status_code}", response.headers.get("Retry-After"))):
+            break
 
     response.raise_for_status()
 
@@ -994,6 +1011,7 @@ def main():
         "File:",
         output_file,
     )
+    print("Blocks:", blockwait.summary())
     print("------------------------------------------")
 
 

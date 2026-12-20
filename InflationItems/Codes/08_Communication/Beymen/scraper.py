@@ -15,7 +15,6 @@ import csv
 import json
 import logging
 import os
-import random
 import re
 import shutil
 import subprocess
@@ -29,6 +28,8 @@ from curl_cffi import requests as cffi_requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tuik08  # noqa: E402  (08_Communication/tuik08.py)
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
 
 BASE_API_URL = "https://www.beymen.com/api/product/list"
 TARGET_WEB_URL = "https://www.beymen.com/tr/teknoloji-95935"
@@ -49,7 +50,9 @@ log = logging.getLogger("beymen")
 
 
 class Blocked(Exception):
-    pass
+    def __init__(self, status=None, retry_after=None):
+        super().__init__(f"HTTP {status}")
+        self.status, self.retry_after = status, retry_after
 
 
 def chrome_major_version():
@@ -132,8 +135,8 @@ def fetch_page(session, page):
             log.warning("Page %d attempt %d failed: %s", page, attempt, e)
             time.sleep(wait)
             continue
-        if r.status_code == 403:
-            raise Blocked()
+        if blockwait.blocked(r):
+            raise Blocked(r.status_code, r.headers.get("Retry-After"))
         if r.status_code >= 400:
             log.warning("Page %d HTTP %d (attempt %d)", page, r.status_code, attempt)
             time.sleep(wait)
@@ -144,6 +147,7 @@ def fetch_page(session, page):
             log.warning("Page %d bad JSON (attempt %d): %s", page, attempt, e)
             time.sleep(wait)
             continue
+        blockwait.ok()
         return data.get("productList") or data.get("products") or [], data.get("totalPageCount")
     raise RuntimeError(f"page {page} failed after {PAGE_ATTEMPTS} attempts")
 
@@ -177,17 +181,23 @@ def scrape_beymen():
                 try:
                     products, reported = fetch_page(state["session"], page)
                     break
-                except Blocked:
-                    if state["used_browser"]:
-                        log.error("403 on page %d even with fresh browser cookies.", page)
-                        return None
-                    log.warning("403 on page %d; refreshing cookies with browser.", page)
-                    state["used_browser"] = True
-                    try:
-                        state["session"] = make_session(get_stealth_cookies(TARGET_WEB_URL))
-                    except Exception as e:
-                        log.error("Browser cookie collection failed: %s", e)
-                        return None
+                except Blocked as b:
+                    # first 403: fresh Akamai cookies from the browser (the intended path);
+                    # still blocked after that (or the refresh failed, or 429/503): gradual wait
+                    if b.status == 403 and not state["used_browser"]:
+                        log.warning("403 on page %d; refreshing cookies with browser.", page)
+                        state["used_browser"] = True
+                        try:
+                            state["session"] = make_session(get_stealth_cookies(TARGET_WEB_URL))
+                            continue
+                        except Exception as e:
+                            log.error("Browser cookie collection failed: %s", e)
+                    reason = (f"page {page}: HTTP {b.status}"
+                              + (" even with fresh browser cookies" if state["used_browser"] else ""))
+                    if blockwait.wait(reason, b.retry_after):
+                        continue
+                    log.error("Page %d still blocked (%s).", page, b)
+                    return None
                 except Exception as e:
                     log.error("Page %d: %s", page, e)
                     return None
@@ -200,8 +210,8 @@ def scrape_beymen():
                     continue
                 seen.add(pid)
                 name = item.get("displayName")
-                code = tuik08.classify(name)
-                writer.writerow([name, item.get("actualPrice"), tuik08.category_of(code), code, pid])
+                code = tuik08.classify_any(name)
+                writer.writerow([name, item.get("actualPrice"), tuik08.category_number(code), code, pid])
                 state["total"] += 1
             f.flush()
             if products:
@@ -226,7 +236,7 @@ def scrape_beymen():
             else:
                 streak = 0
             page += 1
-            time.sleep(random.uniform(1.5, 3.5))
+            blockwait.pause(1.5, 3.5)
 
         if failed and streak < MAX_CONSECUTIVE_FAILED and state.get("total_pages"):
             log.warning("Retrying %d skipped page(s) %s after a pause.", len(failed), failed)
@@ -240,7 +250,7 @@ def scrape_beymen():
         log.error("No data collected.")
         sys.exit(1)
     os.replace(tmp_file, out_file)
-    log.info("Saved %d rows to %s", total, out_file)
+    log.info("Saved %d rows to %s; %s", total, out_file, blockwait.summary())
     if failed:
         log.error("Pages missing from this run: %s", failed)
         sys.exit(1)  # data is saved; run_scraper.sh logs FAILED so the daily report flags it

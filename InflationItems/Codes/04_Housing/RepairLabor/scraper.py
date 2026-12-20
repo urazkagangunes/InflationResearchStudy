@@ -52,6 +52,9 @@ from pathlib import Path
 
 from curl_cffi import requests
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if p.name == "Codes")))
+import blockwait  # noqa: E402  (Codes/blockwait.py: gradual wait on 403/429/challenge)
+
 SITEMAP_INDEX = "https://armut.com/sitemap.xml"
 PAGE_RE = re.compile(r"^https://armut\.com/fiyatlari/[a-z0-9-]+_(\d+)_(\d+)$")
 BACKOFF = [2, 5, 10]  # seconds waited after each failed request, then give up
@@ -81,8 +84,10 @@ class Client:
         self.session = requests.Session(impersonate="chrome")
 
     def get(self, url: str, **kwargs):
-        for attempt in range(1, len(BACKOFF) + 2):
-            wait = self.delay * random.uniform(0.8, 1.4) - (time.monotonic() - self._last)
+        attempt = 0
+        while attempt < len(BACKOFF) + 1:
+            attempt += 1
+            wait = self.delay * random.uniform(0.8, 1.4) * (1 + blockwait.level()) - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             try:
@@ -91,7 +96,12 @@ class Client:
                 log.warning("%s attempt %d: %s", url, attempt, exc)
                 resp = None
             self._last = time.monotonic()
+            if resp is not None and blockwait.blocked(resp):
+                if blockwait.wait(f"{url}: HTTP {resp.status_code}", resp.headers.get("Retry-After")):
+                    attempt -= 1  # a block does not use up an error retry
+                    continue
             if resp is not None and resp.status_code == 200:
+                blockwait.ok()
                 return resp
             status = resp.status_code if resp is not None else "error"
             log.warning("%s attempt %d: HTTP %s", url, attempt, status)
@@ -239,7 +249,7 @@ def main():
     collected_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     csv_path = Path(args.output) if args.output else day_path(date.today().isoformat())
     write_csv(csv_path, rows, collected_at)
-    log.info("wrote %d rows to %s", len(rows), csv_path)
+    log.info("wrote %d rows to %s; %s", len(rows), csv_path, blockwait.summary())
     if args.backfill:
         written = kept = 0
         for day, day_rows in sorted(history.items()):
