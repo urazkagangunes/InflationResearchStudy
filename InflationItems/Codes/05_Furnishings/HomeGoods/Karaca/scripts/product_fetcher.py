@@ -36,6 +36,10 @@ class CategoryFetchResult:
     complete: bool
 
 
+class CategoryPageGone(RuntimeError):
+    """The site answers 404 for a category page."""
+
+
 def _make_session() -> requests.Session:
     session = requests.Session()
     session.headers.update(config.DEFAULT_HEADERS)
@@ -257,6 +261,8 @@ def _fetch_page_html(session: requests.Session, url: str) -> str:
     for attempt in range(1, config.MAX_RETRIES + 1):
         try:
             response = session.get(url, timeout=30)
+            if response.status_code == 404:
+                raise CategoryPageGone(f"Karaca category page not found: {url}")
             response.raise_for_status()
             return response.text
         except requests.RequestException as exc:
@@ -310,7 +316,14 @@ def fetch_products_for_category(
         if page > 1 and delay:
             time.sleep(random.uniform(delay, delay * 3))
 
-        state, html = _fetch_listing(session, build_page_url(category["url"], page))
+        try:
+            state, html = _fetch_listing(session, build_page_url(category["url"], page))
+        except CategoryPageGone:
+            if page > 1:
+                raise
+            # The menu can keep linking to a removed category (2026-12-23: Aplik).
+            logger.warning("Category '%s' page is gone (404); skipping it.", category["name"])
+            break
         if state is None:
             if page == 1:
                 logger.warning("Category '%s' has no Karaca product listing.", category["name"])

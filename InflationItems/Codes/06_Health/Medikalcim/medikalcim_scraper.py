@@ -1,4 +1,5 @@
 import csv
+import re
 import sys
 import time
 from datetime import datetime
@@ -14,7 +15,8 @@ HEADERS = {
     "User-Agent": "InflationResearchStudy/1.0 (academic price index research)",
     "Accept-Language": "tr-TR,tr;q=0.9",
 }
-# robots.txt asks for Crawl-delay: 30, so a full run takes about 10 minutes.
+# robots.txt asked for Crawl-delay: 30 before the December 2026 redesign; the
+# delay is kept, so a full run takes about 10 minutes.
 DELAY = 30
 MIN_PRODUCTS = 300
 MAX_PAGES = 20
@@ -58,7 +60,8 @@ def scrape_category(session, slug):
     seen = set()
     category = slug
     for page in range(1, MAX_PAGES + 1):
-        params = {"tp": page} if page > 1 else None
+        # The December 2026 redesign pages with ?s=N (before: ?tp=N).
+        params = {"s": page} if page > 1 else None
         resp = session.get(f"{BASE}/kategori/{slug}", params=params, timeout=30)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -67,9 +70,9 @@ def scrape_category(session, slug):
         if page == 1 and h1:
             category = h1.get_text(strip=True)
         new = 0
-        for item in soup.select(".showcase"):
-            link = item.select_one(".showcase-title a")
-            price_el = item.select_one(".showcase-price-new")
+        for item in soup.select("article.mt-ukart"):
+            link = item.select_one("a.mt-ukart-ad")
+            price_el = item.select_one(".mt-ukart-yeni")
             if not link or link.get("href") in seen:
                 continue
             seen.add(link.get("href"))
@@ -78,7 +81,8 @@ def scrape_category(session, slug):
             if price:
                 rows.append((link.get("href"), link.get_text(strip=True), price, category))
         time.sleep(DELAY)
-        if new == 0 or not soup.select_one(f'a[href*="tp={page + 1}"]'):
+        pages = {int(m) for a in soup.select("a[href]") for m in re.findall(r"[?&]s=(\d+)", a["href"])}
+        if new == 0 or page + 1 not in pages:
             break
     return rows
 
