@@ -1,0 +1,12 @@
+month,Standard_Baseline_try,Celiac_GlutenFree_try,Celiac_GlutenFree_premium_try,Celiac_GlutenFree_premium_pct,Diabetes_LowGI_try,Diabetes_LowGI_premium_try,Diabetes_LowGI_premium_pct,LactoseFree_Patient_try,LactoseFree_Patient_premium_try,LactoseFree_Patient_premium_pct,LactoseFree_Patient_missing,Standard_Baseline_missing,Celiac_GlutenFree_missing,Diabetes_LowGI_missing,Standard_Baseline_mom_pct,Standard_Baseline_index,Celiac_GlutenFree_mom_pct,Celiac_GlutenFree_index,Diabetes_LowGI_mom_pct,Diabetes_LowGI_index,LactoseFree_Patient_mom_pct,LactoseFree_Patient_index
+2026-02,35984.84,36933.5,948.66,2.64,35964.43,-20.41,-0.06,37216.26,1231.42,3.42,,,,,,100.0,,100.0,,100.0,,100.0
+2026-03,34264.53,35328.79,1064.26,3.11,35979.8,1715.27,5.01,36527.18,2262.65,6.6,,,,,-4.78,95.22,-4.34,95.66,0.04,100.04,-1.85,98.15
+2026-04,33966.44,35609.51,1643.07,4.84,37322.3,3355.86,9.88,35668.67,1702.23,5.01,,,,,-0.87,94.39,0.79,96.42,3.73,103.78,-2.35,95.84
+2026-05,34785.01,36291.52,1506.51,4.33,35273.19,488.18,1.4,36241.59,1456.58,4.19,,,,,2.41,96.67,1.92,98.26,-5.49,98.08,1.61,97.38
+2026-06,44260.94,44856.47,595.53,1.35,47382.22,3121.28,7.05,,,,"LactoseFree_Yogurt, LactoseFree_Cheese",,,,27.24,123.0,23.6,121.45,34.33,131.75,,
+2026-07,,,,,,,,,,,"LactoseFree_Yogurt, LactoseFree_Cheese, Eggs, Nuts, Bread, Banana, Onion, Olive_Oil, Grissini","Yogurt, White_Cheese, Eggs, Nuts, Bread, Banana, Onion, Olive_Oil, Grissini","Yogurt, White_Cheese, Eggs, Nuts, GF_Bread_Flour, Banana, Onion, Olive_Oil, GF_Snacks","Yogurt, White_Cheese, Eggs, Nuts, Diabetic_Bread, Onion, Olive_Oil, Diabetic_Snacks",,,,,,,,
+2026-08,35941.12,38685.67,2744.55,7.64,36539.73,598.61,1.67,39526.89,3585.77,9.98,,,,,,99.88,,104.74,,101.6,,106.21
+2026-09,37193.94,39837.67,2643.73,7.11,40796.94,3603.0,9.69,39007.79,1813.85,4.88,,,,,3.49,103.36,2.98,107.86,11.65,113.44,-1.31,104.81
+2026-10,35477.56,37151.18,1673.62,4.72,36681.7,1204.14,3.39,36803.83,1326.27,3.74,,,,,-4.61,98.59,-6.74,100.59,-10.09,101.99,-5.65,98.89
+2026-11,37361.96,38998.66,1636.7,4.38,36643.14,-718.82,-1.92,38683.38,1321.42,3.54,,,,,5.31,103.83,4.97,105.59,-0.11,101.89,5.11,103.94
+2026-12,36187.73,37952.88,1765.15,4.88,37011.02,823.29,2.28,37572.83,1385.1,3.83,,,,,-3.14,100.56,-2.68,102.76,1.0,102.91,-2.87,100.96

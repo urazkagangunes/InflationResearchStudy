@@ -1,0 +1,8 @@
+month,compare_month,n_matched,stores,Q1_Cheapest_jevons_pct,Q2_LowMid_jevons_pct,Q3_HighMid_jevons_pct,Q4_MostExpensive_jevons_pct,cheapflation_gap_q1_minus_q4_pp,Q1_Cheapest_index,Q4_MostExpensive_index
+2026-03,2026-02,1184,sok_market,1.323,0.436,0.989,0.741,0.582,101.32,100.74
+2026-04,2026-03,4583,A101,1.136,1.22,1.038,0.331,0.805,102.47,101.07
+2026-05,2026-04,4740,A101,1.154,1.375,0.51,0.774,0.38,103.66,101.86
+2026-09,2026-08,6924,"A101, Tarım Kredi Kooperatif",1.703,1.682,1.486,0.787,0.916,105.42,102.66
+2026-10,2026-09,7128,"A101, Tarım Kredi Kooperatif",2.922,2.217,2.007,0.55,2.372,108.5,103.22
+2026-11,2026-10,9681,"A101, Hakmar, Tarım Kredi Kooperatif, sok_market",0.992,0.799,0.582,0.165,0.827,109.58,103.39
+2026-12,2026-11,8107,"A101, Hakmar, Tarım Kredi Kooperatif, sok_market",1.041,0.523,0.816,0.106,0.935,110.72,103.5

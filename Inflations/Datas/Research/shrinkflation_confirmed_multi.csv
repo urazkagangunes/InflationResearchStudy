@@ -1,0 +1,6 @@
+base_name,unit,old_size,new_size,size_change_pct,n_stores,stores,example_old,example_new,median_nominal_chg_pct,median_unit_price_chg_pct,median_hidden_pp
+taneli yesil zeytin karmasi <Q>,g,500.0,300.0,-40.0,2,"Macrocenter, Migros",Taneli Yeşil Zeytin Karması 500 G,Taneli Yeşil Zeytin Karması 300 G,-13.38,44.370000000000005,57.75
+bahcivan tam yagli taze kasar peyniri <Q>,g,400.0,350.0,-12.5,2,"Macrocenter, Migros",Bahçıvan Tam Yağlı Taze Kaşar Peyniri 400 G,Bahçıvan Tam Yağlı Taze Kaşar Peyniri 350 G,-13.9,-1.5950000000000006,12.3
+bahcivan dil peyniri <Q>,g,200.0,180.0,-10.0,2,"Macrocenter, Migros",Bahçıvan Dil Peyniri 200 G,Bahçıvan Dil Peyniri 180 G,-4.35,6.28,10.63
+besler bi lokma macar salam <Q>,g,55.0,50.0,-9.09,2,"Cagri, Sariyer",Beşler Bi Lokma Macar Salam 55 gr,Beşler Bi Lokma Macar Salam 50 gr,0.0,10.0,10.0
+bahcivan cecil peyniri <Q>,g,200.0,180.0,-10.0,2,"Macrocenter, Migros",Bahçıvan Çeçil Peyniri 200 G,Bahçıvan Çeçil Peyniri 180 G,-21.950000000000003,-13.28,8.67

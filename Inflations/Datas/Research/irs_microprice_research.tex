@@ -1,0 +1,223 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\title{Beyond Headline CPI: Shrinkflation, Cheapflation, Intraweek Rigidity, and Vulnerable-Group Inflation in T{\"u}rkiye from Daily Online Microdata}
+
+\author{\IEEEauthorblockN{InflationResearchStudy (IRS) Research Team}
+\IEEEauthorblockA{\textit{Web-Based Price Index Project for T{\"u}rkiye}\\
+Dataset Coverage: Feb--Dec 2026 ($\approx 110$ Retailers, 13 COICOP Categories, $>690{,}000$ Matched SKUs/Month)}
+}
+
+\maketitle
+
+\begin{abstract}
+High-frequency web-scraped retail price datasets pioneered by the MIT Billion Prices Project, Inflaci{\'o}n Verdadera, and the Harvard Pricing Lab enable empirical inflation research far beyond aggregate Consumer Price Index (CPI) replication. Extending the Turkish InflationResearchStudy (IRS) dataset (February--December 2026; 110 online retailers across all 13 T{\"U}{\.I}K COICOP divisions, including 27 food supermarkets and 26 healthcare/medical providers), this paper presents six empirical micro-price studies and a structured research agenda. First, we detect \textbf{196 package-downsizing transitions} across 18 supermarkets, of which \textbf{159 are inflationary shrinkflation events} exhibiting a median size cut of $-16.67\%$, a median nominal price change of $0.00\%$, and $+20.00$ percentage points (pp) of hidden unit-price inflation; a simple 1--2 character edit-distance heuristic captures $70.9\%$ of cases. Complementarily, assortment quality-mix analysis reveals \textbf{skimpflation} via shelf-share shifts toward poultry deli meats ($+11.27$\,pp), low-fat dairy ($+7.41$\,pp), and processed ``tost'' cheese ($+2.60$\,pp). Second, replicating Cavallo and Kryvtsov's \textbf{cheapflation} framework across 872,330 monthly product-store observations, the cheapest quartile (Q1) within identical 7-digit COICOP food subcategories inflated by $+17.94\%$ versus $+9.51\%$ for the most expensive quartile (Q4)---an \textbf{$+8.43$\,pp regressive gap} ($+7.22$\,pp inside hard discounters A101, \c{S}OK, Hakmar, and Tar{\i}m Kredi alone). Third, restricting the official T{\"U}{\.I}K-weighted CPI engine to a balanced common sample of \textbf{weekends vs.\ weekdays} reveals that weekend-only cumulative CPI ($108.57$) ran \textbf{$-3.26$\,pp below weekday-only CPI ($111.84$)}, with all-days CPI sitting strictly in between ($109.91$), driven by strong intraweek price-setting seasonality: repricing peaks on Tuesdays ($3.12\%$) and collapses on Sundays ($0.95\%$), while Thursdays/Fridays carry negative median repricing ($-0.70\%$ to $-1.33\%$) followed by Monday upward resets ($+7.20\%$). Fourth, constructing \textbf{special-diet hunger thresholds} and \textbf{disability/chronic-illness indices} reveals a $+4.88\%$ Celiac (gluten-free) basket premium ($+2.20$\,pp excess inflation), $+2.35$\,pp excess diabetic food inflation, rapid 2-month medical-aid inflation ($+7.51\%$ for wheelchairs, $+8.98\%$ for contact lenses vs.\ $-0.05\%$ regulated pharmaceutical stickiness), and $+1.32$\,pp higher cumulative CPI for disabled households. Finally, we measure temporary \textbf{stockout rates} ($3.0\%$--$12.4\%$) and \textbf{cross-store price dispersion} (mean max/min ratio $1.31$--$1.46\times$), and synthesize 14 non-forecasting research directions from contemporary micro-price literature.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Billion Prices Project, Shrinkflation, Skimpflation, Cheapflation, Price Rigidity, Hunger Threshold, Disability Cost of Living, Micro-Price Data, T{\"u}rkiye.
+\end{IEEEkeywords}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Official Consumer Price Index (CPI) releases aggregate millions of retail transactions into a single monthly headline figure. While essential for macroeconomic policy, headline CPI masks substantial heterogeneity in how inflation is experienced across package sizes, product quality tiers, days of the week, store formats, and vulnerable demographic groups. The \textit{Inflaci{\'o}n Verdadera} initiative~\cite{cavallo2013online}, the MIT \textit{Billion Prices Project} (BPP)~\cite{cavallo2016billion}, and the Harvard \textit{Pricing Lab}~\cite{cavallo2023stockouts,cavallo2024cheapflation,cavallo2025turning} demonstrated that daily web-scraped online prices from multi-channel retailers closely mirror offline posted prices~\cite{cavallo2017online} while eliminating the temporal-aggregation biases inherent in monthly CPI sampling and weekly scanner unit values~\cite{cavallo2018scraped}.
+
+Building on our T{\"U}{\.I}K COICOP-weighted web-based price index for T{\"u}rkiye~\cite{gunes2026cpi}, this study extracts deeper microeconomic meaning from the InflationResearchStudy (IRS) daily corpus spanning February--December 2026 ($\approx 110$ retailers across all 13 COICOP divisions, including 27 supermarkets in \texttt{01\_Food}, 26 medical/healthcare sources in \texttt{06\_Health}, and 46 city rental groups in \texttt{04\_Housing}). Specifically, we operationalize and empirically test six core questions grounded in BPP, Inflaci{\'o}n Verdadera, and Pricing Lab methodologies:
+\begin{enumerate}
+    \item \textbf{Shrinkflation \& Skimpflation:} How prevalent are hidden package-size reductions and quality/ingredient downgrades in Turkish supermarkets, and how much unmeasured unit-price inflation do they generate?
+    \item \textbf{Cheapflation:} Following Cavallo and Kryvtsov~\cite{cavallo2024cheapflation}, do the lowest-priced food SKUs and discount chains inflate faster than premium varieties, imposing a regressive inflation gradient?
+    \item \textbf{Weekend vs.\ Weekday CPI \& Intraweek Price Setting:} Does computing the T{\"U}{\.I}K-weighted CPI exclusively on weekends alter measured inflation, and how does daily repricing frequency vary across Monday--Sunday?
+    \item \textbf{Vulnerable-Group Hunger Thresholds \& Inflation:} What are the monthly food-basket costs and inflation rates for chronically ill (Celiac, diabetic, lactose-intolerant) and disabled individuals when combining supermarket special-diet SKUs with \texttt{06\_Health} assistive/medical-device prices?
+    \item \textbf{Stockouts \& Cross-Store Price Dispersion:} How do temporary product shortages~\cite{cavallo2023stockouts} and cross-retailer price spreads evolve across 27 competing supermarkets?
+    \item \textbf{Non-Forecasting Research Agenda:} What additional publishable empirical studies (strictly excluding inflation forecasting) can be executed on this dataset?
+\end{enumerate}
+
+% ==============================================================================
+\section{Data and Empirical Methodology}
+\label{sec:method}
+
+The IRS repository archives daily UTF-8 CSV snapshots (\texttt{product\_name}, \texttt{price}, \texttt{category\_number}, \texttt{sub\_category\_number}) across 13 COICOP divisions from February 2026 through December 24, 2026. All price comparisons enforce a log-symmetric outlier band $p_t / p_0 \in [1/1.8,\, 1.8]$ (matching \texttt{turkey\_inflation.py}~\cite{gunes2026cpi}) and a store-level match-collapse guard ($\ge 25\%$ matched share for stores with $\ge 50$ base SKUs). Elementary aggregation uses the Jevons geometric index:
+\begin{equation}
+    \pi^{\text{Jevons}}_{t} = \left[\exp\!\left(\frac{1}{N}\sum_{i=1}^{N}\ln\frac{p_{i,t}}{p_{i,t-1}}\right) - 1\right]\times 100.
+\end{equation}
+
+\subsection{Shrinkflation and Skimpflation Detection}
+We explicitly distinguish \textit{shrinkflation} (quantity/weight reduction at constant or rising price) from \textit{skimpflation} (quality or ingredient downgrade). For shrinkflation across all 27 \texttt{01\_Food} stores, we parse standardized quantities ($g$, $ml$, or pack count, including multipacks such as $6\times 200$\,ml) to form a normalized base key $(s, b, u, W)$. A downsizing transition is flagged when, within the same store $s$: (i) a larger SKU $W_{\text{old}}$ appeared for $\ge 3$ scrapes and vanished $\ge 7$ days before the store's final scrape; (ii) a smaller SKU $W_{\text{new}}$ ($0.50 \le W_{\text{new}}/W_{\text{old}} \le 0.98$) entered $\ge 7$ days after the store's first scrape; and (iii) co-existence overlap is $\le 21$ days (eliminating permanently co-existing pack sizes) with a gap $\le 120$ days. Hidden unit-price inflation is:
+\begin{equation}
+    \Delta \pi^{\text{hidden}} = \left(\frac{P_{\text{new}}/W_{\text{new}}}{P_{\text{old}}/W_{\text{old}}} - 1\right)\!\times 100 - \left(\frac{P_{\text{new}}}{P_{\text{old}}} - 1\right)\!\times 100.
+\end{equation}
+We also evaluate a bounded Levenshtein edit-distance heuristic ($d_L \le 2$) on normalized titles to test whether 1--2 character replacements capture downsizing. For skimpflation, we track both direct tier-downgrade SKU replacements (e.g., \textit{ka\c{s}ar peyniri} $\to$ \textit{tost/eritme peyniri}, \textit{tam ya\u{g}l{\i}} $\to$ \textit{yar{\i}m/az ya\u{g}l{\i}}, percentage-content and ply drops) and monthly catalog quality-mix shares across 11 core supermarkets.
+
+\subsection{Cheapflation, Stockouts, and Cross-Store Dispersion}
+Following Cavallo and Kryvtsov~\cite{cavallo2024cheapflation}, we aggregate 872,330 monthly `(store, product)` observations across all 27 food chains. Within each `(store, 7-digit COICOP subcategory)` cell containing $\ge 8$ matched SKUs, products are ranked by base-period price $p_{t-1}$ into quartiles Q1 (cheapest 25\%) through Q4 (most expensive 25\%). The monthly \textit{cheapflation gap} is $\pi^{\text{Q1}}_t - \pi^{\text{Q4}}_t$. Note that B{\.I}M is absent from the corpus; we therefore analyze hard discounters via A101 (175 days), \c{S}OK (68 days), Hakmar (63 days), and Tar{\i}m Kredi Kooperatif (105 days) alongside mid-tier national chains (Migros, CarrefourSA), premium retail (Macrocenter), and 16 regional chains.
+
+Following Cavallo and Kryvtsov~\cite{cavallo2023stockouts}, we isolate genuine \textit{temporary stockouts} from permanent delistings using a sweep-line active-SKU pool: on healthy scrape days ($\ge 75\%$ of a store's median catalog size), an SKU is active if it appeared strictly before and strictly after day $t$; its absence on day $t$ is a verified temporary stockout. Cross-store dispersion is computed monthly across identical normalized products sold simultaneously in $\ge 3$ stores (filtering $\max/\min > 4$ unit mismatches).
+
+\subsection{Weekend-Only CPI and Day-of-Week Repricing}
+Importing the exact \texttt{turkey\_inflation.py} T{\"U}{\.I}K-weighted CPI engine, we partition daily scrapes in each month (Feb--Dec 2026) into \textit{All Days}, \textit{Weekend-Only} (Saturday--Sunday), and \textit{Weekday-Only} (Monday--Friday) buckets, computing identical monthly-average Jevons--Laspeyres CPI indices. Consecutive calendar-day transitions ($t-1 \to t$, 46--47 weeks per weekday, 224k--318k matched SKUs/day) yield day-of-week repricing probabilities and median nonzero jump sizes.
+
+\subsection{Disability and Chronic-Illness Baskets}
+Extending the repository's 16-item monthly \textit{Hunger Threshold} (4-person household, modeled on \textit{Inflaci{\'o}n Verdadera}'s Basic Food Basket~\cite{cavallo2013online}), we construct clinically grounded substitution baskets using unit-price normalized (TRY/kg, TRY/L, TRY/piece) supermarket SKUs: \textbf{Celiac/Gluten-Free} (substituting gluten-free bread/flour and snacks~\cite{estevez2016gluten,lee2019persistent}), \textbf{Diabetes/Low-GI} (whole-wheat/rye bread, sugar-free/high-fiber snacks, low-GI fruits), and \textbf{Lactose-Free} (lactose-free yogurt and cheese). To capture the \textit{extra cost of disability}~\cite{zaidi2005comparing,morciano2015extra}, we measure Oct--Dec 2026 inflation across eight \texttt{06\_Health} providers (Poylin, Medikalcim, Baymedikal, Fizyoterapistimiz, Sel\c{c}uk Ecza, SGK Kat{\i}l{\i}m Pay{\i}, G{\"o}z{\"u}m Optik, LensMarket) and compute reweighted CPI series reflecting elevated health (15--18\% vs.\ T{\"U}{\.I}K's 2.79\%), food (30--32\% vs.\ 24.44\%), and housing (15--18\% vs.\ 11.40\%) expenditure shares.
+
+% ==============================================================================
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Shrinkflation and Skimpflation}
+Across 27 food supermarkets, we detect \textbf{196 downsizing transitions} across 18 chains: \textbf{118 pure shrinkflation} events (size reduced, nominal price flat or $\le +5\%$, unit price increased), \textbf{41 double-squeeze} events (simultaneous size cut and $>+5\%$ price hike), and 37 proportional downsizings. Among the \textbf{159 inflationary shrinkflation events}, the median package cut is \textbf{$-16.67\%$}, the median nominal sticker-price change is \textbf{$+0.00\%$}, and the median unit-price increase is \textbf{$+20.00\%$} (mean $+28.43$\,pp)---implying \textbf{$+20.00$\,pp of conditional hidden inflation} per affected SKU. Because these 159 SKUs represent $0.12\%$ of all 131,221 weighted SKU-store spells ($0.39\%$ in the longest-running chain, Gurmar), their unweighted aggregate contribution to total food CPI is modest ($\approx +0.03$\,pp overall; $+0.15$\,pp in Gurmar), closely mirroring U.S.\ BLS shrinkflation findings while disproportionately affecting consumer inflation perceptions due to concentration in staple brands. The 1--2 character Levenshtein heuristic captures \textbf{139 of 196 events ($70.9\%$)}, validating its utility as a fast screen while showing that weight-normalized parsing recovers the remaining $29.1\%$ (e.g., unit transitions like \texttt{1 Kg} $\to$ \texttt{850 g}). Table~\ref{tab:shrinkflation} reports multi-store confirmed manufacturer downsizings.
+
+\begin{table}[t]
+\centering
+\caption{Multi-Store Confirmed Shrinkflation Transitions (Feb--Dec 2026)}
+\label{tab:shrinkflation}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Product Transition (Old $\to$ New)} & \textbf{Stores} & \textbf{Size} & \textbf{Nom.} & \textbf{Hidden} \\
+\midrule
+Taneli Ye\c{s}il Zeytin Karmas{\i} 500g $\to$ 300g & 2 & $-40.0\%$ & $-13.4\%$ & $+57.8$\,pp \\
+Bah\c{c}{\i}van Taze Ka\c{s}ar 400g $\to$ 350g & 2 & $-12.5\%$ & $-13.9\%$ & $+12.3$\,pp \\
+Bah\c{c}{\i}van Dil Peyniri 200g $\to$ 180g & 2 & $-10.0\%$ & $-4.3\%$ & $+10.6$\,pp \\
+Be\c{s}ler Macar Salam 55g $\to$ 50g & 2 & $-9.1\%$ & $0.0\%$ & $+10.0$\,pp \\
+Bah\c{c}{\i}van \c{C}e\c{c}il Peyniri 200g $\to$ 180g & 2 & $-10.0\%$ & $-22.0\%$ & $+8.7$\,pp \\
+\midrule
+\textbf{All Inflationary Events (Median, $n=159$)} & \textbf{18} & \textbf{$-16.7\%$} & \textbf{$0.0\%$} & \textbf{$+20.0$\,pp} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For \textbf{skimpflation}, direct title-level replacement caught the iconic Turkish cheese reformulation (\textit{{\.I}\c{c}im Dilimli Ka\c{s}ar Peyniri 500 Gr} at 249.90\,TRY $\to$ \textit{{\.I}\c{c}im Dilimli Tost Peyniri 500 Gr} at 259.95\,TRY, $+4.0\%$). More broadly, monthly catalog quality-mix tracking (Feb $\to$ Dec 2026) documents pronounced shelf-level skimpflation: poultry (\textit{pili\c{c}/hindi}) share of deli meats rose from \textbf{$44.03\%$ to $55.30\%$ ($+11.27$\,pp)}, low-fat dairy share rose from \textbf{$25.29\%$ to $32.70\%$ ($+7.41$\,pp)}, and processed \textit{tost/eritme} cheese share rose from \textbf{$24.43\%$ to $27.03\%$} (peaking at $31.20\%$ in October).
+
+\subsection{Cheapflation, Stockouts, and Price Dispersion}
+Table~\ref{tab:cheapflation} summarizes our Pricing Lab micro-price findings. Within identical 7-digit COICOP food subcategories, \textbf{Q1 (cheapest 25\%) outpaced Q4 (most expensive 25\%) in 9 of 10 months}, compounding to \textbf{$117.94$ vs.\ $109.51$} (Feb 2026 $=100$)---a cumulative \textbf{$+8.43$\,pp cheapflation gap}, nearly double the inflation rate of premium varieties. Inside \textbf{hard discounters alone} (A101, \c{S}OK, Hakmar, Tar{\i}m Kredi), Q1 inflated more than three times faster than Q4 (\textbf{$110.72$ vs.\ $103.50$}, $+7.22$\,pp gap, positive in 7/7 observed months). Across store tiers, cumulative December indices stood at $103.74$ (Premium/Macrocenter), $106.51$ (Hard Discounters), $111.54$ (Mid-Tier National), and $116.41$ (Regional/Local chains).
+
+\begin{table}[t]
+\centering
+\caption{Within-Category Cheapflation (Q1 vs.\ Q4), Stockouts, and Cross-Store Dispersion (2026)}
+\label{tab:cheapflation}
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Month} & \textbf{Q1 Idx} & \textbf{Q4 Idx} & \textbf{Gap (pp)} & \textbf{Disc.\ Gap} & \textbf{Stockout} & \textbf{Max/Min} \\
+\midrule
+2026-03 & 101.62 & 100.23 & $+1.39$ & $+0.58$ & 4.92\% & $1.46\times$ \\
+2026-04 & 104.22 & 101.02 & $+3.20$ & $+0.81$ & 8.47\% & $1.32\times$ \\
+2026-05 & 106.69 & 101.94 & $+4.75$ & $+0.38$ & 10.35\% & $1.33\times$ \\
+2026-06 & 107.69 & 102.58 & $+5.11$ & -- & 6.92\% & -- \\
+2026-08 & 108.40 & 106.78 & $+1.62$ & -- & 12.21\% & $1.28\times$ \\
+2026-09 & 109.87 & 107.16 & $+2.71$ & $+0.92$ & 12.38\% & $1.37\times$ \\
+2026-10 & 112.51 & 108.06 & $+4.45$ & $+2.37$ & 7.42\% & $1.32\times$ \\
+2026-11 & 114.96 & 108.73 & $+6.23$ & $+0.83$ & 6.87\% & $1.29\times$ \\
+2026-12 & \textbf{117.94} & \textbf{109.51} & \textbf{$+8.43$} & \textbf{$+0.94$} & 4.51\% & $1.31\times$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\footnotesize{\textit{Note:} Q1/Q4 Idx are chained Jevons indices (Feb 2026 $=100$) across up to 63,727 matched SKUs/mo. Disc.\ Gap is monthly Q1$-$Q4 (pp) inside hard discounters. Max/Min is mean cross-store price ratio across $\approx 2{,}500$ identical SKUs sold in $\ge 3$ chains.}
+\end{table}
+
+Temporary \textbf{stockout rates} averaged $3.05\%$ in February, surged to $10.35\%$ in May and $12.21\%$--$12.38\%$ in August--September, and eased to $4.51\%$ in December. Meanwhile, \textbf{cross-store price dispersion} remained persistently wide: identical products sold across $\ge 3$ supermarkets exhibited a mean max/min ratio of \textbf{$1.28\times$--$1.46\times$} (median $1.17\times$--$1.27\times$; mean CV $10.7\%$--$15.6\%$), indicating substantial consumer search value.
+
+\subsection{Weekend vs.\ Weekday CPI and Day-of-Week Repricing}
+Running the exact T{\"U}{\.I}K-weighted CPI engine on a \textbf{balanced common sample} (restricting each month pair to identical `(store, product)` pairs and rent cities observed on both weekends and weekdays to eliminate scraping composition bias) yields December cumulative indices (Feb 2026 $=100$) of \textbf{$108.57$ (Weekend-Only)}, \textbf{$109.91$ (All Days)}, and \textbf{$111.84$ (Weekday-Only)}. Thus, weekend-only CPI ran \textbf{$-3.26$\,pp below weekday-only CPI} (lower in all six consecutive months from July through December), directly reflecting pre-weekend promotional pricing.
+
+Table~\ref{tab:dow} uncovers a striking intraweek price-setting cycle across 46--47 weekly transitions ($\approx 230{,}000$--$318{,}000$ matched SKUs/day): repricing peaks on \textbf{Tuesday ($3.12\%$)} and collapses on \textbf{Sunday ($0.95\%$)}, consistent with weekend managerial inattention. Crucially, \textbf{Thursday ($-0.70\%$) and Friday ($-1.33\%$)} exhibit negative median nonzero price changes (pre-weekend promotional launches), whereas \textbf{Monday ($+7.20\%$)} exhibits the strongest upward rebound as promotions expire and regular prices reset higher.
+
+\begin{table}[t]
+\centering
+\caption{Day-of-Week Repricing Frequency and Direction (46--47 Weeks, 2026)}
+\label{tab:dow}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Day} & \textbf{Avg.\ Matched} & \textbf{Changed} & \textbf{Up} & \textbf{Down} & \textbf{Med.\ Nonzero} \\
+\midrule
+Monday    & 231,852 & 1.83\% & 1.29\% & 0.54\% & \textbf{$+7.20\%$} \\
+Tuesday   & 230,971 & \textbf{3.12\%} & \textbf{2.34\%} & 0.78\% & $+3.86\%$ \\
+Wednesday & 236,508 & 2.38\% & 1.45\% & 0.93\% & $+1.22\%$ \\
+Thursday  & 228,955 & 2.51\% & 1.40\% & 1.11\% & $-0.70\%$ \\
+Friday    & 318,476 & 2.51\% & 1.38\% & \textbf{1.13\%} & \textbf{$-1.33\%$} \\
+Saturday  & 224,441 & 1.86\% & 1.03\% & 0.83\% & $+0.09\%$ \\
+Sunday    & 237,857 & \textbf{0.95\%} & \textbf{0.56\%} & \textbf{0.39\%} & $+1.60\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Disability and Chronic-Illness Baskets and Inflation}
+Table~\ref{tab:vulnerable} summarizes our vulnerable-group findings. In December 2026, the 16-item standard monthly food basket (4-person household) cost \textbf{36,188\,TRY} (index $100.56$). Substituting only gluten-free bread/flour ($257.80$ vs.\ $151.75$\,TRY/kg, $1.70\times$ packaged supermarket bread and $\approx 4.5\times$ bakery bread, aligning with~\cite{estevez2016gluten,lee2019persistent}) and snacks raises the \textbf{Celiac Hunger Threshold} to \textbf{37,953\,TRY ($+4.88\%$ premium; peaking at $+7.64\%$ in August)} with \textbf{$+2.20$\,pp excess inflation} ($102.76$ vs.\ $100.56$). The \textbf{Diabetes/Low-GI} basket costs \textbf{37,011\,TRY ($+2.28\%$; up to $+9.88\%$ in April)} with \textbf{$+2.35$\,pp excess inflation} ($102.91$). The \textbf{Lactose-Free} basket costs \textbf{37,573\,TRY ($+3.83\%$; up to $+9.98\%$ in August)}.
+
+\begin{table}[t]
+\centering
+\caption{Vulnerable-Group Inflation: Medical Devices (Oct--Dec 2026) and Reweighted CPI (Feb--Dec 2026)}
+\label{tab:vulnerable}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Panel A: \texttt{06\_Health} Store / Domain} & \textbf{SKUs} & \textbf{Med.\ End} & \textbf{Jevons} & \textbf{\% Up} \\
+\midrule
+Poylin (Wheelchairs / Mobility) & 151 & 36,606 & \textbf{$+7.51\%$} & \textbf{98.7\%} \\
+Baymedikal (Hospital Beds / Home Care) & 544 & 21,249 & \textbf{$+4.17\%$} & 74.4\% \\
+LensMarket (Contact Lenses) & 134 & 2,615 & \textbf{$+8.98\%$} & 79.9\% \\
+G{\"o}z{\"u}m Optik (Optical Frames) & 30 & 7,203 & \textbf{$+7.03\%$} & 50.0\% \\
+Medikalcim (General Mobility Aids) & 611 & 8,900 & $-0.38\%$ & 7.4\% \\
+Sel\c{c}uk Ecza (Pharmaceuticals, Regulated) & 5,538 & 409 & $-0.05\%$ & 0.6\% \\
+Fizyoterapistimiz / SGK Co-pays & 22 & -- & $0.00\%$ & 0.0\% \\
+\midrule
+\textbf{Panel B: Reweighted CPI (Feb$=100$)} & \textbf{Health Wt.} & \textbf{Food Wt.} & \textbf{Dec Idx} & \textbf{vs.\ T{\"U}{\.I}K} \\
+\midrule
+T{\"U}{\.I}K Official Weights & 2.79\% & 24.44\% & 107.93 & -- \\
+Chronic-Patient Household & 18.00\% & 32.00\% & \textbf{108.91} & \textbf{$+0.98$\,pp} \\
+Disabled Household & 15.00\% & 30.00\% & \textbf{109.25} & \textbf{$+1.32$\,pp} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\footnotesize{\textit{Note:} Med.\ End is median SKU price in TRY (Dec 2026).}
+\end{table}
+
+Crucially, Panel~A of Table~\ref{tab:vulnerable} exposes a stark \textbf{regulatory dichotomy} in Turkish healthcare: while prescription drugs (\texttt{Selcukecza}, 5,538 SKUs) stayed virtually frozen ($-0.05\%$) due to administered Euro-rate pricing, \textbf{unregulated assistive devices surged within just two months}: wheelchairs (\texttt{Poylin}) rose \textbf{$+7.51\%$ with $98.7\%$ of models repriced upward}, contact lenses rose \textbf{$+8.98\%$}, optical frames rose \textbf{$+7.03\%$}, and hospital beds rose \textbf{$+4.17\%$}. Reweighting the official monthly COICOP division rates for disabled and chronic-patient expenditure structures yields \textbf{$+1.32$\,pp} ($109.25$) and \textbf{$+0.98$\,pp} ($108.91$) higher cumulative inflation than headline T{\"U}{\.I}K CPI ($107.93$).
+
+% ==============================================================================
+\section{Future Non-Forecasting Research Agenda}
+\label{sec:agenda}
+
+Beyond the six studies executed here, our systematic review of the BPP, Harvard Pricing Lab, and ECB PRISMA literatures identifies high-impact, strictly non-forecasting empirical papers directly feasible on the IRS corpus:
+\begin{itemize}
+    \item \textbf{Monetary Sufficient Statistics \& Price Rigidity:} Computing the kurtosis-to-frequency ratio $\text{Kurt}(\Delta p)/(6\cdot\text{Freq})$~\cite{alvarez2016real,alvarez2025empirical} and duration hazards~\cite{cavallo2018scraped,ozmen2016price} to benchmark high-inflation T{\"u}rkiye against Euro Area PRISMA~\cite{gautier2024new} and Argentina~\cite{alvarez2019hyperinflation}.
+    \item \textbf{``Stealth Reset'' Sales:} Testing whether V-shaped temporary promotions~\cite{eichenbaum2011reference,kryvtsov2021cyclicality} systematically exit \textit{above} pre-sale prices under high inflation.
+    \item \textbf{Left-Digit Bias \& Nominal Migration:} Tracking how 9-ending stickiness~\cite{strulov2024left,levy2020not} migrates from kuru\c{s} (\texttt{.99}) to 10-TL and 100-TL thresholds as inflation erodes small denominations.
+    \item \textbf{Algorithmic Pricing \& Uniform Pricing:} Identifying price leaders vs.\ automated followers~\cite{brown2023competition} across 27 food and 25 apparel chains, and contrasting national uniform retail pricing~\cite{dellavigna2019uniform} against 46-city housing rent convergence.
+    \item \textbf{Pass-Through \& Targeted Price Controls:} Measuring daily reset-price exchange-rate pass-through~\cite{gopinath2010currency} and event-study spillovers around regulated pharmaceutical Euro-rate updates and Tar{\i}m Kredi interventions~\cite{aparicio2021targeted}.
+    \item \textbf{Welfare, Pink Tax \& Replacement Bias:} Testing dynamic dispersion costs of inflation~\cite{nakamura2018elusive,sheremirov2020price}, gender-based pricing in personal care/apparel~\cite{moshary2023pink}, and hidden entry-price resets at SKU replacement~\cite{nakamura2012lost}.
+\end{itemize}
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+High-frequency online microdata reveal dimensions of Turkish inflation that headline CPI obscures. Between February and December 2026, consumers faced $+20.0$\,pp of hidden unit-price inflation on downsized packages, $+8.43$\,pp faster inflation on the cheapest food varieties than on premium ones, pronounced intraweek repricing cycles peaking on Tuesdays and rebounding on Mondays, and systematically higher living-cost inflation for Celiac, diabetic, and disabled households---compounded by $4\%$--$9\%$ two-month surges in unregulated mobility and vision aids. All replication scripts and derived datasets are archived in \texttt{Inflations/Codes/Research/} and \texttt{Inflations/Datas/Research/}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
