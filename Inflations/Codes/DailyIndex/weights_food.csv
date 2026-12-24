@@ -1,0 +1,26 @@
+division,store_dir,segment,branch_count,source,notes
+01,A101,hard_discount,12700,MARKET_WEIGHTING doc §3B (a101.com.tr store locator),
+01,BIM,hard_discount,11800,MARKET_WEIGHTING doc §3A (KAP),not scraped - weight kept inside segment
+01,sok_market,hard_discount,10900,MARKET_WEIGHTING doc §3A (KAP),not present in windows - weight kept inside segment
+01,Tarım Kredi Kooperatif,hard_discount,4400,MARKET_WEIGHTING doc §3B,
+01,Hakmar,hard_discount,750,MARKET_WEIGHTING doc §3B,not present in windows
+01,Migros,national,3400,MARKET_WEIGHTING doc §3A (KAP),total includes Macrocenter
+01,Macrocenter,national,185,floor rule,count not in doc; floor = smallest national-segment count (Bizim) - IMPUTED
+01,CarrefourSA,national,1150,MARKET_WEIGHTING doc §3A (KAP),
+01,BizimMarket,national,185,MARKET_WEIGHTING doc §3A,not present in windows
+01,Onur,regional,170,MARKET_WEIGHTING doc §3C,not present in windows
+01,HappyCenter,regional,210,MARKET_WEIGHTING doc §3C,not present in windows
+01,Mopas,regional,125,MARKET_WEIGHTING doc §3C,not present in windows
+01,Kim,regional,115,MARKET_WEIGHTING doc §3C,not present in windows
+01,Gurmar,regional,75,MARKET_WEIGHTING doc §3C,
+01,Cagri,regional,70,MARKET_WEIGHTING doc §3C,not present in windows
+01,sehzade,regional,55,MARKET_WEIGHTING doc §3C,not present in windows
+01,Basdas,regional,45,MARKET_WEIGHTING doc §3C,
+01,Hapeloglu,regional,35,MARKET_WEIGHTING doc §3C,
+01,Kale,regional,20,MARKET_WEIGHTING doc §3C,
+01,Marketzade,regional,15,MARKET_WEIGHTING doc §3C ("~10-20"),midpoint
+01,Arden,regional,15,MARKET_WEIGHTING doc §3C ("~10-20"),midpoint
+01,Baskent,regional,15,MARKET_WEIGHTING doc §3C ("~10-20"),midpoint
+01,Sariyer,regional,15,MARKET_WEIGHTING doc §3C ("~10-20"),midpoint
+01,Ideal,regional,,not in doc,IMPUTED = regional median
+01,SozSanal,regional,,not in doc,IMPUTED = regional median
