@@ -30,6 +30,23 @@ Needs `pandas` and `numpy`. The first run reads every price file. Later runs onl
 | `food_stores_*` | Food stores used |
 | `quality_*` | `ok`; `weak`: fewer than 10 food stores, or a month in the scraping gap (June–August 2026); `unusable`: fewer than 3, or under 30 % of the basket; `provisional`: the month is not complete |
 
+## Results, March–December 2026
+
+In %, with price files up to 22 December 2026 (`--as-of 2026-12-22`).
+
+| Month | Monthly average | 1st to 1st | Chained | Basket (average / chained) | Note |
+|---|---|---|---|---|---|
+| 2026-03 | 0.31 | 1.82 | 1.90 | 11 % / 44 % | chained and 1st-to-1st only; monthly average unusable |
+| 2026-04 | 1.60 | 1.71 | 1.81 | 44 % / 52 % |  |
+| 2026-05 | 1.27 | 1.66 | 1.67 | 52 % / 59 % |  |
+| 2026-06 | 0.76 | -2.25 | -2.27 | 59 % / 59 % | scraping gap; do not use chained or 1st-to-1st |
+| 2026-07 | -0.53 | -0.07 | 0.01 | 59 % / 59 % | scraping gap; do not use |
+| 2026-08 | -0.83 | 1.09 | 1.08 | 59 % / 59 % | scraping gap; chained and 1st-to-1st weak, average unusable |
+| 2026-09 | 2.51 | 2.42 | 2.37 | 59 % / 91 % |  |
+| 2026-10 | 3.21 | 2.16 | 2.11 | 80 % / 80 % | 8 of 13 divisions |
+| 2026-11 | 1.23 | 1.03 | 1.05 | 80 % / 100 % | average: 8 divisions; chained and 1st-to-1st: all 13 |
+| 2026-12 | 0.49 | – | -0.05 | 100 % / 100 % | to 22 December, provisional |
+
 ## Differences from `turkey_inflation.py`
 
 | | `turkey_inflation.py` | This tool |
