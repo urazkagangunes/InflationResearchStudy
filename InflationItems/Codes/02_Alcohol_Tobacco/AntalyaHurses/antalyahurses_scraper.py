@@ -66,10 +66,13 @@ def scrape(url):
         if len(trs) < 2:
             continue
         header = [c.get_text(strip=True) for c in trs[0].find_all(["th", "td"])]
-        name_i = find_col(header, "ürün")
-        price_i = price_col(header)
         # Only the company tables; the loose tobacco table is headed Marka / Gramaj
-        if name_i is None or price_i is None:
+        # and the summary by group (2026-12-24) has price columns but no product.
+        name_i = find_col(header, "ürün")
+        if name_i is None:
+            continue
+        price_i = price_col(header)
+        if price_i is None:
             continue
 
         for tr in trs[1:]:
