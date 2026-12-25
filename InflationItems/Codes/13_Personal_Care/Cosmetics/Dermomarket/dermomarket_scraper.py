@@ -16,7 +16,9 @@ Usage:
 """
 
 import argparse
+import ast
 import csv
+import json
 import logging
 import os
 import re
@@ -101,11 +103,41 @@ def parse_price(text: str) -> float | None:
 
 
 # ── Page HTML Parser ──────────────────────────────────────────────────────────
+_PRODUCT_DATA_RE = re.compile(r"PRODUCT_DATA\.push\(JSON\.parse\('(.*?)'\)\);")
+
+
 def parse_products_from_html(html: str) -> list[dict]:
-    """Extract product names and prices from page HTML."""
-    soup = BeautifulSoup(html, "lxml" if "lxml" in sys.modules or True else "html.parser")
+    """Extract product names and prices from page HTML (PRODUCT_DATA JSON or card HTML)."""
     products = []
     seen = set()
+
+    for raw in _PRODUCT_DATA_RE.findall(html):
+        try:
+            item = json.loads(ast.literal_eval("'" + raw + "'"))
+        except Exception:
+            continue
+        name = str(item.get("name") or "").strip()
+        if not name or name in seen:
+            continue
+        raw_price = item.get("total_sale_price")
+        if raw_price is None or float(raw_price or 0) <= 0:
+            raw_price = item.get("total_price")
+        try:
+            price = float(raw_price)
+        except (TypeError, ValueError):
+            continue
+        if price <= 0:
+            continue
+        seen.add(name)
+        products.append({
+            "product_name": name,
+            "price": price,
+        })
+
+    if products:
+        return products
+
+    soup = BeautifulSoup(html, "lxml" if "lxml" in sys.modules or True else "html.parser")
 
     cards = soup.select("div.product-item, [data-selector='.product-detail-card']")
     for card in cards:
