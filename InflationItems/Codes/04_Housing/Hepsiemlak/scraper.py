@@ -1,16 +1,18 @@
 """
 Hepsiemlak residential rental scraper (TÜİK 04 Housing), real browsers (CloakBrowser, async).
 
-Recon (2026-10-23): ``/<route>?page=N`` listing pages are server-rendered, 24 ``li.listingCard`` per
-page, no page cap. ``/kiralik`` = every residential rental in Türkiye (~68k, 2,832 pages);
-``/<province>-kiralik`` one province (İstanbul: ~11.7k, 487 pages); a province page links its
-districts as ``/<district>-kiralik``. The JSON behind the pages (``/api/realty-list/...``) and, more
+Recon (2026-10-23, updated 2026-12-26): ``/<route>?page=N`` listing pages are server-rendered, 24
+``li.listingCard`` per page, hard-capped at 50 pages (``page > 50`` returns HTTP 403). ``/kiralik`` =
+every residential rental in Türkiye; ``/<province>-kiralik`` one province; footer link groups link
+each level's children (province -> ``İlçeleri``, district -> ``Semtleri``, semt -> ``Mahalleleri``).
+The JSON behind the pages (``/api/realty-list/...``) and, more
 slowly, the pages themselves answer HTTP 429 when one IP asks too fast; in a browser that 429 is
 Cloudflare's "Just a moment..." managed challenge. See docs/TECH-STACK-SEARCH.md §3.4.
 
 Work units are routes. A seed route (``--route``; ``--route all`` = every province from the sitemap;
-``--shard <name>`` = that person's provinces from ``shards.json``) is crawled page by page; a province with more than SPLIT_PAGES pages is split into
-its district routes instead (the largest district, Şişli, is ~40 pages). Units sit in one queue and
+``--shard <name>`` = that person's provinces from ``shards.json``) is crawled page by page; any route
+(except ``kiralik``) with more than SPLIT_PAGES (50) pages is split recursively into its child routes
+(provinces -> districts -> semts -> neighborhoods) so no request exceeds the 50-page cap. Units sit in one queue and
 ``--workers`` CloakBrowser sessions (each its own browser, optionally its own proxy) take the next
 unit when they finish one, so the load balances itself. Each session visits the homepage first, scrolls every page, and pauses
 a normally distributed time after each page (``--delay-min``/``--delay-max``, default 2-4 s:
@@ -71,7 +73,8 @@ from daily_files import DATA_DIR, UNKNOWN_PROVINCE, folder_name, migrate_legacy,
 
 BASE = "https://www.hepsiemlak.com"
 PAGE_SIZE = 24
-SPLIT_PAGES = 60  # a province above this many pages is crawled district by district
+MAX_PAGES = 50    # site returns HTTP 403 past page 50 (observed 2026-12-26)
+SPLIT_PAGES = MAX_PAGES  # any route above this many pages is split into its child routes
 # seconds waited after each blocked page (browser closed meanwhile), then retire: ~2.6 h in all, because a
 # per-IP block on a shared (dormitory) connection can last well over the first ~20 min
 BACKOFF = [35, 85, 140, 325, 600, 1200, 1800, 1800, 1800, 1800]
@@ -106,13 +109,26 @@ EXTRACT_JS = """() => [...document.querySelectorAll('li.listingCard article')].m
           date: t('time'), location: t('.listingCard__location address'), specs};
 })"""
 
-# runs in the page: listing count, last page number, child "<x>-kiralik" route links
+# runs in the page: listing count, last page number, child "<x>-kiralik" routes from the footer link groups
+# (province -> İlçeleri, district -> Semtleri, semt -> Mahalleleri; skip "Komşu ..." sibling groups)
 SCOPE_JS = """() => {
   const m = document.body.innerText.match(/([\\d.]+)\\s+ilan/);
   const hrefs = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
-  const pages = hrefs.map(h => (h.match(/[?&]page=(\\d+)/) || [])[1]).filter(Boolean).map(Number);
+  const pages = hrefs.map(h => (h && h.match(/[?&]page=(\\d+)/) || [])[1]).filter(Boolean).map(Number);
+  const byLevel = {ilce: [], semt: [], mahalle: []};
+  for (const g of document.querySelectorAll('.he-footer-links__group')) {
+    const title = ((g.querySelector('.he-footer-links__title, h2, h3, h4, span, div') || {}).textContent || '').trim();
+    if (/kom[sş]u/i.test(title)) continue;
+    const links = [...new Set([...g.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
+      .filter(h => h && /^\\/[a-z0-9-]+-kiralik$/.test(h)).map(h => h.slice(1)))];
+    if (!links.length) continue;
+    if (/[iİ]lçeleri$/i.test(title)) byLevel.ilce.push(...links);
+    else if (/semtleri$/i.test(title)) byLevel.semt.push(...links);
+    else if (/mahalleleri$/i.test(title)) byLevel.mahalle.push(...links);
+  }
+  const links = byLevel.ilce.length ? byLevel.ilce : byLevel.semt.length ? byLevel.semt : byLevel.mahalle;
   return {count: m ? Number(m[1].replace(/\\./g, '')) : 0, pages: pages.length ? Math.max(...pages) : 1,
-          links: [...new Set(hrefs.filter(h => /^\\/[a-z0-9-]+-kiralik$/.test(h)).map(h => h.slice(1)))]};
+          links: [...new Set(links)]};
 }"""
 
 
@@ -374,6 +390,11 @@ class Crawler:
         """Crawl one route, or split it; raises Blocked with progress saved."""
         page = self.progress.get(route, 0) + 1
         total = self.pages.get(route) if page > 1 else None
+        resumed_past_cap = page > MAX_PAGES
+        if resumed_past_cap:
+            # Resumed from a checkpoint stuck at page=50 of a >50-page route:
+            # fetch page 1 to split into child sub-routes (already-collected ilanIds are de-duplicated).
+            page, total = 1, None
         while total is None or page <= total:
             if self.args.limit and page > self.args.limit:
                 break
@@ -383,27 +404,38 @@ class Crawler:
             if page == 1:
                 total = self.pages[route] = scope.get("pages", 1)
                 self.sizes[route] = scope.get("count", 0)
-                children = [l for l in scope.get("links", []) if l != route and "sezonluk" not in l]
-                if total > SPLIT_PAGES and children and self.is_province(route):
+                children = [l for l in scope.get("links", [])
+                            if l != route and "sezonluk" not in l and l not in self.done]
+                if total > SPLIT_PAGES and children and route != "kiralik":
                     for child in children:
-                        self.push(child, 10**5 + 1)  # finish this province before the next seed
+                        self.push(child, 10**5 + 1)  # finish this area before the next seed
+                    self.progress.pop(route, None)
                     self.done.add(route)
                     self.save_ckpt()
-                    log.info("[%s] %s: %d listings, %d pages -> split into %d districts",
+                    log.info("[%s] %s: %d listings, %d pages -> split into %d sub-routes",
                              s.name, route, self.sizes[route], total, len(children))
                     return
-                log.info("[%s] %s: %d listings, %d pages", s.name, route, self.sizes[route], total)
+                if total > MAX_PAGES:
+                    log.warning("[%s] %s: %d listings, %d pages (> %d cap) and no child routes; capping at %d pages",
+                                s.name, route, self.sizes[route], total, MAX_PAGES, MAX_PAGES)
+                    total = self.pages[route] = MAX_PAGES
+                else:
+                    log.info("[%s] %s: %d listings, %d pages", s.name, route, self.sizes[route], total)
+                if resumed_past_cap:
+                    break  # unsplittable route already reached MAX_PAGES before resuming
             elif total is None:
-                total = 10**6  # resumed from a checkpoint without page counts: see the stop below
+                total = MAX_PAGES  # resumed from a checkpoint without page counts: never exceed site cap
+            elif total > MAX_PAGES:
+                total = MAX_PAGES
             new = self.write(cards)
             self.progress[route] = page
             self.save_ckpt()
             if page % 10 == 0 or self.args.limit:
-                log.info("[%s] %s page %d/%s: %d cards, %d new (%d unique total)",
-                         s.name, route, page, total if total < 10**6 else "?", len(cards), new, len(self.seen))
+                log.info("[%s] %s page %d/%d: %d cards, %d new (%d unique total)",
+                         s.name, route, page, total, len(cards), new, len(self.seen))
             if not cards:
                 break
-            if total == 10**6 and not new and not self.capped:
+            if route not in self.pages and not new and not self.capped:
                 break  # past the last page the site repeats listings instead of an empty page
             page += 1
         if self.capped:
@@ -413,9 +445,6 @@ class Crawler:
         self.save_ckpt()
         log.info("[%s] %s done (%d unique total, %.0f min elapsed)", s.name, route, len(self.seen),
                  (time.monotonic() - self.started) / 60)
-
-    def is_province(self, route: str) -> bool:
-        return route in self.seeds and route != "kiralik"
 
     async def worker(self, idx: int, proxy: dict | None):
         await asyncio.sleep(idx * random.uniform(3, 6))  # stagger the sessions
