@@ -1,0 +1,9 @@
+store,domain,first_date,last_date,n_days,period,n_matched_skus,median_price_start_try,median_price_end_try,jevons_cum_pct,carli_cum_pct,pct_increased,pct_decreased
+Poylin,Disability_Mobility_Wheelchairs,2026-10-27,2026-12-23,58,2026-10 -> 2026-12,151,35000.0,36606.1,7.51,7.81,98.7,1.3
+Medikalcim,Disability_Mobility_Medical,2026-10-27,2026-12-19,54,2026-10 -> 2026-12,611,8899.99,8899.99,-0.38,-0.06,7.4,20.3
+Baymedikal,Chronic_HomeCare_HospitalBeds,2026-10-27,2026-12-23,58,2026-10 -> 2026-12,544,20500.0,21248.7,4.17,4.36,74.4,3.5
+Fizyoterapistimiz,Disability_Rehab_Physiotherapy,2026-10-27,2026-12-23,58,2026-10 -> 2026-12,11,11500.0,11500.0,0.0,0.0,0.0,0.0
+Selcukecza,Chronic_Pharmaceuticals,2026-10-13,2026-12-23,71,2026-10 -> 2026-12,5538,411.34,409.33,-0.05,-0.04,0.6,0.8
+SgkKatilimPayi,Public_Healthcare_Copays,2026-10-27,2026-12-23,58,2026-10 -> 2026-12,11,90.0,90.0,0.0,0.0,0.0,0.0
+GozumOptik,Vision_Optical_Frames,2026-10-27,2026-12-23,58,2026-10 -> 2026-12,30,6636.0,7202.75,7.03,7.38,50.0,0.0
+LensMarket,Vision_Contact_Lenses,2026-10-16,2026-12-23,67,2026-10 -> 2026-12,134,2384.9,2614.9,8.98,9.15,79.9,0.0

@@ -1,0 +1,40 @@
+division,store_dir,segment,branch_count,revenue_try_mn,revenue_year,source,source_url,as_of,notes
+03,Bershka,fast_fashion,31,,,Ekonomi Gazetesi (Inditex results 31.01.2026),https://www.ekonomigazetesi.com/sirket-haberleri/inditexin-turkiyedeki-magaza-ve-tedarikci-sayisi-dususe-gecti-78588,2026-01-31,Turkey-only count via press citing Inditex; unchanged vs Jan 2025
+03,Civil,mass,97,,,Capital (company statement),https://www.capital.com.tr/sirket-panosu/sirket-panosu-haberleri/civil-magazaciliktan-yuzde-75-buyume-hedefi,2024-05,stale: 97 domestic stores in 54 provinces (+8 franchise abroad); 2024 target 123 total not confirmed; job ads say 100+
+03,Colins,mass,,,,Kariyer.net job ads,https://www.kariyer.net/is-ilani/colin-s-magaza-mudur-yardimcisi-istanbul-avrupa-alan-4491692,,not found (Turkey-only); only global 600+ stores in 23-37 countries
+03,Koton,mass,242,33000,2025,KAP / Koton investor press release; infoyatirim 2025-12 report,https://kap.org.tr/tr/api/file/download/4028328c9c81f416019cb4c8605355d4,2025-09-30,"domestic = 211 DOS + 31 franchise at 30.09.2025; total incl. abroad 464 at 31.12.2025; revenue ~33 bn TRY consolidated (approx., from search summary - verify in KAP)"
+03,LCWaikiki,mass,,,,Ekonomi Gazetesi / Ekonomist,https://www.ekonomigazetesi.com/sirket-haberleri/lc-waikiki-magaza-acilisinda-turkiyeyi-6ya-katlayacak-55745,,not found (Turkey-only); global ~1300 stores in 60-61 countries; ~60% of revenue from Turkey
+03,Lufian,mass,,,,Para Dergi,https://www.paradergi.com.tr/is-dunyasi-kulis/2024/03/18/konkordatodan-cikti-ayda-iki-magaza-aciyor,,"not found (only '100+ in 2013', post-2020 concordat)"
+03,Mudo,premium,120,,,SecretCV job ads (Mudo),https://www.secretcv.com/mudo/magaza-satis-danismani-vadi-istanbul-city-is-ilanlari-1722786,2024,stale/approx: '120+ stores in 28 provinces' from job ads
+03,Stradivarius,fast_fashion,30,,,Ekonomi Gazetesi (Inditex results 31.01.2026),https://www.ekonomigazetesi.com/sirket-haberleri/inditexin-turkiyedeki-magaza-ve-tedarikci-sayisi-dususe-gecti-78588,2026-01-31,Turkey-only count via press citing Inditex
+03,Vakko,premium,168,19900,2025,Vakko analyst meeting notes 2025-12 (fintables); Ekonomi Gazetesi,https://storage.fintables.com/media/uploads/vakko-analist-toplantisi-notlari-2025-12_1.pdf,2025-12-31,"168 stores end-2025 (19 closed, 11 opened), may include non-Vakko group banners (Vakkorama/W Collection) and abroad; 2026Q2 presentation shows 153; revenue 19.9 bn TRY"
+03,adL,mass,,,,Kariyer.net job ads (Adil Isik Group),https://www.kariyer.net/is-ilani/adil-isik-group-magaza-muduru-3315784,,"not found (only ~200 sales points across 15 countries incl. Turkey, undated)"
+05,Bauhaus,diy_chain,,,,Capital,https://www.capital.com.tr/sektorler/perakende/bauhaus-turkiye-magazalarini-aciyor,,not found for 2025; 2020 COVID closure list implied ~10 stores (stale)
+05,Ereyon,online,,,,,,,not found; not verified whether online-only
+05,FiltasYapi,online,,,,,,,not found; may have physical store(s)
+05,Hausmart,online,0,,,,,,online-only (assumed per study brief; not verified)
+05,LoyaMakina,online,,,,,,,not found; not verified whether online-only
+05,Nalburadam,online,0,,,,,,online-only (assumed per study brief; not verified)
+05,Nalburtek,online,0,,,,,,online-only (assumed per study brief; not verified)
+05,SanatYapiOnline,online,0,,,,,,online-only (assumed per study brief; not verified)
+05,TasciYapiMarket,online,,,,,,,not found; likely has physical store(s)
+05,Yapıyoz,online,0,,,,,,online-only (assumed per study brief; not verified)
+05,yapimaks,online,,,,,,,not found; may have physical store(s)
+05,Bellona,home_chain,,,,Halk TV / Ekonomi Gazetesi,https://halktv.com.tr/tanitim-bulteni/bellonadan-turkiye-genelinde-buyume-vurgusu-1039602h,,not found (present in 81 provinces; last count 735 in 2012 incl. dealers - too stale)
+05,Istikbal,home_chain,,,,Mynet,https://www.mynet.com/istikbal-840-bellona-735-magazasini-bartinda-acti-180100301575,,not found (last count 840 in 2012 - too stale)
+05,Karaca,home_chain,,,,Milliyet,https://www.milliyet.com.tr/ekonomi/oscarda-incili-turkiye-imzasi-7314649,,not found (Turkey-only); global 500+ stores in 28-48 countries (sources conflict)
+05,Vivense,online,82,,,Furniture News,https://furniturenews.net/interviews/claudio-deidda-on-vivenses-uk-expansion,2021,stale: 82 showrooms in Turkey (2021); 22 in 2018; online-first
+08,Beymen,premium,,,,Ekonomist (CEO interview Nov 2025),https://www.ekonomist.com.tr/makale/guzellik-pazarinda-fark-yaratacagiz-67894,2025-11,"not found for Beymen banner; Beymen Group total 260 stores (incl. Beymen Club, Network etc.) - too broad"
+08,DR,specialist,,,,Wikipedia,https://en.wikipedia.org/wiki/D%26R,,"not found for 2025; 205 stores in 50 provinces in Apr 2019 (stale); owned by Turkuvaz since 2018, not Dogan - no KAP revenue"
+08,Huawei,brand_store,,,,Haberturk,https://www.haberturk.com/huawei-deneyim-magazasi-acildi-2369287-teknoloji,,not found (first experience store Izmir 2019; few stores)
+08,Samsung,brand_store,,,,Teknoblog,https://www.teknoblog.com/samsung-turkiye-kanyon-magaza-acti/,,not found for 2025; undated report of 303rd Samsung store in Turkey (incl. dealer stores)
+08,Xiaomi,brand_store,,,,Hurriyet,https://www.hurriyet.com.tr/haberleri/gebze-center,,not found for 2025; undated report of 47 Mi Stores in 23 cities (target 100)
+13,Avon,direct_sales,0,,,,,,direct sales model - no physical stores
+13,BeymenBeauty,premium,,,,Ekonomist,https://www.ekonomist.com.tr/makale/guzellik-pazarinda-fark-yaratacagiz-67894,,not found (Beymen beauty-carrying store count unavailable)
+13,Boyner,mass,118,,,Ekonomist (CEO statement),https://www.ekonomist.com.tr/makale/yatirim-butcemizi-yuzde-230-artirdik-50907,2024,"stale: 118 stores mid-2024, target 130 by end-2024; Boyner not listed on KAP (revenue not found)"
+13,Dermomarket,online,0,,,,,,online-only pharmacy-cosmetics retailer
+13,GoldenRose,brand_store,,,,Kariyer.net job ads,https://www.kariyer.net/is-ilani/grp-kozmetik-sanayi-ve-ticaret-a-s-magaza-muduru-4499380,,not found (brand stores and kiosks exist)
+13,Gratis,drugstore,700,,,SecretCV job ad (Gratis),https://www.secretcv.com/gratis/magaza-muduru-gratis-edirne-is-ilanlari-1758206,2025,job ads: 700+ stores in 81 provinces (2025); other sources say 600+ in 79 provinces - conflict
+13,LOccitane,brand_store,,,,SecretCV,https://www.secretcv.com/l-occitane/magaza-muduru-is-ilanlari-1202225,,not found (Turkey-only)
+13,Rossmann,drugstore,208,,,Posta / Haberturk (GM Hakan Ejder),https://www.haberturk.com/rossmann-turkiye-15-yilinda-43-ilde-208-magazaya-ulasti-3833376-ekonomi,2025,208 stores in 43 provinces late 2025; +8 planned by year-end
+13,Watsons,drugstore,500,,,Capital (500th store opening),https://www.capital.com.tr/sirket-panosu/sirket-panosu-haberleri/watsonstan-magaza-atagi,2026-07,500th store opened at Galataport; job ads: 500+ in 71 cities
