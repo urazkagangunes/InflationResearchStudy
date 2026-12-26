@@ -1,0 +1,4 @@
+product_name,price,category_number,sub_category_number,province,utility,subscriber_type,tier_from_m3,tier_to_m3,water_price,wastewater_price,total,unit,vat_included,ctv_included,effective_date,source_url,collected_at
+Su İzmir İZSU konut 0-20 m³,70.0,4,0441101,İzmir,İZSU,konut,0,20,46.67,23.33,70.0,TL/m³,false,false,2027-01-01,https://izsu.gov.tr/su-ve-atik-su-tarifesi,2026-12-26T06:17:15+00:00
+Su İzmir İZSU konut 21-40 m³,140.0,4,0441101,İzmir,İZSU,konut,21,40,93.34,46.66,140.0,TL/m³,false,false,2027-01-01,https://izsu.gov.tr/su-ve-atik-su-tarifesi,2026-12-26T06:17:15+00:00
+Su İzmir İZSU konut 41+ m³,201.9,4,0441101,İzmir,İZSU,konut,41,,134.6,67.3,201.9,TL/m³,false,false,2027-01-01,https://izsu.gov.tr/su-ve-atik-su-tarifesi,2026-12-26T06:17:15+00:00
