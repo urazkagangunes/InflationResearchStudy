@@ -251,6 +251,10 @@ class Session:
                         status = 200
                     except Exception:
                         crawler.challenges["failed"] += 1
+                if status in (404, 410):
+                    log.warning("[%s] %s: HTTP %s (not found, skipping)", self.name, url, status)
+                    await pause()
+                    return [], {}
                 if status == 200:
                     # (a challenge redirect may swap the document, so no element handles kept)
                     await self.page.wait_for_selector("li.listingCard", timeout=15000)
