@@ -69,6 +69,7 @@ ListingURL, Province, Neighborhood, PropertyType, AreaM2, Currency, ListingDate,
 | `Cloudflare challenge passed` | Site bir doğrulama sayfası gösterdi, tarayıcı kendisi geçti | Hiçbir şey, normal |
 | `HTTP 429`, `blocked, waiting N min before retry` | Site hızı sınırlıyor; scraper tarayıcıyı kapatıp gittikçe uzayan sürelerle (35 sn → 30 dk, toplam ~2,5 saat) bekliyor | Bekle; bilgisayarı uyku moduna sokma, kapağı kapatma |
 | `retired`, ardından `incomplete ... re-run with --resume` | IP ~2,5 saat boyunca engelli kaldı, tarama durdu | Daha sonra Run'a tekrar bas (kaldığı yerden devam eder) |
+| `HTTP 403` her denemede `page=51`'de | Site 50. sayfadan sonrasını engelliyor; 2026-12-26 öncesi sürüm 50+ sayfalık ilçeleri (ör. Yenimahalle, Tepebaşı, Çankaya, Keçiören) semtlere bölmüyordu | `git pull` ile güncelle ve Run'a tekrar bas (kaldığı yerden semtlere bölerek devam eder) |
 | Devam eden taramada `page 30/?: 24 cards, 0 new` gibi satırlar | 2026-10-28 öncesi sürüm, yarım kalan ilçede son sayfayı geçip tekrar eden ilanları çekiyordu | `git pull` ile güncelle; yeni sürüm ilk "0 new" sayfasında durur |
 | `already running` ama tarama ilerlemiyor | Eski bir süreç asılı kalmış olabilir | Görev Yöneticisi'nde o pid'i kapat, Run'a bas |
 | `Timeout ... li.listingCard` her sayfada, sayfa `HTTP 200` | Site tasarımı değişmiş, ilan kartları bulunamıyor | Koda bakılmalı (aşağıya bak) |

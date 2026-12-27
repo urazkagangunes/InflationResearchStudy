@@ -31,8 +31,11 @@ earlier days were moved on 2026-11-30. The checkpoint keeps the shard: `checkpoi
 
 ## Inside `scraper.py`
 
-- `/<province>-kiralik?page=N` — 24 `li.listingCard` per server-rendered page; a province above `SPLIT_PAGES`
-  (60) pages is split into the `/<district>-kiralik` links of its first page (`SCOPE_JS`).
+- `/<province>-kiralik?page=N` — 24 `li.listingCard` per server-rendered page, hard-capped at `MAX_PAGES` (50;
+  `page > 50` returns HTTP 403). Any route (except `kiralik`) above `SPLIT_PAGES` (50) pages is split
+  recursively into its child routes from `.he-footer-links__group` (`SCOPE_JS`: `İlçeleri` → `Semtleri` →
+  `Mahalleleri`, skipping `Komşu ...` sibling groups); an unsplittable leaf route is capped at 50 pages.
+  Resuming a pre-fix checkpoint stuck at `page=50` re-fetches page 1 to split and de-duplicates by `ilanId`.
 - `EXTRACT_JS` reads each card (id, link, price, date, location, specs) and `parse_card` writes the row; these
   two break when the markup moves.
 - `Session.fetch` waits 45 s on a Cloudflare "Just a moment..." page (served as HTTP 429), which a real browser
@@ -45,8 +48,11 @@ earlier days were moved on 2026-11-30. The checkpoint keeps the shard: `checkpoi
 
 - Cloudflare limits **requests per IP**, not fingerprint: Camoufox, invisible_playwright and CloakBrowser all
   took 429 past the limit, curl_cffi and the JSON API (`/api/realty-list/...`) after ~10 requests; one session
-  at a 2–4 s pause ran ~100 pages before a long block, five sessions on one IP went within ~1.5 min. No page
-  cap: İstanbul ≈ 487 pages, Ankara ≈ 479.
+  at a 2–4 s pause ran ~100 pages before a long block, five sessions on one IP went within ~1.5 min.
+- **50-page cap (observed 2026-12-26):** `page > 50` returns HTTP 403 (`"Siteye erişiminiz engellenmiştir"`,
+  not a Cloudflare challenge) on every listing route (e.g. `yenimahalle-kiralik` at 58 pages,
+  `tepebasi-kiralik` at 57 pages, `istanbul-kiralik`). Routes > 50 pages are therefore split recursively into
+  districts, semts, and neighborhoods.
 
 ## How work lands here
 
@@ -64,7 +70,8 @@ Newest `checkpoints/hepsiemlak_<name>_*.log`, then the day's JSON, then `checkpo
 |---|---|---|
 | `Timeout ... li.listingCard` on HTTP 200 | Card markup/classes changed | Listing page, `fetch`, `EXTRACT_JS` |
 | Empty price/rooms/area or `could not parse` | Card fields changed | `EXTRACT_JS`, `parse_card` |
-| Province crawled without `split into N districts` | District links changed | `SCOPE_JS` (`^/[a-z0-9-]+-kiralik$`) |
+| Route > 50 pages without `split into N sub-routes` | Footer link groups changed | `SCOPE_JS` (`.he-footer-links__group`, `İlçeleri`/`Semtleri`/`Mahalleleri`) |
+| `HTTP 403` on `page=51` | Old version before 50-page cap split | `git pull` (`MAX_PAGES = SPLIT_PAGES = 50`) |
 | `HTTP 429` / `retired` / `challenge ... failed` | Per-IP rate limit | Site facts above |
 
 ## Verifying a change
