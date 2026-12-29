@@ -46,7 +46,10 @@ LIK_RE = re.compile(r"(?<!\w)(\d+(?:[,.]\d+)?)\s*['’]\s*l[ıiuü][kğ]\b", re.
 PACK_RE = re.compile(r"\b(\d+)\s*(?:['’]\s*l[ıiuü]|adet(?:li)?|l[ıiuü])\b", re.I)
 MONTHS = dict(zip("ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık".split(), range(1, 13)))
 DATE_RE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(20\d{2})\b")
-EXCLUDED_RE = re.compile(r"arşiv|avrupa|kıbrıs|free\s*shop|duty\s*free|litre\s*fiyat|rusya|metro", re.I)
+# "Migros Alkol Fiyatları" is the old list; the site dropped the word "arşiv" from its heading on 13 December 2026.
+# The "Güncel Alkol Fiyatları" summary repeats products of the tables below under second names.
+EXCLUDED_RE = re.compile(r"arşiv|avrupa|kıbrıs|free\s*shop|duty\s*free|litre\s*fiyat|rusya|metro|"
+                         r"migros alkol fiyat|^güncel alkol fiyatları$", re.I)
 # Known tables without prices; any other header without a price or volume column still stops the run.
 INFO_HEADERS = {("içecek türü", "örnek markalar")}
 WINE_KINDS = (
