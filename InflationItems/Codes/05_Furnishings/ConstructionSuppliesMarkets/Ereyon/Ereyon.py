@@ -42,6 +42,11 @@ ANA_KATEGORILER = [
     ("Diger Kategoriler",  "https://www.ereyon.com.tr/diger-kategoriler-"),
     ("Oto Aksesuar",       "https://www.ereyon.com.tr/oto-aksesuar-206"),
     ("Kampanyalar",        "https://www.ereyon.com.tr/kampanyalar"),
+    # The menu's own categories; three addresses above are promotion pages that
+    # list only part of them. Repeated products are dropped by seen_products.
+    ("Bahce Yapi Market",  "https://www.ereyon.com.tr/bahce-yapi-market-1"),
+    ("Kisisel Bakim",      "https://www.ereyon.com.tr/kisisel-bakim-18"),
+    ("Ev Yasam Mobilya",   "https://www.ereyon.com.tr/ev-yasam-47"),
 ]
 
 seen_products = set()

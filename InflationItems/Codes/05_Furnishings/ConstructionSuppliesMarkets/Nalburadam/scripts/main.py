@@ -10,6 +10,7 @@ import logging
 import argparse
 from datetime import datetime
 import threading
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -133,9 +134,10 @@ def main():
         
         save_checkpoint(checkpoint_file, completed_ids)
 
-    # Sorted first so a product listed in two categories keeps the same one
+    # Sorted first so a product listed in several categories keeps the narrowest one
     # (and the same basket code) whatever order the threads finished in.
-    all_products.sort(key=lambda p: p.get("category", ""))
+    sizes = Counter(p.get("category", "") for p in all_products)
+    all_products.sort(key=lambda p: (-sizes[p.get("category", "")], p.get("category", "")))
     unique_products = {p["id"]: p for p in all_products}.values()
     
     if not os.path.exists(config.OUTPUT_DIR):

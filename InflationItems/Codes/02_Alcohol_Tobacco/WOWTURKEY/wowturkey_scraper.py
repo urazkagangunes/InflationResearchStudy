@@ -39,11 +39,13 @@ PRICE_THREAD=re.compile(r'/konu/guncel-zamli-sigara-fiyatlari-[^/"]*\.(\d+)/')
 def parse(html):
     body=BeautifulSoup(html,'html.parser').select_one('article.message--post .bbWrapper');records={}
     if body is None:raise ValueError('Kaynak forum mesaji bulunamadi')
-    # Grouped variants stay as displayed. Known internal conflicts are excluded on both sides.
-    conflicts=('CAMEL Slender / Deep Blue','Camel Slender','Camel Deep Blue','CAMEL Black & White','Camel Black & White','CAMEL Yellow & Brown','Camel Yellow & Brown')
-    conflictkeys={s.casefold() for s in conflicts};excluded=[]
+    # Grouped variants stay as displayed. The post lists these Camels twice, in the past at
+    # different prices; they are written under the first name only while both places agree.
+    twice={'CAMEL Slender / Deep Blue':('Camel Slender','Camel Deep Blue'),'CAMEL Black & White':(),'CAMEL Yellow & Brown':()}
+    groupof={n.casefold():group for group,names in twice.items() for n in (group,*names)};quoted={}
     def add(name,price):
-        if name.casefold() in conflictkeys:excluded.append(name);return
+        group=groupof.get(name.casefold())
+        if group:quoted.setdefault(group,set()).add(price);return
         if name in records:assert records[name]['price']==price,name
         tobacco=any(t in name.casefold() for t in ['tütün','tutun','1000 gr','500 gr'])
         records[name]=dict(product_name=name,price=price,category='tutun' if tobacco else 'sigara')
@@ -57,7 +59,10 @@ def parse(html):
         if li.find('a') and not text.endswith(' TL'):continue
         m=re.fullmatch(r'(.+?):\s*(.+ TL)',text);assert m,text
         add(m[1],money(m[2]))
-    print('WOW conflicting entries excluded:',len(excluded),excluded,flush=True)
+    conflicts=[group for group,prices in quoted.items() if len(prices)>1]
+    print('WOW conflicting entries excluded:',len(conflicts),conflicts,flush=True)
+    for group,prices in quoted.items():
+        if len(prices)==1:records[group]=dict(product_name=group,price=prices.pop(),category='sigara')
     if not records:raise ValueError('Kaynakta fiyat bulunamadi')
     return list(records.values())
 

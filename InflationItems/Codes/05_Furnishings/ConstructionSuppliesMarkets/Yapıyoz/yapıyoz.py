@@ -28,6 +28,8 @@ CSV_FILE = os.path.join(DATA_DIR, f"yapiyoz_{datetime.now().strftime('%Y-%m-%d')
 
 SPACE_RE = re.compile(r"\s+")
 PRICE_RE = re.compile(r"(\d[\d\.\,]*)\s*TL", re.IGNORECASE)
+# Plain page links only (?tp=2); brand filters also carry tp (?marka=...&tp=1).
+PAGE_RE = re.compile(r"(?:\?(?:tp|page|sayfa)=|/page/)\d+$")
 
 
 def clean_text(text: str) -> str:
@@ -131,7 +133,7 @@ def get_product_links_from_category(driver, category_url: str):
                 continue
             full = normalize_url(urljoin(BASE_URL, href))
             if full.startswith(BASE_URL.rstrip("/")):
-                product_links.setdefault(full, url)
+                product_links.setdefault(full, url.split("?")[0])
 
        
         for a in soup.select("a[href]"):
@@ -161,7 +163,7 @@ def get_product_links_from_category(driver, category_url: str):
           
             if (
                 "/kategori/" in full
-                and ("page=" in full or "sayfa=" in full or "/page/" in full)
+                and PAGE_RE.search(full)
                 and full not in visited_pages
             ):
                 queue.append(full)
