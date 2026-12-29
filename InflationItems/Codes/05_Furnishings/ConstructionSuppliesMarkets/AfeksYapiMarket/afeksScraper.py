@@ -82,7 +82,10 @@ def parse_page(html):
         price_el = card.select_one("span.discountPriceSpan")
         if not link or not price_el:
             continue
-        name = (link.get("title") or link.get_text(strip=True)).strip()
+        name, text = (link.get("title") or "").strip(), link.get_text(strip=True)
+        # An inch mark ends the title attribute early: title="E.C.A. 1/2" Küresel Musluk".
+        if text.startswith(name):
+            name = text
         price = parse_price(price_el.get_text(strip=True))
         if name and price:
             products.append((name, price))
