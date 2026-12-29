@@ -1,15 +1,16 @@
 """Alcohol prices from PiyasaDetay's price list pages.
 
 The site has one page per category (whisky, raki, vodka, beer, wine, tequila,
-gin, liqueur, rum), each with a Marka / Urun / Hacim / Liste fiyati table
-(Guncel fiyat until 16 November 2026). Since 20 November the whisky page has a
+gin, liqueur, rum, sparkling wine, cognac), each with a Marka / Urun / Hacim /
+Liste fiyati table (Guncel fiyat until 16 November 2026). The sparkling wine
+and cognac pages name brand and product in one Urun / Seri column. Since 20 November the whisky page has a
 wide table instead: one product per row and one column per volume.
 
 Output: piyasadetay_YYYY-MM-DD.csv with product_name, price, category_number,
 sub_category_number, in the data folder that mirrors this code folder
 (InflationItems/Datas/02_Alcohol_Tobacco/PiyasaDetay). The codes come from the
 group's coicop package, which reads the product name and the page's category;
-tequila, gin, liqueur and rum get 0. If the day's file exists, nothing is
+categories without a basket item get 0. If the day's file exists, nothing is
 fetched or written; if a category page fails or has no price table, nothing is
 written either, so the next run tries the whole day again.
 """
@@ -37,6 +38,8 @@ CATEGORIES = {
     "cin-fiyatlari": "Cin",
     "likor-fiyatlari": "Likör",
     "rom-fiyatlari": "Rom",
+    "sampanya-fiyatlari": "Şampanya",
+    "konyak-fiyatlari": "Konyak",
 }
 STORE = "PiyasaDetay"
 VOLUME_HEADER = re.compile(r"\d+(?:[.,]\d+)?\s*(?:cl|ml|lt?)", re.I)
@@ -51,7 +54,8 @@ def parse_price(text):
 
 def find_col(header, *keys):
     for i, h in enumerate(header):
-        if any(k in h.lower() for k in keys):
+        # Python lowers "İ" to two characters, so "FİYAT" would not match.
+        if any(k in h.replace("İ", "i").lower() for k in keys):
             return i
     return None
 
@@ -88,6 +92,8 @@ def scrape_category(slug, category):
         volume_i = find_col(header, "hacim")
         price_i = find_col(header, "güncel", "liste fiyat")
         # Skip other tables on the page (e.g. the 5-year history table)
+        if brand_i is None and find_col(header[:1], "ürün / seri") == 0:
+            brand_i, product_i, price_i = 0, None, find_col(header, "fiyat")
         if None in (brand_i, volume_i, price_i):
             continue
 
