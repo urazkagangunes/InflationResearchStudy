@@ -87,21 +87,15 @@ def write_csv(file_path):
         writer.writerows(coicop.row(r["product_name"], r["price"], r["kategori"], "Ereyon") for r in all_rows)
 
 
-def scroll_until_stable(driver):
-    """Urun sayisi 3 tur ust uste degismeyene kadar scroll et."""
-    last_count = 0
-    stable_rounds = 0
-    while stable_rounds < 3:
-        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+def wait_for_cards(driver):
+    """Sayfadaki urun kartlari gelene kadar bekle (en fazla 20 sn)."""
+    for _ in range(10):
+        count = len(driver.find_elements("css selector", "div.productDetail"))
+        if count:
+            break
         time.sleep(2)
-        soup = BeautifulSoup(driver.page_source, 'html.parser')
-        count = len(soup.select("div.productDetail"))
-        print("    Yuklenen urun: " + str(count))
-        if count == last_count:
-            stable_rounds += 1
-        else:
-            stable_rounds = 0
-            last_count = count
+    print("    Yuklenen urun: " + str(count))
+    return count
 
 
 def parse_products(driver, kategori):
@@ -160,28 +154,38 @@ def scrape_category(driver, kategori, base_url, file_path):
 
     total = 0
     page = 1
+    max_page = 1
 
+    # Scrolling to the end loads the whole category into one page; with 1,470
+    # products that timed Chrome out on the server, so pages are walked instead.
     while True:
         url = base_url if page == 1 else base_url + "?sayfa=" + str(page)
         print("  Sayfa " + str(page) + ": " + url)
 
-        driver.get(url)
-        time.sleep(random.uniform(3, 5))
+        for _ in range(3):
+            driver.get(url)
+            time.sleep(random.uniform(3, 5))
+            count = wait_for_cards(driver)
+            if count:
+                break
 
-        scroll_until_stable(driver)
-
-        batch, soup = parse_products(driver, kategori)
-
-        if not batch:
+        if not count:
+            if page > 1:
+                raise RuntimeError("Sayfa bos geldi: " + url)
             print("  Urun bulunamadi, kategori bitti.")
             break
+
+        batch, soup = parse_products(driver, kategori)
 
         save_batch(batch, file_path)
         total += len(batch)
         print("  " + str(len(batch)) + " yeni urun | toplam: " + str(total))
 
-        max_page = get_max_page(soup)
-        print("  Toplam sayfa: " + str(max_page))
+        # Past the last page the site serves page 1 again and its pager counts
+        # the requested number, so only the first page's pager is trusted.
+        if page == 1:
+            max_page = get_max_page(soup)
+            print("  Toplam sayfa: " + str(max_page))
 
         if page >= max_page:
             print("  Son sayfa.")

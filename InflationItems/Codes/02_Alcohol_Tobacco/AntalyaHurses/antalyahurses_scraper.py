@@ -3,7 +3,9 @@
 The article has one table per company group (JTI, BAT, Imperial, Philip
 Morris, Captain Black) with Ürün Adı / Güncel Fiyat columns. The page repeats
 the same prices in other lists and a loose-tobacco table, and an older TT group
-list, so only the company tables are read.
+list, so only the company tables are read. The full list added on 2026-12-31
+has a Liste tarihi column and is skipped too: it repeats the company tables
+under other spellings, so the same cigarette would be written twice.
 
 The site keeps one article at this link and republishes it under a new date
 (July 2025, February 2026 and October 2026 in the web archive), so the link
@@ -69,7 +71,7 @@ def scrape(url):
         # Only the company tables; the loose tobacco table is headed Marka / Gramaj
         # and the summary by group (2026-12-24) has price columns but no product.
         name_i = find_col(header, "ürün")
-        if name_i is None:
+        if name_i is None or find_col(header, "tarih") is not None:
             continue
         price_i = price_col(header)
         if price_i is None:
