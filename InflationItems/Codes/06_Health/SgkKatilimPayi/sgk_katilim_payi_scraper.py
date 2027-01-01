@@ -42,18 +42,18 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 EXAM = "0623102"
 MEDICINE = "0611102"
 
-# 1.8.1(1) items as of RG 1/7/2026-33297: letter -> (word the item's text must
+# 1.8.1(1) items as of RG 31/12/2026-33477: letter -> (word the item's text must
 # contain, product name). A renumbering by a later amendment stops the script
 # instead of shifting the names.
 EXAM_ITEMS = {
-    "a": ("İkinci basamak resmi", "Muayene katılım payı: ikinci basamak resmi sağlık kuruluşu"),
+    "a": ("İkinci basamak Sağlık Bakanlığı", "Muayene katılım payı: ikinci basamak resmi sağlık kuruluşu"),
     "b": ("eğitim ve araştırma", "Muayene katılım payı: Sağlık Bakanlığı eğitim ve araştırma hastanesi"),
-    "c": ("üçüncü basamak hastane", "Muayene katılım payı: Sağlık Bakanlığı üçüncü basamak hastanesi"),
-    "ç": ("Diş hekimliği fakülteleri bulunan Devlet", "Muayene katılım payı: devlet üniversitesi diş hekimliği fakültesi hastanesi"),
-    "d": ("Tıp fakülteleri bulunan Devlet", "Muayene katılım payı: devlet üniversitesi tıp fakültesi"),
-    "e": ("Diş hekimliği fakülteleri bulunan vakıf", "Muayene katılım payı: vakıf üniversitesi diş hekimliği fakültesi hastanesi"),
-    "f": ("Tıp fakülteleri bulunan vakıf", "Muayene katılım payı: vakıf üniversitesi tıp fakültesi"),
-    "g": ("özel sağlık hizmeti sunucularında", "Muayene katılım payı: ikinci ve üçüncü basamak özel sağlık kuruluşu"),
+    "c": ("basamaklandırılan", "Muayene katılım payı: Sağlık Bakanlığı üçüncü basamak hastanesi"),
+    "d": ("Diş hekimliği fakülteleri bulunan Devlet", "Muayene katılım payı: devlet üniversitesi diş hekimliği fakültesi hastanesi"),
+    "e": ("Tıp fakülteleri bulunan Devlet üniversitelerine ait", "Muayene katılım payı: devlet üniversitesi tıp fakültesi"),
+    "f": ("Diş hekimliği fakülteleri bulunan vakıf", "Muayene katılım payı: vakıf üniversitesi diş hekimliği fakültesi hastanesi"),
+    "g": ("Tıp fakülteleri bulunan vakıf", "Muayene katılım payı: vakıf üniversitesi tıp fakültesi"),
+    "ğ": ("üçüncü basamak özel sağlık hizmeti sunucularında", "Muayene katılım payı: ikinci ve üçüncü basamak özel sağlık kuruluşu"),
 }
 SURCHARGE = "Muayene katılım payı: 10 gün içinde aynı branşta başka sağlık kuruluşu, ek tutar"
 MEDICINE_ITEMS = {
@@ -82,7 +82,7 @@ def items(paragraph, expected):
     keeps the names; an item missing or matched twice stops the script.
     """
     found = [(body, float(amount.replace(",", ".")))
-             for body, amount in re.findall(rf"(?:^| )[a-gç]\) (.+?)[\s.…]*{AMOUNT}", paragraph)]
+             for body, amount in re.findall(rf"(?:^| )[a-hçğ]\) (.+?)[\s.…]*{AMOUNT}", paragraph)]
     rows = []
     for word, name in expected.values():
         hits = [amount for body, amount in found if word.lower() in body.lower()]

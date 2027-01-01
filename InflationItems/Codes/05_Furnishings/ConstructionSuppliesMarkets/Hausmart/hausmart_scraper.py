@@ -60,7 +60,11 @@ CATEGORIES = [
     {"name": "Bataryalar",            "url": f"{BASE_URL}/bataryalar-uygun-kalite"},
     {"name": "Oto Bakım & Aksesuar",  "url": f"{BASE_URL}/oto-bakim-aksesuar-trendyol"},
     {"name": "İş Güvenliği",          "url": f"{BASE_URL}/is-guvenligi-amazon"},
+    {"name": "Tesisat",               "url": f"{BASE_URL}/tesisat-1032"},
+    {"name": "Merdivenler",           "url": f"{BASE_URL}/merdivenler-418"},
 ]
+# Every product of the shop; read last, for those that no category above lists.
+ALL_PRODUCTS = {"name": "Tümü", "url": f"{BASE_URL}/tumu-c-0"}
 
 # A page takes ~20 s on the 2-core server with one Chrome and over 30 s with
 # three; a timeout here ends the category, so the whole day is lost.
@@ -353,6 +357,28 @@ def main():
             except Exception as exc:
                 logger.error(f"[{cat['name']}] Hata: {exc}")
                 failed.append(cat["name"])
+
+    # One page load over the timeout leaves a category empty (Eviye, 1 Jan 2027).
+    for cat in [c for c in CATEGORIES if c["name"] in failed]:
+        logger.info(f"[{cat['name']}] tekrar deneniyor")
+        try:
+            cat_results = worker(cat, date_str)
+        except Exception as exc:
+            logger.error(f"[{cat['name']}] Hata: {exc}")
+            continue
+        if cat_results:
+            all_products.extend(cat_results.values())
+            failed.remove(cat["name"])
+
+    if not failed:
+        listed = {p["product_name"] for p in all_products}
+        # It adds about ten products, so its failure must not cost the day.
+        try:
+            rest = [p for name, p in worker(ALL_PRODUCTS, date_str).items() if name not in listed]
+            all_products.extend(rest)
+            logger.info(f"[{ALL_PRODUCTS['name']}] kategorilerde olmayan: +{len(rest)} ürün")
+        except Exception as exc:
+            logger.error(f"[{ALL_PRODUCTS['name']}] okunamadı, kategorilerle devam: {exc}")
 
     # An empty or partial day used to be written as a normal CSV (4 Oct had 0 rows).
     if failed:

@@ -48,6 +48,13 @@ CATEGORIES = {
     "Oto Bakım ve Tamir Ekipmanları":   "https://www.sanatyapionline.com/kategori/oto-bakim-ve-tamir-ekipmanlari",
 }
 
+# Categories that mostly repeat products of the ones above; only the rest is kept.
+EXTRA_CATEGORIES = {
+    "Makina Setleri":                   "https://www.sanatyapionline.com/kategori/makina-setleri",
+    "Ölçü Aletleri":                    "https://www.sanatyapionline.com/kategori/olcu-aletleri",
+    "Hijyen ve Sağlık Ürünleri":        "https://www.sanatyapionline.com/kategori/hijyen-ve-saglik-urunleri",
+}
+
 MAX_WORKERS     = 4    # Categories scraped in parallel (keep ≤5 to stay polite)
 REQUEST_TIMEOUT = 15   # Seconds before giving up on a request
 DELAY_BETWEEN   = 0.3  # Seconds between retries on failure (no longer used between pages)
@@ -309,6 +316,13 @@ def main():
                 all_products.extend(products)
             except Exception as e:
                 print(f"  !! [{cat_name}] crashed: {e}")
+
+    listed = {p["Name"] for p in all_products}
+    for cat_name, url in EXTRA_CATEGORIES.items():
+        for product in scrape_category(cat_name, url):
+            if product["Name"] not in listed:
+                listed.add(product["Name"])
+                all_products.append(product)
 
     elapsed = time.time() - start
     print(f"\nFinished in {elapsed:.1f}s")

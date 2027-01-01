@@ -10,6 +10,9 @@ yazilmaz; gunun dosyasi varsa hicbir sey cekilmez ya da yazilmaz.
 Her yeni liste yeni adresli bir haber. En yenisi sitenin aylik site haritalarindan,
 bu aydan URL'nin ayina dogru geriye bakilarak bulunur. Yeni haberin metni bu
 ayristiriciya uymazsa CSV yazilmaz; eski liste bugunun fiyati diye yazilmasin.
+Iki duzen taninir: Eylul 2026'nin madde listesi ve Aralik 2026'dan beri marka
+basina fiyat tablosu. Tablolu haber bazi markalara tek fiyat verir ("Chesterfield
+125 TL"); o fiyat markanin Eylul listesindeki cesitlerine yazilir.
 """
 
 import argparse
@@ -35,7 +38,12 @@ from coicop import daily  # noqa: E402
 URL = "https://www.milligazete.com.tr/guncel-zamli-sigara-fiyatlari-21-eylul-2026-parliament-marlboro-camel-winston-ve-kent-ne-kadar-oldu"
 URL_MONTH = date(2026, 9, 1)
 SITEMAP = "https://www.milligazete.com.tr/sitemap/sitemap-{:%Y-%m}.xml"
-ARTICLE = r"\.com\.tr/guncel-zamli-sigara-fiyatlari-\d"
+# The title changes every time: "guncel-zamli-sigara-fiyatlari-21-eylul-2026-...",
+# "kasim-2026-guncel-zamli-...", "aralik-2026-sigara-fiyatlari-...". Lists of one
+# producer ("bat-sigara-fiyatlari-2026-...") do not match.
+ARTICLE = (r"\.com\.tr/(?:guncel-zamli-sigara-fiyatlari-\d"
+           r"|(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)-20\d\d-"
+           r"(?:guncel-)?(?:zamli-)?sigara-fiyatlari)")
 STORE = "MilliGazete"
 OUTPUT_DIR = daily.data_dir(__file__)
 FIELDS = coicop.FIELDS
@@ -53,6 +61,20 @@ MONTHS = dict(zip("ocak şubat mart nisan mayıs haziran temmuz ağustos eylül 
 DATE_RE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(20\d{2})\b")
 REQUIRED_BRANDS = {"Parliament", "Marlboro", "Winston", "Camel", "Kent", "Davidoff",
                    "Muratti", "Chesterfield", "L&M", "Lark", "Captain Black", "HD", "President"}
+TABLE_BRANDS = {"Parliament", "Marlboro", "Winston", "Camel", "Kent"}
+# Products of the September list that a table article covers with one price.
+ONE_PRICE = {
+    "Captain Black": ["Captain Black Compact G", "Captain Black Compact Navy", "Captain Black Compact Sky",
+                      "Captain Black King Size G", "Captain Black King Size Navy", "Captain Black King Size Sky",
+                      "Captain Black Slims Grey", "Captain Black Slims Sky"],
+    "Chesterfield": ["Chesterfield Blue", "Chesterfield Navy", "Chesterfield Red"],
+    "Kent D-Range çeşitleri": ["Kent D-Range Black", "Kent D-Range Blue", "Kent D-Range Grey", "Kent D-Range Long"],
+    "L&M": ["L&M Blue", "L&M Forward", "L&M Red"],
+    "Lark": ["Lark Blue", "Lark Red"],
+    "Muratti": ["Muratti", "Muratti Blu"],
+    "West": ["West Grey", "West Navy", "West White"],
+    **{brand: [f"{brand} tüm çeşitler"] for brand in ("Hazar", "Medley", "MMC", "Toros 2005")},
+}
 BRAND_GROUPS = {
     "Winston": "JTI", "Camel": "JTI", "LD": "JTI", "Monte Carlo": "JTI",
     "Kent": "BAT", "Rothmans": "BAT", "Tekel 2000": "BAT", "Tekel 2001": "BAT",
@@ -70,6 +92,9 @@ BRANDS = sorted(BRAND_GROUPS, key=len, reverse=True)
 COLORS = {"blue", "gray", "grey", "white", "black", "ivory", "burgundy", "navy", "sky",
           "red", "brown", "yellow", "dark blue", "deep blue"}
 VARIANT_ENDINGS = COLORS | {"dore", "rouge", "tf", "long"}
+_BRAND = "(?:" + "|".join(re.escape(brand) for brand in BRANDS) + ")"
+# "Rothmans ve Tekel 2000 çeşitleri 120 TL", "Viceroy, Pall Mall ve Samsun çeşitleri ise 125 TL"
+BRANDS_PRICE_RE = re.compile(rf"\b({_BRAND}(?:(?:,\s*|\s+ve\s+){_BRAND})*)\s+çeşitleri(?:\s+ise)?\s+({NUMBER})\s*TL")
 
 
 def normalize(text):
@@ -159,6 +184,7 @@ def parse_page(html, collected_at):
         raise ValueError("Milli Gazete haber icerigi bulunamadi; CSV yazilmadi")
     observations, heading, date = [], "", ""
     table_count = 0
+    by_table = len(content.find_all("table")) > 1
 
     def add(name, raw_price, priority=3, weight=""):
         tobacco = bool(weight)
@@ -263,6 +289,11 @@ def parse_page(html, collected_at):
             if heading and explicit_date:
                 date = explicit_date
             narrative(text)
+            if by_table:
+                for brands, number in BRANDS_PRICE_RE.findall(text):
+                    for brand in re.split(r",\s*|\s+ve\s+", brands):
+                        for name in ONE_PRICE.get(brand, [brand]):
+                            add(name, f"{number} TL", priority=2)
         elif node.name == "li":
             if node.find_parent(["table", "aside"]):
                 continue
@@ -277,6 +308,24 @@ def parse_page(html, collected_at):
             if len(trs) < 2:
                 raise ValueError("Ozet fiyat tablosu bos")
             header = [normalize(c.get_text(" ", strip=True)) for c in trs[0].find_all(["th", "td"])]
+            if by_table:
+                body = [[normalize(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"])] for tr in trs[1:]]
+                if any(len(cells) != len(header) for cells in body):
+                    raise ValueError(f"Tablonun hucre sayisi degismis: {header}")
+                if "fiyat" in key(header[0]):
+                    continue  # monthly and yearly cost per pack price
+                if len(header) == 3 and key(header[1]) == "miktar" and "fiyat" in key(header[2]):
+                    for name, amount, price in body:
+                        add(name, price, weight=re.sub(r"\s*(?:gram|gr|g)$", "", amount, flags=re.I))
+                    continue
+                if len(header) != 2 or "fiyat" not in key(header[1]):
+                    raise ValueError(f"Fiyat sutunlari degismis: {header}")
+                for name, price in body:
+                    if re.fullmatch(rf"{NUMBER}\s*[-–]\s*{NUMBER}\s*TL", price):
+                        continue  # a brand's price range; its products have a table of their own
+                    for product in ONE_PRICE.get(name, [name]):
+                        add(product, price, priority=1 if name in BRAND_GROUPS else 3)
+                continue
             if len(header) != 2 or "fiyat" not in key(header[1]):
                 raise ValueError(f"Fiyat sutunlari degismis: {header}")
             for tr in trs[1:]:
@@ -285,7 +334,7 @@ def parse_page(html, collected_at):
                     raise ValueError("Ozet tablonun hucre sayisi degismis")
                 add(cells[0], cells[1], priority=1)
     detail_brands = {row["brand"] for row in observations if row["_priority"] > 1}
-    if missing := REQUIRED_BRANDS - detail_brands:
+    if missing := (TABLE_BRANDS if by_table else REQUIRED_BRANDS) - detail_brands:
         raise ValueError(f"Ayrintili urunler eksik: {sorted(missing)}; CSV yazilmadi")
     tobacco_brands = {row["brand"] for row in observations if row["category"] == "Sarmalık Tütün"}
     if tobacco_brands != {"Marlboro", "Camel"}:

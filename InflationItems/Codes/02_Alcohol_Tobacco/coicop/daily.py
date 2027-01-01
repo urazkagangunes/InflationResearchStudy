@@ -115,7 +115,10 @@ def sitemap_links(url, pattern):
     for node in root.iter():
         if node.tag.rsplit("}", 1)[-1] != "url":
             continue
-        fields = {child.tag.rsplit("}", 1)[-1]: (child.text or "").strip() for child in node.iter()}
+        fields = {}
+        for child in node.iter():
+            # An image entry has a loc of its own; the page's comes first.
+            fields.setdefault(child.tag.rsplit("}", 1)[-1], (child.text or "").strip())
         if re.search(pattern, fields.get("loc", "")):
             found.append((fields.get("publication_date") or fields.get("lastmod", ""), fields["loc"]))
     return [link for _, link in sorted(found, reverse=True)]

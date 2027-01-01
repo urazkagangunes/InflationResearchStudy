@@ -17,9 +17,11 @@ OUT_DIR = Path(*_PARTS[:_ROOT + 1], "Datas", *_PARTS[_ROOT + 2:])
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "coicop").is_dir())))
 import coicop  # noqa: E402
 
+# Sorted by barcode: in the default date order medicines of the same date change
+# places between pages, and 400-550 of them were missed every day.
 URL = (
     "https://selcukecza.com.tr/sayfa/ilac-fiyat-ve-barkod-arama/"
-    "ilac-ve-barkod-arama?sayfa={sayfa}"
+    "ilac-ve-barkod-arama?order=barkod&otype=asc&sayfa={sayfa}"
 )
 KAYNAK = "Selçuk Ecza"
 MAGAZA = "Selcukecza"
@@ -164,6 +166,10 @@ def veri_cek(session, kayitlar, sayfalar, bugun):
         sayfa_kayitlari, ham_sayi = sonuc
         if len(sayfa_kayitlari) < ham_sayi:
             print(f"  {ham_sayi - len(sayfa_kayitlari)} gürültü kaydı elendi (sayfa {sayfa}).")
+        # Past the last page the site serves the first one again.
+        if not sayfalar and sayfa_kayitlari and all(k[2] in kayitlar for k in sayfa_kayitlari):
+            print(f"Sayfa {sayfa} yeni ilaç getirmedi, tarama bitti.")
+            break
         for kayit in sayfa_kayitlari:
             kayitlar[kayit[2]] = kayit  # same barcode twice: the page order shifted
 

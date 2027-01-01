@@ -37,8 +37,8 @@ MIN_ROWS = 7000  # 8046 services in October 2026
 
 print("🚀 Kamu Sağlık Hizmetleri Fiyat Tarifesi Scraper Başlatılıyor...\n")
 
-# Yeni yılın tarifesi yayımlanınca bu adres güncellenmeli.
-PAGE_URL = "https://shgmsgudb.saglik.gov.tr/TR-116727/kamu-saglik-hizmetleri-fiyat-tarifesi-2026-yili.html"
+# Her değişiklik yeni bir sayfada yayımlanıyor; liste en yenisinden başlıyor.
+LIST_URL = "https://shgmsgudb.saglik.gov.tr/TR-67846/fiyat-tarifeleri.html"
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -61,6 +61,20 @@ def get(url):
 # ==========================================
 # 1. AŞAMA: TARİFE SAYFASINDAN EK-2 EXCEL LİNKİNİ BULMA
 # ==========================================
+PAGE_URL = None
+for a in BeautifulSoup(get(LIST_URL).content, "html.parser").find_all("a", href=True):
+    yillar = [int(y) for y in re.findall(r"20\d\d(?!\d)", a["href"])]
+    # Gelecek yılın tarifesi yıl başlamadan yayımlanırsa henüz geçerli değildir.
+    if re.search(r"/TR-\d+/kamu-saglik-hizmetleri-fiyat-tarifesi-", a["href"]) and yillar \
+            and max(yillar) <= datetime.datetime.now().year:
+        PAGE_URL = urljoin(LIST_URL, a["href"])
+        break
+
+if not PAGE_URL:
+    print("❌ HATA: Fiyat tarifeleri listesinde geçerli tarife sayfası bulunamadı.")
+    sys.exit(1)
+
+print(f"✅ Tarife sayfası: {PAGE_URL}")
 soup = BeautifulSoup(get(PAGE_URL).content, "html.parser")
 excel_url = None
 for a in soup.find_all("a", href=True):

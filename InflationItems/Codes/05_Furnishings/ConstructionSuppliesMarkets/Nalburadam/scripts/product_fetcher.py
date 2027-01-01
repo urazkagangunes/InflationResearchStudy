@@ -57,7 +57,8 @@ def fetch_products_for_category(category_dict, session=None, limit_pages=0):
             logger.info(f"Reached limit of {limit_pages} pages for {name}.")
             break
             
-        url = f"{cat_url}?sayfa={page}" if page > 1 else cat_url
+        # The site pages with tp; it ignores sayfa and serves the first page again.
+        url = f"{cat_url}?tp={page}" if page > 1 else cat_url
         logger.debug(f"[{name}] Fetching page {page}: {url}")
         
         try:
@@ -97,12 +98,10 @@ def fetch_products_for_category(category_dict, session=None, limit_pages=0):
             if not price_div:
                 continue
                 
-            add_btn = item.select_one('.add-to-cart-button')
-            sku = add_btn['data-product-id'] if add_btn and add_btn.has_attr('data-product-id') else None
-            
+            # The product URL is the id. Cards without a cart button used to get the end
+            # of it ("mm", "1", "6730"), and products sharing one overwrote each other.
             a_tag = item.select_one('.showcase-title a')
-            if not sku and a_tag:
-                sku = a_tag['href'].split('-')[-1]
+            sku = a_tag.get('href') if a_tag else None
             if not sku:
                 continue
                 
@@ -149,10 +148,6 @@ def fetch_products_for_category(category_dict, session=None, limit_pages=0):
         if current_page_skus == last_page_skus or not new_products_found:
             logger.info(f"Page {page}: same items as previous for {name}. Ending.")
             break
-            
-        # Nalburadam custom validation: verify if sayfa parameter effectively worked
-        # Since testing ?sayfa=2 returned identical results in manual test for short lists,
-        # we still check `current_page_skus == last_page_skus`.
             
         last_page_skus = current_page_skus
         page += 1
