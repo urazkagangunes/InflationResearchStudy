@@ -358,6 +358,18 @@ def main():
                 logger.error(f"[{cat['name']}] Hata: {exc}")
                 failed.append(cat["name"])
 
+    # One page load over the timeout leaves a category empty (Eviye, 1 Jan 2027).
+    for cat in [c for c in CATEGORIES if c["name"] in failed]:
+        logger.info(f"[{cat['name']}] tekrar deneniyor")
+        try:
+            cat_results = worker(cat, date_str)
+        except Exception as exc:
+            logger.error(f"[{cat['name']}] Hata: {exc}")
+            continue
+        if cat_results:
+            all_products.extend(cat_results.values())
+            failed.remove(cat["name"])
+
     if not failed:
         listed = {p["product_name"] for p in all_products}
         # It adds about ten products, so its failure must not cost the day.
