@@ -16,7 +16,8 @@ The research project started in February 2026 and is ongoing, with prices collec
 
 | Month | Status | Normal MoM % | Chained MoM % | Normal Ex-Rent % | Chained Ex-Rent % | Normal Index (`2026-02=100`) | Chained Index (`2026-02=100`) | Coverage % | Matched Products | Days |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `2026-12` | provisional | **+0.67%** | **+0.82%** | +0.61% | +0.77% | 107.93 | 143.77 | 99.3% | 689,784 | 4 |
+| `2027-01` | provisional | **+1.39%** | **+0.93%** | +1.36% | +1.24% | 109.48 | 146.07 | 93.8% | 771,189 | 2 |
+| `2026-12` | provisional | **+0.72%** | **+1.49%** | +0.75% | +1.19% | 107.98 | 144.73 | 100.0% | 712,795 | 31 |
 | `2026-11` | final | **+0.96%** | **+3.14%** | +0.50% | +0.31% | 107.21 | 142.61 | 94.6% | 678,820 | 30 |
 | `2026-10` | final | **+1.22%** | **+15.93%** | +1.33% | +1.43% | 106.19 | 138.27 | 60.2% | 239,475 | 31 |
 | `2026-09` | final | **+0.25%** | **+4.05%** | +0.19% | +4.49% | 104.91 | 119.26 | 59.2% | 191,923 | 30 |
@@ -28,27 +29,27 @@ The research project started in February 2026 and is ongoing, with prices collec
 | `2026-03` | final | **+1.41%** | **+4.59%** | +1.41% | +1.95% | 101.41 | 104.59 | 35.5% | 65,792 | 31 |
 | `2026-02` | final | **–** | **–** | – | – | 100.00 | 100.00 | –% | – | 28 |
 
-### Category Breakdown (`2026-11`) — Normal vs. Chained Inflation
+### Category Breakdown (`2026-12`) — Normal vs. Chained Inflation
 
-> Full COICOP subclass breakdown CSV: [`turkey_cpi_monthly_2026-11.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly_2026-11.csv)
+> Full COICOP subclass breakdown CSV: [`turkey_cpi_monthly_2026-12.csv`](Inflations/Datas/Final_Reports/turkey_cpi_monthly_2026-12.csv)
 
 | Code | Category | Weight | Normal MoM % | Chained MoM % |
 | :---: | :--- | :---: | :---: | :---: |
-| `01` | Food and non-alcoholic beverages | `24.44%` | **+1.13%** | **+1.36%** |
-| `02` | Alcoholic beverages, tobacco | `2.75%` | **+0.11%** | **+0.52%** |
-| `03` | Clothing and footwear | `7.90%` | **-2.47%** | **-3.95%** |
-| `04` | Housing, water, electricity, gas and other fuels | `11.40%` | **+5.91%** | **+28.86%** |
-| `05` | Furnishings, household equipment and routine household maintenance | `7.92%` | **-1.34%** | **-2.89%** |
-| `06` | Health | `2.79%` | **+0.14%** | **+0.34%** |
-| `07` | Transport | `16.62%` | **+2.00%** | **+1.36%** |
-| `08` | Information and communication | `3.10%` | **-0.46%** | **-1.03%** |
-| `09` | Recreation, sport and culture | `4.34%` | **+0.35%** | **-0.03%** |
+| `01` | Food and non-alcoholic beverages | `24.44%` | **+2.21%** | **+2.47%** |
+| `02` | Alcoholic beverages, tobacco | `2.75%` | **+1.35%** | **+2.83%** |
+| `03` | Clothing and footwear | `7.90%` | **-1.72%** | **-3.46%** |
+| `04` | Housing, water, electricity, gas and other fuels | `11.40%` | **-0.36%** | **+3.96%** |
+| `05` | Furnishings, household equipment and routine household maintenance | `7.92%` | **+0.88%** | **+2.47%** |
+| `06` | Health | `2.79%` | **+0.37%** | **+0.26%** |
+| `07` | Transport | `16.62%` | **+0.44%** | **+1.69%** |
+| `08` | Information and communication | `3.10%` | **+1.14%** | **+2.59%** |
+| `09` | Recreation, sport and culture | `4.34%` | **+0.25%** | **+0.42%** |
 | `10` | Education services | `2.02%` | **+0.00%** | **+0.00%** |
-| `11` | Restaurants and accommodation services | `11.13%` | **-0.12%** | **+0.30%** |
-| `12` | Insurance and financial services | `1.07%` | **+0.00%** | **+0.92%** |
-| `13` | Personal care, social protection and miscellaneous goods and services | `4.49%` | **-0.42%** | **-0.66%** |
-| **Total** | **Monthly Headline Inflation (Full CPI, incl. Rent)** | **`100.00%`** | **+0.96%** | **+3.14%** |
-| **Ex-Rent** | **Monthly Inflation (Products Only, excl. Rent)** | — | **+0.50%** | **+0.31%** |
+| `11` | Restaurants and accommodation services | `11.13%` | **+0.74%** | **+0.12%** |
+| `12` | Insurance and financial services | `1.07%` | **+0.51%** | **+0.36%** |
+| `13` | Personal care, social protection and miscellaneous goods and services | `4.49%` | **+0.71%** | **+0.49%** |
+| **Total** | **Monthly Headline Inflation (Full CPI, incl. Rent)** | **`100.00%`** | **+0.72%** | **+1.49%** |
+| **Ex-Rent** | **Monthly Inflation (Products Only, excl. Rent)** | — | **+0.75%** | **+1.19%** |
 <!-- MONTHLY_INFLATION_END -->
 
 ## What is collected
